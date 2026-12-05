@@ -1,23 +1,22 @@
-# Syntaxis — prototipo 0.1
+# Syntaxis — Latín I y Griego I
 
-Laboratorio de análisis morfosintáctico y traducción de Latín I y Griego I.
-
-## Ejercicios
-- Latín I, UD4: El regreso de los soldados (50 palabras).
-- Griego I, UD6: En la escuela (51 palabras; minúsculas incluso tras punto).
+Laboratorio de análisis morfosintáctico y traducción. El corpus activo contiene 16 textos de Latín I (dos por unidad, UD1–UD8) y el piloto de Griego I UD6. Se conserva el identificador de ambos pilotos y el texto alternativo de UD4 como reserva, sin aparecer en el selector. La UD0 es introductoria; UD9–10 no se incluyen.
 
 ## Uso
-1. Descarga [Syntaxis.html](Syntaxis.html) y ábrelo con un navegador moderno. No necesita servidor ni bibliotecas externas. El almacenamiento local en archivos file: depende del navegador.
-2. Para la PWA: servir el contenido de la raíz mediante HTTPS, o en localhost para pruebas: `python3 -m http.server 8080`. Abrir `http://localhost:8080`. El service worker almacena todos los recursos necesarios después de la primera carga. No se ha habilitado aquí un despliegue público.
-3. Tocar una palabra para consultar el enunciado; activar selección para elegir los extremos de un sintagma, o arrastrar. Añadir tramo permite selección discontinua. La morfología se compone con selectores, y el color representa la función.
-4. Finalizar permite consultar el análisis resuelto, la traducción contextual de cada sintagma y la traducción de cada oración. Las traducciones libres se comparan mediante autoevaluación, sin falsos negativos automáticos.
+
+- Abrir `Syntaxis.html` como archivo autónomo, sin conexión ni bibliotecas externas. Para la PWA, servir la raíz mediante HTTPS o localhost: `python3 -m http.server 8080`.
+- Elegir curso, unidad y texto en el selector. Tocar una palabra para consultar su enunciado. Seleccionar los extremos de un sintagma, o arrastrar. Añadir tramo permite selección discontinua dentro de una sola oración.
+- Desde UD6, alternar Sintagmas / Subordinadas. Cada subordinada tiene tipo, función y traducción; las anotaciones internas no se sustituyen. Se pueden seleccionar subordinadas contiguas anidadas, no cruzadas. Las relativas incluyen una sustantivada sin antecedente expreso; UD8 incluye AcI y quod causal.
+- Finalizar permite consultar el análisis resuelto y traducciones por sintagma, subordinada y oración. Las traducciones libres se comparan mediante autoevaluación, sin falsos negativos automáticos. La segmentación y el análisis se contrastan con una referencia didáctica.
 
 ## Modelo filológico
-- Unidades lineales sin jerarquía; sintagmas preposicionales con caso y número, CC salvo CAg; adverbios Adv. CC; conjunciones y nexos Nx.; partículas Part.; correlaciones agrupadas.
-- Infinitivos: voz desde la introducción de la pasiva/media; no tiempo mientras solo se estudie el presente.
-- Enunciados alineados con cada palabra. Vocabularios de los cuadernos cotejados; antea y καλῶς reciben ayuda, así como el artículo griego a título gramatical.
-- Colores sintácticos constantes con abreviaturas visibles. Tema editorial clásico, modo oscuro.
-- Corpus piloto revisado, no certificado mediante revisión filológica independiente; cotejo exacto con GeneradorExamenes pendiente. Las construcciones de unidades posteriores (relativas, infinitivo no concertado, participios) aún no están implementadas.
+
+- Vocabulario cotejado con el cuaderno de Latín I 25–26; los lemas no incluidos en la lista léxica y las ayudas gramaticales tienen glosa contextual. Se conservan las ligaduras æ y œ.
+- El editor restringe tiempos, modos, funciones e infinitivos a lo estudiado en cada unidad. Antes de UD3 no se exige voz; en UD8 se incorpora el tiempo de infinitivo. Los deponentes se analizan por su forma pasiva, con traducción activa.
+- Pronombres personales sin género morfológico y reflexivo sin género ni número marcado. Dativo complemento adjetival (CAdj.) y dativo posesivo (Dat. pos.) diferenciados.
+- Los textos son composiciones didácticas. La referencia de cada sintagma está revisada en esta ampliación, pero no tiene certificación filológica independiente; las variantes razonables de segmentación requieren validación docente.
+- No se cambia el banco de Griego I ni se introducen estructuras de UD9–10.
 
 ## Validación
-Comprobaciones de integridad del corpus, sintaxis JS y 17 ensayos de interacción mediante simulación DOM superados. El workflow de Chromium en GitHub Actions comprueba selección táctil, corrección, persistencia y recarga offline; consultar su resultado antes de considerar certificado el prototipo. No hay pruebas de Safari/iPad físicas.
+
+Consultar el resultado del workflow del commit antes de publicar. Las pruebas físicas en Safari/iPad siguen pendientes.
