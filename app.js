@@ -35,9 +35,13 @@ function refreshSentenceView(){
  $("prevSentence").disabled=activeSentence===0;$("nextSentence").disabled=activeSentence===d.sentences.length-1;
  applyPreferences();scheduleBraces();
 }
-function revealWord(id,focus=false){cancelAnimationFrame(revealFrame);const doc=d.id;revealFrame=requestAnimationFrame(()=>{if(d.id!==doc)return;
+function revealWord(id,focus=false){
+ cancelAnimationFrame(revealFrame);const doc=d.id;
  const b=$("passage").querySelector('[data-word="'+id+'"]');if(!b||!b.getClientRects().length)return;
+ // Focus synchronously: a delayed frame must not steal a subsequent keyboard focus.
  if(focus)b.focus({preventScroll:true});
+ const focused=document.activeElement;
+ revealFrame=requestAnimationFrame(()=>{if(d.id!==doc||!b.isConnected||!b.getClientRects().length||(focus&&document.activeElement!==focused))return;
  const r=b.getBoundingClientRect(),bottom=isSheet()&&document.body.classList.contains("inspectorOpen")?$("inspector").getBoundingClientRect().top:window.innerHeight;
  const top=!isSheet()&&!$("tools").hidden?Math.max(14,$("tools").getBoundingClientRect().bottom+8):14;
  if(r.top<top||r.bottom>bottom-14){window.scrollBy({top:r.top-(top+Math.max(0,(bottom-top-r.height)/3)),behavior:"instant"})}
@@ -265,7 +269,7 @@ function field(name,title,opts,val){
    const value=typeof o==="string"?o:o[0],label=typeof o==="string"?o:o[1];
    const shown=name==="function"?value:name==="number"?({"s.":"Singular","pl.":"Plural"}[value]||label):name==="gender"?({"m.":"Masc.","f.":"Fem.","n.":"Neutro"}[value]||label):name==="voice"?value:label;
    const b=elem("button","choice",shown);b.type="button";b.dataset.field=name;b.dataset.value=value;b.title=label;b.setAttribute("aria-label",title+": "+label);
-   b.onclick=()=>{if(s.value===value)return;s.value=value;s.dispatchEvent(new Event("change",{bubbles:true}));if(name==="type"){cancelAnimationFrame(focusFrame);focusFrame=requestAnimationFrame(()=>{if(!$("editor").hidden)$("fields").querySelector('[data-field="type"][data-value="'+value+'"]')?.focus({preventScroll:true})})}};
+   b.onclick=()=>{if(s.value===value)return;s.value=value;s.dispatchEvent(new Event("change",{bubbles:true}));if(name==="type"){cancelAnimationFrame(focusFrame);if(!$("editor").hidden)$("fields").querySelector('[data-field="type"][data-value="'+value+'"]')?.focus({preventScroll:true})}};
    s.append(new Option(label,value));choices.append(b);buttons.push(b);
  });
  const sync=()=>{buttons.forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.value===s.value)));updatePreview()};
@@ -273,7 +277,7 @@ function field(name,title,opts,val){
  wrap.append(l,choices,s);$("fields").append(wrap);fields[name]=s;sync();return s
 }
 function focusField(name){
- cancelAnimationFrame(focusFrame);const doc=d.id;focusFrame=requestAnimationFrame(()=>{if(d.id!==doc||$("editor").hidden)return;const root=$("fields");const b=(name&&root.querySelector('[data-field="'+name+'"][aria-pressed="true"]'))||(name&&root.querySelector('[data-field="'+name+'"]'))||root.querySelector(".choice");if(b){const panel=$("inspector"),r=b.getBoundingClientRect(),p=panel.getBoundingClientRect();const top=p.top+52,bottom=p.bottom-64;if(r.bottom>bottom)panel.scrollTop+=r.bottom-bottom+10;else if(r.top<top)panel.scrollTop-=top-r.top+10;b.focus({preventScroll:true})}})
+ cancelAnimationFrame(focusFrame);const doc=d.id,focused=document.activeElement;focusFrame=requestAnimationFrame(()=>{if(d.id!==doc||$("editor").hidden||document.activeElement!==focused)return;const root=$("fields");const b=(name&&root.querySelector('[data-field="'+name+'"][aria-pressed="true"]'))||(name&&root.querySelector('[data-field="'+name+'"]'))||root.querySelector(".choice");if(b){const panel=$("inspector"),r=b.getBoundingClientRect(),p=panel.getBoundingClientRect();const top=p.top+52,bottom=p.bottom-64;if(r.bottom>bottom)panel.scrollTop+=r.bottom-bottom+10;else if(r.top<top)panel.scrollTop-=top-r.top+10;b.focus({preventScroll:true})}})
 }
 
 function detect(m){if(!m)return "nominal";if(m.startsWith("Prep."))return "prep";if(m.startsWith("Inf."))return "inf";if(persons.some(p=>m.startsWith(p)))return "verb";if(m==="Adv.")return "adv";if(m==="Nx.")return "nx";if(m==="Part.")return "part";return "nominal"}

@@ -34,3 +34,5 @@ En móviles horizontales de 620–900 px de ancho y hasta 540 px de alto, la vis
 El service worker instala y valida una versión completa del HTML y sus recursos antes de activarla. Al haber una actualización disponible muestra «Actualizar», sin recargar ni descartar un análisis en curso. El flujo de pruebas simula una actualización con un despliegue incompleto, la posterior versión coherente y una recarga sin conexión.
 
 La instalación verifica también los identificadores de contenido Git de los cinco recursos no HTML; si alguno no coincide, conserva la versión activa anterior. Las pruebas comprueban que estos identificadores corresponden exactamente a los archivos del commit. Al modificar app.js, style.css, corpus.js, manifest.webmanifest o icon.svg, hay que regenerar BLOBS en sw.js, cambiar VERSION y las referencias de index.html, y regenerar Syntaxis.html.
+
+La reasignación de foco tras guardar un análisis es síncrona; un fotograma pendiente no puede volver a la palabra anterior si ya se ha enfocado otro término. La prueba de teclado de WebKit comprueba esta transición.

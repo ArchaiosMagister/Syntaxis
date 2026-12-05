@@ -1,6 +1,6 @@
-const VERSION="20261205-ergonomia-5",CACHE="syntaxis-v1-"+VERSION;
+const VERSION="20261205-ergonomia-6",CACHE="syntaxis-v1-"+VERSION;
 // Git blob IDs are used only for byte-for-byte release consistency, not for authentication.
-const BLOBS={"style.css":"4658ef3700c2132ef62a47b860087196477bbcda","corpus.js":"22db9bd075bb424fb9cecf6c977699da1917b59a","app.js":"ac902ecd70c59995c4f4e9d536a02504ee706e82","manifest.webmanifest":"d8c5bec4c6de933e6a4a2f6eda4c564fc700e0b9","icon.svg":"a05c83f630b115c356fc10bdbebd51c12d509442"};
+const BLOBS={"style.css":"4658ef3700c2132ef62a47b860087196477bbcda","corpus.js":"22db9bd075bb424fb9cecf6c977699da1917b59a","app.js":"80f7eb48eb27d8adb8668b936d25787b583f66d1","manifest.webmanifest":"d8c5bec4c6de933e6a4a2f6eda4c564fc700e0b9","icon.svg":"a05c83f630b115c356fc10bdbebd51c12d509442"};
 const ASSETS=["./index.html","./style.css?v="+VERSION,"./corpus.js?v="+VERSION,"./app.js?v="+VERSION,"./manifest.webmanifest","./icon.svg"];
 const absolute=p=>new URL(p,self.registration.scope).href;
 async function gitBlobID(response){
