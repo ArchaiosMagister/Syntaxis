@@ -10,6 +10,38 @@ const KEY="syntaxis-v1";let db={};try{db=JSON.parse(localStorage.getItem(KEY)||"
 function persist(){try{localStorage.setItem(KEY,JSON.stringify(db))}catch{storageOK=false}}
 const fresh=()=>({groups:[],notes:{},translations:[],finished:false,self:{}});
 let d,st,words,truth,alternatives,mode="work",selecting=false,anchor=null,selected=[],editId=null,lexId=null,uid=0,analysisLevel="segment";
+let activeSentence=0,lexOpen=false,editorDirty=false,reviewIndex=-1,reviewIds=[],braceFrame=0;
+const mobile=matchMedia("(max-width: 900px)"),histories=new Map(),zooms=[.85,1,1.15,1.3,1.45];
+db.ui={view:"auto",zoom:1,focus:false,...(db.ui||{})};
+if(!["auto","sentence","full"].includes(db.ui.view))db.ui.view="auto";
+if(!zooms.includes(db.ui.zoom))db.ui.zoom=1;
+const sentenceOnly=()=>db.ui.view==="sentence"||(db.ui.view==="auto"&&mobile.matches);
+const history=()=>{if(!histories.has(d.id))histories.set(d.id,{undo:[],redo:[]});return histories.get(d.id)};
+const snapshot=()=>({groups:JSON.parse(JSON.stringify(st.groups)),finished:!!st.finished});
+function remember(){const h=history();h.undo.push(snapshot());if(h.undo.length>100)h.undo.shift();h.redo=[]}
+function guardDraft(){return !editorDirty||confirm("Hay cambios en el análisis sin guardar. ¿Descartarlos?")}
+function setSentence(si){activeSentence=Math.max(0,Math.min(d.sentences.length-1,si));st.sentenceIndex=activeSentence;persist()}
+function syncInspector(){const opened=mobile.matches&&!selecting&&(!$("editor").hidden||lexOpen||!$("details").hidden);document.body.classList.toggle("inspectorOpen",opened);if(!opened)document.body.style.removeProperty("--sheet-height")}
+function applyPreferences(){document.body.style.setProperty("--text-scale",String(db.ui.zoom));document.body.classList.toggle("concentrated",!!db.ui.focus);$("concentrate").setAttribute("aria-pressed",String(!!db.ui.focus));$("zoomOut").disabled=db.ui.zoom===zooms[0];$("zoomIn").disabled=db.ui.zoom===zooms.at(-1);$("sentenceMode").setAttribute("aria-pressed",String(sentenceOnly()));$("fullMode").setAttribute("aria-pressed",String(!sentenceOnly()));$("autoMode").setAttribute("aria-pressed",String(db.ui.view==="auto"))}
+function refreshSentenceView(){
+ const one=sentenceOnly();
+ $("passage").querySelectorAll(".sentenceBlock").forEach(s=>s.hidden=one&&Number(s.dataset.sentence)!==activeSentence);
+ $("translations").querySelectorAll(".translationRow").forEach(s=>s.hidden=one&&Number(s.dataset.sentence)!==activeSentence);
+ const tokens=words.filter(w=>w.si===activeSentence),covered=new Set(st.groups.filter(g=>levelOf(g)==="segment").flatMap(g=>g.ids)),n=tokens.filter(w=>covered.has(w.id)).length;
+ $("sentenceCounter").textContent="Oración "+(activeSentence+1)+" de "+d.sentences.length;
+ $("sentenceCoverage").textContent=n+"/"+tokens.length+" palabras analizadas";
+ $("sentenceProgress").max=tokens.length||1;$("sentenceProgress").value=n;
+ $("prevSentence").disabled=activeSentence===0;$("nextSentence").disabled=activeSentence===d.sentences.length-1;
+ applyPreferences();scheduleBraces();
+}
+function revealWord(id,focus=false){requestAnimationFrame(()=>{
+ const b=$("passage").querySelector('[data-word="'+id+'"]');if(!b||!b.getClientRects().length)return;
+ if(focus)b.focus({preventScroll:true});
+ const r=b.getBoundingClientRect(),bottom=mobile.matches&&document.body.classList.contains("inspectorOpen")?$("inspector").getBoundingClientRect().top:window.innerHeight;
+ if(r.top<15||r.bottom>bottom-14){window.scrollBy({top:r.top-Math.max(20,(bottom-r.height)/3),behavior:"instant"})}
+ })}
+function closePanel(){if(!guardDraft())return;cancel();lexOpen=false;$("details").hidden=true;syncInspector()}
+
 function elem(tag,cls,txt){let e=document.createElement(tag);if(cls)e.className=cls;if(txt!==undefined)e.textContent=txt;return e}
 function color(f){return (document.body.classList.contains("dark")?DARK:COLORS)[f]||"var(--muted)"}
 function key(ids){return ids.slice().sort((a,b)=>a-b).join(",")}
@@ -29,7 +61,9 @@ function build(doc){
  });
  return {tokens,groups,alternatives};
 }
-function open(id){d=CORPUS.find(x=>x.id===id)||CORPUS[0];db.exercises??={};st=db.exercises[d.id]??=fresh();st.groups??=[];st.notes??={};st.translations??=[];st.self??={};uid=Date.now();analysisLevel="segment";({tokens:words,groups:truth,alternatives}=build(d));db.current=d.id;mode=st.finished?"solution":"work";selecting=false;anchor=null;selected=[];editId=null;lexId=null;$("editor").hidden=true;$("error").textContent="";document.body.dataset.lang=d.lang;$("unit").textContent=(d.lang==="la"?"Latín I":"Griego I")+" · Unidad "+d.unit+" · "+d.wordCount+" palabras";$("title").textContent=d.title;$("lexBody").hidden=true;$("lexEmpty").hidden=false;$("details").hidden=true;persist();renderAll()}
+function open(id){
+ d=CORPUS.find(x=>x.id===id)||CORPUS[0];db.exercises??={};st=db.exercises[d.id]??=fresh();st.groups??=[];st.notes??={};st.translations??=[];st.self??={};uid=Date.now();analysisLevel="segment";({tokens:words,groups:truth,alternatives}=build(d));db.current=d.id;mode=st.finished?"solution":"work";selecting=false;anchor=null;selected=[];editId=null;lexId=null;lexOpen=false;editorDirty=false;reviewIndex=-1;reviewIds=[];activeSentence=Math.min(d.sentences.length-1,Math.max(0,Number(st.sentenceIndex)||0));$("editor").hidden=true;$("error").textContent="";document.body.dataset.lang=d.lang;$("unit").textContent=(d.lang==="la"?"Latín I":"Griego I")+" · Unidad "+d.unit+" · "+d.wordCount+" palabras";$("title").textContent=d.title;$("lexBody").hidden=true;$("lexEmpty").hidden=false;$("details").hidden=true;persist();renderAll();syncInspector()
+}
 function assess(){
  const actual=new Map(st.groups.map(g=>[groupKey(g),g]));
  const claimed=new Set(),used=new Set(),rows=[];
@@ -55,65 +89,189 @@ function renderNav(){
  const courses=[...CORPUS].sort((a,b)=>(a.lang===b.lang?a.unit-b.unit:a.lang==="la"?-1:1)||a.id.localeCompare(b.id));
  const units=new Map();
  courses.forEach(x=>{const label=(x.lang==="la"?"Latín I":"Griego I")+" · UD"+x.unit;let group=units.get(label);if(!group){group=elem("optgroup");group.label=label;units.set(label,group);picker.append(group)}group.append(new Option(x.title,x.id))});
- picker.value=d.id;picker.onchange=()=>open(picker.value);root.append(picker);
+ picker.value=d.id;picker.onchange=()=>{if(guardDraft())open(picker.value);else picker.value=d.id};root.append(picker);
 }
 function renderLegend(){$("legend").replaceChildren();availableFunctions().forEach(([f,n])=>{let s=elem("span","",f+" · "+n);s.style.setProperty("--syn",color(f));$("legend").append(s)})}
+function groupAction(g,fieldName){
+ if(mode==="solution"){showLex(g.ids[0]);showDetails([g]);return}
+ if(g.id===editId&&!$("editor").hidden){focusField(fieldName);return}
+ if(!guardDraft())return;
+ setSentence(words[g.ids[0]].si);analysisLevel=levelOf(g);selecting=false;anchor=null;selected=g.ids.slice();editId=g.id;showEditor(g);renderPassage();updateControls();focusField(fieldName);revealWord(g.ids[0]);
+}
+function annotation(g,kind,text){
+ const e=elem(g?"button":"span",kind,text);if(g){e.type="button";e.dataset.group=g.id;e.setAttribute("aria-label",(kind==="morph"?"Editar morfología: ":"Editar función: ")+text+" de "+g.ids.map(id=>words[id].text).join(" "));e.title=kind==="morph"?"Editar morfología":"Editar función";e.onclick=()=>groupAction(g,kind==="func"?"function":null)}
+ return e
+}
 function renderPassage(){
  const root=$("passage");root.replaceChildren();
  const gs=mode==="solution"?truth:st.groups,segments=gs.filter(g=>levelOf(g)==="segment"),clauses=gs.filter(g=>levelOf(g)==="clause");
  const byId=new Map(),clauseById=new Map();
  segments.forEach(g=>g.ids.forEach(id=>byId.set(id,g)));
  clauses.forEach(g=>g.ids.forEach(id=>{if(!clauseById.has(id))clauseById.set(id,[]);clauseById.get(id).push(g)}));
- let evaluated=st.finished&&mode==="work";
- const graded=evaluated?assess():null;const isRight=g=>!!graded?.rows.some(r=>r.a?.id===g.id&&r.m&&r.f&&r.span);
+ const evaluated=st.finished&&mode==="work",graded=evaluated?assess():null;const isRight=g=>!!graded?.rows.some(r=>r.a?.id===g.id&&r.m&&r.f&&r.span);
+ const covered=new Set(st.groups.filter(g=>levelOf(g)==="segment").flatMap(g=>g.ids));
  for(let si=0;si<d.sentences.length;si++){
-   let section=elem("div","sentenceBlock"),line=elem("div","sentence");line.setAttribute("aria-label","Oración "+(si+1));
-   let tokens=words.filter(w=>w.si===si);
+   const section=elem("div","sentenceBlock"),line=elem("div","sentence");section.dataset.sentence=si;line.setAttribute("aria-label","Oración "+(si+1));
+   const tokens=words.filter(w=>w.si===si),head=elem("div","sentenceHeading"),number=elem("span","sentenceNumber",String(si+1)),progress=elem("span","sentenceMini",tokens.filter(w=>covered.has(w.id)).length+"/"+tokens.length);
+   head.append(number,progress);section.append(head);
+   const scoped=clauses.filter(g=>words[g.ids[0]]?.si===si).sort((a,b)=>a.ids[0]-b.ids[0]||b.ids.length-a.ids.length);
+   // Inner clauses get the rail nearest the words; containing clauses occupy higher lanes.
+   const lane=g=>Math.max(0,...scoped.filter(h=>h!==g&&h.ids.length<g.ids.length&&h.ids.every(id=>g.ids.includes(id))).map(h=>lane(h)+1));
+   line.style.setProperty("--rail-space",scoped.length?(Math.max(...scoped.map(lane))+1)*26+"px":"0px");
    for(let i=0;i<tokens.length;){
      let w=tokens[i],g=byId.get(w.id),run=[w];i++;
      if(g)while(i<tokens.length&&byId.get(tokens[i].id)===g)run.push(tokens[i++]);
      let c=elem("span","cluster"+(g?" annotated":""));if(g)c.style.setProperty("--syn",color(g.f));if(g&&evaluated)c.classList.add(isRight(g)?"right":"wrong");
-     let m=elem("span","morph",g?.m||""),f=elem("span","func",g?.f||"");
-     if(g&&g.ids.length!==run.length)f.textContent+=" · "+(segments.indexOf(g)+1);
+     let m=annotation(g,"morph",g?.m||""),f=annotation(g,"func",(g?.f||"")+(g&&g.ids.length!==run.length?" · "+(segments.indexOf(g)+1):""));
      let row=elem("span","words");run.forEach(t=>{
        let b=elem("button","word",t.text);b.type="button";b.dataset.word=t.id;b.lang=d.lang;
        const enclosed=clauseById.get(t.id)||[];if(enclosed.length){b.classList.add("clauseWord");b.style.setProperty("--clause",color(enclosed.slice().sort((a,b)=>a.ids.length-b.ids.length)[0].f))}
        b.setAttribute("aria-label",t.text+(g?", "+g.m+", "+g.f:"")+(enclosed.length?", dentro de subordinada":""));
-       if(selected.includes(t.id))b.classList.add("selected");if(anchor===t.id)b.classList.add("anchor");b.onclick=()=>{if(!suppressClick)tap(t.id)};row.append(b);
+       b.setAttribute("aria-pressed",String(selected.includes(t.id)));
+       if(selected.includes(t.id))b.classList.add("selected");if(anchor===t.id)b.classList.add("anchor");if(reviewIds.includes(t.id))b.classList.add("reviewWord");if(lexId===t.id)b.classList.add("lexWord");
+       b.onclick=e=>{if(!suppressClick)tap(t.id,e)};row.append(b);
      });c.append(m,row,f);line.append(c);
    }
    section.append(line);
-   const scoped=clauses.filter(g=>words[g.ids[0]]?.si===si).sort((a,b)=>a.ids[0]-b.ids[0]||b.ids.length-a.ids.length);
    if(scoped.length){
      const layer=elem("div","clauseLayer");layer.setAttribute("aria-label","Subordinadas de la oración "+(si+1));
-     scoped.forEach(g=>{const source=g.ids.map(id=>words[id].text).join(" ");const chip=elem("button","clauseChip"+(evaluated?(isRight(g)?" clauseRight":" clauseWrong"):""),g.m+" · "+g.f+" — "+source);chip.type="button";chip.style.setProperty("--clause",color(g.f));chip.onclick=()=>{if(mode==="solution"){showLex(g.ids[0]);showDetails([g])}else{analysisLevel="clause";selecting=false;anchor=null;selected=g.ids.slice();editId=g.id;showEditor(g);renderPassage();updateControls()}};layer.append(chip)});
+     scoped.forEach(g=>{const source=g.ids.map(id=>words[id].text).join(" ");const chip=elem("button","clauseChip"+(evaluated?(isRight(g)?" clauseRight":" clauseWrong"):""),g.m+" · "+g.f+" — "+source);chip.type="button";chip.dataset.clause=g.id;chip.style.setProperty("--clause",color(g.f));chip.onclick=()=>groupAction(g,"function");layer.append(chip)});
      section.append(layer);
+     // Keep a full labelled control below each clause as an accessible fallback for very narrow lines.
+     line._clauseRails=scoped.map(g=>({g,lane:lane(g),right:!evaluated||isRight(g),evaluated}));
    }
    root.append(section);
  }
+ refreshSentenceView();
 }
+function scheduleBraces(){cancelAnimationFrame(braceFrame);braceFrame=requestAnimationFrame(drawBraces)}
+function drawBraces(){
+ $("passage").querySelectorAll(".sentence").forEach(line=>{
+   line.querySelector(".braceOverlay")?.remove();const rails=line._clauseRails;if(!rails?.length||!line.getClientRects().length)return;
+   const box=line.getBoundingClientRect(),rows=[];
+   for(const b of line.querySelectorAll(".word")){
+     const r=b.getBoundingClientRect(),c=b.closest(".cluster").getBoundingClientRect();
+     let row=rows.find(x=>Math.abs(x.y-r.top)<5);if(!row){row={y:r.top,bottom:r.bottom,items:[],wrapped:false};rows.push(row)}
+     row.bottom=Math.max(row.bottom,c.bottom);row.wrapped||=c.bottom-r.bottom>45;
+     row.items.push({id:Number(b.dataset.word),left:r.left-box.left,right:r.right-box.left});
+   }
+   const layer=elem("div","braceOverlay");
+   for(const {g,lane,right,evaluated} of rails){
+     for(const row of rows){
+       if(row.wrapped)continue;
+       const included=row.items.filter(x=>g.ids.includes(x.id));if(!included.length)continue;
+       const left=Math.min(...included.map(x=>x.left)),end=Math.max(...included.map(x=>x.right)),width=Math.max(16,end-left);
+       const b=elem("button","clauseBrace"+(evaluated?(right?" braceRight":" braceWrong"):""));b.type="button";b.tabIndex=-1;b.dataset.clause=g.id;b.title=g.m+" · "+g.f;b.setAttribute("aria-label",g.m+" · "+g.f+"; editar subordinada");
+       b.style.setProperty("--clause",color(g.f));b.style.left=left+"px";b.style.top=(row.bottom-box.top+lane*26+2)+"px";b.style.width=width+"px";
+       b.classList.toggle("continuesLeft",included[0].id!==g.ids[0]);b.classList.toggle("continuesRight",included.at(-1).id!==g.ids.at(-1));
+       if(width>=72)b.append(elem("span","braceLabel",g.m+" · "+g.f));
+       b.onclick=()=>groupAction(g,"function");layer.append(b);
+     }
+   }
+   line.append(layer);
+ })
+}
+
 function showDetails(gs){
- $("details").hidden=false;
+ $("details").hidden=false;lexOpen=true;syncInspector();
  const ids=new Set(gs.filter(g=>levelOf(g)==="segment").flatMap(g=>g.ids));
  const variants=alternatives.filter(g=>g.ids.some(id=>ids.has(id)));
  $("detailText").textContent=gs.map(g=>(levelOf(g)==="clause"?"Subordinada · ":"")+g.m+" · "+g.f+" — "+g.translation).join("\n");
  $("detailNote").textContent=[...gs.map(g=>g.note).filter(Boolean),...variants.map(g=>"Alternativa admitida: "+g.ids.map(id=>words[id].text).join(" ")+" · "+g.m+" · "+g.f+" — "+g.note)].join("\n");
 }
-function tap(id){
- if(mode==="solution"){showLex(id);showDetails(truth.filter(g=>g.ids.includes(id)));return}
- if(selecting){
-   if(anchor===null){if(selected.length&&words[selected[0]].si!==words[id].si){$("instruction").textContent="Añade tramos de la misma oración.";return}anchor=id;renderPassage();$("instruction").textContent="Ahora toca la última palabra del tramo.";return}
-   if(words[anchor].si!==words[id].si){$("instruction").textContent="Selecciona dentro de la misma oración.";return}
-   const range=words.filter(w=>w.id>=Math.min(anchor,id)&&w.id<=Math.max(anchor,id)).map(w=>w.id);
-   selected=[...new Set([...selected,...range])].sort((a,b)=>a-b);anchor=null;selecting=false;const prior=editId?st.groups.find(g=>g.id===editId):null;showEditor(prior);renderPassage();updateControls();return;
- }
- showLex(id);let g=st.groups.filter(g=>levelOf(g)===analysisLevel&&g.ids.includes(id)).sort((a,b)=>a.ids.length-b.ids.length)[0];if(g){selected=g.ids.slice();editId=g.id;showEditor(g);renderPassage();updateControls()}
+function rangeIds(from,to){return words.filter(w=>w.si===words[from].si&&w.id>=Math.min(from,to)&&w.id<=Math.max(from,to)).map(w=>w.id)}
+function openSelection(ids,{extend=false,prior=null}={}){
+ if(!ids.length)return;
+ if(ids.some(id=>words[id].si!==words[ids[0]].si)){$("instruction").textContent="Selecciona dentro de la misma oración.";return}
+ if(!extend&&!guardDraft())return;
+ const reuse=extend&&!$("editor").hidden;
+ setSentence(words[ids[0]].si);selected=[...new Set(ids)].sort((x,y)=>x-y);selecting=false;anchor=null;
+ if(!reuse)editId=prior?.id||null;
+ showLex(selected[0]);showEditor(prior,reuse);renderPassage();updateControls();revealWord(selected[0]);
 }
-function showLex(id){lexId=id;let w=words[id],entry=d.lexicon[w.lemma];$("lexBody").hidden=false;$("lexEmpty").hidden=true;$("lemma").replaceChildren(elem("span","lemmaText",entry[0]),document.createTextNode(entry[1]?" "+entry[1]:""));$("gloss").textContent=entry[2]?(mode==="solution"?"Vocabulario del cuaderno. Traducción contextual del sintagma en la solución.":"Consulta el vocabulario de tu cuaderno."):entry[3];$("note").value=st.notes[w.lemma]||""}
+function beginSelection(from=null,extend=false){
+ if(mode!=="work")return;
+ if(!extend){if(!guardDraft())return;cancel()}
+ if(extend&&!selected.length)return;
+ selecting=true;anchor=from;
+ if(from!==null)setSentence(words[from].si);
+ renderPassage();updateControls();syncInspector();if(from!==null)revealWord(from,true)
+}
+function tap(id,e={}){
+ if(mode==="solution"){setSentence(words[id].si);showLex(id);showDetails(truth.filter(g=>g.ids.includes(id)));refreshSentenceView();revealWord(id);return}
+ if(selecting){
+   if(anchor===null){if(selected.length&&words[selected[0]].si!==words[id].si){$("instruction").textContent="Añade tramos de la misma oración.";return}anchor=id;setSentence(words[id].si);renderPassage();updateControls();return}
+   if(words[anchor].si!==words[id].si){$("instruction").textContent="Selecciona dentro de la misma oración.";return}
+   openSelection([...selected,...rangeIds(anchor,id)],{extend:!!selected.length});return;
+ }
+ if(e.ctrlKey||e.metaKey){
+   if(analysisLevel==="clause"){$("instruction").textContent="Las subordinadas deben ser tramos continuos.";return}
+   if(selected.length&&words[selected[0]].si!==words[id].si){$("instruction").textContent="Añade palabras de la misma oración.";return}
+   const ids=selected.includes(id)?selected.filter(x=>x!==id):[...selected,id];
+   if(!ids.length){if(guardDraft())cancel();return}
+   openSelection(ids,{extend:!!selected.length});return
+ }
+ if(e.shiftKey){
+   const start=selected[0]??lexId??id;
+   if(words[start].si!==words[id].si){$("instruction").textContent="Amplía dentro de una sola oración.";return}
+   openSelection([...selected,...rangeIds(start,id)],{extend:!!selected.length});return
+ }
+ setSentence(words[id].si);showLex(id);refreshSentenceView();
+ $("passage").querySelectorAll(".lexWord").forEach(b=>b.classList.remove("lexWord"));
+ $("passage").querySelector('[data-word="'+id+'"]')?.classList.add("lexWord");
+ revealWord(id);
+}
+
+function showLex(id){lexId=id;lexOpen=true;let w=words[id],entry=d.lexicon[w.lemma];$("lexBody").hidden=false;$("lexEmpty").hidden=true;$("lemma").replaceChildren(elem("span","lemmaText",entry[0]),document.createTextNode(entry[1]?" "+entry[1]:""));$("gloss").textContent=entry[2]?(mode==="solution"?"Vocabulario del cuaderno. Traducción contextual del sintagma en la solución.":"Consulta el vocabulario de tu cuaderno."):entry[3];$("note").value=st.notes[w.lemma]||"";$("lexActions").hidden=mode==="solution";syncInspector()}
 $("note").oninput=()=>{if(lexId!==null){st.notes[words[lexId].lemma]=$("note").value;persist()}};
 const cases=()=>d.lang==="la"?["Nom.","Voc.","Ac.","Gen.","Dat.","Abl.",...(d.unit>=2?["Loc."]:[])]:["Nom.","Voc.","Ac.","Gen.","Dat."];
 const numbers=["s.","pl."],genders=["m.","f.","n."],persons=["1.ª","2.ª","3.ª"],voices=()=>d.lang==="la"?["act.","pas.",...(d.unit>=7?[["dep.","dep. · deponente"]]:[])]:["act.","med.","pas.","med.-pas."],times=()=>d.lang==="la"?["pres.",...(d.unit>=2?["impf."]:[]),...(d.unit>=4?["perf.","plusc."]:[]),...(d.unit>=7?["fut."]:[])]:["pres."];
-let dragStart=null,dragEnd=null,dragMoved=false,suppressClick=false;const passage=$("passage");passage.addEventListener("pointerdown",e=>{let b=e.target.closest?.("[data-word]");if(!selecting||!b)return;dragStart=Number(b.dataset.word);dragEnd=dragStart;dragMoved=false;});passage.addEventListener("pointermove",e=>{if(dragStart===null||!selecting)return;let b=document.elementFromPoint(e.clientX,e.clientY)?.closest?.("[data-word]");if(b&&words[Number(b.dataset.word)].si===words[dragStart].si){dragEnd=Number(b.dataset.word);if(dragEnd!==dragStart){dragMoved=true;if(e.cancelable)e.preventDefault()}}});passage.addEventListener("pointerup",e=>{if(dragStart!==null&&dragMoved&&selecting){anchor=dragStart;tap(dragEnd);suppressClick=true;setTimeout(()=>suppressClick=false,250)}dragStart=null;dragEnd=null;dragMoved=false});passage.addEventListener("pointercancel",()=>{dragStart=null;dragEnd=null;dragMoved=false});let fields={};function field(name,title,opts,val){let l=elem("label","",title),s=elem("select");s.id="field-"+name;s.setAttribute("aria-label",title);s.append(new Option("—",""));opts.forEach(o=>s.append(new Option(typeof o==="string"?o:o[1],typeof o==="string"?o:o[0])));s.value=val||"";l.append(s);$("fields").append(l);fields[name]=s;return s}
+let drag=null,suppressClick=false,fields={};const passage=$("passage");
+function clearDrag(){drag=null;passage.querySelectorAll(".dragPreview").forEach(b=>b.classList.remove("dragPreview"))}
+passage.addEventListener("pointerdown",e=>{
+ const b=e.target.closest?.("[data-word]");if(mode!=="work"||!b||e.button!==0||e.ctrlKey||e.metaKey||e.shiftKey)return;
+ const id=Number(b.dataset.word);drag={pointer:e.pointerId,start:id,end:id,x:e.clientX,y:e.clientY,moved:false,wasSelecting:selecting};
+});
+window.addEventListener("pointermove",e=>{
+ if(!drag||drag.pointer!==e.pointerId)return;
+ const b=document.elementFromPoint(e.clientX,e.clientY)?.closest?.("[data-word]");if(!b)return;
+ const id=Number(b.dataset.word);if(words[id].si!==words[drag.start].si)return;
+ if(id!==drag.start&&Math.hypot(e.clientX-drag.x,e.clientY-drag.y)>6)drag.moved=true;
+ if(!drag.moved)return;drag.end=id;
+ const preview=new Set(rangeIds(drag.start,id));
+ passage.querySelectorAll(".word").forEach(b=>b.classList.toggle("dragPreview",preview.has(Number(b.dataset.word))));
+ if(e.cancelable)e.preventDefault()
+},{passive:false});
+window.addEventListener("pointerup",e=>{
+ if(!drag||drag.pointer!==e.pointerId)return;
+ const gesture=drag;clearDrag();if(!gesture.moved)return;
+ suppressClick=true;setTimeout(()=>suppressClick=false,220);
+ const adding=gesture.wasSelecting&&selected.length>0;
+ if(adding&&words[selected[0]].si!==words[gesture.start].si){$("instruction").textContent="Añade tramos de la misma oración.";return}
+ openSelection([...(adding?selected:[]),...rangeIds(gesture.start,gesture.end)],{extend:adding})
+});
+window.addEventListener("pointercancel",clearDrag);
+window.addEventListener("blur",clearDrag);
+function field(name,title,opts,val){
+ const wrap=elem("div","choiceField"),l=elem("div","choiceLabel",title),choices=elem("div","choices"),s=elem("select");
+ l.id="label-"+name;choices.setAttribute("role","group");choices.setAttribute("aria-labelledby",l.id);
+ s.id="field-"+name;s.hidden=true;s.tabIndex=-1;s.setAttribute("aria-label",title);s.append(new Option("—",""));
+ const buttons=[];
+ opts.forEach(o=>{
+   const value=typeof o==="string"?o:o[0],label=typeof o==="string"?o:o[1];
+   const shown=name==="function"?value:name==="number"?({"s.":"Singular","pl.":"Plural"}[value]||label):name==="gender"?({"m.":"Masc.","f.":"Fem.","n.":"Neutro"}[value]||label):name==="voice"?value:label;
+   const b=elem("button","choice",shown);b.type="button";b.dataset.field=name;b.dataset.value=value;b.title=label;b.setAttribute("aria-label",title+": "+label);
+   b.onclick=()=>{if(s.value===value)return;s.value=value;s.dispatchEvent(new Event("change",{bubbles:true}));if(name==="type"){requestAnimationFrame(()=>{$("fields").querySelector('[data-field="type"][data-value="'+value+'"]')?.focus({preventScroll:true})})}};
+   s.append(new Option(label,value));choices.append(b);buttons.push(b);
+ });
+ const sync=()=>{buttons.forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.value===s.value)));updatePreview()};
+ s.value=val||"";s.addEventListener("change",()=>{editorDirty=true;sync()});s.syncChoices=sync;
+ wrap.append(l,choices,s);$("fields").append(wrap);fields[name]=s;sync();return s
+}
+function focusField(name){
+ requestAnimationFrame(()=>{const root=$("fields");const b=(name&&root.querySelector('[data-field="'+name+'"][aria-pressed="true"]'))||(name&&root.querySelector('[data-field="'+name+'"]'))||root.querySelector(".choice");if(b)b.focus({preventScroll:true})})
+}
+
 function detect(m){if(!m)return "nominal";if(m.startsWith("Prep."))return "prep";if(m.startsWith("Inf."))return "inf";if(persons.some(p=>m.startsWith(p)))return "verb";if(m==="Adv.")return "adv";if(m==="Nx.")return "nx";if(m==="Part.")return "part";return "nominal"}
 function createFields(type="nominal",g=null){
  let p=g?.m.split(" ")||[];fields={};$("fields").replaceChildren();
@@ -127,8 +285,8 @@ function createFields(type="nominal",g=null){
  let cat=field("type","Tipo de unidad",kinds,type);cat.onchange=()=>createFields(cat.value||"nominal");
  if(type==="nominal"){
    field("case","Caso",cases(),p[0]);
-   field("number","Número",[...numbers,["none","No marcado"]],g?(p[1]||"none"):undefined);
-   field("gender","Género",[...genders,["none","No marcado"]],g?(p[2]||"none"):undefined);
+   field("number","Número",[...numbers,["none","No marcado"]],g?(p.find(x=>numbers.includes(x))||"none"):undefined);
+   field("gender","Género",[...genders,["none","No marcado"]],g?(p.find(x=>genders.includes(x))||"none"):undefined);
  }
  if(type==="prep"){field("case","Caso del régimen",cases().filter(x=>!["Nom.","Voc.","Loc."].includes(x)).map(x=>x.toLowerCase()),p[2]);field("number","Número",numbers,p[3])}
  if(type==="verb"){field("person","Persona",persons,p[0]);field("number","Número",numbers,p[1]);field("tense","Tiempo",times(),p[2]);field("mood","Modo",d.lang==="la"&&d.unit>=3?["ind.","imper."]:["ind."],p[3]);if(voiceEnabled())field("voice","Voz",voices(),p[4])}
@@ -140,52 +298,142 @@ function createFields(type="nominal",g=null){
  if(type==="nx")options=options.filter(([f])=>f==="Nx.");
  if(type==="part")options=options.filter(([f])=>f==="Part.");
  if(type==="nominal"||type==="inf")options=options.filter(([f])=>!["Nx.","Part."].includes(f));if(type!=="inf")options=options.filter(([f])=>f!=="CInf.");
- let f=field("function","Función",options.map(([a,b])=>[a,a+" · "+b]),g?.f);if(options.length===1)f.value=options[0][0];
+ let f=field("function","Función",options.map(([a,b])=>[a,a+" · "+b]),g?.f);if(options.length===1){f.value=options[0][0];f.syncChoices()}updatePreview();
 }
-function showEditor(g=null){$("editor").hidden=false;$("selectedText").textContent=selected.map(id=>words[id].text).join(" ");$("remove").hidden=!editId;$("error").textContent="";createFields(detect(g?.m),g)}
-function cancel(){selecting=false;anchor=null;selected=[];editId=null;$("editor").hidden=true;$("error").textContent="";renderPassage();updateControls()}
+const builders={nominal:v=>[v.case,v.number==="none"?null:v.number,v.gender==="none"?null:v.gender].filter(Boolean).join(" "),prep:v=>["Prep. +",v.case,v.number].filter(Boolean).join(" "),verb:v=>[v.person,v.number,v.tense,v.mood,v.voice].filter(Boolean).join(" "),inf:v=>["Inf.",v.tense,v.voice].filter(Boolean).join(" "),adv:()=>"Adv.",nx:()=>"Nx.",part:()=>"Part."};
+const formValues=()=>Object.fromEntries(Object.entries(fields).map(([k,v])=>[k,v.value]));
+function updatePreview(){
+ const v=formValues(),m=analysisLevel==="clause"?v.type:builders[v.type]?.(v);
+ $("previewMorph").textContent=m||"";
+ $("previewFunc").textContent=v.function||"";
+ $("preview").style.setProperty("--syn",v.function?color(v.function):"var(--line)");
+}
+function showEditor(g=null,reuse=false){
+ $("editor").hidden=false;$("editorTitle").textContent=analysisLevel==="clause"?"Analizar subordinada":editId?"Editar análisis":"Analizar sintagma";
+ $("selectedText").textContent=selected.map((id,i)=>(i>0&&id!==selected[i-1]+1?"… ":"")+words[id].text).join(" ");
+ $("remove").hidden=!editId;$("error").textContent="";$("editorExtend").hidden=analysisLevel==="clause";
+ if(!reuse){createFields(detect(g?.m),g);editorDirty=false}
+ updatePreview();syncInspector()
+}
+function cancel(){
+ selecting=false;anchor=null;selected=[];editId=null;editorDirty=false;lexOpen=false;$("editor").hidden=true;$("error").textContent="";renderPassage();updateControls();syncInspector()
+}
 function updateControls(){
- let sol=mode==="solution";$("passage").classList.toggle("selecting",selecting);$("tools").hidden=sol;$("instruction").hidden=sol;$("finish").hidden=st.finished||sol;$("review").hidden=!st.finished||sol;$("back").hidden=!sol;$("results").hidden=!st.finished;
+ const sol=mode==="solution",h=history();
+ $("passage").classList.toggle("selecting",selecting);$("tools").hidden=sol;$("finish").hidden=st.finished||sol;$("review").hidden=!st.finished||sol;$("back").hidden=!sol;$("results").hidden=!st.finished;
  $("levels").hidden=!clauseEnabled();$("segmentLevel").setAttribute("aria-pressed",String(analysisLevel==="segment"));$("clauseLevel").setAttribute("aria-pressed",String(analysisLevel==="clause"));
- $("extend").disabled=!selected.length||selecting||analysisLevel==="clause";$("select").setAttribute("aria-pressed",String(selecting));
+ $("extend").disabled=!selected.length||selecting||analysisLevel==="clause";$("editorExtend").disabled=$("extend").disabled;
+ $("select").setAttribute("aria-pressed",String(selecting));$("clear").disabled=!selecting&&!selected.length;
+ $("undo").disabled=sol||!h.undo.length;$("redo").disabled=sol||!h.redo.length;
+ $("lexActions").hidden=sol||selecting;
  const unit=analysisLevel==="clause"?"subordinada":"sintagma";$("select").textContent=selecting?"Seleccionando…":"Seleccionar "+unit;
- $("instruction").textContent=selecting?(anchor===null?"Toca la primera palabra del tramo o arrastra sobre las palabras.":"Toca la última palabra del tramo."):(analysisLevel==="clause"?"Selecciona toda la subordinada y asigna su tipo y función; sus componentes se analizan en el nivel Sintagmas.":"Toca una palabra para consultar su enunciado. Para analizar, activa «Seleccionar sintagma» y toca la primera y la última palabra (dos veces la misma para una sola).");
- let n=new Set(st.groups.filter(g=>levelOf(g)==="segment").flatMap(g=>g.ids)).size,c=st.groups.filter(g=>levelOf(g)==="clause").length;
+ $("instruction").textContent=selecting?(anchor===null?"Toca la primera palabra del tramo o arrastra sobre las palabras.":"Toca la última palabra del tramo."):(analysisLevel==="clause"?"Selecciona toda la subordinada; sus componentes se analizan en Sintagmas.":"Toca para consultar vocabulario; arrastra para analizar. Edita un análisis pulsando sus etiquetas.");
+ const n=new Set(st.groups.filter(g=>levelOf(g)==="segment").flatMap(g=>g.ids)).size,c=st.groups.filter(g=>levelOf(g)==="clause").length;
  $("status").textContent=(sol?"Solución interactiva · toca cualquier palabra para ver su análisis y traducción":n+" de "+words.length+" palabras analizadas"+(clauseEnabled()?" · "+c+" subordinadas señaladas":""))+(storageOK?"":" · almacenamiento local no disponible");
+ refreshSentenceView();updateErrorNav();syncInspector()
 }
-$("segmentLevel").onclick=()=>{analysisLevel="segment";cancel()};
-$("clauseLevel").onclick=()=>{if(clauseEnabled()){analysisLevel="clause";cancel()}};
-$("select").onclick=()=>{if(selecting){cancel();return}cancel();selecting=true;updateControls()};$("extend").onclick=()=>{selecting=true;anchor=null;updateControls()};$("clear").onclick=cancel;
+function switchLevel(level){if((level==="clause"&&!clauseEnabled())||analysisLevel===level)return;if(!guardDraft())return;analysisLevel=level;cancel()}
+$("segmentLevel").onclick=()=>switchLevel("segment");$("clauseLevel").onclick=()=>switchLevel("clause");
+$("select").onclick=()=>{if(selecting){if(guardDraft())cancel()}else beginSelection()};
+$("extend").onclick=$("editorExtend").onclick=()=>{if(analysisLevel==="segment")beginSelection(null,true)};
+$("clear").onclick=$("editorClose").onclick=$("sheetClose").onclick=closePanel;
+$("lexAnalyse").onclick=()=>{if(lexId!==null&&mode==="work"){
+ const g=st.groups.filter(g=>levelOf(g)===analysisLevel&&g.ids.includes(lexId)).sort((a,b)=>a.ids.length-b.ids.length)[0];
+ if(g)groupAction(g,null);else openSelection([lexId])
+}};
+$("lexRange").onclick=()=>{if(lexId!==null)beginSelection(lexId)};
+function changeHistory(direction){
+ if(mode!=="work"||!guardDraft())return;
+ const h=history(),other=direction==="undo"?"redo":"undo";if(!h[direction].length)return;
+ h[other].push(snapshot());const old=h[direction].pop();st.groups=old.groups;st.finished=old.finished;
+ reviewIndex=-1;reviewIds=[];$("details").hidden=true;persist();cancel();renderTranslations();renderResults();updateControls()
+}
+$("undo").onclick=()=>changeHistory("undo");$("redo").onclick=()=>changeHistory("redo");
+function afterMutation(){
+ st.finished=false;editorDirty=false;reviewIndex=-1;reviewIds=[];$("details").hidden=true;persist();cancel();renderTranslations();renderResults();updateControls()
+}
 $("save").onclick=()=>{
- const vals=Object.fromEntries(Object.entries(fields).map(([k,v])=>[k,v.value]));
+ const vals=formValues();
  if(Object.values(vals).some(v=>!v)){$("error").textContent="Completa todos los campos.";return}if(!selected.length)return;
  if(selected.some(id=>words[id].si!==words[selected[0]].si)){$("error").textContent="Selecciona dentro de una sola oración.";return}
  if(analysisLevel==="clause"&&selected.some((id,i)=>i>0&&id!==selected[i-1]+1)){$("error").textContent="La subordinada debe ser un tramo continuo.";return}
  const sameLevel=st.groups.filter(g=>g.id!==editId&&levelOf(g)===analysisLevel&&g.ids.some(id=>selected.includes(id)));
  const crossing=sameLevel.some(g=>{if(analysisLevel==="segment")return true;const contains=g.ids.every(id=>selected.includes(id)),inside=selected.every(id=>g.ids.includes(id));return contains===inside});
  if(crossing){$("error").textContent=analysisLevel==="segment"?"La selección coincide con otro análisis. Elimínalo antes de asignar uno nuevo.":"Las subordinadas pueden estar contenidas unas en otras, pero no duplicarse ni cruzarse.";return}
- const builders={nominal:()=>[vals.case,vals.number==="none"?null:vals.number,vals.gender==="none"?null:vals.gender].filter(Boolean).join(" "),prep:()=>"Prep. + "+vals.case+" "+vals.number,verb:()=>[vals.person,vals.number,vals.tense,vals.mood,vals.voice].filter(Boolean).join(" "),inf:()=>["Inf.",vals.tense,vals.voice].filter(Boolean).join(" "),adv:()=>"Adv.",nx:()=>"Nx.",part:()=>"Part."};
  const m=analysisLevel==="clause"?vals.type:builders[vals.type]();
- const newGroup={id:editId||"u"+(++uid),level:analysisLevel,ids:selected.slice(),m,f:vals.function};
- st.groups=st.groups.filter(g=>g.id!==editId);st.groups.push(newGroup);st.finished=false;persist();cancel();renderTranslations();renderResults();updateControls();
+ const newGroup={id:editId||"u"+(++uid),level:analysisLevel,ids:selected.slice(),m,f:vals.function},last=selected.at(-1);
+ remember();st.groups=st.groups.filter(g=>g.id!==editId);st.groups.push(newGroup);afterMutation();revealWord(last,!mobile.matches);
 };
-$("remove").onclick=()=>{st.groups=st.groups.filter(g=>g.id!==editId);st.finished=false;persist();cancel();renderTranslations();renderResults();updateControls()};
-function renderTranslations(){let root=$("translations");root.replaceChildren();d.sentences.forEach((s,i)=>{let row=elem("div","translationRow"),source=elem("p","sourceSentence",s.map(a=>a[0]).join(" "));source.lang=d.lang;let l=elem("label","","Oración "+(i+1)),t=elem("textarea");t.setAttribute("aria-label","Traducción de la oración "+(i+1));t.value=st.translations[i]||"";t.readOnly=mode==="solution";t.oninput=()=>{st.translations[i]=t.value;persist()};l.append(t);row.append(source,l);if(st.finished){let ref=elem("div","reference",d.sentenceTranslations[i]);let self=elem("select");self.setAttribute("aria-label","Autoevaluación de la traducción "+(i+1));[["","Valora tu traducción"],["ok","Correcta o equivalente"],["partial","Parcialmente correcta"],["redo","Necesita revisión"]].forEach(([v,n])=>self.append(new Option(n,v)));self.value=st.self[i]||"";self.onchange=()=>{st.self[i]=self.value;persist()};row.append(ref,self)}root.append(row)})}
+$("remove").onclick=()=>{if(!editId)return;remember();st.groups=st.groups.filter(g=>g.id!==editId);afterMutation()};
+function nextUnanalysed(){
+ if(mode!=="work"||!guardDraft())return;
+ const covered=new Set(st.groups.filter(g=>levelOf(g)==="segment").flatMap(g=>g.ids)),from=selected.at(-1)??lexId??(words.find(w=>w.si===activeSentence)?.id??0)-1;
+ const order=[...words.filter(w=>w.id>from),...words.filter(w=>w.id<=from)],w=order.find(w=>!covered.has(w.id));
+ if(!w){$("instruction").textContent="Todas las palabras tienen un análisis asignado.";return}
+ cancel();analysisLevel="segment";setSentence(w.si);showLex(w.id);renderPassage();updateControls();revealWord(w.id,true)
+}
+$("nextWord").onclick=nextUnanalysed;
+function navigateSentence(si){
+ if(!guardDraft())return;
+ cancel();lexOpen=false;lexId=null;$("lexBody").hidden=true;$("lexEmpty").hidden=false;$("details").hidden=true;reviewIds=[];setSentence(si);renderPassage();updateControls();
+ const w=words.find(w=>w.si===activeSentence);if(w)revealWord(w.id)
+}
+$("prevSentence").onclick=()=>navigateSentence(activeSentence-1);
+$("nextSentence").onclick=()=>navigateSentence(activeSentence+1);
+function viewPreference(view){db.ui.view=view;persist();refreshSentenceView();syncInspector()}
+$("sentenceMode").onclick=()=>viewPreference("sentence");$("fullMode").onclick=()=>viewPreference("full");$("autoMode").onclick=()=>viewPreference("auto");
+function zoom(delta){db.ui.zoom=zooms[Math.min(zooms.length-1,Math.max(0,zooms.indexOf(db.ui.zoom)+delta))];persist();applyPreferences();scheduleBraces()}
+$("zoomIn").onclick=()=>zoom(1);$("zoomOut").onclick=()=>zoom(-1);
+$("concentrate").onclick=()=>{db.ui.focus=!db.ui.focus;$("legend").hidden=true;$("legendToggle").setAttribute("aria-expanded","false");persist();applyPreferences();scheduleBraces()};
+$("helpToggle").onclick=()=>{$("help").hidden=!$("help").hidden;$("helpToggle").setAttribute("aria-expanded",String(!$("help").hidden))};
+function onViewport(){refreshSentenceView();syncInspector()}
+if(mobile.addEventListener)mobile.addEventListener("change",onViewport);else mobile.addListener(onViewport);
+window.addEventListener("resize",scheduleBraces);
+if("ResizeObserver"in window){
+ const ro=new ResizeObserver(()=>{if(document.body.classList.contains("inspectorOpen"))document.body.style.setProperty("--sheet-height",Math.ceil($("inspector").getBoundingClientRect().height)+"px");scheduleBraces()});
+ ro.observe($("passage"));ro.observe($("inspector"));
+}
+if(window.visualViewport){
+ const adjust=()=>{const v=window.visualViewport;document.body.style.setProperty("--keyboard-inset",v.scale===1?Math.max(0,window.innerHeight-v.height-v.offsetTop)+"px":"0px")};
+ window.visualViewport.addEventListener("resize",adjust);window.visualViewport.addEventListener("scroll",adjust);
+}
+document.addEventListener("keydown",e=>{
+ if(e.defaultPrevented||e.isComposing)return;
+ const mod=e.ctrlKey||e.metaKey,k=e.key.toLowerCase(),writing=e.target.closest?.("input,textarea,select,[contenteditable=true]");
+ if(writing){if(k==="escape"){e.preventDefault();e.target.blur()}return}
+ if(k==="escape"){e.preventDefault();closePanel();return}
+ if(mode!=="work")return;
+ if(mod&&k==="z"){e.preventDefault();changeHistory(e.shiftKey?"redo":"undo");return}
+ if(mod&&k==="y"){e.preventDefault();changeHistory("redo");return}
+ if(mod&&k==="enter"&&!$("editor").hidden){e.preventDefault();$("save").click();return}
+ if(mod||e.altKey||e.repeat)return;
+ const id=e.target.dataset?.word!==undefined?Number(e.target.dataset.word):lexId;
+ if(k==="delete"&&editId){e.preventDefault();$("remove").click()}
+ if(k==="a"&&id!==null){e.preventDefault();showLex(id);$("lexAnalyse").click()}
+ if(k==="s"){e.preventDefault();if(selecting){if(guardDraft())cancel()}else beginSelection(id)}
+ if(k==="n"){e.preventDefault();nextUnanalysed()}
+});
+
+function renderTranslations(){let root=$("translations");root.replaceChildren();d.sentences.forEach((s,i)=>{let row=elem("div","translationRow");row.dataset.sentence=i;let source=elem("p","sourceSentence",s.map(a=>a[0]).join(" "));source.lang=d.lang;let l=elem("label","","Oración "+(i+1)),t=elem("textarea");t.setAttribute("aria-label","Traducción de la oración "+(i+1));t.value=st.translations[i]||"";t.readOnly=mode==="solution";t.oninput=()=>{st.translations[i]=t.value;persist()};l.append(t);row.append(source,l);if(st.finished){let ref=elem("div","reference",d.sentenceTranslations[i]);let self=elem("select");self.setAttribute("aria-label","Autoevaluación de la traducción "+(i+1));[["","Valora tu traducción"],["ok","Correcta o equivalente"],["partial","Parcialmente correcta"],["redo","Necesita revisión"]].forEach(([v,n])=>self.append(new Option(n,v)));self.value=st.self[i]||"";self.onchange=()=>{st.self[i]=self.value;persist()};row.append(ref,self)}root.append(row)});refreshSentenceView()}
+function reviewErrors(){if(!st.finished)return [];const a=assess();return [...a.rows.filter(r=>!r.span||!r.m||!r.f).map(r=>({g:r.t,r})),...a.extra.map(g=>({g,extra:true}))]}
+function updateErrorNav(){const errors=reviewErrors();$("errorNav").hidden=!st.finished||!errors.length;$("prevError").disabled=!errors.length;$("nextError").disabled=!errors.length;$("errorCounter").textContent=reviewIndex>=0?"Error "+(reviewIndex+1)+" de "+errors.length:errors.length+" puntos para revisar"}
+function goError(index){const errors=reviewErrors();if(!errors.length||!guardDraft())return;cancel();reviewIndex=(index+errors.length)%errors.length;const {g,extra}=errors[reviewIndex];reviewIds=g.ids.slice();setSentence(words[g.ids[0]].si);showLex(g.ids[0]);if(extra){$("details").hidden=false;$("detailText").textContent=g.m+" · "+g.f;$("detailNote").textContent="Selección adicional que no coincide con ninguna referencia admitida."}else showDetails([g]);renderPassage();updateControls();revealWord(g.ids[0])}
+$("prevError").onclick=()=>goError(reviewIndex<0?-1:reviewIndex-1);$("nextError").onclick=()=>goError(reviewIndex+1);
 function renderResults(){
  if(!st.finished){$("results").hidden=true;return}
  const a=assess();$("score").textContent=a.correct+" de "+truth.length+" unidades completamente correctas · "+a.span+" selecciones exactas · "+a.morph+" análisis morfológicos correctos · "+a.func+" funciones correctas.";
  const root=$("mistakes");root.replaceChildren();
- a.rows.filter(r=>!r.span||!r.m||!r.f).forEach(r=>{const t=r.t;let row=elem("div","resultRow",(levelOf(t)==="clause"?"Subordinada · ":"")+t.ids.map(id=>words[id].text).join(" ")+": "+(!r.span?"selección ausente o distinta":[!r.m?"morfología":null,!r.f?"función":null].filter(Boolean).join(" y "))+" · Solución: "+t.m+" "+t.f);root.append(row)});
+ a.rows.filter(r=>!r.span||!r.m||!r.f).forEach((r,i)=>{const t=r.t;let row=elem("button","resultRow resultLink",(levelOf(t)==="clause"?"Subordinada · ":"")+t.ids.map(id=>words[id].text).join(" ")+": "+(!r.span?"selección ausente o distinta":[!r.m?"morfología":null,!r.f?"función":null].filter(Boolean).join(" y "))+" · Solución: "+t.m+" "+t.f);row.type="button";row.onclick=()=>goError(i);root.append(row)});
  if(a.extra.length)root.append(elem("p","muted",a.extra.length+" selecciones no coinciden con la segmentación de referencia ni con una alternativa admitida."));
  if(a.accepted.length){const label=elem("h3","alternativeHeading","Análisis alternativos aceptados");root.append(label);for(const r of a.accepted){const t=r.t;root.append(elem("div","resultRow acceptedAlternative",t.ids.map(id=>words[id].text).join(" ")+" · "+t.m+" "+t.f+" — "+t.note))}}
  $("results").hidden=false;
 }
-function renderAll(){renderNav();renderLegend();renderPassage();renderTranslations();renderResults();updateControls()}
-$("finish").onclick=()=>{let n=new Set(st.groups.filter(g=>levelOf(g)==="segment").flatMap(g=>g.ids)).size;let missing=st.translations.filter(x=>x?.trim()).length<d.sentences.length;let missingClauses=st.groups.filter(g=>levelOf(g)==="clause").length<truth.filter(g=>levelOf(g)==="clause").length;if((n<words.length||missing||missingClauses)&&!confirm("Hay análisis, subordinadas o traducciones sin completar. ¿Finalizar igualmente?"))return;st.finished=true;mode="solution";persist();cancel();renderAll();$("details").hidden=true;$("passage").scrollIntoView({block:"start"})};
-$("review").onclick=()=>{mode="solution";cancel();renderAll();$("details").hidden=true};$("back").onclick=()=>{mode="work";$("details").hidden=true;cancel();renderAll()};
-$("reset").onclick=()=>{if(!confirm("¿Borrar todo el progreso de este ejercicio?"))return;db.exercises[d.id]=fresh();open(d.id)};
-$("legendToggle").onclick=()=>{let el=$("legend");el.hidden=!el.hidden;$("legendToggle").setAttribute("aria-expanded",String(!el.hidden))};
-$("theme").onclick=()=>{db.dark=!document.body.classList.contains("dark");document.body.classList.toggle("dark",db.dark);$("theme").textContent=db.dark?"Modo claro":"Modo oscuro";persist();renderLegend();renderPassage()};
+function renderAll(){applyPreferences();renderNav();renderLegend();renderPassage();renderTranslations();renderResults();updateControls()}
+$("finish").onclick=()=>{if(!guardDraft())return;let n=new Set(st.groups.filter(g=>levelOf(g)==="segment").flatMap(g=>g.ids)).size;let missing=st.translations.filter(x=>x?.trim()).length<d.sentences.length;let missingClauses=st.groups.filter(g=>levelOf(g)==="clause").length<truth.filter(g=>levelOf(g)==="clause").length;if((n<words.length||missing||missingClauses)&&!confirm("Hay análisis, subordinadas o traducciones sin completar. ¿Finalizar igualmente?"))return;st.finished=true;mode="solution";reviewIndex=-1;reviewIds=[];persist();cancel();renderAll();$("details").hidden=true;syncInspector();$("passage").scrollIntoView({block:"start"})};
+$("review").onclick=()=>{if(!guardDraft())return;mode="solution";reviewIndex=-1;reviewIds=[];cancel();renderAll();$("details").hidden=true;syncInspector()};$("back").onclick=()=>{mode="work";reviewIndex=-1;reviewIds=[];$("details").hidden=true;cancel();renderAll()};
+$("reset").onclick=()=>{if(!confirm("¿Borrar todo el progreso de este ejercicio?"))return;histories.delete(d.id);db.exercises[d.id]=fresh();open(d.id)};
+$("legendToggle").onclick=()=>{if(db.ui.focus){db.ui.focus=false;persist();applyPreferences()}let el=$("legend");el.hidden=!el.hidden;$("legendToggle").setAttribute("aria-expanded",String(!el.hidden))};
+$("theme").onclick=()=>{db.dark=!document.body.classList.contains("dark");document.body.classList.toggle("dark",db.dark);$("theme").textContent=db.dark?"Modo claro":"Modo oscuro";persist();renderLegend();renderPassage();updatePreview()};
 document.body.classList.toggle("dark",!!db.dark);$("theme").textContent=db.dark?"Modo claro":"Modo oscuro";open(db.current);
 if("serviceWorker"in navigator&&location.protocol!=="file:")navigator.serviceWorker.register("./sw.js").catch(()=>{});
 })();

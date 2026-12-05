@@ -52,14 +52,15 @@ const page=await context.newPage();const errors=[];page.on('pageerror',e=>errors
 await page.goto('http://127.0.0.1:8080/');
 await page.locator('#title').waitFor();
 assert.equal(await page.locator('#title').textContent(),'El regreso de los soldados');
+await page.locator('#fullMode').tap();
 const word=n=>page.locator('[data-word="'+n+'"]');
 await word(0).tap();assert.match(await page.locator('#lemma').textContent(),/miles, militis/);
 await page.locator('#note').fill('soldado');
 await page.locator('#select').tap();await word(0).tap();await word(1).tap();
-for(const [k,v] of Object.entries({case:'Nom.',number:'pl.',gender:'m.',function:'Suj.'}))await page.locator('#field-'+k).selectOption(v);
+for(const [k,v] of Object.entries({case:'Nom.',number:'pl.',gender:'m.',function:'Suj.'}))await page.locator('[data-field="'+k+'"][data-value="'+v+'"]').tap();
 await page.locator('#save').tap();assert.match(await page.locator('#status').textContent(),/2 de 50/);
 await page.locator('#select').tap();await word(2).tap();await word(3).tap();
-await page.locator('#field-type').selectOption('prep');await page.locator('#field-case').selectOption('ac.');await page.locator('#field-number').selectOption('s.');await page.locator('#field-function').selectOption('CC');await page.locator('#save').tap();
+await page.locator('[data-field="type"][data-value="prep"]').tap();await page.locator('[data-field="case"][data-value="ac."]').tap();await page.locator('[data-field="number"][data-value="s."]').tap();await page.locator('[data-field="function"][data-value="CC"]').tap();await page.locator('#save').tap();
 await page.locator('textarea').first().fill('Los soldados romanos llegaron a la ciudad.');
 page.once('dialog',d=>d.accept());await page.locator('#finish').tap();assert.match(await page.locator('#score').textContent(),/^2 de 39/);
 await word(0).tap();assert.match(await page.locator('#detailText').textContent(),/Los soldados romanos/);
@@ -76,13 +77,13 @@ await context.setOffline(false);
 const full=await browser.newContext({viewport:{width:390,height:844},hasTouch:true,isMobile:true});
 const p=await full.newPage();const fullErrors=[];p.on('pageerror',e=>fullErrors.push(String(e)));
 await p.goto('http://127.0.0.1:8080/');
-await p.locator('#exercisePicker').selectOption('lat6a');
+await p.locator('#exercisePicker').selectOption('lat6a');await p.locator('#fullMode').tap();
 const w=n=>p.locator('[data-word="'+n+'"]');
 await p.locator('#clauseLevel').tap();await p.locator('#select').tap();await w(5).tap();await w(8).tap();
-await p.locator('#field-type').selectOption('Rel.');await p.locator('#field-function').selectOption('CN');await p.locator('#save').tap();
+await p.locator('[data-field="type"][data-value="Rel."]').tap();await p.locator('[data-field="function"][data-value="CN"]').tap();await p.locator('#save').tap();
 assert.equal(await p.locator('.clauseChip').count(),1);
 await p.locator('#segmentLevel').tap();await p.locator('#select').tap();await w(5).tap();await w(5).tap();
-for(const [k,v] of Object.entries({case:'Ac.',number:'s.',gender:'n.',function:'CD'}))await p.locator('#field-'+k).selectOption(v);
+for(const [k,v] of Object.entries({case:'Ac.',number:'s.',gender:'n.',function:'CD'}))await p.locator('[data-field="'+k+'"][data-value="'+v+'"]').tap();
 await p.locator('#save').tap();assert.match(await p.locator('#status').textContent(),/1 de .* · 1 subordinadas/);
 await p.reload();assert.equal(await p.locator('.clauseChip').count(),1);
 p.once('dialog',d=>d.accept());await p.locator('#finish').tap();assert.match(await p.locator('#score').textContent(),/^2 de /);
@@ -94,7 +95,7 @@ await ep.goto('http://127.0.0.1:8080/');
 const counts=await ep.evaluate(()=>{
   const $=id=>document.getElementById(id);
   const check=(c,msg)=>{if(!c)throw Error(msg)};
-  const select=(name,value)=>{const e=$('field-'+name);check(e,'missing '+name);e.value=value;check(e.value===value,'unrepresentable '+name+': '+value);if(name==='type')e.dispatchEvent(new Event('change'))};
+  const select=(name,value)=>{const b=document.querySelector('[data-field="'+name+'"][data-value="'+value+'"]');check(b,'missing '+name+': '+value);b.click();const e=$('field-'+name);check(e&&e.value===value,'unrepresentable '+name+': '+value)};
   const choose=(from,to)=>{$('select').click();document.querySelector('[data-word="'+from+'"]').click();document.querySelector('[data-word="'+to+'"]').click()};
   const save=()=>{$('save').click();check($('editor').hidden,$('error').textContent)};
   window.confirm=()=>true;
@@ -112,7 +113,7 @@ const counts=await ep.evaluate(()=>{
       if(type==='inf'){if($('field-tense'))select('tense',m[1]);if($('field-voice'))select('voice',m[$('field-tense')?2:1])}
       select('function',a[2]);save();groups++;
     }spans.push(row)}
-    if(d.clauses?.length){$('clauseLevel').click();for(const [si,first,last,m,f] of d.clauses){choose(spans[si][first][0],spans[si][last][1]);const type=$('field-type');type.value=m;check(type.value===m,'clause type '+m);select('function',f);save();groups++}}
+    if(d.clauses?.length){$('clauseLevel').click();for(const [si,first,last,m,f] of d.clauses){choose(spans[si][first][0],spans[si][last][1]);select('type',m);select('function',f);save();groups++}}
     document.querySelectorAll('#translations textarea').forEach((el,i)=>{el.value=d.sentenceTranslations[i];el.dispatchEvent(new Event('input'))});
     $('finish').click();check($('score').textContent.startsWith(groups+' de '+groups+' '),d.id+': '+$('score').textContent);report.push([d.id,groups]);
   }
@@ -123,20 +124,20 @@ console.log('PASS: overlapping syntagms/clauses, persistence, and full editor ro
 await exhaustive.close();
 const tablet=await browser.newContext({viewport:{width:820,height:1180},hasTouch:true,isMobile:true,deviceScaleFactor:2});
 const tp=await tablet.newPage();const tabletErrors=[];tp.on('pageerror',e=>tabletErrors.push(String(e)));
-await tp.goto('http://127.0.0.1:8080/');
+await tp.goto('http://127.0.0.1:8080/');await tp.locator('#fullMode').tap();
 for(const viewport of [{width:820,height:1180},{width:1180,height:820}]){
  await tp.setViewportSize(viewport);
  for(const id of ['lat1a','lat6a','lat8a']){
   await tp.locator('#exercisePicker').selectOption(id);
   assert(await tp.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+2),'horizontal overflow '+id+' '+JSON.stringify(viewport));
   await tp.locator('#select').tap();await tp.locator('[data-word="0"]').tap();await tp.locator('[data-word="0"]').tap();
-  assert(await tp.locator('#editor').isVisible());await tp.locator('#clear').tap();
+  assert(await tp.locator('#editor').isVisible());if(viewport.width<=900)await tp.locator('#sheetClose').tap();else await tp.locator('#editorClose').tap();
  }
 }
 const results=await tp.evaluate(()=>{
  const $=id=>document.getElementById(id);
  const check=(c,msg)=>{if(!c)throw Error(msg)};
- const select=(name,value)=>{const e=$('field-'+name);check(e,'missing '+name);e.value=value;check(e.value===value,'unrepresentable '+name+': '+value);if(name==='type')e.dispatchEvent(new Event('change'))};
+ const select=(name,value)=>{const b=document.querySelector('[data-field="'+name+'"][data-value="'+value+'"]');check(b,'missing '+name+': '+value);b.click();const e=$('field-'+name);check(e&&e.value===value,'unrepresentable '+name+': '+value)};
  const choose=(from,to)=>{$('select').click();document.querySelector('[data-word="'+from+'"]').click();document.querySelector('[data-word="'+to+'"]').click()};
  const save=()=>{$('save').click();check($('editor').hidden,$('error').textContent)};
  const open=id=>{const picker=$('exercisePicker');picker.value=id;picker.dispatchEvent(new Event('change'));$('reset').click()};
