@@ -83,11 +83,21 @@ jobs:
       - uses: actions/upload-pages-artifact@v3
         if: steps.source.outputs.mode == 'workflow'
         with:
+          name: github-pages-${{ github.run_attempt }}
           path: _site
       - name: Deploy validated artifact
         id: deployment
         if: steps.source.outputs.mode == 'workflow'
         uses: actions/deploy-pages@v4
+        with:
+          artifact_name: github-pages-${{ github.run_attempt }}
+      - name: Diagnose Pages backend failure
+        if: failure() && steps.source.outputs.mode == 'workflow'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh api "repos/$GITHUB_REPOSITORY/pages" --jq '{status,html_url,build_type,public,cname,https_enforced}' || true
+          gh api "repos/$GITHUB_REPOSITORY/pages/deployments/$GITHUB_SHA" || true
       - name: Request Pages branch build if needed
         if: steps.source.outputs.mode == 'legacy'
         env:
