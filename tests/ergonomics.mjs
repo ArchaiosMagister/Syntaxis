@@ -1,0 +1,141 @@
+import { chromium, webkit } from 'playwright';
+import assert from 'node:assert/strict';
+const engine=process.env.SYNTAXIS_ENGINE||'chromium';
+const browser=await ({chromium,webkit}[engine]).launch({headless:true});
+const URL='http://127.0.0.1:8080/';
+const errors=[];
+const connect=async ctx=>{const p=await ctx.newPage();p.on('pageerror',e=>errors.push(String(e)));p.setDefaultTimeout(10000);await p.goto(URL);return p};
+const word=(p,n)=>p.locator('[data-word="'+n+'"]');
+const choice=(p,k,v)=>p.locator('[data-field="'+k+'"][data-value="'+v+'"]');
+async function choose(p,values,touch=false){for(const [k,v] of Object.entries(values)){const b=choice(p,k,v);await (touch?b.tap():b.click());assert.equal(await p.locator('#field-'+k).inputValue(),v,k)}}
+async function status(p,n){assert.match(await p.locator('#status').textContent(),new RegExp('^'+n+' de '))}
+async function checkOverflow(p){assert(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+2),'horizontal overflow')}
+async function clickRange(p,from,to){await p.locator('#select').click();await word(p,from).click();await word(p,to).click()}
+const nom={case:'Nom.',number:'pl.',gender:'m.',function:'Suj.'};
+try{
+ const ctx=await browser.newContext({viewport:{width:1366,height:900}});
+ await ctx.addInitScript(()=>{if(location.origin==='http://127.0.0.1:8080'&&!localStorage.getItem('syntaxis-v1')){
+  localStorage.setItem('syntaxis-v1',JSON.stringify({current:'lat4',exercises:{lat4:{groups:[{id:'legacy',ids:[0,1],m:'Nom. pl. m.',f:'Suj.'}],notes:{miles:'soldado'},translations:['Mi traducción original'],finished:false,self:{}}}}));
+ }});
+ const p=await connect(ctx);
+ await status(p,2);assert.equal(await p.locator('.sentenceBlock:visible').count(),7);
+ assert.equal(await p.locator('#inspector').evaluate(e=>getComputedStyle(e).position),'sticky');
+ await word(p,0).click();assert.equal(await p.locator('#note').inputValue(),'soldado');
+ await p.locator('button.func[data-group="legacy"]').click();assert.equal(await p.locator('#selectedText').textContent(),'Milites Romani');
+ await choose(p,{function:'CD'});assert.equal(await p.locator('#previewFunc').textContent(),'CD');
+ await p.locator('#save').click();assert.equal(await p.locator('button.func[data-group="legacy"]').textContent(),'CD');
+ await p.keyboard.press('Control+z');assert.equal(await p.locator('button.func[data-group="legacy"]').textContent(),'Suj.');
+ await p.keyboard.press('Control+Shift+z');assert.equal(await p.locator('button.func[data-group="legacy"]').textContent(),'CD');
+ await p.locator('#undo').click();assert.equal(await p.locator('button.func[data-group="legacy"]').textContent(),'Suj.');
+ assert.equal(await p.locator('textarea').first().inputValue(),'Mi traducción original');
+ // Mouse drag directly, without activating selection mode.
+ await word(p,2).evaluate(e=>e.scrollIntoView({block:'center',inline:'nearest',behavior:'instant'}));
+ // Wait for pending UI frames and ensure a sticky control is not covering either end.
+ await p.evaluate(()=>new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(r))));
+ const x=await word(p,2).boundingBox(),y=await word(p,3).boundingBox();
+ assert(x&&y);
+ const hits=await p.evaluate(([x,y])=>[x,y].map(r=>document.elementFromPoint(r.x+r.width/2,r.y+r.height/2)?.closest('[data-word]')?.dataset.word),[x,y]);
+ assert.deepEqual(hits,['2','3'],'drag endpoints must be visible and unobstructed');
+ await p.evaluate(()=>{window._pointerTrace=[];for(const type of ['pointerdown','pointermove','pointerup','pointercancel'])document.addEventListener(type,e=>window._pointerTrace.push([type,e.pointerId,e.button,e.target.closest?.('[data-word]')?.dataset.word,document.elementFromPoint(e.clientX,e.clientY)?.closest('[data-word]')?.dataset.word]),true)});
+ await p.mouse.move(x.x+x.width/2,x.y+x.height/2);await p.mouse.down();await p.mouse.move(y.x+y.width/2,y.y+y.height/2,{steps:10});await p.mouse.up();
+ await p.locator('#editor').waitFor({state:'visible'}).catch(async e=>{throw Error('Drag did not open the editor: '+JSON.stringify(await p.evaluate(()=>window._pointerTrace))+'; '+errors.join('; '),{cause:e})});assert.equal(await p.locator('#selectedText').textContent(),'ad oppidum');
+ await choose(p,{type:'prep',case:'ac.',number:'s.',function:'CC'});await p.locator('#save').click();await status(p,4);
+ // Keyboard analysis, including a non-default verb type and keyboard save.
+ await word(p,4).focus();await p.keyboard.press('a');assert.equal(await p.locator('#selectedText').textContent(),'venerunt.');
+ await choose(p,{type:'verb',person:'3.ª',number:'pl.',tense:'perf.',mood:'ind.',voice:'act.',function:'V'});
+ await p.keyboard.press('Control+Enter');await status(p,5);
+ await p.locator('#nextWord').click();assert.match(await p.locator('#lemma').textContent(),/dux, ducis/);
+ // Discontinuous selection with modifiers, with a retained partial draft.
+ await word(p,5).click({modifiers:['Control']});await choose(p,{case:'Nom.'});
+ await word(p,7).click({modifiers:['Control']});
+ assert.equal(await p.locator('#selectedText').textContent(),'Dux … Marcus,');assert.equal(await p.locator('#field-case').inputValue(),'Nom.');
+ await word(p,6).click({modifiers:['Control']});assert.equal(await p.locator('#selectedText').textContent(),'Dux militum, Marcus,');
+ await word(p,6).click({modifiers:['Control']});assert.match(await p.locator('#selectedText').textContent(),/…/);
+ // Cancel must request confirmation on a draft and respect dismissal.
+ p.once('dialog',d=>d.dismiss());await p.locator('#editorClose').click();assert(await p.locator('#editor').isVisible());
+ p.once('dialog',d=>d.accept());await p.keyboard.press('Escape');assert(await p.locator('#editor').isHidden());
+ await p.locator('#sentenceMode').click();assert.equal(await p.locator('.sentenceBlock:visible').count(),1);
+ await p.locator('#nextSentence').click();assert.match(await p.locator('#sentenceCounter').textContent(),/Oración 3 de 7/);
+ await p.locator('#concentrate').click();assert(await p.locator('#translation').isHidden());await p.locator('#concentrate').click();
+ assert(await p.locator('#translation').isVisible());
+ const font=await p.locator('#passage').evaluate(e=>parseFloat(getComputedStyle(e).fontSize));await p.locator('#zoomIn').click();assert(await p.locator('#passage').evaluate(e=>parseFloat(getComputedStyle(e).fontSize))>font);
+ await checkOverflow(p);await p.reload();assert.equal(await p.locator('.sentenceBlock:visible').count(),1);assert.match(await p.locator('#sentenceCounter').textContent(),/Oración 3 de 7/);await status(p,5);
+ await p.locator('#fullMode').click();assert.equal(await p.locator('textarea').first().inputValue(),'Mi traducción original');
+ // Review navigation is available only after finishing and targets the expected span.
+ p.once('dialog',d=>d.accept());await p.locator('#finish').click();assert(await p.locator('#errorNav').isVisible());
+ await p.locator('#nextError').click();assert.match(await p.locator('#errorCounter').textContent(),/^Error 1 de /);assert(await p.locator('.reviewWord:visible').count()>0);assert(await p.locator('#details').isVisible());
+ await p.locator('#nextError').click();assert.match(await p.locator('#errorCounter').textContent(),/^Error 2 de /);
+ await p.locator('#back').click();await p.locator('#exercisePicker').selectOption('lat6a');
+ await p.locator('#clauseLevel').click();await clickRange(p,5,8);await choose(p,{type:'Rel.',function:'CN'});await p.locator('#save').click();
+ await clickRange(p,6,7);await choose(p,{type:'Rel.',function:'CN'});await p.locator('#save').click();
+ await p.waitForFunction(()=>document.querySelectorAll('.clauseBrace').length>=2);
+ const rails=await p.locator('.clauseBrace').evaluateAll(es=>es.map(e=>({id:e.dataset.clause,y:e.getBoundingClientRect().top})));
+ assert.equal(new Set(rails.map(x=>x.id)).size,2);assert(new Set(rails.map(x=>Math.round(x.y))).size>=2,'nested clause lanes');
+ const rail=p.locator('.clauseBrace').first();await rail.click();assert(await p.locator('#editor').isVisible());assert.match(await p.locator('#editorTitle').textContent(),/subordinada/i);await p.locator('#editorClose').click();
+ console.log('PASS: '+engine+' desktop mouse drag, keyboard, modifiers, direct labels, draft protection, undo/redo, preferences, legacy data, error navigation and nested clause rails.');
+ await ctx.close();
+ const mobile=await browser.newContext({viewport:{width:390,height:844},hasTouch:true,isMobile:true});
+ const m=await connect(mobile);
+ assert.equal(await m.locator('.sentenceBlock:visible').count(),1);
+ assert.match(await m.locator('#sentenceCounter').textContent(),/Oración 1 de 7/);
+ await word(m,0).tap();assert.equal(await m.locator('#inspector').evaluate(e=>getComputedStyle(e).position),'fixed');
+ await m.locator('#lexAnalyse').tap();assert.equal(await m.locator('#selectedText').textContent(),'Milites');
+ await choose(m,{case:'Nom.',number:'pl.',gender:'m.'},true);
+ await m.locator('#editorExtend').tap();assert(await m.locator('#inspector').isHidden());
+ await word(m,1).tap();await word(m,1).tap();
+ assert.equal(await m.locator('#selectedText').textContent(),'Milites Romani');assert.equal(await m.locator('#field-case').inputValue(),'Nom.');
+ await choose(m,{function:'Suj.'},true);await m.locator('#save').tap();await status(m,2);
+ assert(await m.locator('#inspector').isHidden());assert.match(await m.locator('#sentenceCoverage').textContent(),/^2\/5/);
+ await m.locator('#nextSentence').tap();assert.match(await m.locator('#sentenceCounter').textContent(),/Oración 2 de 7/);
+ await word(m,5).tap();await m.locator('#lexRange').tap();await word(m,6).tap();
+ assert.equal(await m.locator('#selectedText').textContent(),'Dux militum,');
+ await choose(m,{case:'Nom.'},true);
+ await m.setViewportSize({width:820,height:1180});
+ assert.equal(await m.locator('#field-case').inputValue(),'Nom.');assert.equal(await m.locator('.sentenceBlock:visible').count(),1);
+ await m.setViewportSize({width:1180,height:820});
+ await m.waitForFunction(()=>document.querySelectorAll('.sentenceBlock:not([hidden])').length===7);
+ assert.equal(await m.locator('#inspector').evaluate(e=>getComputedStyle(e).position),'sticky');assert.equal(await m.locator('#field-case').inputValue(),'Nom.');
+ await checkOverflow(m);
+ m.once('dialog',d=>d.accept());await m.locator('#editorClose').tap();await m.setViewportSize({width:390,height:844});await m.waitForFunction(()=>document.querySelectorAll('.sentenceBlock:not([hidden])').length===1);
+ await m.locator('#zoomIn').tap();await m.locator('#zoomIn').tap();await m.locator('#zoomIn').tap();await checkOverflow(m);
+ await m.locator('#fullMode').tap();assert.equal(await m.locator('.sentenceBlock:visible').count(),7);await m.locator('#autoMode').tap();assert.equal(await m.locator('.sentenceBlock:visible').count(),1);
+ await m.locator('#exercisePicker').selectOption('lat6a');
+ // Use the ordinary touch path to create a relative clause, then inspect its wrapped rails.
+ await m.locator('#clauseLevel').tap();await m.locator('#select').tap();await word(m,5).tap();await word(m,8).tap();
+ await choose(m,{type:'Rel.',function:'CN'},true);await m.locator('#save').tap();
+ await m.waitForFunction(()=>document.querySelectorAll('.clauseBrace').length>0);
+ assert(await m.locator('.clauseChip').first().isVisible());await checkOverflow(m);
+ // A 320 px viewport at maximum zoom, with a large verb editor.
+ await m.setViewportSize({width:320,height:568});
+ await m.locator('#exercisePicker').selectOption('lat4');
+ // The previous sentence is intentionally remembered by the exercise.
+ while(await m.locator('#prevSentence').isEnabled())await m.locator('#prevSentence').tap();
+ await word(m,4).tap();await m.locator('#lexAnalyse').tap();
+ assert(await m.locator('#lexToggle').isVisible());assert.equal(await m.locator('#lexToggle').getAttribute('aria-expanded'),'false');
+ const oldHeight=await m.locator('#inspector').evaluate(e=>e.getBoundingClientRect().height);
+ await m.locator('#sheetExpand').tap();
+ assert.equal(await m.locator('#sheetExpand').getAttribute('aria-expanded'),'true');
+ assert(await m.locator('#inspector').evaluate(e=>e.getBoundingClientRect().height)>=oldHeight);
+ await choose(m,{type:'verb',person:'3.ª',number:'pl.',tense:'perf.',mood:'ind.',voice:'act.',function:'V'},true);
+ await checkOverflow(m);
+ // Rotation to landscape preserves both selection and grammatical fields.
+ await m.setViewportSize({width:844,height:390});
+ await m.waitForFunction(()=>getComputedStyle(document.getElementById('inspector')).position==='sticky');
+ assert.equal(await m.locator('.sentenceBlock:visible').count(),1);
+ assert.equal(await m.locator('#field-tense').inputValue(),'perf.');
+ assert.equal(await m.locator('#selectedText').textContent(),'venerunt.');
+ await checkOverflow(m);
+ await m.locator('#save').tap();await status(m,3);
+ // Extending an already saved span without changing fields is still a draft.
+ await m.setViewportSize({width:390,height:844});
+ await m.locator('button.func').filter({hasText:'Suj.'}).first().tap();
+ await m.locator('#editorExtend').tap();await word(m,2).tap();await word(m,2).tap();
+ assert.equal(await m.locator('#selectedText').textContent(),'Milites Romani ad');
+ m.once('dialog',d=>d.dismiss());await m.locator('#sheetClose').tap();assert(await m.locator('#editor').isVisible());
+ m.once('dialog',d=>d.accept());await m.locator('#sheetClose').tap();assert(await m.locator('#editor').isHidden());
+ await status(m,3);
+ console.log('PASS: '+engine+' small 320 px screen, expandable sheet, collapsible vocabulary, phone landscape, and extent-only draft protection.');
+ console.log('PASS: '+engine+' mobile sheet, one-tap analysis, retained extended draft, sentence navigation, portrait/landscape, wrapped clause rails and max zoom.');
+ await mobile.close();
+ assert.deepEqual(errors,[]);
+}finally{await browser.close()}

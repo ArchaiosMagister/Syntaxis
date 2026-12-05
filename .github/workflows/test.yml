@@ -1,4 +1,4 @@
-name: Browser smoke tests
+name: Browser tests (Chromium and WebKit)
 on:
   push:
   workflow_dispatch:
@@ -6,15 +6,28 @@ permissions:
   contents: read
 jobs:
   browser:
-    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - engine: chromium
+            os: ubuntu-latest
+          - engine: webkit
+            os: macos-latest
+    runs-on: ${{ matrix.os }}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
       - run: npm install --no-save playwright
-      - run: npx playwright install --with-deps chromium
+      - if: runner.os == 'Linux'
+        run: npx playwright install --with-deps ${{ matrix.engine }}
+      - if: runner.os == 'macOS'
+        run: npx playwright install ${{ matrix.engine }}
       - run: |
           python3 -m http.server 8080 > /tmp/syntaxis-http.log 2>&1 &
           sleep 2
-          node tests/browser.mjs
+          SYNTAXIS_ENGINE=${{ matrix.engine }} node tests/browser.mjs
+          SYNTAXIS_ENGINE=${{ matrix.engine }} node tests/ergonomics.mjs
+          SYNTAXIS_ENGINE=${{ matrix.engine }} node tests/updates.mjs
