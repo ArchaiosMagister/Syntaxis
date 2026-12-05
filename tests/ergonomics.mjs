@@ -108,7 +108,8 @@ try{
  // A 320 px viewport at maximum zoom, with a large verb editor.
  await m.setViewportSize({width:320,height:568});
  await m.locator('#exercisePicker').selectOption('lat4');
- await m.locator('#zoomOut').tap();await m.locator('#zoomOut').tap();
+ // The previous sentence is intentionally remembered by the exercise.
+ while(await m.locator('#prevSentence').isEnabled())await m.locator('#prevSentence').tap();
  await word(m,4).tap();await m.locator('#lexAnalyse').tap();
  assert(await m.locator('#lexToggle').isVisible());assert.equal(await m.locator('#lexToggle').getAttribute('aria-expanded'),'false');
  const oldHeight=await m.locator('#inspector').evaluate(e=>e.getBoundingClientRect().height);
