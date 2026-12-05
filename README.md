@@ -26,3 +26,9 @@ Laboratorio de análisis morfosintáctico y traducción. El corpus activo contie
 El workflow comprueba Chromium y WebKit, incluido formato iPad en orientación vertical y horizontal; valida el corpus, los recorridos completos de análisis, las alternativas y los casos negativos, la persistencia, la recarga sin conexión, el HTML autónomo y la ergonomía del editor adaptable. Consultar el resultado del commit antes de publicar. La prueba en un iPad físico requiere acceso a dicho dispositivo.
 
 Los recursos del HTML de la PWA llevan un identificador de versión común con el service worker para evitar combinar un editor antiguo y una interfaz nueva al actualizar.
+
+### Ajustes de pantallas pequeñas y actualización
+
+En móviles horizontales de 620–900 px de ancho y hasta 540 px de alto, la vista conserva la lectura por oración y desplaza el editor a un lateral. En vertical se puede ampliar el panel inferior; el vocabulario se pliega mientras se analiza y puede desplegarse sin perder los campos. Cambiar solo el alcance de un análisis existente también activa la protección de borrador.
+
+El service worker instala y valida una versión completa del HTML y sus recursos antes de activarla. Al haber una actualización disponible muestra «Actualizar», sin recargar ni descartar un análisis en curso. El flujo de pruebas simula una actualización con un despliegue incompleto, la posterior versión coherente y una recarga sin conexión.

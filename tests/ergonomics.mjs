@@ -105,6 +105,35 @@ try{
  await choose(m,{type:'Rel.',function:'CN'},true);await m.locator('#save').tap();
  await m.waitForFunction(()=>document.querySelectorAll('.clauseBrace').length>0);
  assert(await m.locator('.clauseChip').first().isVisible());await checkOverflow(m);
+ // A 320 px viewport at maximum zoom, with a large verb editor.
+ await m.setViewportSize({width:320,height:568});
+ await m.locator('#exercisePicker').selectOption('lat4');
+ await m.locator('#zoomOut').tap();await m.locator('#zoomOut').tap();
+ await word(m,4).tap();await m.locator('#lexAnalyse').tap();
+ assert(await m.locator('#lexToggle').isVisible());assert.equal(await m.locator('#lexToggle').getAttribute('aria-expanded'),'false');
+ const oldHeight=await m.locator('#inspector').evaluate(e=>e.getBoundingClientRect().height);
+ await m.locator('#sheetExpand').tap();
+ assert.equal(await m.locator('#sheetExpand').getAttribute('aria-expanded'),'true');
+ assert(await m.locator('#inspector').evaluate(e=>e.getBoundingClientRect().height)>=oldHeight);
+ await choose(m,{type:'verb',person:'3.ª',number:'pl.',tense:'perf.',mood:'ind.',voice:'act.',function:'V'},true);
+ await checkOverflow(m);
+ // Rotation to landscape preserves both selection and grammatical fields.
+ await m.setViewportSize({width:844,height:390});
+ await m.waitForFunction(()=>getComputedStyle(document.getElementById('inspector')).position==='sticky');
+ assert.equal(await m.locator('.sentenceBlock:visible').count(),1);
+ assert.equal(await m.locator('#field-tense').inputValue(),'perf.');
+ assert.equal(await m.locator('#selectedText').textContent(),'venerunt.');
+ await checkOverflow(m);
+ await m.locator('#save').tap();await status(m,3);
+ // Extending an already saved span without changing fields is still a draft.
+ await m.setViewportSize({width:390,height:844});
+ await m.locator('button.func').filter({hasText:'Suj.'}).first().tap();
+ await m.locator('#editorExtend').tap();await word(m,2).tap();await word(m,2).tap();
+ assert.equal(await m.locator('#selectedText').textContent(),'Milites Romani ad');
+ m.once('dialog',d=>d.dismiss());await m.locator('#sheetClose').tap();assert(await m.locator('#editor').isVisible());
+ m.once('dialog',d=>d.accept());await m.locator('#sheetClose').tap();assert(await m.locator('#editor').isHidden());
+ await status(m,3);
+ console.log('PASS: '+engine+' small 320 px screen, expandable sheet, collapsible vocabulary, phone landscape, and extent-only draft protection.');
  console.log('PASS: '+engine+' mobile sheet, one-tap analysis, retained extended draft, sentence navigation, portrait/landscape, wrapped clause rails and max zoom.');
  await mobile.close();
  assert.deepEqual(errors,[]);

@@ -30,3 +30,4 @@ jobs:
           sleep 2
           SYNTAXIS_ENGINE=${{ matrix.engine }} node tests/browser.mjs
           SYNTAXIS_ENGINE=${{ matrix.engine }} node tests/ergonomics.mjs
+          SYNTAXIS_ENGINE=${{ matrix.engine }} node tests/updates.mjs

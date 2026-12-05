@@ -133,3 +133,41 @@ button.morph:hover,button.func:hover{border-color:var(--line);background:var(--p
 
 /* Keep programmatic and keyboard scrolling clear of the sticky toolbar. */
 @media(min-width:901px){.word,.sentenceBlock{scroll-margin-top:180px;scroll-margin-bottom:32px}.word{touch-action:manipulation}}
+
+
+/* Compact screens, flexible vocabulary, and a user-controlled update. */
+.updateNotice{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:8px 12px;border:1px solid var(--line);border-radius:6px;background:var(--panel);margin-bottom:12px;font-size:14px}
+.updateNotice button{min-height:40px}
+.lexHeading{display:flex;align-items:center;justify-content:space-between;gap:6px}
+.lexHeading button{font-size:13px;min-height:36px;padding:4px 9px}
+#lex.lexCollapsed #lexBody{display:none}
+.sheetButtons{display:flex;align-items:center;gap:5px}
+@media(max-width:900px){
+ #inspector{max-height:min(58dvh, max(120px, calc(100dvh - var(--keyboard-inset,0px) - 64px)))}
+ body.sheetExpanded #inspector{max-height:min(82dvh, max(120px, calc(100dvh - var(--keyboard-inset,0px) - 48px)))}
+ body.sheetExpanded.inspectorOpen main{padding-bottom:calc(var(--sheet-height,82vh) + var(--keyboard-inset,0px) + 32px)}
+ .sheetHeader>span{min-width:0}
+}
+@media(max-width:360px){
+ .sheetHeader>span{font-size:11px}
+ .sheetHeader button{font-size:12px;padding:4px 7px}
+ #inspector{padding-inline:10px}
+ #preview{margin:6px 0;padding:4px 6px}
+ #preview .morph,#preview .func{min-height:19px}
+ #editorTitle{font-size:19px}
+ .choice{font-size:13px;padding:6px 8px}
+ .sentenceProgress{grid-template-columns:1fr}
+ #sentenceCoverage{grid-row:2;grid-column:1;text-align:left}
+ .sentenceProgress progress{grid-row:3}
+}
+/* A short, wide phone is better served by a side-by-side layout than a bottom sheet. */
+@media(min-width:620px) and (max-width:900px) and (orientation:landscape) and (max-height:540px){
+ .workspace{display:grid;grid-template-columns:minmax(0,1.12fr) minmax(0,1fr);gap:12px}
+ #inspector,body.inspectorOpen #inspector{display:block;position:sticky;left:auto;right:auto;bottom:auto;top:6px;max-height:calc(100dvh - 12px);padding:10px 12px;border:1px solid var(--line);border-radius:8px;box-shadow:none}
+ body.inspectorOpen main{padding-bottom:16px}
+ .sheetHeader{display:none}
+ .editorHeading #editorClose{display:block}
+ #passage{font-size:calc(21px * var(--text-scale))}
+ .choice{font-size:13px;padding:6px 7px;min-height:40px}
+ .word,.sentenceBlock{scroll-margin-top:12px}
+}
