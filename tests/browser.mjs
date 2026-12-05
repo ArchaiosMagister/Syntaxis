@@ -59,7 +59,6 @@ await page.locator('#note').fill('soldado');
 await page.locator('#select').tap();await word(0).tap();await word(1).tap();
 assert.equal(await page.locator('#selectedText').textContent(),'Milites Romani');
 for(const [k,v] of Object.entries({case:'Nom.',number:'pl.',gender:'m.',function:'Suj.'})){const b=page.locator('[data-field="'+k+'"][data-value="'+v+'"]');await b.tap();assert.equal(await page.locator('#field-'+k).inputValue(),v,'touch did not choose '+k+' '+v);}
-console.log('First editor fields',await page.locator('#fields select').evaluateAll(es=>es.map(e=>[e.id,e.value])));
 await page.locator('#save').tap();assert.match(await page.locator('#status').textContent(),/2 de 50/,'save failed; '+await page.locator('#error').textContent()+'; fields '+JSON.stringify(await page.locator('#fields select').evaluateAll(es=>es.map(e=>[e.id,e.value])))+'; errors '+JSON.stringify(errors));
 await page.locator('#select').tap();await word(2).tap();await word(3).tap();
 await page.locator('[data-field="type"][data-value="prep"]').tap();await page.locator('[data-field="case"][data-value="ac."]').tap();await page.locator('[data-field="number"][data-value="s."]').tap();await page.locator('[data-field="function"][data-value="CC"]').tap();await page.locator('#save').tap();

@@ -127,3 +127,6 @@ button.morph:hover,button.func:hover{border-color:var(--line);background:var(--p
  .heading #theme{font-size:12px;padding:6px 8px}
 }
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
+
+/* Keep the close button reachable while the sheet scrolls. */
+@media(max-width:900px){.sheetHeader{position:sticky;top:-10px;z-index:4;background:var(--panel);padding-top:5px}.choices{scroll-margin-bottom:70px}.choice{scroll-margin-bottom:70px}}

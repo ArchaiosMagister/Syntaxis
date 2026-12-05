@@ -29,3 +29,4 @@ jobs:
           python3 -m http.server 8080 > /tmp/syntaxis-http.log 2>&1 &
           sleep 2
           SYNTAXIS_ENGINE=${{ matrix.engine }} node tests/browser.mjs
+          SYNTAXIS_ENGINE=${{ matrix.engine }} node tests/ergonomics.mjs

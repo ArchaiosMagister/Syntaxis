@@ -10,7 +10,7 @@ const KEY="syntaxis-v1";let db={};try{db=JSON.parse(localStorage.getItem(KEY)||"
 function persist(){try{localStorage.setItem(KEY,JSON.stringify(db))}catch{storageOK=false}}
 const fresh=()=>({groups:[],notes:{},translations:[],finished:false,self:{}});
 let d,st,words,truth,alternatives,mode="work",selecting=false,anchor=null,selected=[],editId=null,lexId=null,uid=0,analysisLevel="segment";
-let activeSentence=0,lexOpen=false,editorDirty=false,reviewIndex=-1,reviewIds=[],braceFrame=0;
+let activeSentence=0,lexOpen=false,editorDirty=false,reviewIndex=-1,reviewIds=[],braceFrame=0,revealFrame=0,focusFrame=0;
 const mobile=matchMedia("(max-width: 900px)"),histories=new Map(),zooms=[.85,1,1.15,1.3,1.45];
 db.ui={view:"auto",zoom:1,focus:false,...(db.ui||{})};
 if(!["auto","sentence","full"].includes(db.ui.view))db.ui.view="auto";
@@ -34,13 +34,13 @@ function refreshSentenceView(){
  $("prevSentence").disabled=activeSentence===0;$("nextSentence").disabled=activeSentence===d.sentences.length-1;
  applyPreferences();scheduleBraces();
 }
-function revealWord(id,focus=false){requestAnimationFrame(()=>{
+function revealWord(id,focus=false){cancelAnimationFrame(revealFrame);const doc=d.id;revealFrame=requestAnimationFrame(()=>{if(d.id!==doc)return;
  const b=$("passage").querySelector('[data-word="'+id+'"]');if(!b||!b.getClientRects().length)return;
  if(focus)b.focus({preventScroll:true});
  const r=b.getBoundingClientRect(),bottom=mobile.matches&&document.body.classList.contains("inspectorOpen")?$("inspector").getBoundingClientRect().top:window.innerHeight;
  if(r.top<15||r.bottom>bottom-14){window.scrollBy({top:r.top-Math.max(20,(bottom-r.height)/3),behavior:"instant"})}
  })}
-function closePanel(){if(!guardDraft())return;cancel();lexOpen=false;$("details").hidden=true;syncInspector()}
+function closePanel(){if(!guardDraft())return;const id=selected[0]??lexId;cancel();lexOpen=false;$("details").hidden=true;syncInspector();if(id!==null)revealWord(id,!mobile.matches)}
 
 function elem(tag,cls,txt){let e=document.createElement(tag);if(cls)e.className=cls;if(txt!==undefined)e.textContent=txt;return e}
 function color(f){return (document.body.classList.contains("dark")?DARK:COLORS)[f]||"var(--muted)"}
@@ -93,7 +93,7 @@ function renderNav(){
 }
 function renderLegend(){$("legend").replaceChildren();availableFunctions().forEach(([f,n])=>{let s=elem("span","",f+" · "+n);s.style.setProperty("--syn",color(f));$("legend").append(s)})}
 function groupAction(g,fieldName){
- if(mode==="solution"){showLex(g.ids[0]);showDetails([g]);return}
+ if(mode==="solution"){setSentence(words[g.ids[0]].si);showLex(g.ids[0]);showDetails([g]);refreshSentenceView();revealWord(g.ids[0]);return}
  if(g.id===editId&&!$("editor").hidden){focusField(fieldName);return}
  if(!guardDraft())return;
  setSentence(words[g.ids[0]].si);analysisLevel=levelOf(g);selecting=false;anchor=null;selected=g.ids.slice();editId=g.id;showEditor(g);renderPassage();updateControls();focusField(fieldName);revealWord(g.ids[0]);
@@ -200,7 +200,7 @@ function beginSelection(from=null,extend=false){
 function tap(id,e={}){
  if(mode==="solution"){setSentence(words[id].si);showLex(id);showDetails(truth.filter(g=>g.ids.includes(id)));refreshSentenceView();revealWord(id);return}
  if(selecting){
-   if(anchor===null){if(selected.length&&words[selected[0]].si!==words[id].si){$("instruction").textContent="Añade tramos de la misma oración.";return}anchor=id;setSentence(words[id].si);renderPassage();updateControls();return}
+   if(anchor===null){if(selected.length&&words[selected[0]].si!==words[id].si){$("instruction").textContent="Añade tramos de la misma oración.";return}anchor=id;setSentence(words[id].si);renderPassage();updateControls();if(e.detail===0)revealWord(id,true);return}
    if(words[anchor].si!==words[id].si){$("instruction").textContent="Selecciona dentro de la misma oración.";return}
    openSelection([...selected,...rangeIds(anchor,id)],{extend:!!selected.length});return;
  }
@@ -216,7 +216,7 @@ function tap(id,e={}){
    if(words[start].si!==words[id].si){$("instruction").textContent="Amplía dentro de una sola oración.";return}
    openSelection([...selected,...rangeIds(start,id)],{extend:!!selected.length});return
  }
- setSentence(words[id].si);showLex(id);refreshSentenceView();
+ if($("editor").hidden||words[id].si===words[selected[0]]?.si)setSentence(words[id].si);showLex(id);refreshSentenceView();
  $("passage").querySelectorAll(".lexWord").forEach(b=>b.classList.remove("lexWord"));
  $("passage").querySelector('[data-word="'+id+'"]')?.classList.add("lexWord");
  revealWord(id);
@@ -261,7 +261,7 @@ function field(name,title,opts,val){
    const value=typeof o==="string"?o:o[0],label=typeof o==="string"?o:o[1];
    const shown=name==="function"?value:name==="number"?({"s.":"Singular","pl.":"Plural"}[value]||label):name==="gender"?({"m.":"Masc.","f.":"Fem.","n.":"Neutro"}[value]||label):name==="voice"?value:label;
    const b=elem("button","choice",shown);b.type="button";b.dataset.field=name;b.dataset.value=value;b.title=label;b.setAttribute("aria-label",title+": "+label);
-   b.onclick=()=>{if(s.value===value)return;s.value=value;s.dispatchEvent(new Event("change",{bubbles:true}));if(name==="type"){requestAnimationFrame(()=>{$("fields").querySelector('[data-field="type"][data-value="'+value+'"]')?.focus({preventScroll:true})})}};
+   b.onclick=()=>{if(s.value===value)return;s.value=value;s.dispatchEvent(new Event("change",{bubbles:true}));if(name==="type"){cancelAnimationFrame(focusFrame);focusFrame=requestAnimationFrame(()=>{if(!$("editor").hidden)$("fields").querySelector('[data-field="type"][data-value="'+value+'"]')?.focus({preventScroll:true})})}};
    s.append(new Option(label,value));choices.append(b);buttons.push(b);
  });
  const sync=()=>{buttons.forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.value===s.value)));updatePreview()};
@@ -269,7 +269,7 @@ function field(name,title,opts,val){
  wrap.append(l,choices,s);$("fields").append(wrap);fields[name]=s;sync();return s
 }
 function focusField(name){
- requestAnimationFrame(()=>{const root=$("fields");const b=(name&&root.querySelector('[data-field="'+name+'"][aria-pressed="true"]'))||(name&&root.querySelector('[data-field="'+name+'"]'))||root.querySelector(".choice");if(b)b.focus({preventScroll:true})})
+ cancelAnimationFrame(focusFrame);const doc=d.id;focusFrame=requestAnimationFrame(()=>{if(d.id!==doc||$("editor").hidden)return;const root=$("fields");const b=(name&&root.querySelector('[data-field="'+name+'"][aria-pressed="true"]'))||(name&&root.querySelector('[data-field="'+name+'"]'))||root.querySelector(".choice");if(b)b.focus({preventScroll:true})})
 }
 
 function detect(m){if(!m)return "nominal";if(m.startsWith("Prep."))return "prep";if(m.startsWith("Inf."))return "inf";if(persons.some(p=>m.startsWith(p)))return "verb";if(m==="Adv.")return "adv";if(m==="Nx.")return "nx";if(m==="Part.")return "part";return "nominal"}
@@ -316,7 +316,7 @@ function showEditor(g=null,reuse=false){
  updatePreview();syncInspector()
 }
 function cancel(){
- selecting=false;anchor=null;selected=[];editId=null;editorDirty=false;lexOpen=false;$("editor").hidden=true;$("error").textContent="";renderPassage();updateControls();syncInspector()
+ cancelAnimationFrame(focusFrame);selecting=false;anchor=null;selected=[];editId=null;editorDirty=false;lexOpen=false;$("editor").hidden=true;$("error").textContent="";renderPassage();updateControls();syncInspector()
 }
 function updateControls(){
  const sol=mode==="solution",h=history();
@@ -360,7 +360,7 @@ $("save").onclick=()=>{
  const sameLevel=st.groups.filter(g=>g.id!==editId&&levelOf(g)===analysisLevel&&g.ids.some(id=>selected.includes(id)));
  const crossing=sameLevel.some(g=>{if(analysisLevel==="segment")return true;const contains=g.ids.every(id=>selected.includes(id)),inside=selected.every(id=>g.ids.includes(id));return contains===inside});
  if(crossing){$("error").textContent=analysisLevel==="segment"?"La selección coincide con otro análisis. Elimínalo antes de asignar uno nuevo.":"Las subordinadas pueden estar contenidas unas en otras, pero no duplicarse ni cruzarse.";return}
- const m=analysisLevel==="clause"?vals.type:builders[vals.type]();
+ const m=analysisLevel==="clause"?vals.type:builders[vals.type](vals);
  const newGroup={id:editId||"u"+(++uid),level:analysisLevel,ids:selected.slice(),m,f:vals.function},last=selected.at(-1);
  remember();st.groups=st.groups.filter(g=>g.id!==editId);st.groups.push(newGroup);afterMutation();revealWord(last,!mobile.matches);
 };
@@ -380,13 +380,13 @@ function navigateSentence(si){
 }
 $("prevSentence").onclick=()=>navigateSentence(activeSentence-1);
 $("nextSentence").onclick=()=>navigateSentence(activeSentence+1);
-function viewPreference(view){db.ui.view=view;persist();refreshSentenceView();syncInspector()}
+function viewPreference(view){if(selected.length)setSentence(words[selected[0]].si);db.ui.view=view;persist();refreshSentenceView();syncInspector()}
 $("sentenceMode").onclick=()=>viewPreference("sentence");$("fullMode").onclick=()=>viewPreference("full");$("autoMode").onclick=()=>viewPreference("auto");
 function zoom(delta){db.ui.zoom=zooms[Math.min(zooms.length-1,Math.max(0,zooms.indexOf(db.ui.zoom)+delta))];persist();applyPreferences();scheduleBraces()}
 $("zoomIn").onclick=()=>zoom(1);$("zoomOut").onclick=()=>zoom(-1);
 $("concentrate").onclick=()=>{db.ui.focus=!db.ui.focus;$("legend").hidden=true;$("legendToggle").setAttribute("aria-expanded","false");persist();applyPreferences();scheduleBraces()};
 $("helpToggle").onclick=()=>{$("help").hidden=!$("help").hidden;$("helpToggle").setAttribute("aria-expanded",String(!$("help").hidden))};
-function onViewport(){refreshSentenceView();syncInspector()}
+function onViewport(){if(selected.length)setSentence(words[selected[0]].si);refreshSentenceView();syncInspector();if(selected.length)revealWord(selected[0])}
 if(mobile.addEventListener)mobile.addEventListener("change",onViewport);else mobile.addListener(onViewport);
 window.addEventListener("resize",scheduleBraces);
 if("ResizeObserver"in window){
@@ -409,6 +409,7 @@ document.addEventListener("keydown",e=>{
  if(mod||e.altKey||e.repeat)return;
  const id=e.target.dataset?.word!==undefined?Number(e.target.dataset.word):lexId;
  if(k==="delete"&&editId){e.preventDefault();$("remove").click()}
+ if((k==="arrowleft"||k==="arrowright")&&e.target.dataset?.word!==undefined){const next=words[Number(e.target.dataset.word)+(k==="arrowleft"?-1:1)];if(next){e.preventDefault();if(e.shiftKey&&mode==="work"&&next.si===words[Number(e.target.dataset.word)].si){openSelection([...selected,...rangeIds(selected[0]??Number(e.target.dataset.word),next.id)],{extend:!!selected.length});revealWord(next.id,true)}else if(guardDraft()){if(!$("editor").hidden)cancel();setSentence(next.si);refreshSentenceView();revealWord(next.id,true)}}return}
  if(k==="a"&&id!==null){e.preventDefault();showLex(id);$("lexAnalyse").click()}
  if(k==="s"){e.preventDefault();if(selecting){if(guardDraft())cancel()}else beginSelection(id)}
  if(k==="n"){e.preventDefault();nextUnanalysed()}
