@@ -1,0 +1,963 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><meta name="theme-color" content="#f5f2e9"><title>Syntaxis</title><style>:root{color-scheme:light;--paper:#f5f2e9;--panel:#faf8f1;--ink:#302e29;--muted:#6d685e;--line:#c9c4b5;--accent:#435a3d;--focus:#315d9f;--wash:#e5e9d8;--error:#9e332b;font-family:"Palatino Linotype",Palatino,"Book Antiqua","Gentium Plus",Georgia,serif}*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font-size:17px;line-height:1.55}body[data-lang=grc]{--accent:#34546b;--wash:#dce7ec}body.dark{color-scheme:dark;--paper:#23231f;--panel:#2d2d27;--ink:#eee9dc;--muted:#c0baac;--line:#59584e;--accent:#b1c6a5;--wash:#384439;--focus:#9abcf8;--error:#f0a29b}body.dark[data-lang=grc]{--accent:#a9c5d8;--wash:#34434c}header,main{max-width:940px;margin:auto;padding:20px clamp(15px,4vw,36px)}header{text-align:center;border-bottom:1px solid var(--line);padding-bottom:15px}.brand{font-size:clamp(35px,6vw,48px);font-variant:small-caps;letter-spacing:.13em;color:var(--accent);line-height:1.2}.subtitle{font-size:13px;font-style:italic;letter-spacing:.08em;color:var(--muted)}nav{display:flex;justify-content:center;gap:12px;flex-wrap:wrap;margin-top:18px}button,input,textarea,select{font:inherit;color:inherit}button{cursor:pointer;border:1px solid var(--accent);border-radius:2px;background:transparent;color:var(--accent);padding:8px 13px;min-height:44px}button.primary,button[aria-pressed=true],#finish,#save,#review{background:var(--accent);color:var(--paper)}button:disabled{opacity:.5;cursor:default}button.quiet{border-color:var(--line);color:var(--muted)}button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible{outline:2px solid var(--focus);outline-offset:3px}.heading{display:flex;justify-content:space-between;align-items:center;gap:12px}.eyebrow{font-size:13px;letter-spacing:.13em;color:var(--accent);text-transform:uppercase;margin:0}h1{font-size:clamp(28px,5vw,39px);line-height:1.18;font-weight:normal;margin:4px 0 12px}h2{font-weight:normal;font-variant:small-caps;font-size:23px;color:var(--accent);margin:0 0 10px}.muted{color:var(--muted);font-size:14px}.small{font-size:12px}#status{color:var(--accent);font-size:14px;margin:6px 0 18px}.toolbar,footer{display:flex;gap:8px;align-items:center;flex-wrap:wrap}#passage{border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:18px 0 14px;margin:18px 0;line-height:2;font-size:clamp(21px,3vw,26px);user-select:none;-webkit-user-select:none;touch-action:manipulation}.sentence{display:flex;flex-wrap:wrap;align-items:flex-end;column-gap:9px;row-gap:7px;margin:4px 0 11px}.cluster{display:inline-flex;flex-direction:column;align-items:center;line-height:1.25;max-width:100%;padding:2px 0}.morph,.func{min-height:1.2em;font-size:11px;font-style:normal;text-align:center;line-height:1.2;color:var(--muted)}.func{color:var(--syn,var(--muted));font-weight:bold}.words{display:flex;flex-wrap:wrap;justify-content:center;gap:.22em;padding:3px 1px 5px;border-bottom:3px solid transparent;max-width:100%}.annotated .words{border-color:var(--syn)}.word{display:inline-block;font:inherit;color:var(--ink);background:none;border:0;padding:2px 0;min-height:34px;line-height:1.3;border-radius:1px}.word.selected{background:var(--wash);outline:1px solid var(--accent);outline-offset:1px}.word.anchor{outline:2px solid var(--focus)}body[data-lang=la] .word,body[data-lang=la] .lemmaText{font-style:italic}.wrong .func:after{content:" ×";color:var(--error)}.right .func:after{content:" ✓";color:var(--accent)}section{padding:18px 0;border-bottom:1px solid var(--line)}input,textarea,select{background:var(--panel);border:1px solid var(--line);padding:9px;border-radius:2px;width:100%;min-height:44px}label{display:block;color:var(--muted);font-size:14px;margin-top:9px}textarea{resize:vertical;min-height:80px}#lemma{font-size:23px}.lemmaText{font-size:23px}#fields{display:grid;grid-template-columns:repeat(auto-fit,minmax(135px,1fr));gap:10px;margin-bottom:16px}#selectedText{font-size:22px;color:var(--accent)}#error{color:var(--error);font-size:14px}#legend{display:flex;flex-wrap:wrap;gap:12px;font-size:13px;margin:12px 0}#legend span{border-bottom:3px solid var(--syn)}.translationRow{margin:12px 0}.reference{background:var(--panel);border-left:2px solid var(--accent);padding:9px 12px;margin:6px 0;font-size:16px}.sourceSentence{font-size:15px;color:var(--muted)}footer{margin:22px 0}.resultRow{font-size:15px;padding:8px 0;border-bottom:1px solid var(--line)}[hidden]{display:none!important}@media(max-width:500px){header,main{padding:16px 13px}.sentence{column-gap:6px}.cluster{padding:1px}.morph,.func{font-size:10px}.toolbar button{font-size:14px;padding:7px 9px}}
+#passage.selecting{touch-action:none;cursor:crosshair}#passage.selecting .word{cursor:crosshair}
+</style></head>
+<body><header><div class="brand">Syntaxis</div><div class="subtitle">Exercitia linguarum classicarum</div><nav id="courses" aria-label="Ejercicios"></nav></header>
+<main><div class="heading"><div><p id="unit" class="eyebrow"></p><h1 id="title"></h1></div><button id="theme" class="quiet" type="button">Modo oscuro</button></div><p id="status" role="status" aria-live="polite"></p>
+<div id="tools" class="toolbar"><button id="select" type="button">Seleccionar sintagma</button><button id="extend" type="button" disabled>Añadir tramo</button><button id="clear" type="button" class="quiet">Cancelar selección</button><button id="legendToggle" type="button" class="quiet" aria-expanded="false">Leyenda</button></div>
+<p id="instruction" class="muted">Toca una palabra para consultar su enunciado. Para analizar, activa «Seleccionar sintagma» y toca la primera y la última palabra (dos veces la misma para una sola).</p>
+<div id="legend" hidden></div><article id="passage" aria-label="Texto para analizar"></article>
+<section id="lex" aria-label="Consulta léxica"><h2>Vocabulario</h2><p id="lexEmpty" class="muted">Toca una palabra del texto.</p><div id="lexBody" hidden><div id="lemma"></div><p id="gloss"></p><label for="note">Mi anotación</label><input id="note" autocomplete="off" placeholder="Significado o nota personal"></div></section>
+<section id="editor" hidden aria-label="Análisis del sintagma"><h2>Analizar</h2><p id="selectedText"></p><div id="fields"></div><div class="toolbar"><button id="save" type="button">Guardar análisis</button><button id="remove" class="quiet" type="button">Eliminar análisis</button></div><p id="error" role="alert"></p></section>
+<section id="details" hidden><h2>Solución del sintagma</h2><p id="detailText"></p><p id="detailNote"></p></section>
+<section id="translation"><h2>Traducción</h2><p class="muted">Traduce cada oración. Al finalizar, compara tu versión con la traducción propuesta: no se penalizan automáticamente variantes válidas.</p><div id="translations"></div></section>
+<footer><button id="finish" type="button">Finalizar y corregir</button><button id="review" type="button" hidden>Ver solución</button><button id="back" class="quiet" type="button" hidden>Mi análisis</button><button id="reset" class="quiet" type="button">Reiniciar ejercicio</button></footer>
+<section id="results" hidden aria-live="polite"><h2>Corrección</h2><p id="score"></p><div id="mistakes"></div></section>
+<p class="muted small">Prototipo · los textos y el progreso se guardan en este dispositivo. Edición autónoma, sin conexión. El guardado depende de los permisos de almacenamiento del navegador.</p>
+</main><script>// Syntaxis pilot corpus. Segment tuple: surface, morphology, function, contextual translation, lexical keys.
+// Lexicon tuple: lemma, nonitalic annotation, in course vocabulary, contextual gloss (outside course only).
+// Course vocabulary cross-checked against the supplied notebooks; article supplied as a grammatical aid.
+window.CORPUS = [
+  {
+    "id": "lat4",
+    "lang": "la",
+    "unit": 4,
+    "title": "El regreso de los soldados",
+    "sentences": [
+      [
+        [
+          "Milites Romani",
+          "Nom. pl. m.",
+          "Suj.",
+          "Los soldados romanos",
+          "miles romanus"
+        ],
+        [
+          "ad oppidum",
+          "Prep. + ac. s.",
+          "CC",
+          "a la ciudad",
+          "ad oppidum"
+        ],
+        [
+          "venerunt.",
+          "3.ª pl. perf. ind. act.",
+          "V",
+          "llegaron",
+          "venio"
+        ]
+      ],
+      [
+        [
+          "Dux",
+          "Nom. s. m.",
+          "Suj.",
+          "El general",
+          "dux"
+        ],
+        [
+          "militum,",
+          "Gen. pl. m.",
+          "CN",
+          "de los soldados",
+          "miles"
+        ],
+        [
+          "Marcus,",
+          "Nom. s. m.",
+          "Apos.",
+          "Marco",
+          "marcus"
+        ],
+        [
+          "cum paucis amicis",
+          "Prep. + abl. pl.",
+          "CC",
+          "con unos pocos amigos",
+          "cum paucus amicus"
+        ],
+        [
+          "in magna urbe",
+          "Prep. + abl. s.",
+          "CC",
+          "en la gran ciudad",
+          "in magnus urbs"
+        ],
+        [
+          "manserat.",
+          "3.ª s. plusc. ind. act.",
+          "V",
+          "había permanecido",
+          "maneo"
+        ]
+      ],
+      [
+        [
+          "Oppidum",
+          "Nom. s. n.",
+          "Suj.",
+          "La ciudad",
+          "oppidum"
+        ],
+        [
+          "flumini",
+          "Dat. s. n.",
+          "CAdj.",
+          "al río",
+          "flumen"
+        ],
+        [
+          "proximum",
+          "Nom. s. n.",
+          "Atr.",
+          "cercana",
+          "proximus"
+        ],
+        [
+          "erat.",
+          "3.ª s. impf. ind. act.",
+          "V",
+          "estaba",
+          "sum"
+        ]
+      ],
+      [
+        [
+          "Hostes",
+          "Nom. pl. m.",
+          "Suj.",
+          "Los enemigos",
+          "hostis"
+        ],
+        [
+          "antea",
+          "Adv.",
+          "CC",
+          "antes",
+          "antea"
+        ],
+        [
+          "magnam partem",
+          "Ac. s. f.",
+          "CD",
+          "gran parte",
+          "magnus pars"
+        ],
+        [
+          "agrorum",
+          "Gen. pl. m.",
+          "CN",
+          "de los campos",
+          "ager"
+        ],
+        [
+          "ceperant,",
+          "3.ª pl. plusc. ind. act.",
+          "V",
+          "habían tomado",
+          "capio"
+        ],
+        [
+          "sed",
+          "Nx.",
+          "Nx.",
+          "pero",
+          "sed"
+        ],
+        [
+          "milites",
+          "Nom. pl. m.",
+          "Suj.",
+          "los soldados",
+          "miles"
+        ],
+        [
+          "oppidum",
+          "Ac. s. n.",
+          "CD",
+          "la ciudad",
+          "oppidum"
+        ],
+        [
+          "defenderunt.",
+          "3.ª pl. perf. ind. act.",
+          "V",
+          "defendieron",
+          "defendo"
+        ]
+      ],
+      [
+        [
+          "Postea",
+          "Adv.",
+          "CC",
+          "Después",
+          "postea"
+        ],
+        [
+          "nuntius",
+          "Nom. s. m.",
+          "Suj.",
+          "un mensajero",
+          "nuntius"
+        ],
+        [
+          "regis",
+          "Gen. s. m.",
+          "CN",
+          "del rey",
+          "rex"
+        ],
+        [
+          "ad ducem",
+          "Prep. + ac. s.",
+          "CC",
+          "hacia el general",
+          "ad dux"
+        ],
+        [
+          "celeriter",
+          "Adv.",
+          "CC",
+          "rápidamente",
+          "celeriter"
+        ],
+        [
+          "cucurrit",
+          "3.ª s. perf. ind. act.",
+          "V",
+          "corrió",
+          "curro"
+        ],
+        [
+          "atque",
+          "Nx.",
+          "Nx.",
+          "y",
+          "atque"
+        ],
+        [
+          "victoriam",
+          "Ac. s. f.",
+          "CD",
+          "la victoria",
+          "victoria"
+        ],
+        [
+          "nuntiavit.",
+          "3.ª s. perf. ind. act.",
+          "V",
+          "anunció",
+          "nuntio"
+        ]
+      ],
+      [
+        [
+          "In urbe",
+          "Prep. + abl. s.",
+          "CC",
+          "En la ciudad",
+          "in urbs"
+        ],
+        [
+          "a civibus",
+          "Prep. + abl. pl.",
+          "CAg.",
+          "por los ciudadanos",
+          "ab civis"
+        ],
+        [
+          "milites",
+          "Nom. pl. m.",
+          "Suj.",
+          "los soldados",
+          "miles"
+        ],
+        [
+          "laudabantur.",
+          "3.ª pl. impf. ind. pas.",
+          "V",
+          "eran alabados",
+          "laudo"
+        ]
+      ],
+      [
+        [
+          "Rex",
+          "Nom. s. m.",
+          "Suj.",
+          "El rey",
+          "rex"
+        ],
+        [
+          "militibus",
+          "Dat. pl. m.",
+          "CI",
+          "a los soldados",
+          "miles"
+        ],
+        [
+          "magnam pecuniam",
+          "Ac. s. f.",
+          "CD",
+          "una gran suma de dinero",
+          "magnus pecunia"
+        ],
+        [
+          "dedit.",
+          "3.ª s. perf. ind. act.",
+          "V",
+          "dio",
+          "do"
+        ]
+      ]
+    ],
+    "lexicon": {
+      "miles": [
+        "miles, militis",
+        "(m.)",
+        true
+      ],
+      "romanus": [
+        "Romanus, –a, –um",
+        "",
+        true
+      ],
+      "ad": [
+        "ad",
+        "(prep.)",
+        true
+      ],
+      "oppidum": [
+        "oppidum, –i",
+        "",
+        true
+      ],
+      "venio": [
+        "venio, veni, ventum",
+        "(4.ª)",
+        true
+      ],
+      "dux": [
+        "dux, ducis",
+        "(m.)",
+        true
+      ],
+      "marcus": [
+        "Marcus, –i",
+        "",
+        true
+      ],
+      "cum": [
+        "cum",
+        "(prep.)",
+        true
+      ],
+      "paucus": [
+        "paucus, –a, –um",
+        "",
+        true
+      ],
+      "amicus": [
+        "amicus, –i",
+        "",
+        true
+      ],
+      "in": [
+        "in",
+        "(prep.)",
+        true
+      ],
+      "urbs": [
+        "urbs, urbis",
+        "(f.)",
+        true
+      ],
+      "maneo": [
+        "maneo, mansi, mansum",
+        "(2.ª)",
+        true
+      ],
+      "flumen": [
+        "flumen, fluminis",
+        "(n.)",
+        true
+      ],
+      "proximus": [
+        "proximus, –a, –um",
+        "",
+        true
+      ],
+      "sum": [
+        "sum, fui",
+        "(irr.)",
+        true
+      ],
+      "hostis": [
+        "hostis, –is",
+        "(m.)",
+        true
+      ],
+      "antea": [
+        "antea",
+        "(adv.)",
+        false,
+        "antes"
+      ],
+      "magnus": [
+        "magnus, –a, –um",
+        "",
+        true
+      ],
+      "pars": [
+        "pars, partis",
+        "(f.)",
+        true
+      ],
+      "ager": [
+        "ager, –gri",
+        "",
+        true
+      ],
+      "capio": [
+        "capio, cepi, captum",
+        "(mx.)",
+        true
+      ],
+      "sed": [
+        "sed",
+        "(conj.)",
+        true
+      ],
+      "defendo": [
+        "defendo, defendi, defensum",
+        "(3.ª)",
+        true
+      ],
+      "postea": [
+        "postea",
+        "(adv.)",
+        true
+      ],
+      "nuntius": [
+        "nuntius, –i",
+        "",
+        true
+      ],
+      "rex": [
+        "rex, regis",
+        "(m.)",
+        true
+      ],
+      "celeriter": [
+        "celeriter",
+        "(adv.)",
+        true
+      ],
+      "curro": [
+        "curro, cucurri, cursum",
+        "(3.ª)",
+        true
+      ],
+      "atque": [
+        "atque",
+        "(conj.)",
+        true
+      ],
+      "victoria": [
+        "victoria, –æ",
+        "",
+        true
+      ],
+      "nuntio": [
+        "nuntio, nuntiavi, nuntiatum",
+        "(1.ª)",
+        true
+      ],
+      "ab": [
+        "a, ab",
+        "(prep.)",
+        true
+      ],
+      "civis": [
+        "civis, –is",
+        "(m. o f.)",
+        true
+      ],
+      "laudo": [
+        "laudo, laudavi, laudatum",
+        "(1.ª)",
+        true
+      ],
+      "pecunia": [
+        "pecunia, –æ",
+        "",
+        true
+      ],
+      "do": [
+        "do, dedi, datum",
+        "(1.ª)",
+        true
+      ]
+    },
+    "sentenceTranslations": [
+      "Los soldados romanos llegaron a la ciudad.",
+      "El general de los soldados, Marco, había permanecido en la gran ciudad con unos pocos amigos.",
+      "La ciudad estaba cerca del río.",
+      "Los enemigos habían tomado antes gran parte de los campos, pero los soldados defendieron la ciudad.",
+      "Después un mensajero del rey corrió rápidamente hacia el general y anunció la victoria.",
+      "En la ciudad, los soldados eran alabados por los ciudadanos.",
+      "El rey dio una gran suma de dinero a los soldados."
+    ],
+    "notes": {
+      "2:1": "Dativo de aproximación: complemento de proximum."
+    },
+    "translation": "Los soldados romanos llegaron a la ciudad. El general de los soldados, Marco, había permanecido en la gran ciudad con unos pocos amigos. La ciudad estaba cerca del río. Los enemigos habían tomado antes gran parte de los campos, pero los soldados defendieron la ciudad. Después un mensajero del rey corrió rápidamente hacia el general y anunció la victoria. En la ciudad, los soldados eran alabados por los ciudadanos. El rey dio una gran suma de dinero a los soldados.",
+    "wordCount": 50,
+    "vocabularyChecked": true
+  },
+  {
+    "id": "gr6",
+    "lang": "grc",
+    "unit": 6,
+    "title": "En la escuela",
+    "sentences": [
+      [
+        [
+          "ὁ διδάσκαλος",
+          "Nom. s. m.",
+          "Suj.",
+          "El maestro",
+          "art διδάσκαλος"
+        ],
+        [
+          "ἐν τῇ οἰκίᾳ",
+          "Prep. + dat. s.",
+          "CC",
+          "en la casa",
+          "ἐν art οἰκία"
+        ],
+        [
+          "τοὺς μαθητὰς",
+          "Ac. pl. m.",
+          "CD",
+          "a los alumnos",
+          "art μαθητής"
+        ],
+        [
+          "διδάσκει.",
+          "3.ª s. pres. ind. act.",
+          "V",
+          "enseña",
+          "διδάσκω"
+        ]
+      ],
+      [
+        [
+          "οἱ μὲν",
+          "Nom. pl. m.",
+          "Suj.",
+          "Unos",
+          "art μέν"
+        ],
+        [
+          "βούλονται",
+          "3.ª pl. pres. ind. med.",
+          "V",
+          "quieren",
+          "βούλομαι"
+        ],
+        [
+          "γράφειν",
+          "Inf. act.",
+          "CD",
+          "escribir",
+          "γράφω"
+        ],
+        [
+          "λόγους,",
+          "Ac. pl. m.",
+          "CD",
+          "discursos",
+          "λόγος"
+        ],
+        [
+          "οἱ δὲ",
+          "Nom. pl. m.",
+          "Suj.",
+          "otros",
+          "art δέ"
+        ],
+        [
+          "βούλονται",
+          "3.ª pl. pres. ind. med.",
+          "V",
+          "quieren",
+          "βούλομαι"
+        ],
+        [
+          "ἀκούειν",
+          "Inf. act.",
+          "CD",
+          "escuchar",
+          "ἀκούω"
+        ],
+        [
+          "τοῦ διδασκάλου.",
+          "Gen. s. m.",
+          "CRV",
+          "al maestro",
+          "art διδάσκαλος"
+        ]
+      ],
+      [
+        [
+          "οἱ μαθηταὶ",
+          "Nom. pl. m.",
+          "Suj.",
+          "Los alumnos",
+          "art μαθητής"
+        ],
+        [
+          "καλὰ βιβλία",
+          "Ac. pl. n.",
+          "CD",
+          "hermosos libros",
+          "καλός βιβλίον"
+        ],
+        [
+          "λαμβάνουσιν.",
+          "3.ª pl. pres. ind. act.",
+          "V",
+          "reciben",
+          "λαμβάνω"
+        ]
+      ],
+      [
+        [
+          "ὁ διδάσκαλος",
+          "Nom. s. m.",
+          "Suj.",
+          "El maestro",
+          "art διδάσκαλος"
+        ],
+        [
+          "τοῖς μαθηταῖς",
+          "Dat. pl. m.",
+          "CI",
+          "a los alumnos",
+          "art μαθητής"
+        ],
+        [
+          "τὴν ἀλήθειαν",
+          "Ac. s. f.",
+          "CD",
+          "la verdad",
+          "art ἀλήθεια"
+        ],
+        [
+          "λέγει.",
+          "3.ª s. pres. ind. act.",
+          "V",
+          "dice",
+          "λέγω"
+        ]
+      ],
+      [
+        [
+          "οἱ μαθηταὶ",
+          "Nom. pl. m.",
+          "Suj.",
+          "Los alumnos",
+          "art μαθητής"
+        ],
+        [
+          "ἐθέλουσιν",
+          "3.ª pl. pres. ind. act.",
+          "V",
+          "quieren",
+          "ἐθέλω"
+        ],
+        [
+          "ἀγαθοὶ",
+          "Nom. pl. m.",
+          "Atr.",
+          "buenos",
+          "ἀγαθός"
+        ],
+        [
+          "γίγνεσθαι.",
+          "Inf. med.",
+          "CD",
+          "llegar a ser",
+          "γίγνομαι"
+        ]
+      ],
+      [
+        [
+          "καλῶς",
+          "Adv.",
+          "CC",
+          "bien",
+          "καλῶς"
+        ],
+        [
+          "γὰρ",
+          "Part.",
+          "Part.",
+          "pues",
+          "γάρ"
+        ],
+        [
+          "παιδεύονται",
+          "3.ª pl. pres. ind. pas.",
+          "V",
+          "son educados",
+          "παιδεύω"
+        ],
+        [
+          "ὑπὸ τοῦ διδασκάλου.",
+          "Prep. + gen. s.",
+          "CAg.",
+          "por el maestro",
+          "ὑπό art διδάσκαλος"
+        ]
+      ],
+      [
+        [
+          "καὶ",
+          "Nx.",
+          "Nx.",
+          "Y",
+          "καί"
+        ],
+        [
+          "οἱ φίλοι",
+          "Nom. pl. m.",
+          "Suj.",
+          "los amigos",
+          "art φίλος"
+        ],
+        [
+          "τῶν μαθητῶν",
+          "Gen. pl. m.",
+          "CN",
+          "de los alumnos",
+          "art μαθητής"
+        ],
+        [
+          "ἐν τῇ οἰκίᾳ",
+          "Prep. + dat. s.",
+          "CC",
+          "en la casa",
+          "ἐν art οἰκία"
+        ],
+        [
+          "παιδεύονται.",
+          "3.ª pl. pres. ind. pas.",
+          "V",
+          "son educados",
+          "παιδεύω"
+        ]
+      ]
+    ],
+    "lexicon": {
+      "art": [
+        "ὁ, ἡ, τό",
+        "(art.)",
+        false,
+        "el, la, lo; los, las"
+      ],
+      "διδάσκαλος": [
+        "διδάσκαλος, –ου",
+        "",
+        true
+      ],
+      "ἐν": [
+        "ἐν",
+        "(prep.)",
+        true
+      ],
+      "οἰκία": [
+        "οἰκία, –ας",
+        "",
+        true
+      ],
+      "μαθητής": [
+        "μαθητής, –οῦ",
+        "",
+        true
+      ],
+      "διδάσκω": [
+        "διδάσκω",
+        "",
+        true
+      ],
+      "μέν": [
+        "μέν… δέ",
+        "(part.)",
+        true
+      ],
+      "δέ": [
+        "μέν… δέ",
+        "(part.)",
+        true
+      ],
+      "βούλομαι": [
+        "βούλομαι",
+        "",
+        true
+      ],
+      "γράφω": [
+        "γράφω",
+        "",
+        true
+      ],
+      "λόγος": [
+        "λόγος, –ου",
+        "",
+        true
+      ],
+      "ἀκούω": [
+        "ἀκούω",
+        "",
+        true
+      ],
+      "καλός": [
+        "καλός, –ή, –όν",
+        "",
+        true
+      ],
+      "βιβλίον": [
+        "βιβλίον, –ου",
+        "",
+        true
+      ],
+      "λαμβάνω": [
+        "λαμβάνω",
+        "",
+        true
+      ],
+      "ἀλήθεια": [
+        "ἀλήθεια, –ας",
+        "",
+        true
+      ],
+      "λέγω": [
+        "λέγω",
+        "",
+        true
+      ],
+      "ἐθέλω": [
+        "ἐθέλω",
+        "",
+        true
+      ],
+      "ἀγαθός": [
+        "ἀγαθός, –ή, –όν",
+        "",
+        true
+      ],
+      "γίγνομαι": [
+        "γίγνομαι",
+        "",
+        true
+      ],
+      "καλῶς": [
+        "καλῶς",
+        "(adv.)",
+        false,
+        "bien"
+      ],
+      "γάρ": [
+        "γάρ",
+        "(part.)",
+        true
+      ],
+      "παιδεύω": [
+        "παιδεύω",
+        "",
+        true
+      ],
+      "ὑπό": [
+        "ὑπό",
+        "(prep.)",
+        true
+      ],
+      "καί": [
+        "καί",
+        "(conj.)",
+        true
+      ],
+      "φίλος": [
+        "φίλος, –ου",
+        "",
+        true
+      ]
+    },
+    "sentenceTranslations": [
+      "El maestro enseña a los alumnos en la casa.",
+      "Unos quieren escribir discursos y otros quieren escuchar al maestro.",
+      "Los alumnos reciben hermosos libros.",
+      "El maestro dice la verdad a los alumnos.",
+      "Los alumnos quieren llegar a ser buenos.",
+      "Pues son bien educados por el maestro.",
+      "Y los amigos de los alumnos son educados en la casa."
+    ],
+    "notes": {
+      "1:0": "οἱ μέν y οἱ δέ se analizan como unidades.",
+      "1:7": "ἀκούω rige genitivo de persona; CRV.",
+      "4:2": "Atributo del infinitivo copulativo γίγνεσθαι; concuerda con el sujeto de ἐθέλουσιν.",
+      "5:2": "Pasiva contextual con agente expreso."
+    },
+    "translation": "El maestro enseña a los alumnos en la casa. Unos quieren escribir discursos y otros quieren escuchar al maestro. Los alumnos reciben hermosos libros. El maestro dice la verdad a los alumnos. Los alumnos quieren llegar a ser buenos. Pues son bien educados por el maestro. Y los amigos de los alumnos son educados en la casa.",
+    "wordCount": 51,
+    "vocabularyChecked": true
+  }
+];
+</script><script>"use strict";
+(() => {
+const $=id=>document.getElementById(id);
+const COLORS={"Suj.":"#36794a","CD":"#b4473f","V":"#315dad","Atr.":"#8551a3","CI":"#c07929","CN":"#936844","CC":"#278c91","CPred. Suj.":"#b44c86","CPred. CD":"#bb795f","CRV":"#6565a0","CAdj.":"#80852c","CAg.":"#547a9c","Apos.":"#87715f","Apel.":"#9c5469","Nx.":"#777777","Part.":"#969696"};
+const DARK={"Suj.":"#95cf9a","CD":"#f5a097","V":"#9ebdff","Atr.":"#d6a6f1","CI":"#f4be78","CN":"#d5a77e","CC":"#83d8da","CPred. Suj.":"#f4a8d1","CPred. CD":"#e7aa94","CRV":"#b9b8ec","CAdj.":"#c7ca7b","CAg.":"#9bc7e4","Apos.":"#c9b3a0","Apel.":"#e6a3b5","Nx.":"#c0c0c0","Part.":"#969696"};
+const FUN={"Suj.":"Sujeto","CD":"Complemento directo","V":"Verbo","Atr.":"Atributo","CI":"Complemento indirecto","CN":"Complemento del nombre","CC":"Complemento circunstancial","CPred. Suj.":"Predicativo del sujeto","CPred. CD":"Predicativo del CD","CRV":"Régimen verbal","CAdj.":"Complemento del adjetivo","CAg.":"Complemento agente","Apos.":"Aposición","Apel.":"Apelación","Nx.":"Nexo","Part.":"Partícula"};
+const KEY="syntaxis-v1";let db={};try{db=JSON.parse(localStorage.getItem(KEY)||"{}")||{}}catch{};let storageOK=true;
+function persist(){try{localStorage.setItem(KEY,JSON.stringify(db))}catch{storageOK=false}}
+const fresh=()=>({groups:[],notes:{},translations:[],finished:false,self:{}});
+let d,st,words,truth,mode="work",selecting=false,anchor=null,selected=[],editId=null,lexId=null,uid=0;
+function elem(tag,cls,txt){let e=document.createElement(tag);if(cls)e.className=cls;if(txt!==undefined)e.textContent=txt;return e}
+function color(f){return (document.body.classList.contains("dark")?DARK:COLORS)[f]||"var(--muted)"}
+function key(ids){return ids.slice().sort((a,b)=>a-b).join(",")}
+function build(doc){let tokens=[],groups=[];doc.sentences.forEach((s,si)=>s.forEach((a,gi)=>{let ids=[];let surface=a[0].split(/\s+/),lemmas=a[4].split(" ");if(surface.length!==lemmas.length)throw Error("Corpus desalineado");surface.forEach((w,i)=>{ids.push(tokens.length);tokens.push({id:tokens.length,text:w,lemma:lemmas[i],si})});groups.push({id:"t"+si+"-"+gi,ids,m:a[1],f:a[2],translation:a[3],note:doc.notes?.[si+":"+gi]||""})}));return {tokens,groups}}
+function open(id){d=CORPUS.find(x=>x.id===id)||CORPUS[0];db.exercises??={};st=db.exercises[d.id]??=fresh();st.groups??=[];st.notes??={};st.translations??=[];st.self??={};uid=Date.now();({tokens:words,groups:truth}=build(d));db.current=d.id;mode=st.finished?"solution":"work";selecting=false;anchor=null;selected=[];editId=null;lexId=null;$("editor").hidden=true;$("error").textContent="";document.body.dataset.lang=d.lang;$("unit").textContent=(d.lang==="la"?"Latín I":"Griego I")+" · Unidad "+d.unit+" · "+d.wordCount+" palabras";$("title").textContent=d.title;$("lexBody").hidden=true;$("lexEmpty").hidden=false;$("details").hidden=true;persist();renderAll()}
+function assess(){let expected=new Map(truth.map(g=>[key(g.ids),g]));let actual=new Map(st.groups.map(g=>[key(g.ids),g]));let rows=truth.map(t=>{let a=actual.get(key(t.ids));return {t,a,span:!!a,m:!!a&&a.m===t.m,f:!!a&&a.f===t.f}});return {rows,extra:st.groups.filter(g=>!expected.has(key(g.ids))),correct:rows.filter(r=>r.span&&r.m&&r.f).length}}
+function renderNav(){$("courses").replaceChildren();CORPUS.forEach(x=>{let b=elem("button","",x.lang==="la"?"Latín · UD4":"Griego · UD6");b.setAttribute("aria-pressed",String(x.id===d.id));b.onclick=()=>open(x.id);$("courses").append(b)})}
+function renderLegend(){$("legend").replaceChildren();Object.entries(FUN).forEach(([f,n])=>{if(f==="Part."&&d.lang==="la")return;let s=elem("span","",f+" · "+n);s.style.setProperty("--syn",color(f));$("legend").append(s)})}
+function renderPassage(){const root=$("passage");root.replaceChildren();let gs=mode==="solution"?truth:st.groups;let byId=new Map();gs.forEach(g=>g.ids.forEach(id=>byId.set(id,g)));let evaluated=st.finished&&mode==="work";for(let si=0;si<d.sentences.length;si++){let line=elem("div","sentence");line.setAttribute("aria-label","Oración "+(si+1));let tokens=words.filter(w=>w.si===si);for(let i=0;i<tokens.length;){let w=tokens[i],g=byId.get(w.id),run=[w];i++;if(g){while(i<tokens.length&&byId.get(tokens[i].id)===g)run.push(tokens[i++])}let c=elem("span","cluster"+(g?" annotated":""));if(g)c.style.setProperty("--syn",color(g.f));if(g&&evaluated){let t=truth.find(t=>key(t.ids)===key(g.ids));c.classList.add(t&&t.m===g.m&&t.f===g.f?"right":"wrong")}let m=elem("span","morph",g?.m||"");let f=elem("span","func",g?.f||"");if(g&&g.ids.length!==run.length)f.textContent+=" · "+(gs.indexOf(g)+1);let row=elem("span","words");run.forEach(t=>{let b=elem("button","word",t.text);b.type="button";b.dataset.word=t.id;b.lang=d.lang;b.setAttribute("aria-label",t.text+(g?", "+g.m+", "+g.f:""));if(selected.includes(t.id))b.classList.add("selected");if(anchor===t.id)b.classList.add("anchor");b.onclick=()=>{if(!suppressClick)tap(t.id)};row.append(b)});c.append(m,row,f);line.append(c)}root.append(line)}}
+function tap(id){if(mode==="solution"){showLex(id);let g=truth.find(g=>g.ids.includes(id));$("details").hidden=false;$("detailText").textContent=g.m+" · "+g.f+" — "+g.translation;$("detailNote").textContent=g.note;return}
+if(selecting){if(anchor===null){anchor=id;renderPassage();$("instruction").textContent="Ahora toca la última palabra del tramo.";return}if(words[anchor].si!==words[id].si){$("instruction").textContent="Selecciona dentro de la misma oración.";return}let range=words.filter(w=>w.id>=Math.min(anchor,id)&&w.id<=Math.max(anchor,id)).map(w=>w.id);selected=[...new Set([...selected,...range])].sort((a,b)=>a-b);anchor=null;selecting=false;let prior=editId?st.groups.find(g=>g.id===editId):null;showEditor(prior);renderPassage();updateControls();return}
+showLex(id);let g=st.groups.find(g=>g.ids.includes(id));if(g){selected=g.ids.slice();editId=g.id;showEditor(g);renderPassage();updateControls()}}
+function showLex(id){lexId=id;let w=words[id],entry=d.lexicon[w.lemma];$("lexBody").hidden=false;$("lexEmpty").hidden=true;$("lemma").replaceChildren(elem("span","lemmaText",entry[0]),document.createTextNode(entry[1]?" "+entry[1]:""));$("gloss").textContent=entry[2]?(mode==="solution"?"Vocabulario del cuaderno. Traducción contextual del sintagma en la solución.":"Consulta el vocabulario de tu cuaderno."):entry[3];$("note").value=st.notes[w.lemma]||""}
+$("note").oninput=()=>{if(lexId!==null){st.notes[words[lexId].lemma]=$("note").value;persist()}};
+const cases=()=>d.lang==="la"?["Nom.","Voc.","Ac.","Gen.","Dat.","Abl.","Loc."]:["Nom.","Voc.","Ac.","Gen.","Dat."];
+const numbers=["s.","pl."],genders=["m.","f.","n."],persons=["1.ª","2.ª","3.ª"],voices=()=>d.lang==="la"?["act.","pas."]:["act.","med.","pas.","med.-pas."],times=()=>d.lang==="la"?["pres.","impf.","perf.","plusc."]:["pres."];
+let dragStart=null,dragEnd=null,dragMoved=false,suppressClick=false;const passage=$("passage");passage.addEventListener("pointerdown",e=>{let b=e.target.closest?.("[data-word]");if(!selecting||!b)return;dragStart=Number(b.dataset.word);dragEnd=dragStart;dragMoved=false;});passage.addEventListener("pointermove",e=>{if(dragStart===null||!selecting)return;let b=document.elementFromPoint(e.clientX,e.clientY)?.closest?.("[data-word]");if(b&&words[Number(b.dataset.word)].si===words[dragStart].si){dragEnd=Number(b.dataset.word);if(dragEnd!==dragStart){dragMoved=true;if(e.cancelable)e.preventDefault()}}});passage.addEventListener("pointerup",e=>{if(dragStart!==null&&dragMoved&&selecting){anchor=dragStart;tap(dragEnd);suppressClick=true;setTimeout(()=>suppressClick=false,250)}dragStart=null;dragEnd=null;dragMoved=false});passage.addEventListener("pointercancel",()=>{dragStart=null;dragEnd=null;dragMoved=false});let fields={};function field(name,title,opts,val){let l=elem("label","",title),s=elem("select");s.id="field-"+name;s.setAttribute("aria-label",title);s.append(new Option("—",""));opts.forEach(o=>s.append(new Option(typeof o==="string"?o:o[1],typeof o==="string"?o:o[0])));s.value=val||"";l.append(s);$("fields").append(l);fields[name]=s;return s}
+function detect(m){if(!m)return "nominal";if(m.startsWith("Prep."))return "prep";if(m.startsWith("Inf."))return "inf";if(persons.some(p=>m.startsWith(p)))return "verb";if(m==="Adv.")return "adv";if(m==="Nx.")return "nx";if(m==="Part.")return "part";return "nominal"}
+function createFields(type="nominal",g=null){let p=g?.m.split(" ")||[];fields={};$("fields").replaceChildren();let kinds=[["nominal","Nominal"],["prep","Preposición + régimen"],["verb","Verbo personal"],["inf","Infinitivo"],["adv","Adverbio"],["nx","Nexo"]];if(d.lang==="grc")kinds.push(["part","Partícula"]);let cat=field("type","Tipo de unidad",kinds,type);cat.onchange=()=>createFields(cat.value||"nominal");if(type==="nominal"){field("case","Caso",cases(),p[0]);field("number","Número",numbers,p[1]);field("gender","Género",genders,p[2])}if(type==="prep"){field("case","Caso del régimen",cases().filter(x=>!["Nom.","Voc."].includes(x)).map(x=>x.toLowerCase()),p[2]);field("number","Número",numbers,p[3])}if(type==="verb"){field("person","Persona",persons,p[0]);field("number","Número",numbers,p[1]);field("tense","Tiempo",times(),p[2]);field("mood","Modo",d.lang==="la"?["ind.","imper."]:["ind."],p[3]);field("voice","Voz",voices(),p[4])}if(type==="inf"){field("voice","Voz",voices(),p[1])}let options=Object.entries(FUN).filter(([f])=>f!=="Part."||d.lang==="grc");if(type==="prep")options=options.filter(([f])=>["CC","CAg."].includes(f));if(type==="verb")options=options.filter(([f])=>f==="V");if(type==="adv")options=options.filter(([f])=>f==="CC");if(type==="nx")options=options.filter(([f])=>f==="Nx.");if(type==="part")options=options.filter(([f])=>f==="Part.");if(type==="nominal"||type==="inf")options=options.filter(([f])=>!["Nx.","Part."].includes(f));let f=field("function","Función",options.map(([a,b])=>[a,a+" · "+b]),g?.f);if(options.length===1)f.value=options[0][0]}
+function showEditor(g=null){$("editor").hidden=false;$("selectedText").textContent=selected.map(id=>words[id].text).join(" ");$("remove").hidden=!editId;$("error").textContent="";createFields(detect(g?.m),g)}
+function cancel(){selecting=false;anchor=null;selected=[];editId=null;$("editor").hidden=true;$("error").textContent="";renderPassage();updateControls()}
+function updateControls(){let sol=mode==="solution";$("passage").classList.toggle("selecting",selecting);$("tools").hidden=sol;$("instruction").hidden=sol;$("finish").hidden=st.finished||sol;$("review").hidden=!st.finished||sol;$("back").hidden=!sol;$("results").hidden=!st.finished;$("extend").disabled=!selected.length||selecting;$("select").setAttribute("aria-pressed",String(selecting));$("select").textContent=selecting?"Seleccionando…":"Seleccionar sintagma";$("instruction").textContent=selecting?(anchor===null?"Toca la primera palabra del tramo o arrastra sobre las palabras.":"Toca la última palabra del tramo."):"Toca una palabra para consultar su enunciado. Para analizar, activa «Seleccionar sintagma» y toca la primera y la última palabra (dos veces la misma para una sola).";let n=new Set(st.groups.flatMap(g=>g.ids)).size;$("status").textContent=(sol?"Solución interactiva · toca cualquier palabra para ver su análisis y traducción":n+" de "+words.length+" palabras analizadas")+(storageOK?"":" · almacenamiento local no disponible")}
+$("select").onclick=()=>{if(selecting){cancel();return}cancel();selecting=true;updateControls()};$("extend").onclick=()=>{selecting=true;anchor=null;updateControls()};$("clear").onclick=cancel;
+$("save").onclick=()=>{let vals=Object.fromEntries(Object.entries(fields).map(([k,v])=>[k,v.value]));if(Object.values(vals).some(v=>!v)){$("error").textContent="Completa todos los campos.";return}if(!selected.length)return;if(st.groups.some(g=>g.id!==editId&&g.ids.some(id=>selected.includes(id)))){$("error").textContent="La selección coincide con otro análisis. Elimínalo antes de asignar uno nuevo.";return}let m=({nominal:()=>[vals.case,vals.number,vals.gender].join(" "),prep:()=>"Prep. + "+vals.case+" "+vals.number,verb:()=>[vals.person,vals.number,vals.tense,vals.mood,vals.voice].join(" "),inf:()=>"Inf. "+vals.voice,adv:()=>"Adv.",nx:()=>"Nx.",part:()=>"Part."})[vals.type]();let newGroup={id:editId||"u"+(++uid),ids:selected.slice(),m,f:vals.function};st.groups=st.groups.filter(g=>g.id!==editId);st.groups.push(newGroup);st.finished=false;persist();cancel();renderTranslations();renderResults();updateControls()};
+$("remove").onclick=()=>{st.groups=st.groups.filter(g=>g.id!==editId);st.finished=false;persist();cancel();renderTranslations();renderResults();updateControls()};
+function renderTranslations(){let root=$("translations");root.replaceChildren();d.sentences.forEach((s,i)=>{let row=elem("div","translationRow"),source=elem("p","sourceSentence",s.map(a=>a[0]).join(" "));source.lang=d.lang;let l=elem("label","","Oración "+(i+1)),t=elem("textarea");t.setAttribute("aria-label","Traducción de la oración "+(i+1));t.value=st.translations[i]||"";t.readOnly=mode==="solution";t.oninput=()=>{st.translations[i]=t.value;persist()};l.append(t);row.append(source,l);if(st.finished){let ref=elem("div","reference",d.sentenceTranslations[i]);let self=elem("select");self.setAttribute("aria-label","Autoevaluación de la traducción "+(i+1));[["","Valora tu traducción"],["ok","Correcta o equivalente"],["partial","Parcialmente correcta"],["redo","Necesita revisión"]].forEach(([v,n])=>self.append(new Option(n,v)));self.value=st.self[i]||"";self.onchange=()=>{st.self[i]=self.value;persist()};row.append(ref,self)}root.append(row)})}
+function renderResults(){if(!st.finished){$("results").hidden=true;return}let a=assess();$("score").textContent=a.correct+" de "+truth.length+" unidades completamente correctas · "+a.rows.filter(r=>r.span).length+" selecciones exactas · "+a.rows.filter(r=>r.m).length+" análisis morfológicos correctos · "+a.rows.filter(r=>r.f).length+" funciones correctas.";let root=$("mistakes");root.replaceChildren();a.rows.filter(r=>!r.span||!r.m||!r.f).forEach(r=>{let row=elem("div","resultRow",r.t.ids.map(id=>words[id].text).join(" ")+": "+(!r.span?"selección ausente o distinta":[!r.m?"morfología":null,!r.f?"función":null].filter(Boolean).join(" y "))+" · Solución: "+r.t.m+" "+r.t.f);root.append(row)});if(a.extra.length)root.append(elem("p","muted",a.extra.length+" selecciones no coinciden con la segmentación de referencia."));$("results").hidden=false}
+function renderAll(){renderNav();renderLegend();renderPassage();renderTranslations();renderResults();updateControls()}
+$("finish").onclick=()=>{let n=new Set(st.groups.flatMap(g=>g.ids)).size;let missing=st.translations.filter(x=>x?.trim()).length<d.sentences.length;if((n<words.length||missing)&&!confirm("Hay análisis o traducciones sin completar. ¿Finalizar igualmente?"))return;st.finished=true;mode="solution";persist();cancel();renderAll();$("details").hidden=true;$("passage").scrollIntoView({block:"start"})};
+$("review").onclick=()=>{mode="solution";cancel();renderAll();$("details").hidden=true};$("back").onclick=()=>{mode="work";$("details").hidden=true;cancel();renderAll()};
+$("reset").onclick=()=>{if(!confirm("¿Borrar todo el progreso de este ejercicio?"))return;db.exercises[d.id]=fresh();open(d.id)};
+$("legendToggle").onclick=()=>{let el=$("legend");el.hidden=!el.hidden;$("legendToggle").setAttribute("aria-expanded",String(!el.hidden))};
+$("theme").onclick=()=>{db.dark=!document.body.classList.contains("dark");document.body.classList.toggle("dark",db.dark);$("theme").textContent=db.dark?"Modo claro":"Modo oscuro";persist();renderLegend();renderPassage()};
+document.body.classList.toggle("dark",!!db.dark);$("theme").textContent=db.dark?"Modo claro":"Modo oscuro";open(db.current);
+if("serviceWorker"in navigator&&location.protocol!=="file:")navigator.serviceWorker.register("./sw.js").catch(()=>{});
+})();</script></body></html>
