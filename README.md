@@ -24,3 +24,5 @@ Laboratorio de análisis morfosintáctico y traducción. El corpus activo contie
 ## Validación
 
 El workflow comprueba Chromium y WebKit, incluido formato iPad en orientación vertical y horizontal; valida el corpus, los recorridos completos de análisis, las alternativas y los casos negativos, la persistencia, la recarga sin conexión, el HTML autónomo y la ergonomía del editor adaptable. Consultar el resultado del commit antes de publicar. La prueba en un iPad físico requiere acceso a dicho dispositivo.
+
+Los recursos del HTML de la PWA llevan un identificador de versión común con el service worker para evitar combinar un editor antiguo y una interfaz nueva al actualizar.

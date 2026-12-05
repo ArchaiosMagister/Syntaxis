@@ -130,3 +130,6 @@ button.morph:hover,button.func:hover{border-color:var(--line);background:var(--p
 
 /* Keep the close button reachable while the sheet scrolls. */
 @media(max-width:900px){.sheetHeader{position:sticky;top:-10px;z-index:4;background:var(--panel);padding-top:5px}.choices{scroll-margin-bottom:70px}.choice{scroll-margin-bottom:70px}}
+
+/* Keep programmatic and keyboard scrolling clear of the sticky toolbar. */
+@media(min-width:901px){.word,.sentenceBlock{scroll-margin-top:180px;scroll-margin-bottom:32px}.word{touch-action:manipulation}}

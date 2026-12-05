@@ -29,10 +29,16 @@ try{
  await p.locator('#undo').click();assert.equal(await p.locator('button.func[data-group="legacy"]').textContent(),'Suj.');
  assert.equal(await p.locator('textarea').first().inputValue(),'Mi traducción original');
  // Mouse drag directly, without activating selection mode.
- await word(p,2).scrollIntoViewIfNeeded();
+ await word(p,2).evaluate(e=>e.scrollIntoView({block:'center',inline:'nearest',behavior:'instant'}));
+ // Wait for pending UI frames and ensure a sticky control is not covering either end.
+ await p.evaluate(()=>new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(r))));
  const x=await word(p,2).boundingBox(),y=await word(p,3).boundingBox();
- assert(x&&y);await p.mouse.move(x.x+x.width/2,x.y+x.height/2);await p.mouse.down();await p.mouse.move(y.x+y.width/2,y.y+y.height/2,{steps:10});await p.mouse.up();
- await p.locator('#editor').waitFor({state:'visible'});assert.equal(await p.locator('#selectedText').textContent(),'ad oppidum');
+ assert(x&&y);
+ const hits=await p.evaluate(([x,y])=>[x,y].map(r=>document.elementFromPoint(r.x+r.width/2,r.y+r.height/2)?.closest('[data-word]')?.dataset.word),[x,y]);
+ assert.deepEqual(hits,['2','3'],'drag endpoints must be visible and unobstructed');
+ await p.evaluate(()=>{window._pointerTrace=[];for(const type of ['pointerdown','pointermove','pointerup','pointercancel'])document.addEventListener(type,e=>window._pointerTrace.push([type,e.pointerId,e.button,e.target.closest?.('[data-word]')?.dataset.word,document.elementFromPoint(e.clientX,e.clientY)?.closest('[data-word]')?.dataset.word]),true)});
+ await p.mouse.move(x.x+x.width/2,x.y+x.height/2);await p.mouse.down();await p.mouse.move(y.x+y.width/2,y.y+y.height/2,{steps:10});await p.mouse.up();
+ await p.locator('#editor').waitFor({state:'visible'}).catch(async e=>{throw Error('Drag did not open the editor: '+JSON.stringify(await p.evaluate(()=>window._pointerTrace))+'; '+errors.join('; '),{cause:e})});assert.equal(await p.locator('#selectedText').textContent(),'ad oppidum');
  await choose(p,{type:'prep',case:'ac.',number:'s.',function:'CC'});await p.locator('#save').click();await status(p,4);
  // Keyboard analysis, including a non-default verb type and keyboard save.
  await word(p,4).focus();await p.keyboard.press('a');assert.equal(await p.locator('#selectedText').textContent(),'venerunt.');

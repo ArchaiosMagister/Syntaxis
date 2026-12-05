@@ -38,7 +38,8 @@ function revealWord(id,focus=false){cancelAnimationFrame(revealFrame);const doc=
  const b=$("passage").querySelector('[data-word="'+id+'"]');if(!b||!b.getClientRects().length)return;
  if(focus)b.focus({preventScroll:true});
  const r=b.getBoundingClientRect(),bottom=mobile.matches&&document.body.classList.contains("inspectorOpen")?$("inspector").getBoundingClientRect().top:window.innerHeight;
- if(r.top<15||r.bottom>bottom-14){window.scrollBy({top:r.top-Math.max(20,(bottom-r.height)/3),behavior:"instant"})}
+ const top=!mobile.matches&&!$("tools").hidden?Math.max(14,$("tools").getBoundingClientRect().bottom+8):14;
+ if(r.top<top||r.bottom>bottom-14){window.scrollBy({top:r.top-(top+Math.max(0,(bottom-top-r.height)/3)),behavior:"instant"})}
  })}
 function closePanel(){if(!guardDraft())return;const id=selected[0]??lexId;cancel();lexOpen=false;$("details").hidden=true;syncInspector();if(id!==null)revealWord(id,!mobile.matches)}
 
@@ -222,7 +223,7 @@ function tap(id,e={}){
  revealWord(id);
 }
 
-function showLex(id){lexId=id;lexOpen=true;let w=words[id],entry=d.lexicon[w.lemma];$("lexBody").hidden=false;$("lexEmpty").hidden=true;$("lemma").replaceChildren(elem("span","lemmaText",entry[0]),document.createTextNode(entry[1]?" "+entry[1]:""));$("gloss").textContent=entry[2]?(mode==="solution"?"Vocabulario del cuaderno. Traducción contextual del sintagma en la solución.":"Consulta el vocabulario de tu cuaderno."):entry[3];$("note").value=st.notes[w.lemma]||"";$("lexActions").hidden=mode==="solution";syncInspector()}
+function showLex(id){lexId=id;lexOpen=true;let w=words[id],entry=d.lexicon[w.lemma];$("lexBody").hidden=false;$("lexEmpty").hidden=true;$("lemma").replaceChildren(elem("span","lemmaText",entry[0]),document.createTextNode(entry[1]?" "+entry[1]:""));$("gloss").textContent=entry[2]?(mode==="solution"?"Vocabulario del cuaderno. Traducción contextual del sintagma en la solución.":"Consulta el vocabulario de tu cuaderno."):entry[3];$("note").value=st.notes[w.lemma]||"";$("lexActions").hidden=mode==="solution";$("lexAnalyse").textContent=st.groups.some(g=>levelOf(g)===analysisLevel&&g.ids.includes(id))?"Editar análisis":"Analizar palabra";syncInspector()}
 $("note").oninput=()=>{if(lexId!==null){st.notes[words[lexId].lemma]=$("note").value;persist()}};
 const cases=()=>d.lang==="la"?["Nom.","Voc.","Ac.","Gen.","Dat.","Abl.",...(d.unit>=2?["Loc."]:[])]:["Nom.","Voc.","Ac.","Gen.","Dat."];
 const numbers=["s.","pl."],genders=["m.","f.","n."],persons=["1.ª","2.ª","3.ª"],voices=()=>d.lang==="la"?["act.","pas.",...(d.unit>=7?[["dep.","dep. · deponente"]]:[])]:["act.","med.","pas.","med.-pas."],times=()=>d.lang==="la"?["pres.",...(d.unit>=2?["impf."]:[]),...(d.unit>=4?["perf.","plusc."]:[]),...(d.unit>=7?["fut."]:[])]:["pres."];
@@ -231,27 +232,28 @@ function clearDrag(){drag=null;passage.querySelectorAll(".dragPreview").forEach(
 passage.addEventListener("pointerdown",e=>{
  const b=e.target.closest?.("[data-word]");if(mode!=="work"||!b||e.button!==0||e.ctrlKey||e.metaKey||e.shiftKey)return;
  const id=Number(b.dataset.word);drag={pointer:e.pointerId,start:id,end:id,x:e.clientX,y:e.clientY,moved:false,wasSelecting:selecting};
+ if(e.pointerType==="mouse"&&e.cancelable)e.preventDefault();
 });
 window.addEventListener("pointermove",e=>{
  if(!drag||drag.pointer!==e.pointerId)return;
  const b=document.elementFromPoint(e.clientX,e.clientY)?.closest?.("[data-word]");if(!b)return;
  const id=Number(b.dataset.word);if(words[id].si!==words[drag.start].si)return;
  if(id!==drag.start&&Math.hypot(e.clientX-drag.x,e.clientY-drag.y)>6)drag.moved=true;
- if(!drag.moved)return;drag.end=id;
+ if(!drag.moved)return;drag.end=id;try{if(!passage.hasPointerCapture(e.pointerId))passage.setPointerCapture(e.pointerId)}catch{}
  const preview=new Set(rangeIds(drag.start,id));
  passage.querySelectorAll(".word").forEach(b=>b.classList.toggle("dragPreview",preview.has(Number(b.dataset.word))));
  if(e.cancelable)e.preventDefault()
 },{passive:false});
 window.addEventListener("pointerup",e=>{
  if(!drag||drag.pointer!==e.pointerId)return;
- const gesture=drag;clearDrag();if(!gesture.moved)return;
+ const gesture=drag;clearDrag();try{if(passage.hasPointerCapture(e.pointerId))passage.releasePointerCapture(e.pointerId)}catch{}if(!gesture.moved)return;
  suppressClick=true;setTimeout(()=>suppressClick=false,220);
  const adding=gesture.wasSelecting&&selected.length>0;
  if(adding&&words[selected[0]].si!==words[gesture.start].si){$("instruction").textContent="Añade tramos de la misma oración.";return}
  openSelection([...(adding?selected:[]),...rangeIds(gesture.start,gesture.end)],{extend:adding})
 });
 window.addEventListener("pointercancel",clearDrag);
-window.addEventListener("blur",clearDrag);
+window.addEventListener("blur",clearDrag);passage.addEventListener("dragstart",e=>e.preventDefault());
 function field(name,title,opts,val){
  const wrap=elem("div","choiceField"),l=elem("div","choiceLabel",title),choices=elem("div","choices"),s=elem("select");
  l.id="label-"+name;choices.setAttribute("role","group");choices.setAttribute("aria-labelledby",l.id);
@@ -269,7 +271,7 @@ function field(name,title,opts,val){
  wrap.append(l,choices,s);$("fields").append(wrap);fields[name]=s;sync();return s
 }
 function focusField(name){
- cancelAnimationFrame(focusFrame);const doc=d.id;focusFrame=requestAnimationFrame(()=>{if(d.id!==doc||$("editor").hidden)return;const root=$("fields");const b=(name&&root.querySelector('[data-field="'+name+'"][aria-pressed="true"]'))||(name&&root.querySelector('[data-field="'+name+'"]'))||root.querySelector(".choice");if(b)b.focus({preventScroll:true})})
+ cancelAnimationFrame(focusFrame);const doc=d.id;focusFrame=requestAnimationFrame(()=>{if(d.id!==doc||$("editor").hidden)return;const root=$("fields");const b=(name&&root.querySelector('[data-field="'+name+'"][aria-pressed="true"]'))||(name&&root.querySelector('[data-field="'+name+'"]'))||root.querySelector(".choice");if(b){const panel=$("inspector"),r=b.getBoundingClientRect(),p=panel.getBoundingClientRect();const top=p.top+52,bottom=p.bottom-64;if(r.bottom>bottom)panel.scrollTop+=r.bottom-bottom+10;else if(r.top<top)panel.scrollTop-=top-r.top+10;b.focus({preventScroll:true})}})
 }
 
 function detect(m){if(!m)return "nominal";if(m.startsWith("Prep."))return "prep";if(m.startsWith("Inf."))return "inf";if(persons.some(p=>m.startsWith(p)))return "verb";if(m==="Adv.")return "adv";if(m==="Nx.")return "nx";if(m==="Part.")return "part";return "nominal"}
@@ -312,11 +314,11 @@ function showEditor(g=null,reuse=false){
  $("editor").hidden=false;$("editorTitle").textContent=analysisLevel==="clause"?"Analizar subordinada":editId?"Editar análisis":"Analizar sintagma";
  $("selectedText").textContent=selected.map((id,i)=>(i>0&&id!==selected[i-1]+1?"… ":"")+words[id].text).join(" ");
  $("remove").hidden=!editId;$("error").textContent="";$("editorExtend").hidden=analysisLevel==="clause";
- if(!reuse){createFields(detect(g?.m),g);editorDirty=false}
+ if(!reuse){createFields(detect(g?.m),g);editorDirty=false;$("inspector").scrollTop=0}
  updatePreview();syncInspector()
 }
 function cancel(){
- cancelAnimationFrame(focusFrame);selecting=false;anchor=null;selected=[];editId=null;editorDirty=false;lexOpen=false;$("editor").hidden=true;$("error").textContent="";renderPassage();updateControls();syncInspector()
+ cancelAnimationFrame(focusFrame);cancelAnimationFrame(revealFrame);selecting=false;anchor=null;selected=[];editId=null;editorDirty=false;lexOpen=false;$("editor").hidden=true;$("error").textContent="";renderPassage();updateControls();syncInspector()
 }
 function updateControls(){
  const sol=mode==="solution",h=history();

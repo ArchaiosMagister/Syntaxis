@@ -41,6 +41,9 @@ for(const d of [...CORPUS,...CORPUS_RESERVE]){
 }
 const standalone=readFileSync(new URL('../Syntaxis.html',import.meta.url),'utf8');
 assert(standalone.includes(corpusSource));
+const pwaHTML=readFileSync(new URL('../index.html',import.meta.url),'utf8'),sw=readFileSync(new URL('../sw.js',import.meta.url),'utf8');
+const version=sw.match(/VERSION="([^"]+)"/)?.[1];assert(version);
+for(const file of ['style.css','app.js','corpus.js'])assert(pwaHTML.includes(file+'?v='+version));
 assert(standalone.includes(readFileSync(new URL('../app.js',import.meta.url),'utf8')));
 console.log('PASS: corpus integrity, lexical alignment, progression, clause ranges, standalone parity.');
 const engine=process.env.SYNTAXIS_ENGINE||'chromium';
