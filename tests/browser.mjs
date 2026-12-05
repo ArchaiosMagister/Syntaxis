@@ -1,5 +1,43 @@
 import { chromium } from 'playwright';
 import assert from 'node:assert/strict';
+import { readFileSync } from 'node:fs';
+import vm from 'node:vm';
+const corpusSource=readFileSync(new URL('../corpus.js',import.meta.url),'utf8');
+const sandbox={window:{}};vm.runInNewContext(corpusSource,sandbox);
+const {CORPUS,CORPUS_RESERVE}=sandbox.window;
+assert.equal(CORPUS.length,17);
+assert.equal(CORPUS_RESERVE.length,1);
+for(let unit=1;unit<=8;unit++)assert.equal(CORPUS.filter(d=>d.lang==='la'&&d.unit===unit).length,2,'UD'+unit);
+assert.equal(new Set([...CORPUS,...CORPUS_RESERVE].map(d=>d.id)).size,18);
+assert.equal(CORPUS[0].id,'lat4');assert.equal(CORPUS[1].id,'gr6');
+for(const d of [...CORPUS,...CORPUS_RESERVE]){
+  assert.equal(d.sentenceTranslations.length,d.sentences.length,d.id);
+  assert.equal(d.translation,d.sentenceTranslations.join(' '),d.id);
+  let count=0;const keys=new Set();
+  for(const sentence of d.sentences)for(const a of sentence){
+    assert.equal(a.length,5,d.id);assert(a.every(x=>typeof x==='string'&&x.trim()),d.id);
+    const lemmas=a[4].split(' ');assert.equal(a[0].split(/\s+/).length,lemmas.length,d.id+': '+a[0]);count+=lemmas.length;
+    for(const k of lemmas){keys.add(k);const l=d.lexicon[k];assert(l&&l[0]&&typeof l[2]==='boolean',d.id+': '+k);assert(l[2]||l[3]&&l[3]!=='PENDIENTE DE REVISIÓN',d.id+': '+k);}
+    if(d.lang==='la'&&d.unit<3){assert(!/ pas\.| act\.| imper\./.test(a[1]));assert(!a[1].startsWith('Inf. '));}
+    if(d.lang==='la'&&d.unit<4)assert(!/ perf\.| plusc\./.test(a[1]));
+    if(d.lang==='la'&&d.unit<7)assert(!/ fut\./.test(a[1]));
+  }
+  assert.equal(count,d.wordCount,d.id);assert(count>=40&&count<=60,d.id);
+  assert.equal(keys.size,Object.keys(d.lexicon).length,d.id);
+  for(const [si,first,last,m,f,tr,note] of d.clauses||[]){
+    assert(d.unit>=6&&d.lang==='la');assert(first>=0&&last>=first&&last<d.sentences[si].length);
+    assert(['Rel.','Inf. no conc.','Causal'].includes(m));assert(m==='Rel.'||d.unit>=8);
+    assert(tr&&note&&f);
+    if(m==='Rel.')assert(d.sentences[si].slice(first,last+1).some(a=>a[4].split(' ').includes('qui')));
+    if(m==='Causal')assert.equal(d.sentences[si][first][4],'quod');
+    if(m==='Inf. no conc.')assert(d.sentences[si].slice(first,last+1).some(a=>a[1].startsWith('Inf.')&&a[2]==='V'));
+  }
+  assert(d.vocabularyChecked,d.id);
+}
+const standalone=readFileSync(new URL('../Syntaxis.html',import.meta.url),'utf8');
+assert(standalone.includes(corpusSource));
+assert(standalone.includes(readFileSync(new URL('../app.js',import.meta.url),'utf8')));
+console.log('PASS: corpus integrity, lexical alignment, progression, clause ranges, standalone parity.');
 const browser=await chromium.launch({headless:true});
 try {
 const context=await browser.newContext({viewport:{width:390,height:844},hasTouch:true,isMobile:true});
@@ -20,11 +58,60 @@ page.once('dialog',d=>d.accept());await page.locator('#finish').tap();assert.mat
 await word(0).tap();assert.match(await page.locator('#detailText').textContent(),/Los soldados romanos/);
 assert.equal(await page.locator('.reference').count(),7);
 await page.reload();assert.match(await page.locator('#status').textContent(),/Solución interactiva/);
-await page.locator('#courses button').nth(1).tap();assert.match(await page.locator('#status').textContent(),/0 de 51/);
+await page.locator('#exercisePicker').selectOption('gr6');assert.match(await page.locator('#status').textContent(),/0 de 51/);
 assert.equal(await word(0).textContent(),'ὁ');
-await page.locator('#courses button').first().tap();assert.match(await page.locator('#score').textContent(),/^2 de 39/);
+await page.locator('#exercisePicker').selectOption('lat4');assert.match(await page.locator('#score').textContent(),/^2 de 39/);
 assert.equal(await page.locator('textarea').first().inputValue(),'Los soldados romanos llegaron a la ciudad.');
 await page.evaluate(()=>navigator.serviceWorker.ready);await page.waitForFunction(()=>!!navigator.serviceWorker.controller);
 await context.setOffline(true);await page.reload();assert.match(await page.locator('#title').textContent(),/El regreso/);
 assert.deepEqual(errors,[]);console.log('PASS: mobile touch, morphology, solution, persistence, offline.');
+await context.setOffline(false);
+const full=await browser.newContext({viewport:{width:390,height:844},hasTouch:true,isMobile:true});
+const p=await full.newPage();const fullErrors=[];p.on('pageerror',e=>fullErrors.push(String(e)));
+await p.goto('http://127.0.0.1:8080/');
+await p.locator('#exercisePicker').selectOption('lat6a');
+const w=n=>p.locator('[data-word="'+n+'"]');
+await p.locator('#clauseLevel').tap();await p.locator('#select').tap();await w(5).tap();await w(8).tap();
+await p.locator('#field-type').selectOption('Rel.');await p.locator('#field-function').selectOption('CN');await p.locator('#save').tap();
+assert.equal(await p.locator('.clauseChip').count(),1);
+await p.locator('#segmentLevel').tap();await p.locator('#select').tap();await w(5).tap();await w(5).tap();
+for(const [k,v] of Object.entries({case:'Ac.',number:'s.',gender:'n.',function:'CD'}))await p.locator('#field-'+k).selectOption(v);
+await p.locator('#save').tap();assert.match(await p.locator('#status').textContent(),/1 de .* · 1 subordinadas/);
+await p.reload();assert.equal(await p.locator('.clauseChip').count(),1);
+p.once('dialog',d=>d.accept());await p.locator('#finish').tap();assert.match(await p.locator('#score').textContent(),/^2 de /);
+await w(5).tap();assert.match(await p.locator('#detailText').textContent(),/Ac\. s\. n\. · CD/);assert.match(await p.locator('#detailText').textContent(),/Subordinada · Rel\. · CN/);
+await full.close();
+const exhaustive=await browser.newContext();
+const ep=await exhaustive.newPage();const exhaustiveErrors=[];ep.on('pageerror',e=>exhaustiveErrors.push(String(e)));
+await ep.goto('http://127.0.0.1:8080/');
+const counts=await ep.evaluate(()=>{
+  const $=id=>document.getElementById(id);
+  const check=(c,msg)=>{if(!c)throw Error(msg)};
+  const select=(name,value)=>{const e=$('field-'+name);check(e,'missing '+name);e.value=value;check(e.value===value,'unrepresentable '+name+': '+value);if(name==='type')e.dispatchEvent(new Event('change'))};
+  const choose=(from,to)=>{$('select').click();document.querySelector('[data-word="'+from+'"]').click();document.querySelector('[data-word="'+to+'"]').click()};
+  const save=()=>{$('save').click();check($('editor').hidden,$('error').textContent)};
+  window.confirm=()=>true;
+  const report=[];
+  for(const d of window.CORPUS){
+    const picker=$('exercisePicker');picker.value=d.id;picker.dispatchEvent(new Event('change'));
+    let offset=0,groups=0;const spans=[];
+    for(const sentence of d.sentences){let row=[];for(const a of sentence){
+      const size=a[0].split(/\s+/).length,from=offset,to=offset+size-1;offset+=size;row.push([from,to]);choose(from,to);
+      const m=a[1].split(' ');let type=m[0]==='Prep.'?'prep':m[0]==='Inf.'?'inf':/^[123]\.ª$/.test(m[0])?'verb':m[0]==='Adv.'?'adv':m[0]==='Nx.'?'nx':m[0]==='Part.'?'part':'nominal';
+      select('type',type);
+      if(type==='nominal'){select('case',m[0]);select('number',m[1]||'none');select('gender',m[2]||'none')}
+      if(type==='prep'){select('case',m[2]);select('number',m[3])}
+      if(type==='verb'){select('person',m[0]);select('number',m[1]);select('tense',m[2]);select('mood',m[3]);if($('field-voice'))select('voice',m[4])}
+      if(type==='inf'){if($('field-tense'))select('tense',m[1]);if($('field-voice'))select('voice',m[$('field-tense')?2:1])}
+      select('function',a[2]);save();groups++;
+    }spans.push(row)}
+    if(d.clauses?.length){$('clauseLevel').click();for(const [si,first,last,m,f] of d.clauses){choose(spans[si][first][0],spans[si][last][1]);const type=$('field-type');type.value=m;check(type.value===m,'clause type '+m);select('function',f);save();groups++}}
+    document.querySelectorAll('#translations textarea').forEach((el,i)=>{el.value=d.sentenceTranslations[i];el.dispatchEvent(new Event('input'))});
+    $('finish').click();check($('score').textContent.startsWith(groups+' de '+groups+' '),d.id+': '+$('score').textContent);report.push([d.id,groups]);
+  }
+  return report;
+});
+assert.equal(counts.length,17);assert.deepEqual(fullErrors,[]);assert.deepEqual(exhaustiveErrors,[]);
+console.log('PASS: overlapping syntagms/clauses, persistence, and full editor roundtrip for '+counts.length+' exercises / '+counts.reduce((s,x)=>s+x[1],0)+' reference units.');
+await exhaustive.close();
 }finally{await browser.close()}
