@@ -1,0 +1,30 @@
+import { chromium } from 'playwright';
+import assert from 'node:assert/strict';
+const browser=await chromium.launch({headless:true});
+try {
+const context=await browser.newContext({viewport:{width:390,height:844},hasTouch:true,isMobile:true});
+const page=await context.newPage();const errors=[];page.on('pageerror',e=>errors.push(String(e)));
+await page.goto('http://127.0.0.1:8080/');
+await page.locator('#title').waitFor();
+assert.equal(await page.locator('#title').textContent(),'El regreso de los soldados');
+const word=n=>page.locator('[data-word="'+n+'"]');
+await word(0).tap();assert.match(await page.locator('#lemma').textContent(),/miles, militis/);
+await page.locator('#note').fill('soldado');
+await page.locator('#select').tap();await word(0).tap();await word(1).tap();
+for(const [k,v] of Object.entries({case:'Nom.',number:'pl.',gender:'m.',function:'Suj.'}))await page.locator('#field-'+k).selectOption(v);
+await page.locator('#save').tap();assert.match(await page.locator('#status').textContent(),/2 de 50/);
+await page.locator('#select').tap();await word(2).tap();await word(3).tap();
+await page.locator('#field-type').selectOption('prep');await page.locator('#field-case').selectOption('ac.');await page.locator('#field-number').selectOption('s.');await page.locator('#field-function').selectOption('CC');await page.locator('#save').tap();
+await page.locator('textarea').first().fill('Los soldados romanos llegaron a la ciudad.');
+page.once('dialog',d=>d.accept());await page.locator('#finish').tap();assert.match(await page.locator('#score').textContent(),/^2 de 39/);
+await word(0).tap();assert.match(await page.locator('#detailText').textContent(),/Los soldados romanos/);
+assert.equal(await page.locator('.reference').count(),7);
+await page.reload();assert.match(await page.locator('#status').textContent(),/Solución interactiva/);
+await page.locator('#courses button').nth(1).tap();assert.match(await page.locator('#status').textContent(),/0 de 51/);
+assert.equal(await word(0).textContent(),'ὁ');
+await page.locator('#courses button').first().tap();assert.match(await page.locator('#score').textContent(),/^2 de 39/);
+assert.equal(await page.locator('textarea').first().inputValue(),'Los soldados romanos llegaron a la ciudad.');
+await page.evaluate(()=>navigator.serviceWorker.ready);await page.waitForFunction(()=>!!navigator.serviceWorker.controller);
+await context.setOffline(true);await page.reload();assert.match(await page.locator('#title').textContent(),/El regreso/);
+assert.deepEqual(errors,[]);console.log('PASS: mobile touch, morphology, solution, persistence, offline.');
+}finally{await browser.close()}
