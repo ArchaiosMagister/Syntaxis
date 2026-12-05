@@ -4,12 +4,12 @@ const $=id=>document.getElementById(id);
 const COLORS={"Suj.":"#36794a","CD":"#b4473f","V":"#315dad","Atr.":"#8551a3","CI":"#c07929","CN":"#936844","CC":"#278c91","CPred. Suj.":"#b44c86","CPred. CD":"#bb795f","CRV":"#6565a0","CAdj.":"#80852c","CAg.":"#547a9c","Apos.":"#87715f","Apel.":"#9c5469","Nx.":"#777777","Part.":"#969696"};
 const DARK={"Suj.":"#95cf9a","CD":"#f5a097","V":"#9ebdff","Atr.":"#d6a6f1","CI":"#f4be78","CN":"#d5a77e","CC":"#83d8da","CPred. Suj.":"#f4a8d1","CPred. CD":"#e7aa94","CRV":"#b9b8ec","CAdj.":"#c7ca7b","CAg.":"#9bc7e4","Apos.":"#c9b3a0","Apel.":"#e6a3b5","Nx.":"#c0c0c0","Part.":"#969696"};
 const FUN={"Suj.":"Sujeto","CD":"Complemento directo","V":"Verbo","Atr.":"Atributo","CI":"Complemento indirecto","CN":"Complemento del nombre","CC":"Complemento circunstancial","CPred. Suj.":"Predicativo del sujeto","CPred. CD":"Predicativo del CD","CRV":"Régimen verbal","CAdj.":"Complemento del adjetivo","CAg.":"Complemento agente","Apos.":"Aposición","Apel.":"Apelación","Nx.":"Nexo","Part.":"Partícula"};
-COLORS["Dat. pos."]="#82622f";DARK["Dat. pos."]="#e2bb7b";FUN["Dat. pos."]="Dativo posesivo";
+COLORS["Dat. pos."]="#82622f";DARK["Dat. pos."]="#e2bb7b";FUN["Dat. pos."]="Dativo posesivo";COLORS["CInf."]="#5c748a";DARK["CInf."]="#a8c8e6";FUN["CInf."]="Complemento de infinitivo concertado";
 const CLAUSE_TYPES={"Rel.":"Oración de relativo","Inf. no conc.":"Infinitivo no concertado","Causal":"Oración causal"};
 const KEY="syntaxis-v1";let db={};try{db=JSON.parse(localStorage.getItem(KEY)||"{}")||{}}catch{};let storageOK=true;
 function persist(){try{localStorage.setItem(KEY,JSON.stringify(db))}catch{storageOK=false}}
 const fresh=()=>({groups:[],notes:{},translations:[],finished:false,self:{}});
-let d,st,words,truth,mode="work",selecting=false,anchor=null,selected=[],editId=null,lexId=null,uid=0,analysisLevel="segment";
+let d,st,words,truth,alternatives,mode="work",selecting=false,anchor=null,selected=[],editId=null,lexId=null,uid=0,analysisLevel="segment";
 function elem(tag,cls,txt){let e=document.createElement(tag);if(cls)e.className=cls;if(txt!==undefined)e.textContent=txt;return e}
 function color(f){return (document.body.classList.contains("dark")?DARK:COLORS)[f]||"var(--muted)"}
 function key(ids){return ids.slice().sort((a,b)=>a-b).join(",")}
@@ -18,15 +18,38 @@ const groupKey=g=>levelOf(g)+":"+key(g.ids);
 const clauseEnabled=()=>d.lang==="la"&&d.unit>=6;
 const voiceEnabled=()=>d.lang==="grc"||d.unit>=3;
 const infTenseEnabled=()=>d.lang==="la"&&d.unit>=8;
-function availableFunctions(){return Object.entries(FUN).filter(([f])=>{if(d.lang==="grc")return f!=="Dat. pos.";if(f==="Part."||f==="CRV")return false;if(f==="CAg.")return d.unit>=3;if(f==="CAdj."||f==="Apos.")return d.unit>=4;if(f.startsWith("CPred."))return d.unit>=5;if(f==="Dat. pos.")return d.unit>=7;return true})}
+function availableFunctions(){return Object.entries(FUN).filter(([f])=>{if(d.lang==="grc")return !["Dat. pos.","CInf."].includes(f);if(f==="Part."||f==="CRV")return false;if(f==="CAg.")return d.unit>=3;if(f==="CAdj."||f==="Apos.")return d.unit>=4;if(f.startsWith("CPred."))return d.unit>=5;if(f==="Dat. pos.")return d.unit>=7;return true})}
 function build(doc){
  const tokens=[],groups=[],bySentence=[];
  doc.sentences.forEach((s,si)=>{const sentenceGroups=[];s.forEach((a,gi)=>{const ids=[],surface=a[0].split(/\s+/),lemmas=a[4].split(" ");if(surface.length!==lemmas.length)throw Error("Corpus desalineado: "+doc.id);surface.forEach((w,i)=>{if(!doc.lexicon[lemmas[i]])throw Error("Lema ausente: "+lemmas[i]);ids.push(tokens.length);tokens.push({id:tokens.length,text:w,lemma:lemmas[i],si})});const g={id:"t"+si+"-"+gi,level:"segment",ids,m:a[1],f:a[2],translation:a[3],note:doc.notes?.[si+":"+gi]||""};groups.push(g);sentenceGroups.push(g)});bySentence.push(sentenceGroups)});
  (doc.clauses||[]).forEach(([si,first,last,m,f,translation,note],i)=>{const gs=bySentence[si];if(!gs||first<0||last<first||last>=gs.length)throw Error("Subordinada desalineada: "+doc.id);groups.push({id:"c"+i,level:"clause",ids:gs.slice(first,last+1).flatMap(g=>g.ids),m,f,translation,note:note||""})});
- return {tokens,groups};
+ const alternatives=(doc.alternatives||[]).map(([si,first,last,m,f,translation,note],i)=>{
+ const gs=bySentence[si];if(!gs||first<0||last<first||last>=gs.length||!note)throw Error("Alternativa desalineada: "+doc.id);
+ const replaced=gs.slice(first,last+1);return {id:"a"+i,level:"segment",ids:replaced.flatMap(g=>g.ids),reference:replaced.map(g=>g.id),m,f,translation,note};
+ });
+ return {tokens,groups,alternatives};
 }
-function open(id){d=CORPUS.find(x=>x.id===id)||CORPUS[0];db.exercises??={};st=db.exercises[d.id]??=fresh();st.groups??=[];st.notes??={};st.translations??=[];st.self??={};uid=Date.now();analysisLevel="segment";({tokens:words,groups:truth}=build(d));db.current=d.id;mode=st.finished?"solution":"work";selecting=false;anchor=null;selected=[];editId=null;lexId=null;$("editor").hidden=true;$("error").textContent="";document.body.dataset.lang=d.lang;$("unit").textContent=(d.lang==="la"?"Latín I":"Griego I")+" · Unidad "+d.unit+" · "+d.wordCount+" palabras";$("title").textContent=d.title;$("lexBody").hidden=true;$("lexEmpty").hidden=false;$("details").hidden=true;persist();renderAll()}
-function assess(){let expected=new Map(truth.map(g=>[groupKey(g),g]));let actual=new Map(st.groups.map(g=>[groupKey(g),g]));let rows=truth.map(t=>{let a=actual.get(groupKey(t));return {t,a,span:!!a,m:!!a&&a.m===t.m,f:!!a&&a.f===t.f}});return {rows,extra:st.groups.filter(g=>!expected.has(groupKey(g))),correct:rows.filter(r=>r.span&&r.m&&r.f).length}}
+function open(id){d=CORPUS.find(x=>x.id===id)||CORPUS[0];db.exercises??={};st=db.exercises[d.id]??=fresh();st.groups??=[];st.notes??={};st.translations??=[];st.self??={};uid=Date.now();analysisLevel="segment";({tokens:words,groups:truth,alternatives}=build(d));db.current=d.id;mode=st.finished?"solution":"work";selecting=false;anchor=null;selected=[];editId=null;lexId=null;$("editor").hidden=true;$("error").textContent="";document.body.dataset.lang=d.lang;$("unit").textContent=(d.lang==="la"?"Latín I":"Griego I")+" · Unidad "+d.unit+" · "+d.wordCount+" palabras";$("title").textContent=d.title;$("lexBody").hidden=true;$("lexEmpty").hidden=false;$("details").hidden=true;persist();renderAll()}
+function assess(){
+ const actual=new Map(st.groups.map(g=>[groupKey(g),g]));
+ const claimed=new Set(),used=new Set(),rows=[];
+ const add=(t,a,weight=1,alternative=false)=>{const row={t,a,weight,alternative,span:!!a,m:!!a&&a.m===t.m,f:!!a&&a.f===t.f};rows.push(row);if(a)used.add(a.id);return row};
+ // A variant only replaces reference units when the learner has selected precisely
+ // its complete span. It cannot cover a clause, or overlap a separately scored unit.
+ const candidates=alternatives.filter(t=>actual.has(groupKey(t))).sort((a,b)=>b.reference.length-a.reference.length);
+ for(const t of candidates){
+   if(t.reference.some(id=>claimed.has(id)))continue;
+   const a=actual.get(groupKey(t));
+   const score=x=>Number(x.m===a.m)+Number(x.f===a.f);
+   const canonical=t.reference.length===1?truth.find(g=>g.id===t.reference[0]):null;
+   if(canonical&&groupKey(canonical)===groupKey(t)&&score(canonical)>=score(t))continue;
+   const best=candidates.filter(x=>groupKey(x)===groupKey(t)&&x.reference.join(",")===t.reference.join(",")).reduce((x,y)=>score(y)>score(x)?y:x,t);
+   add(best,a,best.reference.length,true);best.reference.forEach(id=>claimed.add(id));
+ }
+ for(const t of truth)if(!claimed.has(t.id))add(t,actual.get(groupKey(t)));
+ const count=fn=>rows.filter(fn).reduce((n,r)=>n+r.weight,0);
+ return {rows,extra:st.groups.filter(g=>!used.has(g.id)),correct:count(r=>r.span&&r.m&&r.f),span:count(r=>r.span),morph:count(r=>r.m),func:count(r=>r.f),accepted:rows.filter(r=>r.alternative&&r.span&&r.m&&r.f)};
+}
 function renderNav(){
  const root=$("courses");root.replaceChildren();const picker=elem("select");picker.id="exercisePicker";picker.setAttribute("aria-label","Elegir ejercicio");
  const courses=[...CORPUS].sort((a,b)=>(a.lang===b.lang?a.unit-b.unit:a.lang==="la"?-1:1)||a.id.localeCompare(b.id));
@@ -42,7 +65,7 @@ function renderPassage(){
  segments.forEach(g=>g.ids.forEach(id=>byId.set(id,g)));
  clauses.forEach(g=>g.ids.forEach(id=>{if(!clauseById.has(id))clauseById.set(id,[]);clauseById.get(id).push(g)}));
  let evaluated=st.finished&&mode==="work";
- const isRight=g=>{const t=truth.find(t=>groupKey(t)===groupKey(g));return !!t&&t.m===g.m&&t.f===g.f};
+ const graded=evaluated?assess():null;const isRight=g=>!!graded?.rows.some(r=>r.a?.id===g.id&&r.m&&r.f&&r.span);
  for(let si=0;si<d.sentences.length;si++){
    let section=elem("div","sentenceBlock"),line=elem("div","sentence");line.setAttribute("aria-label","Oración "+(si+1));
    let tokens=words.filter(w=>w.si===si);
@@ -69,7 +92,13 @@ function renderPassage(){
    root.append(section);
  }
 }
-function showDetails(gs){$("details").hidden=false;$("detailText").textContent=gs.map(g=>(levelOf(g)==="clause"?"Subordinada · ":"")+g.m+" · "+g.f+" — "+g.translation).join("\n");$("detailNote").textContent=gs.map(g=>g.note).filter(Boolean).join("\n");}
+function showDetails(gs){
+ $("details").hidden=false;
+ const ids=new Set(gs.filter(g=>levelOf(g)==="segment").flatMap(g=>g.ids));
+ const variants=alternatives.filter(g=>g.ids.some(id=>ids.has(id)));
+ $("detailText").textContent=gs.map(g=>(levelOf(g)==="clause"?"Subordinada · ":"")+g.m+" · "+g.f+" — "+g.translation).join("\n");
+ $("detailNote").textContent=[...gs.map(g=>g.note).filter(Boolean),...variants.map(g=>"Alternativa admitida: "+g.ids.map(id=>words[id].text).join(" ")+" · "+g.m+" · "+g.f+" — "+g.note)].join("\n");
+}
 function tap(id){
  if(mode==="solution"){showLex(id);showDetails(truth.filter(g=>g.ids.includes(id)));return}
  if(selecting){
@@ -83,7 +112,7 @@ function tap(id){
 function showLex(id){lexId=id;let w=words[id],entry=d.lexicon[w.lemma];$("lexBody").hidden=false;$("lexEmpty").hidden=true;$("lemma").replaceChildren(elem("span","lemmaText",entry[0]),document.createTextNode(entry[1]?" "+entry[1]:""));$("gloss").textContent=entry[2]?(mode==="solution"?"Vocabulario del cuaderno. Traducción contextual del sintagma en la solución.":"Consulta el vocabulario de tu cuaderno."):entry[3];$("note").value=st.notes[w.lemma]||""}
 $("note").oninput=()=>{if(lexId!==null){st.notes[words[lexId].lemma]=$("note").value;persist()}};
 const cases=()=>d.lang==="la"?["Nom.","Voc.","Ac.","Gen.","Dat.","Abl.",...(d.unit>=2?["Loc."]:[])]:["Nom.","Voc.","Ac.","Gen.","Dat."];
-const numbers=["s.","pl."],genders=["m.","f.","n."],persons=["1.ª","2.ª","3.ª"],voices=()=>d.lang==="la"?["act.","pas."]:["act.","med.","pas.","med.-pas."],times=()=>d.lang==="la"?["pres.",...(d.unit>=2?["impf."]:[]),...(d.unit>=4?["perf.","plusc."]:[]),...(d.unit>=7?["fut."]:[])]:["pres."];
+const numbers=["s.","pl."],genders=["m.","f.","n."],persons=["1.ª","2.ª","3.ª"],voices=()=>d.lang==="la"?["act.","pas.",...(d.unit>=7?[["dep.","dep. · deponente"]]:[])]:["act.","med.","pas.","med.-pas."],times=()=>d.lang==="la"?["pres.",...(d.unit>=2?["impf."]:[]),...(d.unit>=4?["perf.","plusc."]:[]),...(d.unit>=7?["fut."]:[])]:["pres."];
 let dragStart=null,dragEnd=null,dragMoved=false,suppressClick=false;const passage=$("passage");passage.addEventListener("pointerdown",e=>{let b=e.target.closest?.("[data-word]");if(!selecting||!b)return;dragStart=Number(b.dataset.word);dragEnd=dragStart;dragMoved=false;});passage.addEventListener("pointermove",e=>{if(dragStart===null||!selecting)return;let b=document.elementFromPoint(e.clientX,e.clientY)?.closest?.("[data-word]");if(b&&words[Number(b.dataset.word)].si===words[dragStart].si){dragEnd=Number(b.dataset.word);if(dragEnd!==dragStart){dragMoved=true;if(e.cancelable)e.preventDefault()}}});passage.addEventListener("pointerup",e=>{if(dragStart!==null&&dragMoved&&selecting){anchor=dragStart;tap(dragEnd);suppressClick=true;setTimeout(()=>suppressClick=false,250)}dragStart=null;dragEnd=null;dragMoved=false});passage.addEventListener("pointercancel",()=>{dragStart=null;dragEnd=null;dragMoved=false});let fields={};function field(name,title,opts,val){let l=elem("label","",title),s=elem("select");s.id="field-"+name;s.setAttribute("aria-label",title);s.append(new Option("—",""));opts.forEach(o=>s.append(new Option(typeof o==="string"?o:o[1],typeof o==="string"?o:o[0])));s.value=val||"";l.append(s);$("fields").append(l);fields[name]=s;return s}
 function detect(m){if(!m)return "nominal";if(m.startsWith("Prep."))return "prep";if(m.startsWith("Inf."))return "inf";if(persons.some(p=>m.startsWith(p)))return "verb";if(m==="Adv.")return "adv";if(m==="Nx.")return "nx";if(m==="Part.")return "part";return "nominal"}
 function createFields(type="nominal",g=null){
@@ -110,7 +139,7 @@ function createFields(type="nominal",g=null){
  if(type==="adv")options=options.filter(([f])=>f==="CC");
  if(type==="nx")options=options.filter(([f])=>f==="Nx.");
  if(type==="part")options=options.filter(([f])=>f==="Part.");
- if(type==="nominal"||type==="inf")options=options.filter(([f])=>!["Nx.","Part."].includes(f));
+ if(type==="nominal"||type==="inf")options=options.filter(([f])=>!["Nx.","Part."].includes(f));if(type!=="inf")options=options.filter(([f])=>f!=="CInf.");
  let f=field("function","Función",options.map(([a,b])=>[a,a+" · "+b]),g?.f);if(options.length===1)f.value=options[0][0];
 }
 function showEditor(g=null){$("editor").hidden=false;$("selectedText").textContent=selected.map(id=>words[id].text).join(" ");$("remove").hidden=!editId;$("error").textContent="";createFields(detect(g?.m),g)}
@@ -142,7 +171,15 @@ $("save").onclick=()=>{
 };
 $("remove").onclick=()=>{st.groups=st.groups.filter(g=>g.id!==editId);st.finished=false;persist();cancel();renderTranslations();renderResults();updateControls()};
 function renderTranslations(){let root=$("translations");root.replaceChildren();d.sentences.forEach((s,i)=>{let row=elem("div","translationRow"),source=elem("p","sourceSentence",s.map(a=>a[0]).join(" "));source.lang=d.lang;let l=elem("label","","Oración "+(i+1)),t=elem("textarea");t.setAttribute("aria-label","Traducción de la oración "+(i+1));t.value=st.translations[i]||"";t.readOnly=mode==="solution";t.oninput=()=>{st.translations[i]=t.value;persist()};l.append(t);row.append(source,l);if(st.finished){let ref=elem("div","reference",d.sentenceTranslations[i]);let self=elem("select");self.setAttribute("aria-label","Autoevaluación de la traducción "+(i+1));[["","Valora tu traducción"],["ok","Correcta o equivalente"],["partial","Parcialmente correcta"],["redo","Necesita revisión"]].forEach(([v,n])=>self.append(new Option(n,v)));self.value=st.self[i]||"";self.onchange=()=>{st.self[i]=self.value;persist()};row.append(ref,self)}root.append(row)})}
-function renderResults(){if(!st.finished){$("results").hidden=true;return}let a=assess();$("score").textContent=a.correct+" de "+truth.length+" unidades completamente correctas · "+a.rows.filter(r=>r.span).length+" selecciones exactas · "+a.rows.filter(r=>r.m).length+" análisis morfológicos correctos · "+a.rows.filter(r=>r.f).length+" funciones correctas.";let root=$("mistakes");root.replaceChildren();a.rows.filter(r=>!r.span||!r.m||!r.f).forEach(r=>{let row=elem("div","resultRow",(levelOf(r.t)==="clause"?"Subordinada · ":"")+r.t.ids.map(id=>words[id].text).join(" ")+": "+(!r.span?"selección ausente o distinta":[!r.m?"morfología":null,!r.f?"función":null].filter(Boolean).join(" y "))+" · Solución: "+r.t.m+" "+r.t.f);root.append(row)});if(a.extra.length)root.append(elem("p","muted",a.extra.length+" selecciones no coinciden con la segmentación de referencia."));$("results").hidden=false}
+function renderResults(){
+ if(!st.finished){$("results").hidden=true;return}
+ const a=assess();$("score").textContent=a.correct+" de "+truth.length+" unidades completamente correctas · "+a.span+" selecciones exactas · "+a.morph+" análisis morfológicos correctos · "+a.func+" funciones correctas.";
+ const root=$("mistakes");root.replaceChildren();
+ a.rows.filter(r=>!r.span||!r.m||!r.f).forEach(r=>{const t=r.t;let row=elem("div","resultRow",(levelOf(t)==="clause"?"Subordinada · ":"")+t.ids.map(id=>words[id].text).join(" ")+": "+(!r.span?"selección ausente o distinta":[!r.m?"morfología":null,!r.f?"función":null].filter(Boolean).join(" y "))+" · Solución: "+t.m+" "+t.f);root.append(row)});
+ if(a.extra.length)root.append(elem("p","muted",a.extra.length+" selecciones no coinciden con la segmentación de referencia ni con una alternativa admitida."));
+ if(a.accepted.length){const label=elem("h3","alternativeHeading","Análisis alternativos aceptados");root.append(label);for(const r of a.accepted){const t=r.t;root.append(elem("div","resultRow acceptedAlternative",t.ids.map(id=>words[id].text).join(" ")+" · "+t.m+" "+t.f+" — "+t.note))}}
+ $("results").hidden=false;
+}
 function renderAll(){renderNav();renderLegend();renderPassage();renderTranslations();renderResults();updateControls()}
 $("finish").onclick=()=>{let n=new Set(st.groups.filter(g=>levelOf(g)==="segment").flatMap(g=>g.ids)).size;let missing=st.translations.filter(x=>x?.trim()).length<d.sentences.length;let missingClauses=st.groups.filter(g=>levelOf(g)==="clause").length<truth.filter(g=>levelOf(g)==="clause").length;if((n<words.length||missing||missingClauses)&&!confirm("Hay análisis, subordinadas o traducciones sin completar. ¿Finalizar igualmente?"))return;st.finished=true;mode="solution";persist();cancel();renderAll();$("details").hidden=true;$("passage").scrollIntoView({block:"start"})};
 $("review").onclick=()=>{mode="solution";cancel();renderAll();$("details").hidden=true};$("back").onclick=()=>{mode="work";$("details").hidden=true;cancel();renderAll()};

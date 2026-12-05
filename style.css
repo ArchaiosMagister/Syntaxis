@@ -2,3 +2,5 @@
 #passage.selecting{touch-action:none;cursor:crosshair}#passage.selecting .word{cursor:crosshair}
 
 #courses{max-width:560px;margin:18px auto 0}#exercisePicker{width:100%;text-align:left;color:var(--ink)}#levels{flex-basis:100%;margin-bottom:5px}#levels button{min-height:44px}.sentenceBlock{margin-bottom:13px}.sentenceBlock .sentence{margin-bottom:4px}.clauseWord{box-shadow:inset 0 2px var(--clause);padding-top:5px}.clauseLayer{display:flex;flex-wrap:wrap;gap:6px;margin:4px 0 12px}.clauseChip{font-size:13px;line-height:1.35;text-align:left;color:var(--ink);border:1px solid var(--line);border-left:4px solid var(--clause);background:var(--panel);padding:6px 9px;min-height:44px;max-width:100%;overflow-wrap:anywhere}.clauseRight:after{content:" ✓";color:var(--accent)}.clauseWrong:after{content:" ×";color:var(--error)}#detailText,#detailNote{white-space:pre-line}
+
+.alternativeHeading{font-size:16px;font-weight:600;color:var(--accent);margin:18px 0 3px}.acceptedAlternative{border-left:3px solid var(--accent);padding-left:10px;color:var(--ink)}

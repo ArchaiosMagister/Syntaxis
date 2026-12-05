@@ -1,5 +1,6 @@
 // Syntaxis corpus. Segment: surface, morphology, function, contextual translation, lexical keys.
-// Clause: sentence index, first segment, last segment (inclusive), type, function, translation, note.
+// Clause / alternative: sentence index, first segment, last segment (inclusive), morphology or type, function, translation, note.
+// Alternative segments replace exactly the indicated reference span; notes explain the accepted analysis.
 // Lexicon: lemma, annotation, in course vocabulary, contextual gloss (outside course or grammatical aid).
 window.CORPUS = [
   {
@@ -1400,7 +1401,27 @@ window.CORPUS = [
     },
     "translation": "Julia es hija de Lucio; Marco es hijo de Lucio. Lucio tiene campos y es agricultor. Marco ayuda al agricultor; Julia ayuda a la sirvienta. La sirvienta lleva agua y da una rosa a la niña. Marco tiene un libro, pero no puede leer. Julia coge el libro de Marco y le recita una fábula. Después Marco y Julia juegan.",
     "wordCount": 47,
-    "vocabularyChecked": true
+    "vocabularyChecked": true,
+    "alternatives": [
+      [
+        6,
+        1,
+        3,
+        "Nom. pl. m.",
+        "Suj.",
+        "Marco y Julia",
+        "Sujeto coordinado completo; nominativo, plural del conjunto y masculino convencional en coordinación de personas de distinto género. Sus miembros y nexo también pueden analizarse por separado."
+      ],
+      [
+        4,
+        4,
+        4,
+        "Inf.",
+        "CInf.",
+        "leer",
+        "Infinitivo complementario de un verbo modal (possum o debeo); CD se conserva como convención del cuaderno. Allen y Greenough §456."
+      ]
+    ]
   },
   {
     "id": "lat1b",
@@ -1862,7 +1883,18 @@ window.CORPUS = [
     "notes": {},
     "translation": "Los marineros ven una isla y saludan a sus habitantes. Los marineros desean agua y dan dinero a los habitantes. Los habitantes proporcionan agua a los marineros. Un poeta narra una fábula y los marineros escuchan al poeta. El poeta narra las guerras de los dioses. Los marineros deben abandonar la isla, pero alaban a sus habitantes. Los habitantes prometen amistad a los marineros. Los marineros dan una recompensa al poeta.",
     "wordCount": 43,
-    "vocabularyChecked": true
+    "vocabularyChecked": true,
+    "alternatives": [
+      [
+        5,
+        2,
+        2,
+        "Inf.",
+        "CInf.",
+        "abandonar",
+        "Infinitivo complementario de un verbo modal (possum o debeo); CD se conserva como convención del cuaderno. Allen y Greenough §456."
+      ]
+    ]
   },
   {
     "id": "lat2a",
@@ -2363,7 +2395,18 @@ window.CORPUS = [
     },
     "translation": "Antaño un agricultor romano habitaba en una pequeña granja. Los hijos del agricultor trabajaban en los extensos campos con los esclavos. Las niñas recogían rosas en el jardín y llevaban agua a la granja. El dueño estaba sentado al pie de un alto muro y veía a los niños. Los esclavos trabajaban con gran diligencia. Después los niños y las niñas venían a la granja. Un amigo del agricultor vivía en Roma y le enviaba cartas.",
     "wordCount": 52,
-    "vocabularyChecked": true
+    "vocabularyChecked": true,
+    "alternatives": [
+      [
+        5,
+        1,
+        3,
+        "Nom. pl. m.",
+        "Suj.",
+        "los niños y las niñas",
+        "Sujeto coordinado completo; concordancia plural y masculino convencional del conjunto mixto."
+      ]
+    ]
   },
   {
     "id": "lat2b",
@@ -3224,13 +3267,13 @@ window.CORPUS = [
         true
       ],
       "ego": [
-        "ego",
+        "ego, mei",
         "(pron. pers.)",
         false,
         "yo; me, a mí"
       ],
       "vos": [
-        "vos",
+        "vos, vestri / vestrum",
         "(pron. pers.)",
         false,
         "vosotros; os"
@@ -3318,11 +3361,51 @@ window.CORPUS = [
     ],
     "notes": {
       "2:0": "Pronombre personal de 1.ª persona singular, sin género morfológico.",
-      "2:1": "Pronombre personal de 2.ª persona plural, sin género morfológico."
+      "2:1": "Pronombre personal de 2.ª persona plural, sin género morfológico.",
+      "2:3": "Pronombre personal de 2.ª persona plural; género no marcado.",
+      "2:4": "Pronombre personal de 1.ª persona singular; género no marcado."
     },
     "translation": "En la escuela el maestro enseñaba a los alumnos. Decía a los niños: «Leed libros y escuchad mis palabras. Yo os enseño; vosotros respondedme». Pero el perezoso no leía el libro. El maestro lo amonestaba, pero los buenos eran alabados. Después el maestro decía al perezoso: «Alumno, aprende y escucha a tus amigos». Los buenos daban libros al perezoso. Después el perezoso leía bien y aprendía.",
     "wordCount": 50,
-    "vocabularyChecked": true
+    "vocabularyChecked": true,
+    "alternatives": [
+      [
+        2,
+        0,
+        0,
+        "Nom. s. m.",
+        "Suj.",
+        "Yo",
+        "Masculino contextual por el referente del pronombre personal; el género no está marcado formalmente."
+      ],
+      [
+        2,
+        1,
+        1,
+        "Ac. pl. m.",
+        "CD",
+        "a vosotros",
+        "Masculino contextual por el referente del pronombre personal; el género no está marcado formalmente."
+      ],
+      [
+        2,
+        3,
+        3,
+        "Nom. pl. m.",
+        "Suj.",
+        "vosotros",
+        "Masculino contextual por el referente del pronombre personal; el género no está marcado formalmente."
+      ],
+      [
+        2,
+        4,
+        4,
+        "Dat. s. m.",
+        "CI",
+        "a mí",
+        "Masculino contextual por el referente del pronombre personal; el género no está marcado formalmente."
+      ]
+    ]
   },
   {
     "id": "lat3b",
@@ -3710,13 +3793,13 @@ window.CORPUS = [
         true
       ],
       "ego": [
-        "ego",
+        "ego, mei",
         "(pron. pers.)",
         false,
         "yo; me, a mí"
       ],
       "vos": [
-        "vos",
+        "vos, vestri / vestrum",
         "(pron. pers.)",
         false,
         "vosotros; os"
@@ -3824,7 +3907,36 @@ window.CORPUS = [
     "notes": {},
     "translation": "La ciudad era asediada por los piratas. Los habitantes reforzaban la puerta y preparaban las armas. El legado romano decía a los marineros: «Defended la ciudad; yo os doy ayuda». Un mensajero llamaba a los esclavos: «Traed agua». Los buenos eran alabados por el legado; los perezosos eran amonestados por el dueño. Después los piratas huían y los habitantes saludaban a los romanos. Los habitantes ya no eran aterrorizados por los piratas.",
     "wordCount": 46,
-    "vocabularyChecked": true
+    "vocabularyChecked": true,
+    "alternatives": [
+      [
+        6,
+        2,
+        3,
+        "Adv.",
+        "CC",
+        "ya no",
+        "Unidad adverbial de negación temporal; también se admite analizar los dos adverbios por separado."
+      ],
+      [
+        2,
+        5,
+        5,
+        "Nom. s. m.",
+        "Suj.",
+        "yo",
+        "Masculino contextual por el referente del pronombre personal; el género no está marcado formalmente."
+      ],
+      [
+        2,
+        6,
+        6,
+        "Dat. pl. m.",
+        "CI",
+        "a vosotros",
+        "Masculino contextual por el referente del pronombre personal; el género no está marcado formalmente."
+      ]
+    ]
   },
   {
     "id": "lat4b",
@@ -4108,8 +4220,8 @@ window.CORPUS = [
     ],
     "lexicon": {
       "nocte": [
-        "nocte",
-        "(adv.)",
+        "nocte; nox, noctis",
+        "(adv.; f.)",
         true
       ],
       "incendium": [
@@ -4284,12 +4396,23 @@ window.CORPUS = [
       "Los ciudadanos dieron grandes recompensas a Marco."
     ],
     "notes": {
-      "0:0": "Nocte figura como adverbio en el vocabulario del curso; históricamente es un ablativo adverbial.",
+      "0:0": "Nocte figura como adverbio en el vocabulario del curso; se admite asimismo ablativo temporal singular de nox, noctis.",
       "5:3": "Dativo de aproximación, complemento de proximo."
     },
     "translation": "De noche se declaró un incendio en la ciudad. El fuego había destruido gran parte de los edificios. Los guardianes gritaron y los ciudadanos corrieron hacia la puerta. El padre del niño había permanecido en el edificio, pero la madre del niño llamó al padre. Marco, amigo del padre, salvó al hombre. Después la familia permaneció en un lugar cercano a la ciudad. Los ciudadanos dieron grandes recompensas a Marco.",
     "wordCount": 44,
-    "vocabularyChecked": true
+    "vocabularyChecked": true,
+    "alternatives": [
+      [
+        0,
+        0,
+        0,
+        "Abl. s. f.",
+        "CC",
+        "De noche",
+        "Ablativo temporal singular de nox, noctis; el cuaderno también registra nocte como adverbio. Véase Allen y Greenough §423."
+      ]
+    ]
   },
   {
     "id": "lat5a",
@@ -4759,7 +4882,27 @@ window.CORPUS = [
     "clauses": [],
     "wordCount": 44,
     "translation": "El general, un hombre previsor, condujo a todos los soldados al río. Allí los esperaban los enemigos. Los enemigos consideraban cansados a los romanos, pero los soldados se ejercitaban con las armas. El general los consideraba valientes. Tras un breve combate los enemigos huyeron. Los soldados regresaron felices al campamento; allí el general les dio recompensas. Los ciudadanos alabaron su valor.",
-    "vocabularyChecked": true
+    "vocabularyChecked": true,
+    "alternatives": [
+      [
+        2,
+        6,
+        6,
+        "Ac. pl.",
+        "CD",
+        "se",
+        "Número contextual por el antecedente; la forma del reflexivo no marca número ni género."
+      ],
+      [
+        2,
+        6,
+        6,
+        "Ac. pl. m.",
+        "CD",
+        "se",
+        "Número y género contextuales del referente; no son marcas morfológicas de se."
+      ]
+    ]
   },
   {
     "id": "lat5b",
@@ -5224,7 +5367,45 @@ window.CORPUS = [
     "clauses": [],
     "wordCount": 46,
     "translation": "En la ciudad vivía un hombre pobre con su hijo. Su hijo acudía con frecuencia a la escuela. El maestro consideraba al niño trabajador y sabio. Le dio un libro y recitó poemas breves. El niño permanecía en la escuela y aprendía todos los poemas. El padre llamó sabio a su hijo y alabó al maestro. Después el maestro le dio un libro.",
-    "vocabularyChecked": true
+    "vocabularyChecked": true,
+    "alternatives": [
+      [
+        2,
+        2,
+        4,
+        "Ac. s. m.",
+        "CPred. CD",
+        "trabajador y sabio",
+        "Predicativo del CD coordinado; ambos adjetivos concuerdan con puerum."
+      ],
+      [
+        1,
+        1,
+        1,
+        "Gen. s.",
+        "CN",
+        "de él",
+        "Forma de genitivo o dativo común a los tres géneros; el referente del contexto es masculino."
+      ],
+      [
+        3,
+        0,
+        0,
+        "Dat. s.",
+        "CI",
+        "A él",
+        "Forma de genitivo o dativo común a los tres géneros; el referente del contexto es masculino."
+      ],
+      [
+        6,
+        2,
+        2,
+        "Dat. s.",
+        "CI",
+        "a él",
+        "Forma de genitivo o dativo común a los tres géneros; el referente del contexto es masculino."
+      ]
+    ]
   },
   {
     "id": "lat6a",
@@ -5982,7 +6163,7 @@ window.CORPUS = [
           "Æneæ",
           "Gen. s. m.",
           "CN",
-          "de Eneas",
+          "sobre Eneas",
           "æneas"
         ],
         [
@@ -6085,7 +6266,7 @@ window.CORPUS = [
         true
       ],
       "ego": [
-        "ego",
+        "ego, mei",
         "(pron. pers.)",
         false,
         "yo; me, a mí"
@@ -6224,14 +6405,14 @@ window.CORPUS = [
       "Leo a menudo este libro, que me dio el maestro.",
       "En este libro hay relatos que los niños leen a menudo.",
       "Aquel niño, a quien el maestro había dado el otro libro, estaba sentado conmigo en la biblioteca.",
-      "Allí recitamos un relato de Eneas.",
+      "Allí recitamos un relato sobre Eneas.",
       "Eneas, que había huido de Troya, se dirigió a Italia.",
       "En aquella tierra fundó una nueva ciudad."
     ],
     "notes": {
       "0:3": "Pronombre personal sin género morfológico.",
       "2:5": "Cum pospuesto y unido al pronombre personal; ablativo singular.",
-      "3:2": "Genitivo complemento del nombre fabulam."
+      "3:2": "Genitivo objetivo de fabulam: un relato sobre Eneas."
     },
     "clauses": [
       [
@@ -6272,8 +6453,19 @@ window.CORPUS = [
       ]
     ],
     "wordCount": 45,
-    "translation": "Leo a menudo este libro, que me dio el maestro. En este libro hay relatos que los niños leen a menudo. Aquel niño, a quien el maestro había dado el otro libro, estaba sentado conmigo en la biblioteca. Allí recitamos un relato de Eneas. Eneas, que había huido de Troya, se dirigió a Italia. En aquella tierra fundó una nueva ciudad.",
-    "vocabularyChecked": true
+    "translation": "Leo a menudo este libro, que me dio el maestro. En este libro hay relatos que los niños leen a menudo. Aquel niño, a quien el maestro había dado el otro libro, estaba sentado conmigo en la biblioteca. Allí recitamos un relato sobre Eneas. Eneas, que había huido de Troya, se dirigió a Italia. En aquella tierra fundó una nueva ciudad.",
+    "vocabularyChecked": true,
+    "alternatives": [
+      [
+        0,
+        3,
+        3,
+        "Dat. s. m.",
+        "CI",
+        "a mí",
+        "Masculino contextual por el referente del pronombre personal; el género no está marcado formalmente."
+      ]
+    ]
   },
   {
     "id": "lat7a",
@@ -6455,7 +6647,7 @@ window.CORPUS = [
           "in fines",
           "Prep. + ac. pl.",
           "CC",
-          "a las fronteras",
+          "al territorio",
           "in finis"
         ],
         [
@@ -6739,7 +6931,7 @@ window.CORPUS = [
       "Allí aparecerán las naves que los soldados esperan.",
       "Los soldados tienen una gran esperanza de victoria.",
       "El general partirá del puerto con el ejército.",
-      "Los soldados lo seguirán y llegarán a las fronteras de los enemigos.",
+      "Los soldados lo seguirán y llegarán al territorio de los enemigos.",
       "Los enemigos temerán el ataque de la caballería.",
       "El general promete a los soldados: «No nos detendremos en estos lugares»."
     ],
@@ -6763,8 +6955,55 @@ window.CORPUS = [
       ]
     ],
     "wordCount": 44,
-    "translation": "Al día siguiente el cónsul conducirá al ejército al puerto. Allí aparecerán las naves que los soldados esperan. Los soldados tienen una gran esperanza de victoria. El general partirá del puerto con el ejército. Los soldados lo seguirán y llegarán a las fronteras de los enemigos. Los enemigos temerán el ataque de la caballería. El general promete a los soldados: «No nos detendremos en estos lugares».",
-    "vocabularyChecked": true
+    "translation": "Al día siguiente el cónsul conducirá al ejército al puerto. Allí aparecerán las naves que los soldados esperan. Los soldados tienen una gran esperanza de victoria. El general partirá del puerto con el ejército. Los soldados lo seguirán y llegarán al territorio de los enemigos. Los enemigos temerán el ataque de la caballería. El general promete a los soldados: «No nos detendremos en estos lugares».",
+    "vocabularyChecked": true,
+    "alternatives": [
+      [
+        3,
+        3,
+        3,
+        "3.ª s. fut. ind. dep.",
+        "V",
+        "partirá",
+        "Verbo deponente: forma pasiva y significado activo o reflexivo. Se admite la indicación explícita de deponencia (Allen y Greenough §§156b, 190)."
+      ],
+      [
+        4,
+        2,
+        2,
+        "3.ª pl. fut. ind. dep.",
+        "V",
+        "seguirán",
+        "Verbo deponente: forma pasiva y significado activo o reflexivo. Se admite la indicación explícita de deponencia (Allen y Greenough §§156b, 190)."
+      ],
+      [
+        5,
+        3,
+        3,
+        "3.ª pl. fut. ind. dep.",
+        "V",
+        "temerán",
+        "Verbo deponente: forma pasiva y significado activo o reflexivo. Se admite la indicación explícita de deponencia (Allen y Greenough §§156b, 190)."
+      ],
+      [
+        6,
+        2,
+        2,
+        "3.ª s. pres. ind. dep.",
+        "V",
+        "promete",
+        "Verbo deponente: forma pasiva y significado activo o reflexivo. Se admite la indicación explícita de deponencia (Allen y Greenough §§156b, 190)."
+      ],
+      [
+        6,
+        5,
+        5,
+        "1.ª pl. fut. ind. dep.",
+        "V",
+        "nos detendremos",
+        "Verbo deponente: forma pasiva y significado activo o reflexivo. Se admite la indicación explícita de deponencia (Allen y Greenough §§156b, 190)."
+      ]
+    ]
   },
   {
     "id": "lat7b",
@@ -7179,8 +7418,8 @@ window.CORPUS = [
         true
       ],
       "revertor": [
-        "revertor, reversus sum",
-        "(3.ª, dep.)",
+        "revertor, reverti / reversus sum",
+        "(3.ª, dep. en infectum)",
         true
       ],
       "mater": [
@@ -7214,7 +7453,63 @@ window.CORPUS = [
     "clauses": [],
     "wordCount": 46,
     "translation": "El mercader tiene una casa en esta ciudad. Al día siguiente partirá del puerto con su hijo. En la isla comprará muchas cosas. El hijo habla con los marineros acerca del viaje. Los marineros temerán los vientos, pero el mercader no los temerá. Tras unos pocos días el mercader y su hijo regresarán a este puerto. La madre abrazará a su hijo.",
-    "vocabularyChecked": true
+    "vocabularyChecked": true,
+    "alternatives": [
+      [
+        5,
+        1,
+        3,
+        "Nom. pl. m.",
+        "Suj.",
+        "el mercader y su hijo",
+        "Sujeto coordinado completo, formado por dos nombres en nominativo singular masculino."
+      ],
+      [
+        1,
+        4,
+        4,
+        "3.ª s. fut. ind. dep.",
+        "V",
+        "partirá",
+        "Verbo deponente: forma pasiva y significado activo o reflexivo. Se admite la indicación explícita de deponencia (Allen y Greenough §§156b, 190)."
+      ],
+      [
+        3,
+        3,
+        3,
+        "3.ª s. pres. ind. dep.",
+        "V",
+        "habla",
+        "Verbo deponente: forma pasiva y significado activo o reflexivo. Se admite la indicación explícita de deponencia (Allen y Greenough §§156b, 190)."
+      ],
+      [
+        4,
+        2,
+        2,
+        "3.ª pl. fut. ind. dep.",
+        "V",
+        "temerán",
+        "Verbo deponente: forma pasiva y significado activo o reflexivo. Se admite la indicación explícita de deponencia (Allen y Greenough §§156b, 190)."
+      ],
+      [
+        5,
+        5,
+        5,
+        "3.ª pl. fut. ind. dep.",
+        "V",
+        "regresarán",
+        "Verbo deponente: forma pasiva y significado activo o reflexivo. Se admite la indicación explícita de deponencia (Allen y Greenough §§156b, 190)."
+      ],
+      [
+        6,
+        2,
+        2,
+        "3.ª s. fut. ind. dep.",
+        "V",
+        "abrazará",
+        "Verbo deponente: forma pasiva y significado activo o reflexivo. Se admite la indicación explícita de deponencia (Allen y Greenough §§156b, 190)."
+      ]
+    ]
   },
   {
     "id": "lat8a",
@@ -7762,7 +8057,27 @@ window.CORPUS = [
     ],
     "wordCount": 47,
     "translation": "Un explorador corrió hacia el general y anunció que los enemigos habían cruzado el río. El propio general sabía que tenían el campamento en el bosque. Ese mismo día los soldados se alegraban porque llegaba la ayuda de los aliados. El cónsul decía que los enemigos podían ser vencidos por los romanos. Después el explorador dijo que gran parte de los enemigos había huido del campamento. El general situó al ejército en el mismo lugar.",
-    "vocabularyChecked": true
+    "vocabularyChecked": true,
+    "alternatives": [
+      [
+        3,
+        4,
+        4,
+        "Inf. pres. pas.",
+        "CInf.",
+        "ser vencidos",
+        "Infinitivo complementario de un verbo modal (possum o debeo); CD se conserva como convención del cuaderno. Allen y Greenough §456."
+      ],
+      [
+        2,
+        2,
+        2,
+        "3.ª s. impf. ind. dep.",
+        "V",
+        "se alegraban",
+        "Verbo deponente: forma pasiva y significado activo o reflexivo. Se admite la indicación explícita de deponencia (Allen y Greenough §§156b, 190)."
+      ]
+    ]
   },
   {
     "id": "lat8b",
@@ -8302,7 +8617,54 @@ window.CORPUS = [
     ],
     "wordCount": 49,
     "translation": "El maestro había dado un libro a Marco. Lucio deseaba leer el mismo libro. Marco dijo al maestro que ya había leído el libro. El propio maestro sabía que el niño recitaba bien todos los poemas. Lucio se alegraba porque su amigo podía darle el libro. Después los niños recitaron la misma fábula. El maestro los alabó porque habían recitado bien. Al día siguiente el amigo devolvió el libro a Marco.",
-    "vocabularyChecked": true
+    "vocabularyChecked": true,
+    "alternatives": [
+      [
+        2,
+        3,
+        3,
+        "Ac. s.",
+        "Suj.",
+        "él",
+        "Número contextual por el antecedente; la forma del reflexivo no marca número ni género."
+      ],
+      [
+        2,
+        3,
+        3,
+        "Ac. s. m.",
+        "Suj.",
+        "él",
+        "Número y género contextuales del referente; no son marcas morfológicas de se."
+      ],
+      [
+        4,
+        4,
+        4,
+        "Dat. s.",
+        "CI",
+        "a él",
+        "Forma de genitivo o dativo común a los tres géneros; el referente del contexto es masculino."
+      ],
+      [
+        4,
+        6,
+        6,
+        "Inf. pres. act.",
+        "CInf.",
+        "dar",
+        "Infinitivo complementario de un verbo modal (possum o debeo); CD se conserva como convención del cuaderno. Allen y Greenough §456."
+      ],
+      [
+        4,
+        1,
+        1,
+        "3.ª s. impf. ind. dep.",
+        "V",
+        "se alegraba",
+        "Verbo deponente: forma pasiva y significado activo o reflexivo. Se admite la indicación explícita de deponencia (Allen y Greenough §§156b, 190)."
+      ]
+    ]
   }
 ];
 // Alternative text retained outside the active exercise catalogue.

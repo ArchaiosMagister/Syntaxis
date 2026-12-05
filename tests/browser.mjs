@@ -1,4 +1,4 @@
-import { chromium } from 'playwright';
+import { chromium, webkit } from 'playwright';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import vm from 'node:vm';
@@ -32,13 +32,20 @@ for(const d of [...CORPUS,...CORPUS_RESERVE]){
     if(m==='Causal')assert.equal(d.sentences[si][first][4],'quod');
     if(m==='Inf. no conc.')assert(d.sentences[si].slice(first,last+1).some(a=>a[1].startsWith('Inf.')&&a[2]==='V'));
   }
+  for(const [si,first,last,m,f,tr,note] of d.alternatives||[]){
+    assert(d.lang==='la'&&d.sentences[si]&&first>=0&&last>=first&&last<d.sentences[si].length,d.id);
+    assert(m&&f&&tr&&note,d.id);
+    assert(first!==last||m!==d.sentences[si][first][1]||f!==d.sentences[si][first][2],d.id);
+  }
   assert(d.vocabularyChecked,d.id);
 }
 const standalone=readFileSync(new URL('../Syntaxis.html',import.meta.url),'utf8');
 assert(standalone.includes(corpusSource));
 assert(standalone.includes(readFileSync(new URL('../app.js',import.meta.url),'utf8')));
 console.log('PASS: corpus integrity, lexical alignment, progression, clause ranges, standalone parity.');
-const browser=await chromium.launch({headless:true});
+const engine=process.env.SYNTAXIS_ENGINE||'chromium';
+assert(['chromium','webkit'].includes(engine));
+const browser=await ({chromium,webkit}[engine]).launch({headless:true});
 try {
 const context=await browser.newContext({viewport:{width:390,height:844},hasTouch:true,isMobile:true});
 const page=await context.newPage();const errors=[];page.on('pageerror',e=>errors.push(String(e)));
@@ -114,4 +121,71 @@ const counts=await ep.evaluate(()=>{
 assert.equal(counts.length,17);assert.deepEqual(fullErrors,[]);assert.deepEqual(exhaustiveErrors,[]);
 console.log('PASS: overlapping syntagms/clauses, persistence, and full editor roundtrip for '+counts.length+' exercises / '+counts.reduce((s,x)=>s+x[1],0)+' reference units.');
 await exhaustive.close();
+const tablet=await browser.newContext({viewport:{width:820,height:1180},hasTouch:true,isMobile:true,deviceScaleFactor:2});
+const tp=await tablet.newPage();const tabletErrors=[];tp.on('pageerror',e=>tabletErrors.push(String(e)));
+await tp.goto('http://127.0.0.1:8080/');
+for(const viewport of [{width:820,height:1180},{width:1180,height:820}]){
+ await tp.setViewportSize(viewport);
+ for(const id of ['lat1a','lat6a','lat8a']){
+  await tp.locator('#exercisePicker').selectOption(id);
+  assert(await tp.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+2),'horizontal overflow '+id+' '+JSON.stringify(viewport));
+  await tp.locator('#select').tap();await tp.locator('[data-word="0"]').tap();await tp.locator('[data-word="0"]').tap();
+  assert(await tp.locator('#editor').isVisible());await tp.locator('#clear').tap();
+ }
+}
+const results=await tp.evaluate(()=>{
+ const $=id=>document.getElementById(id);
+ const check=(c,msg)=>{if(!c)throw Error(msg)};
+ const select=(name,value)=>{const e=$('field-'+name);check(e,'missing '+name);e.value=value;check(e.value===value,'unrepresentable '+name+': '+value);if(name==='type')e.dispatchEvent(new Event('change'))};
+ const choose=(from,to)=>{$('select').click();document.querySelector('[data-word="'+from+'"]').click();document.querySelector('[data-word="'+to+'"]').click()};
+ const save=()=>{$('save').click();check($('editor').hidden,$('error').textContent)};
+ const open=id=>{const picker=$('exercisePicker');picker.value=id;picker.dispatchEvent(new Event('change'));$('reset').click()};
+ window.confirm=()=>true;
+ const enter=(m,f,from,to)=>{
+  choose(from,to);const p=m.split(' ');const type=p[0]==='Prep.'?'prep':p[0]==='Inf.'?'inf':/^[123]\.ª$/.test(p[0])?'verb':p[0]==='Adv.'?'adv':p[0]==='Nx.'?'nx':p[0]==='Part.'?'part':'nominal';
+  select('type',type);
+  if(type==='nominal'){select('case',p[0]);select('number',p[1]||'none');select('gender',p[2]||'none')}
+  if(type==='prep'){select('case',p[2]);select('number',p[3])}
+  if(type==='verb'){select('person',p[0]);select('number',p[1]);select('tense',p[2]);select('mood',p[3]);if($('field-voice'))select('voice',p[4])}
+  if(type==='inf'){if($('field-tense'))select('tense',p[1]);if($('field-voice'))select('voice',p[$('field-tense')?2:1])}
+  select('function',f);save();
+ };
+ const offsets=d=>{let n=0;return d.sentences.map(s=>s.map(a=>{const from=n;n+=a[0].split(/\s+/).length;return [from,n-1]}))};
+ let total=0,weighted=0;
+ for(const d of window.CORPUS)for(const [si,first,last,m,f] of d.alternatives||[]){
+  open(d.id);const spans=offsets(d);enter(m,f,spans[si][first][0],spans[si][last][1]);
+  $('finish').click();const expected=last-first+1;check($('score').textContent.startsWith(expected+' de '),d.id+' '+m+' '+f+' '+$('score').textContent);
+  check(document.querySelectorAll('.acceptedAlternative').length===1,d.id+' alternative report');
+  $('back').click();check(document.querySelector('.cluster.right'),d.id+' alternate color');
+  total++;weighted+=expected;
+ }
+ // Incorrect label on an otherwise acceptable coordinated span must not receive complete credit.
+ const d=window.CORPUS.find(d=>d.id==='lat1a');open(d.id);
+ const spans=offsets(d);enter('Nom. pl. m.','CD',spans[6][1][0],spans[6][3][1]);$('finish').click();
+ check($('score').textContent.startsWith('0 de '),'wrong coordination label');check(!document.querySelector('.acceptedAlternative'),'wrong alternative accepted');
+ // A true passive is not a deponent and cannot receive the deponent alternative.
+ const dp=window.CORPUS.find(d=>d.id==='lat8a');open(dp.id);
+ const ds=offsets(dp);enter('Inf. pres. dep.','CD',ds[3][4][0],ds[3][4][1]);$('finish').click();
+ check($('score').textContent.startsWith('0 de '),'false deponent accepted');
+ // One complete exercise with alternative grouping and canonical analysis for every other unit.
+ open(d.id);let totalRef=0;
+ for(let si=0;si<d.sentences.length;si++)for(let gi=0;gi<d.sentences[si].length;gi++){
+  const a=d.sentences[si][gi];
+  if(si===6&&gi===1){enter('Nom. pl. m.','Suj.',spans[si][1][0],spans[si][3][1]);totalRef+=3;gi=3;continue}
+  enter(a[1],a[2],spans[si][gi][0],spans[si][gi][1]);totalRef++;
+ }
+ document.querySelectorAll('#translations textarea').forEach((el,i)=>{el.value=d.sentenceTranslations[i];el.dispatchEvent(new Event('input'))});
+ $('finish').click();check($('score').textContent.startsWith(totalRef+' de '+totalRef+' '),'weighted full score '+$('score').textContent);
+ return {total,weighted};
+});
+assert(results.total>20);assert(results.weighted>=results.total);assert.deepEqual(tabletErrors,[]);
+console.log('PASS: '+engine+' iPad viewport portrait/landscape, '+results.total+' explicit alternatives, negative controls and stable weighted score.');
+await tablet.close();
+const standaloneContext=await browser.newContext();
+const sp=await standaloneContext.newPage();const standaloneErrors=[];sp.on('pageerror',e=>standaloneErrors.push(String(e)));
+await sp.goto(new URL('../Syntaxis.html',import.meta.url).href);
+await sp.locator('#exercisePicker').selectOption('lat8b');await sp.locator('[data-word="0"]').tap();
+assert.match(await sp.locator('#lemma').textContent(),/magister/);assert.deepEqual(standaloneErrors,[]);
+await standaloneContext.close();
+console.log('PASS: standalone local HTML on '+engine+'.');
 }finally{await browser.close()}
