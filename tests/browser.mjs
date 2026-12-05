@@ -184,7 +184,7 @@ await tablet.close();
 const standaloneContext=await browser.newContext();
 const sp=await standaloneContext.newPage();const standaloneErrors=[];sp.on('pageerror',e=>standaloneErrors.push(String(e)));
 await sp.goto(new URL('../Syntaxis.html',import.meta.url).href);
-await sp.locator('#exercisePicker').selectOption('lat8b');await sp.locator('[data-word="0"]').tap();
+await sp.locator('#exercisePicker').selectOption('lat8b');await sp.locator('[data-word="0"]').click();
 assert.match(await sp.locator('#lemma').textContent(),/magister/);assert.deepEqual(standaloneErrors,[]);
 await standaloneContext.close();
 console.log('PASS: standalone local HTML on '+engine+'.');
