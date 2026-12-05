@@ -3,10 +3,10 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { createServer } from 'node:http';
 const engine=process.env.SYNTAXIS_ENGINE||'chromium';
-const source=Object.fromEntries(['index.html','app.js','style.css','corpus.js','sw.js','manifest.webmanifest','icon.svg'].map(name=>[name,readFileSync(new URL('../'+name,import.meta.url))]));
+const source=Object.fromEntries(['index.html','app.js','style.css','corpus.js','sw.js','manifest.webmanifest','icon.svg','icons/icon-192.png','icons/icon-512.png'].map(name=>[name,readFileSync(new URL('../'+name,import.meta.url))]));
 const current=source['sw.js'].toString().match(/VERSION="([^"]+)"/)[1],next=current+'-update-test';
 let live=current,mismatch=false,corruptAsset=false;
-const types={'html':'text/html; charset=utf-8','js':'application/javascript; charset=utf-8','css':'text/css; charset=utf-8','svg':'image/svg+xml','webmanifest':'application/manifest+json'};
+const types={'html':'text/html; charset=utf-8','js':'application/javascript; charset=utf-8','css':'text/css; charset=utf-8','svg':'image/svg+xml','png':'image/png','webmanifest':'application/manifest+json'};
 const server=createServer((req,res)=>{
  let path=new URL(req.url,'http://127.0.0.1').pathname.replace(/^\//,'')||'index.html';
  if(!source[path]){res.writeHead(404);res.end('Not found');return}

@@ -1,8 +1,14 @@
-const VERSION="20261205-ergonomia-6",CACHE="syntaxis-v1-"+VERSION;
-// Git blob IDs are used only for byte-for-byte release consistency, not for authentication.
-const BLOBS={"style.css":"4658ef3700c2132ef62a47b860087196477bbcda","corpus.js":"22db9bd075bb424fb9cecf6c977699da1917b59a","app.js":"80f7eb48eb27d8adb8668b936d25787b583f66d1","manifest.webmanifest":"d8c5bec4c6de933e6a4a2f6eda4c564fc700e0b9","icon.svg":"a05c83f630b115c356fc10bdbebd51c12d509442"};
-const ASSETS=["./index.html","./style.css?v="+VERSION,"./corpus.js?v="+VERSION,"./app.js?v="+VERSION,"./manifest.webmanifest","./icon.svg"];
-const absolute=p=>new URL(p,self.registration.scope).href;
+const VERSION="20261205-pages-isolation-1";
+const SCOPE=new URL(self.registration.scope);
+const PREFIX="syntaxis::"+encodeURIComponent(SCOPE.href)+"::",CACHE=PREFIX+VERSION;
+// Git blob identifiers check release consistency, not authentication.
+const BLOBS={"style.css":"4658ef3700c2132ef62a47b860087196477bbcda","corpus.js":"22db9bd075bb424fb9cecf6c977699da1917b59a","app.js":"eda871bf527bc722e760bdf1fe87838b5b63f55b","manifest.webmanifest":"171d9be2f050480e1960df4afa39ee7bb53d917b","icon.svg":"a05c83f630b115c356fc10bdbebd51c12d509442","icons/icon-192.png":"93884e57cfb9d09a4a97eac7d652ff76ffb98315","icons/icon-512.png":"9aef1d0a8b44fc4397994ca56655189ac8fa7246"};
+const ASSETS=["./index.html","./style.css?v="+VERSION,"./corpus.js?v="+VERSION,"./app.js?v="+VERSION,"./manifest.webmanifest","./icon.svg","./icons/icon-192.png","./icons/icon-512.png"];
+const absolute=p=>new URL(p,SCOPE).href;
+const ownURL=value=>{const url=new URL(value);return url.origin===SCOPE.origin&&url.pathname.startsWith(SCOPE.pathname)};
+const validScope=()=>SCOPE.pathname.endsWith("/")&&(SCOPE.hostname.toLowerCase()!=="archaiosmagister.github.io"||SCOPE.pathname==="/Syntaxis/")&&new URL(self.location.href).href===absolute("./sw.js");
+const legacyPaths=new Set(["./","./index.html","./style.css","./corpus.js","./app.js","./manifest.webmanifest","./icon.svg"].map(p=>new URL(p,SCOPE).pathname));
+const legacyOwned=req=>{const u=new URL(req.url);return u.origin===SCOPE.origin&&legacyPaths.has(u.pathname)};
 async function gitBlobID(response){
  const data=await response.arrayBuffer();
  const header=new TextEncoder().encode("blob "+data.byteLength+"\0"),bytes=new Uint8Array(header.length+data.byteLength);
@@ -11,9 +17,9 @@ async function gitBlobID(response){
  return Array.from(new Uint8Array(hash),b=>b.toString(16).padStart(2,"0")).join("");
 }
 self.addEventListener("install",event=>event.waitUntil((async()=>{
+ if(!validScope())throw Error("Ámbito de Syntaxis incorrecto");
  const cache=await caches.open(CACHE);
  try{
-  // Bypass the HTTP cache. Do not activate if a deployment has exposed a mismatched HTML shell.
   await cache.addAll(ASSETS.map(path=>new Request(absolute(path),{cache:"reload"})));
   for(const path of ASSETS.filter(p=>p!=="./index.html")){
    const resource=await cache.match(absolute(path)),name=path.slice(2).split("?")[0];
@@ -25,19 +31,27 @@ self.addEventListener("install",event=>event.waitUntil((async()=>{
  await self.skipWaiting();
 })()));
 self.addEventListener("activate",event=>event.waitUntil((async()=>{
- const keys=await caches.keys();
- await Promise.all(keys.filter(key=>key.startsWith("syntaxis-")&&key!==CACHE).map(key=>caches.delete(key)));
+ if(!validScope())return;
+ // CacheStorage is shared by every project on github.io. Delete only our own scoped caches.
+ for(const key of await caches.keys()){
+  if(key===CACHE)continue;
+  if(key.startsWith(PREFIX)){await caches.delete(key);continue}
+  // Migrate old Syntaxis caches only if every stored URL belongs to this exact app.
+  if(/^syntaxis-v1-/.test(key)){
+   const entries=await (await caches.open(key)).keys();
+   if(entries.length&&entries.every(legacyOwned)&&entries.some(req=>new URL(req.url).pathname===SCOPE.pathname+"index.html"))await caches.delete(key);
+  }
+ }
  await self.clients.claim();
 })()));
-self.addEventListener("message",event=>{if(event.data?.type==="SYNTAXIS_VERSION")event.source?.postMessage({type:"SYNTAXIS_VERSION",version:VERSION})});
+self.addEventListener("message",event=>{if(validScope()&&event.source?.url&&ownURL(event.source.url)&&event.data?.type==="SYNTAXIS_VERSION")event.source.postMessage({type:"SYNTAXIS_VERSION",version:VERSION})});
 self.addEventListener("fetch",event=>{
- const request=event.request,url=new URL(request.url),scope=new URL(self.registration.scope);
- if(request.method!=="GET"||url.origin!==scope.origin||!url.pathname.startsWith(scope.pathname))return;
+ const request=event.request,url=new URL(request.url);
+ if(!validScope()||request.method!=="GET"||!ownURL(url.href))return;
+ const isShell=request.mode==="navigate"&&(url.pathname===SCOPE.pathname||url.pathname===SCOPE.pathname+"index.html");
+ if(!isShell&&!ASSETS.some(path=>absolute(path)===url.href))return;
  event.respondWith((async()=>{
   const cache=await caches.open(CACHE);
-  // The navigation shell and its versioned assets are a single atomic release.
-  // Never replace a cached shell with a network response from an unverified version.
-  if(request.mode==="navigate"&&(url.pathname===scope.pathname||url.pathname===scope.pathname+"index.html"))return await cache.match(absolute("./index.html"))||fetch(request);
-  return await cache.match(request)||fetch(request);
+  return isShell?await cache.match(absolute("./index.html"))||fetch(request):await cache.match(request)||fetch(request);
  })());
 });

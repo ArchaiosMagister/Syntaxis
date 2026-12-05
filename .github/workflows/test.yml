@@ -31,3 +31,91 @@ jobs:
           SYNTAXIS_ENGINE=${{ matrix.engine }} node tests/browser.mjs
           SYNTAXIS_ENGINE=${{ matrix.engine }} node tests/ergonomics.mjs
           SYNTAXIS_ENGINE=${{ matrix.engine }} node tests/updates.mjs
+          SYNTAXIS_ENGINE=${{ matrix.engine }} node tests/isolation.mjs
+
+
+  publish:
+    name: Publish verified Syntaxis to GitHub Pages
+    needs: browser
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      contents: read
+      pages: write
+      id-token: write
+    concurrency:
+      group: syntaxis-github-pages
+      cancel-in-progress: false
+    environment:
+      name: github-pages
+      url: https://archaiosmagister.github.io/Syntaxis/
+    steps:
+      - uses: actions/checkout@v4
+      - name: Confirm the validated revision and Pages source
+        id: source
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          test "$(gh api "repos/$GITHUB_REPOSITORY/git/ref/heads/main" --jq .object.sha)" = "$GITHUB_SHA"
+          site=$(gh api "repos/$GITHUB_REPOSITORY/pages")
+          mode=$(jq -r '.build_type' <<< "$site")
+          echo "mode=$mode" >> "$GITHUB_OUTPUT"
+          if [[ "$mode" == legacy ]]; then
+            jq -e '.source.branch == "main" and .source.path == "/"' <<< "$site" || { echo "::error::Select GitHub Actions or main / (root) in Settings > Pages"; exit 1; }
+          elif [[ "$mode" != workflow ]]; then
+            echo "::error::Pages publishing source is not configured"; exit 1
+          fi
+          echo "Pages source: $mode"
+      - name: Configure Pages
+        if: steps.source.outputs.mode == 'workflow'
+        uses: actions/configure-pages@v5
+      - name: Stage only public application files
+        run: |
+          set -euo pipefail
+          mkdir -p _site/icons
+          cp index.html app.js style.css corpus.js sw.js manifest.webmanifest icon.svg Syntaxis.html _site/
+          cp icons/icon-192.png icons/icon-512.png _site/icons/
+          touch _site/.nojekyll
+          printf '%s\n' "$GITHUB_SHA" > _site/revision.txt
+          test -f _site/index.html
+      - uses: actions/upload-pages-artifact@v3
+        if: steps.source.outputs.mode == 'workflow'
+        with:
+          path: _site
+      - name: Deploy validated artifact
+        id: deployment
+        if: steps.source.outputs.mode == 'workflow'
+        uses: actions/deploy-pages@v4
+      - name: Request Pages branch build if needed
+        if: steps.source.outputs.mode == 'legacy'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          # A branch build may already have been triggered by the push.
+          gh api --method POST "repos/$GITHUB_REPOSITORY/pages/builds" || echo "Check the automatic branch deployment in the next step."
+      - name: Verify the publicly served revision and PWA assets
+        env:
+          MODE: ${{ steps.source.outputs.mode }}
+          PAGE_URL: ${{ steps.deployment.outputs.page_url }}
+        run: |
+          set -euo pipefail
+          base="https://archaiosmagister.github.io/Syntaxis/"
+          if [[ "$MODE" == workflow ]]; then test "${PAGE_URL%/}/" = "$base"; fi
+          mkdir -p /tmp/syntaxis-live/icons
+          files="index.html app.js style.css corpus.js sw.js manifest.webmanifest icon.svg Syntaxis.html icons/icon-192.png icons/icon-512.png"
+          if [[ "$MODE" == workflow ]]; then files="revision.txt $files"; fi
+          for file in $files; do
+            ok=0
+            for attempt in $(seq 1 12); do
+              if curl --fail --silent --show-error --max-time 20 --header 'Cache-Control: no-cache' "$base$file?revision=$GITHUB_SHA" -o "/tmp/syntaxis-live/$file" && cmp -s "_site/$file" "/tmp/syntaxis-live/$file"; then
+                ok=1; break
+              fi
+              sleep 5
+            done
+            test "$ok" = 1 || { echo "Public file mismatch: $file"; exit 1; }
+          done
+          curl --fail --silent --show-error --max-time 20 "$base?revision=$GITHUB_SHA" -o /tmp/syntaxis-live/root.html
+          cmp -s _site/index.html /tmp/syntaxis-live/root.html
+          echo "PASS: published exact verified revision $GITHUB_SHA at $base"

@@ -447,15 +447,21 @@ $("legendToggle").onclick=()=>{if(db.ui.focus){db.ui.focus=false;persist();apply
 $("theme").onclick=()=>{db.dark=!document.body.classList.contains("dark");document.body.classList.toggle("dark",db.dark);$("theme").textContent=db.dark?"Modo claro":"Modo oscuro";persist();renderLegend();renderPassage();updatePreview()};
 document.body.classList.toggle("dark",!!db.dark);$("theme").textContent=db.dark?"Modo claro":"Modo oscuro";open(db.current);
 // The new service worker activates only after its full, matching shell is cached.
-if("serviceWorker"in navigator&&location.protocol!=="file:"){
+const manifestLink=document.querySelector('link[rel="manifest"]');
+const appScope=manifestLink?new URL("./",manifestLink.href):null;
+const canonicalHost=location.hostname.toLowerCase()==="archaiosmagister.github.io";
+const appPage=appScope&&appScope.origin===location.origin&&(location.pathname===appScope.pathname||location.pathname===appScope.pathname+"index.html");
+if("serviceWorker"in navigator&&location.protocol!=="file:"&&appPage&&(!canonicalHost||appScope.pathname==="/Syntaxis/")){
+ const workerURL=new URL("sw.js",appScope).href;
  const version=document.querySelector('meta[name="syntaxis-version"]')?.content;
- const tellVersion=()=>navigator.serviceWorker.controller?.postMessage({type:"SYNTAXIS_VERSION"});
+ const tellVersion=()=>{const c=navigator.serviceWorker.controller;if(c?.scriptURL===workerURL)c.postMessage({type:"SYNTAXIS_VERSION"})};
  navigator.serviceWorker.addEventListener("message",e=>{
-  if(e.data?.type==="SYNTAXIS_VERSION"&&e.data.version&&version&&e.data.version!==version)$("updateNotice").hidden=false;
+  if(e.source?.scriptURL===workerURL&&e.data?.type==="SYNTAXIS_VERSION"&&e.data.version&&version&&e.data.version!==version)$("updateNotice").hidden=false;
  });
  navigator.serviceWorker.addEventListener("controllerchange",tellVersion);
  $("applyUpdate").onclick=()=>{if(guardDraft()){persist();location.reload()}};
- navigator.serviceWorker.register("./sw.js",{updateViaCache:"none"}).then(reg=>{
+ navigator.serviceWorker.register(workerURL,{scope:appScope.href,updateViaCache:"none"}).then(reg=>{
+  if(reg.scope!==appScope.href)return;
   tellVersion();reg.update().catch(()=>{});
   let lastCheck=Date.now();
   document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="visible"&&Date.now()-lastCheck>60000){lastCheck=Date.now();reg.update().catch(()=>{})}});
