@@ -1,6 +1,6 @@
-// Syntaxis pilot corpus. Segment tuple: surface, morphology, function, contextual translation, space-separated lexical keys.
+// Syntaxis pilot corpus. Segment tuple: surface, morphology, function, contextual translation, lexical keys.
 // Lexicon tuple: lemma, nonitalic annotation, in course vocabulary, contextual gloss (outside course only).
-// Word counts and segment-to-lexicon alignment validated. Independent review pending.
+// Course vocabulary cross-checked against the supplied notebooks; article supplied as a grammatical aid.
 window.CORPUS = [
   {
     "id": "lat4",
@@ -258,10 +258,10 @@ window.CORPUS = [
           "miles"
         ],
         [
-          "laudantur.",
-          "3.ª pl. pres. ind. pas.",
+          "laudabantur.",
+          "3.ª pl. impf. ind. pas.",
           "V",
-          "son alabados",
+          "eran alabados",
           "laudo"
         ]
       ],
@@ -490,14 +490,15 @@ window.CORPUS = [
       "La ciudad estaba cerca del río.",
       "Los enemigos habían tomado antes gran parte de los campos, pero los soldados defendieron la ciudad.",
       "Después un mensajero del rey corrió rápidamente hacia el general y anunció la victoria.",
-      "En la ciudad, los soldados son alabados por los ciudadanos.",
+      "En la ciudad, los soldados eran alabados por los ciudadanos.",
       "El rey dio una gran suma de dinero a los soldados."
     ],
     "notes": {
       "2:1": "Dativo de aproximación: complemento de proximum."
     },
-    "translation": "Los soldados romanos llegaron a la ciudad. El general de los soldados, Marco, había permanecido en la gran ciudad con unos pocos amigos. La ciudad estaba cerca del río. Los enemigos habían tomado antes gran parte de los campos, pero los soldados defendieron la ciudad. Después un mensajero del rey corrió rápidamente hacia el general y anunció la victoria. En la ciudad, los soldados son alabados por los ciudadanos. El rey dio una gran suma de dinero a los soldados.",
-    "wordCount": 50
+    "translation": "Los soldados romanos llegaron a la ciudad. El general de los soldados, Marco, había permanecido en la gran ciudad con unos pocos amigos. La ciudad estaba cerca del río. Los enemigos habían tomado antes gran parte de los campos, pero los soldados defendieron la ciudad. Después un mensajero del rey corrió rápidamente hacia el general y anunció la victoria. En la ciudad, los soldados eran alabados por los ciudadanos. El rey dio una gran suma de dinero a los soldados.",
+    "wordCount": 50,
+    "vocabularyChecked": true
   },
   {
     "id": "gr6",
@@ -507,7 +508,7 @@ window.CORPUS = [
     "sentences": [
       [
         [
-          "Ὁ διδάσκαλος",
+          "ὁ διδάσκαλος",
           "Nom. s. m.",
           "Suj.",
           "El maestro",
@@ -537,7 +538,7 @@ window.CORPUS = [
       ],
       [
         [
-          "Οἱ μὲν",
+          "οἱ μὲν",
           "Nom. pl. m.",
           "Suj.",
           "Unos",
@@ -595,7 +596,7 @@ window.CORPUS = [
       ],
       [
         [
-          "Οἱ μαθηταὶ",
+          "οἱ μαθηταὶ",
           "Nom. pl. m.",
           "Suj.",
           "Los alumnos",
@@ -618,7 +619,7 @@ window.CORPUS = [
       ],
       [
         [
-          "Ὁ διδάσκαλος",
+          "ὁ διδάσκαλος",
           "Nom. s. m.",
           "Suj.",
           "El maestro",
@@ -648,7 +649,7 @@ window.CORPUS = [
       ],
       [
         [
-          "Οἱ μαθηταὶ",
+          "οἱ μαθηταὶ",
           "Nom. pl. m.",
           "Suj.",
           "Los alumnos",
@@ -678,7 +679,7 @@ window.CORPUS = [
       ],
       [
         [
-          "Καλῶς",
+          "καλῶς",
           "Adv.",
           "CC",
           "bien",
@@ -708,7 +709,7 @@ window.CORPUS = [
       ],
       [
         [
-          "Καὶ",
+          "καὶ",
           "Nx.",
           "Nx.",
           "Y",
@@ -894,6 +895,7 @@ window.CORPUS = [
       "5:2": "Pasiva contextual con agente expreso."
     },
     "translation": "El maestro enseña a los alumnos en la casa. Unos quieren escribir discursos y otros quieren escuchar al maestro. Los alumnos reciben hermosos libros. El maestro dice la verdad a los alumnos. Los alumnos quieren llegar a ser buenos. Pues son bien educados por el maestro. Y los amigos de los alumnos son educados en la casa.",
-    "wordCount": 51
+    "wordCount": 51,
+    "vocabularyChecked": true
   }
 ];
