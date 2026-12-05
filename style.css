@@ -171,3 +171,60 @@ button.morph:hover,button.func:hover{border-color:var(--line);background:var(--p
  .choice{font-size:13px;padding:6px 7px;min-height:40px}
  .word,.sentenceBlock{scroll-margin-top:12px}
 }
+
+
+/* The selected word, preview and lexical headword never scroll away in the editor.
+   Only grammatical fields scroll; vocabulary/notes can be expanded separately. */
+.headingActions{display:flex;flex-wrap:wrap;justify-content:flex-end;align-items:center;gap:6px;flex-shrink:0}
+.headingActions button{font-size:14px;min-height:40px;padding:6px 10px}
+#updateStatus{margin:2px 0 8px}
+#checkUpdate.updateAvailable{background:var(--accent);color:var(--paper);border-color:var(--accent)}
+#inspector.editing{display:flex;flex-direction:column;overflow:hidden;height:calc(100dvh - 28px);max-height:calc(100dvh - 28px)}
+#inspector.editing #editor{display:flex;flex:1 1 0;min-height:0;flex-direction:column;overflow:hidden;padding-bottom:4px;border:0}
+#editorPinned{flex:0 0 auto;min-width:0;background:var(--panel);padding:0 0 5px}
+#editorPinned #preview{margin:5px 0 6px;padding:5px 8px}
+#editorPinned #preview .morph,#editorPinned #preview .func{min-height:16px;line-height:1.15}
+#editorPinned #selectedText{margin:1px 0 3px;padding-bottom:2px;font-size:calc(22px * var(--text-scale));line-height:1.25;max-width:100%;max-height:3.75em;overflow:auto;overflow-wrap:anywhere}
+#selectedEntriesBox{border-top:1px solid var(--line);padding:5px 0 2px}
+#selectedEntryLabel{font-size:11px;font-weight:bold;line-height:1.2}
+#selectedEntries{font-size:14px;line-height:1.35;max-height:5.4em;overflow-y:auto;overscroll-behavior:contain;overflow-wrap:anywhere}
+.selectedEntry+.selectedEntry{margin-top:3px}
+.selectedEntryLemma{font-weight:600;color:var(--ink)}
+body[data-lang=la] .selectedEntryLemma,body[data-lang=la] .selectedEntrySurface{font-style:italic}
+.selectedEntryGloss{color:var(--muted)}
+#editorScroll{min-height:0;flex:1 1 0;overflow-y:auto;overscroll-behavior:contain;scroll-padding-block:5px;padding:3px 2px 8px;border-top:1px solid var(--line)}
+#editorScroll .choice{scroll-margin-block:4px}
+#inspector.editing .editorActions{flex:0 0 auto;position:static;background:var(--panel);margin:0;padding:7px 0 3px;border-top:1px solid var(--line)}
+#inspectorReference{min-width:0}
+#inspector.editing #inspectorReference{flex:0 0 auto;max-height:24%;overflow:auto;overscroll-behavior:contain}
+#inspector.editing #lex{padding:5px 0 0}
+#inspector.editing #lex h2{font-size:17px;margin:0}
+#inspector.editing #lexToggle{min-height:32px}
+#inspector.editing #lex.lexCollapsed{padding-top:2px}
+#inspector.editing #lex.lexCollapsed .lexHeading{min-height:32px}
+@media(min-width:901px){
+ #inspector.editing{top:14px}
+}
+@media(max-width:900px){
+ #inspector.editing{height:min(68dvh,max(150px,calc(100dvh - var(--keyboard-inset,0px) - 48px)));max-height:min(68dvh,max(150px,calc(100dvh - var(--keyboard-inset,0px) - 48px)))}
+ body.sheetExpanded #inspector.editing{height:min(86dvh,max(150px,calc(100dvh - var(--keyboard-inset,0px) - 32px)));max-height:min(86dvh,max(150px,calc(100dvh - var(--keyboard-inset,0px) - 32px)))}
+ #inspector.editing .sheetHeader{position:static;flex:0 0 auto;margin:0 0 3px;padding-top:0}
+ #inspector.editing .editorHeading h2{font-size:19px;line-height:1.2}
+ #inspector.editing #editorPinned #selectedText{font-size:calc(21px * var(--text-scale))}
+ #selectedEntries{max-height:4.05em}
+}
+@media(max-width:460px){
+ .heading{align-items:flex-start}
+ .headingActions{flex-direction:column;align-items:stretch}
+ .headingActions button{font-size:12px;padding:5px 7px;min-height:36px}
+ #inspector.editing #editorPinned #preview{margin:3px 0;padding:3px 5px}
+ #inspector.editing #editorPinned #selectedText{font-size:clamp(20px,calc(20px * var(--text-scale)),26px)}
+ #selectedEntries{font-size:13px}
+}
+@media(min-width:620px) and (max-width:900px) and (orientation:landscape) and (max-height:540px){
+ #inspector.editing,body.sheetExpanded #inspector.editing{height:calc(100dvh - 12px);max-height:calc(100dvh - 12px)}
+ #inspector.editing .editorHeading h2{font-size:18px}
+ #inspector.editing #editorPinned #preview{padding:3px 5px;margin:3px 0}
+ #inspector.editing #editorPinned #selectedText{font-size:clamp(19px,calc(19px * var(--text-scale)),25px)}
+ #selectedEntries{max-height:2.7em;font-size:12px}
+}

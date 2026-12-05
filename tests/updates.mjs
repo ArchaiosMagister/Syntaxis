@@ -32,6 +32,9 @@ try{
   navigator.serviceWorker.addEventListener('message',onMessage);c.postMessage({type:'SYNTAXIS_VERSION'})
  }));
  assert.equal(await activeVersion(),current);
+ assert(await page.locator('#checkUpdate').isVisible());
+ await page.locator('#checkUpdate').click();
+ await page.waitForFunction(()=>document.getElementById('updateStatus').textContent.includes('está actualizado'));
  await page.locator('[data-word="0"]').click();await page.locator('#note').fill('Anotación conservada');
  await page.locator('textarea').first().fill('Traducción conservada');
  // Install the next worker while the server is deliberately exposing the old HTML.
@@ -44,17 +47,23 @@ try{
  await page.evaluate(async()=>{const reg=await navigator.serviceWorker.ready;await reg.update().catch(()=>{});if(reg.installing)await new Promise(resolve=>{const w=reg.installing;if(['redundant','activated'].includes(w.state))resolve();else w.addEventListener('statechange',()=>{if(['redundant','activated'].includes(w.state))resolve()})})});
  assert.equal(await activeVersion(),current,'A mismatched asset must not activate');
  assert(await page.locator('#updateNotice').isHidden());
- // Deploy the matching shell and all verified assets, and request an update again.
+ // A new release is found via the permanent manual button, not the test API.
  corruptAsset=false;
- await page.evaluate(async()=>{const reg=await navigator.serviceWorker.ready;await reg.update()});
+ await page.locator('[data-word="0"]').click();await page.locator('#lexAnalyse').click();
+ await page.locator('[data-field="case"][data-value="Nom."]').click();
+ const dismissed=new Promise(resolve=>page.once('dialog',async d=>{assert.match(d.message(),/sin guardar/);await d.dismiss();resolve()}));
+ await page.locator('#checkUpdate').click();await dismissed;
  await page.locator('#updateNotice').waitFor({state:'visible',timeout:30000});
  assert.equal(await activeVersion(),next);
  assert.equal(await page.locator('meta[name="syntaxis-version"]').getAttribute('content'),current,'Do not silently reload a working exercise');
- await page.locator('#applyUpdate').click();
+ assert.equal(await page.locator('#field-case').inputValue(),'Nom.','cancelled update retains draft');
+ page.once('dialog',d=>d.accept());await page.locator('#checkUpdate').click();
  await page.waitForFunction(v=>document.querySelector('meta[name="syntaxis-version"]')?.content===v,next);
  assert.equal(await page.locator('textarea').first().inputValue(),'Traducción conservada');
  await page.locator('[data-word="0"]').click();assert.equal(await page.locator('#note').inputValue(),'Anotación conservada');
- await context.setOffline(true);await page.reload();
+ await context.setOffline(true);
+ await page.locator('#checkUpdate').click();await page.waitForFunction(()=>document.getElementById('updateStatus').textContent.includes('Sin conexión'));
+ await page.reload();
  assert.equal(await page.locator('meta[name="syntaxis-version"]').getAttribute('content'),next);
  assert.equal(await page.locator('textarea').first().inputValue(),'Traducción conservada');
  assert.deepEqual(errors,[]);

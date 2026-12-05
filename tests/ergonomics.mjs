@@ -79,11 +79,11 @@ try{
  assert.equal(await m.locator('.sentenceBlock:visible').count(),1);
  assert.match(await m.locator('#sentenceCounter').textContent(),/Oración 1 de 7/);
  await word(m,0).tap();assert.equal(await m.locator('#inspector').evaluate(e=>getComputedStyle(e).position),'fixed');
- await m.locator('#lexAnalyse').tap();assert.equal(await m.locator('#selectedText').textContent(),'Milites');
+ await m.locator('#lexAnalyse').tap();assert.equal(await m.locator('#selectedText').textContent(),'Milites');assert.match(await m.locator('#selectedEntries').textContent(),/miles, militis/);
  await choose(m,{case:'Nom.',number:'pl.',gender:'m.'},true);
  await m.locator('#editorExtend').tap();assert(await m.locator('#inspector').isHidden());
  await word(m,1).tap();await word(m,1).tap();
- assert.equal(await m.locator('#selectedText').textContent(),'Milites Romani');assert.equal(await m.locator('#field-case').inputValue(),'Nom.');
+ assert.equal(await m.locator('#selectedText').textContent(),'Milites Romani');assert.match(await m.locator('#selectedEntries').textContent(),/miles, militis/);assert.match(await m.locator('#selectedEntries').textContent(),/Romanus|romanus/);assert.equal(await m.locator('#field-case').inputValue(),'Nom.');
  await choose(m,{function:'Suj.'},true);await m.locator('#save').tap();await status(m,2);
  assert(await m.locator('#inspector').isHidden());assert.match(await m.locator('#sentenceCoverage').textContent(),/^2\/5/);
  await m.locator('#nextSentence').tap();assert.match(await m.locator('#sentenceCounter').textContent(),/Oración 2 de 7/);
@@ -116,7 +116,13 @@ try{
  await m.locator('#sheetExpand').tap();
  assert.equal(await m.locator('#sheetExpand').getAttribute('aria-expanded'),'true');
  assert(await m.locator('#inspector').evaluate(e=>e.getBoundingClientRect().height)>=oldHeight);
+ assert.match(await m.locator('#selectedEntries').textContent(),/venio/);
  await choose(m,{type:'verb',person:'3.ª',number:'pl.',tense:'perf.',mood:'ind.',voice:'act.',function:'V'},true);
+ const pinned=async p=>await p.evaluate(()=>{const box=document.getElementById('inspector').getBoundingClientRect(),word=document.getElementById('selectedText').getBoundingClientRect(),lemma=document.getElementById('selectedEntriesBox').getBoundingClientRect(),fields=document.getElementById('editorScroll');return {visible:word.top>=box.top-1&&lemma.bottom<=box.bottom+1&&word.height>0&&lemma.height>0,scroll:fields.scrollTop,canScroll:fields.scrollHeight>fields.clientHeight}});
+ await m.locator('#editorScroll').evaluate(e=>e.scrollTop=e.scrollHeight);
+ assert((await pinned(m)).visible,'word and headword must remain visible after scrolling');
+ assert((await pinned(m)).canScroll,'fields must remain independently scrollable');
+ assert((await pinned(m)).scroll>0,'fields must actually have scrolled');
  await checkOverflow(m);
  // Rotation to landscape preserves both selection and grammatical fields.
  await m.setViewportSize({width:844,height:390});
@@ -124,6 +130,8 @@ try{
  assert.equal(await m.locator('.sentenceBlock:visible').count(),1);
  assert.equal(await m.locator('#field-tense').inputValue(),'perf.');
  assert.equal(await m.locator('#selectedText').textContent(),'venerunt.');
+ assert.match(await m.locator('#selectedEntries').textContent(),/venio/);
+ assert((await pinned(m)).visible,'word and headword after rotation');
  await checkOverflow(m);
  await m.locator('#save').tap();await status(m,3);
  // Extending an already saved span without changing fields is still a draft.

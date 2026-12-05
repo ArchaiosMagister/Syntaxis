@@ -22,7 +22,7 @@ const snapshot=()=>({groups:JSON.parse(JSON.stringify(st.groups)),finished:!!st.
 function remember(){const h=history();h.undo.push(snapshot());if(h.undo.length>100)h.undo.shift();h.redo=[]}
 function guardDraft(){return !editorDirty||confirm("Hay cambios en el análisis sin guardar. ¿Descartarlos?")}
 function setSentence(si){activeSentence=Math.max(0,Math.min(d.sentences.length-1,si));st.sentenceIndex=activeSentence;persist()}
-function syncInspector(){const editing=!$("editor").hidden,opened=isSheet()&&!selecting&&(editing||lexOpen||!$("details").hidden);document.body.classList.toggle("inspectorOpen",opened);document.body.classList.toggle("sheetExpanded",opened&&sheetExpanded);$("sheetExpand").textContent=sheetExpanded?"Reducir":"Ampliar";$("sheetExpand").setAttribute("aria-expanded",String(sheetExpanded));$("lexToggle").hidden=!editing||lexId===null;$("lexToggle").textContent=lexCollapsed?"Mostrar":"Ocultar";$("lexToggle").setAttribute("aria-expanded",String(!lexCollapsed));$("lex").classList.toggle("lexCollapsed",editing&&lexCollapsed);if(!opened)document.body.style.removeProperty("--sheet-height")}
+function syncInspector(){const editing=!$("editor").hidden,opened=isSheet()&&!selecting&&(editing||lexOpen||!$("details").hidden);$("inspector").classList.toggle("editing",editing&&!selecting);document.body.classList.toggle("inspectorOpen",opened);document.body.classList.toggle("sheetExpanded",opened&&sheetExpanded);$("sheetExpand").textContent=sheetExpanded?"Reducir":"Ampliar";$("sheetExpand").setAttribute("aria-expanded",String(sheetExpanded));$("lexToggle").hidden=!editing||lexId===null;$("lexToggle").textContent=lexCollapsed?"Mostrar":"Ocultar";$("lexToggle").setAttribute("aria-expanded",String(!lexCollapsed));$("lex").classList.toggle("lexCollapsed",editing&&lexCollapsed);if(!opened)document.body.style.removeProperty("--sheet-height")}
 function applyPreferences(){document.body.style.setProperty("--text-scale",String(db.ui.zoom));document.body.classList.toggle("concentrated",!!db.ui.focus);$("concentrate").setAttribute("aria-pressed",String(!!db.ui.focus));$("zoomOut").disabled=db.ui.zoom===zooms[0];$("zoomIn").disabled=db.ui.zoom===zooms.at(-1);$("sentenceMode").setAttribute("aria-pressed",String(sentenceOnly()));$("fullMode").setAttribute("aria-pressed",String(!sentenceOnly()));$("autoMode").setAttribute("aria-pressed",String(db.ui.view==="auto"))}
 function refreshSentenceView(){
  const one=sentenceOnly();
@@ -277,7 +277,7 @@ function field(name,title,opts,val){
  wrap.append(l,choices,s);$("fields").append(wrap);fields[name]=s;sync();return s
 }
 function focusField(name){
- cancelAnimationFrame(focusFrame);const doc=d.id,focused=document.activeElement;focusFrame=requestAnimationFrame(()=>{if(d.id!==doc||$("editor").hidden||document.activeElement!==focused)return;const root=$("fields");const b=(name&&root.querySelector('[data-field="'+name+'"][aria-pressed="true"]'))||(name&&root.querySelector('[data-field="'+name+'"]'))||root.querySelector(".choice");if(b){const panel=$("inspector"),r=b.getBoundingClientRect(),p=panel.getBoundingClientRect();const top=p.top+52,bottom=p.bottom-64;if(r.bottom>bottom)panel.scrollTop+=r.bottom-bottom+10;else if(r.top<top)panel.scrollTop-=top-r.top+10;b.focus({preventScroll:true})}})
+ cancelAnimationFrame(focusFrame);const doc=d.id,focused=document.activeElement;focusFrame=requestAnimationFrame(()=>{if(d.id!==doc||$("editor").hidden||document.activeElement!==focused)return;const root=$("fields");const b=(name&&root.querySelector('[data-field="'+name+'"][aria-pressed="true"]'))||(name&&root.querySelector('[data-field="'+name+'"]'))||root.querySelector(".choice");if(b){const panel=$("editorScroll"),r=b.getBoundingClientRect(),p=panel.getBoundingClientRect();const top=p.top+4,bottom=p.bottom-4;if(r.bottom>bottom)panel.scrollTop+=r.bottom-bottom+6;else if(r.top<top)panel.scrollTop-=top-r.top+6;b.focus({preventScroll:true})}})
 }
 
 function detect(m){if(!m)return "nominal";if(m.startsWith("Prep."))return "prep";if(m.startsWith("Inf."))return "inf";if(persons.some(p=>m.startsWith(p)))return "verb";if(m==="Adv.")return "adv";if(m==="Nx.")return "nx";if(m==="Part.")return "part";return "nominal"}
@@ -316,11 +316,28 @@ function updatePreview(){
  $("previewFunc").textContent=v.function||"";
  $("preview").style.setProperty("--syn",v.function?color(v.function):"var(--line)");
 }
+function renderSelectedEntries(){
+ const root=$("selectedEntries");root.replaceChildren();
+ const seen=new Set();
+ for(const id of selected){
+  const w=words[id],entry=d.lexicon[w.lemma];if(!entry||seen.has(w.lemma))continue;
+  seen.add(w.lemma);
+  const line=elem("div","selectedEntry");
+  if(selected.length>1){const surface=elem("span","selectedEntrySurface",w.text+" — ");surface.lang=d.lang;line.append(surface)}
+  const lemma=elem("span","selectedEntryLemma",entry[0]);lemma.lang=d.lang;
+  line.append(lemma);if(entry[1])line.append(document.createTextNode(" "+entry[1]));
+  if(!entry[2]&&entry[3])line.append(elem("span","selectedEntryGloss"," · "+entry[3]));
+  root.append(line)
+ }
+ $("selectedEntryLabel").textContent=seen.size===1?"Enunciado":"Enunciados";
+ $("selectedEntriesBox").hidden=!seen.size;
+}
 function showEditor(g=null,reuse=false){
- $("editor").hidden=false;$("editorTitle").textContent=analysisLevel==="clause"?"Analizar subordinada":editId?"Editar análisis":"Analizar sintagma";
+ $("editor").hidden=false;$("editorTitle").textContent=analysisLevel==="clause"?"Analizar subordinada":editId?"Editar análisis":selected.length===1?"Analizar palabra":"Analizar sintagma";
  $("selectedText").textContent=selected.map((id,i)=>(i>0&&id!==selected[i-1]+1?"… ":"")+words[id].text).join(" ");
+ $("selectedText").lang=d.lang;renderSelectedEntries();
  $("remove").hidden=!editId;$("error").textContent="";$("editorExtend").hidden=analysisLevel==="clause";
- if(!reuse){createFields(detect(g?.m),g);editorDirty=false;lexCollapsed=isSheet();sheetExpanded=false;$("inspector").scrollTop=0}
+ if(!reuse){createFields(detect(g?.m),g);editorDirty=false;lexCollapsed=isSheet();sheetExpanded=false;$("inspector").scrollTop=0;$("editorScroll").scrollTop=0}
  updatePreview();syncInspector()
 }
 function cancel(){
@@ -454,17 +471,69 @@ const appPage=appScope&&appScope.origin===location.origin&&(location.pathname===
 if("serviceWorker"in navigator&&location.protocol!=="file:"&&appPage&&(!canonicalHost||appScope.pathname==="/Syntaxis/")){
  const workerURL=new URL("sw.js",appScope).href;
  const version=document.querySelector('meta[name="syntaxis-version"]')?.content;
- const tellVersion=()=>{const c=navigator.serviceWorker.controller;if(c?.scriptURL===workerURL)c.postMessage({type:"SYNTAXIS_VERSION"})};
+ const button=$("checkUpdate"),message=$("updateStatus");
+ let registration=null,checking=false,availableVersion=null;
+ button.hidden=false;
+ const ownWorker=w=>w?.scriptURL===workerURL;
+ const tellVersion=()=>{const c=navigator.serviceWorker.controller;if(ownWorker(c))c.postMessage({type:"SYNTAXIS_VERSION"})};
+ function setUpdateStatus(text){message.textContent=text;message.hidden=!text}
+ function announce(next){
+  availableVersion=next;$("updateNotice").hidden=false;button.textContent="Actualizar PWA";button.classList.add("updateAvailable");
+ }
  navigator.serviceWorker.addEventListener("message",e=>{
-  if(e.source?.scriptURL===workerURL&&e.data?.type==="SYNTAXIS_VERSION"&&e.data.version&&version&&e.data.version!==version)$("updateNotice").hidden=false;
+  if(ownWorker(e.source)&&e.data?.type==="SYNTAXIS_VERSION"&&e.data.version&&version&&e.data.version!==version)announce(e.data.version);
  });
  navigator.serviceWorker.addEventListener("controllerchange",tellVersion);
- $("applyUpdate").onclick=()=>{if(guardDraft()){persist();location.reload()}};
- navigator.serviceWorker.register(workerURL,{scope:appScope.href,updateViaCache:"none"}).then(reg=>{
-  if(reg.scope!==appScope.href)return;
-  tellVersion();reg.update().catch(()=>{});
+ function applyUpdate(){
+  if(!guardDraft())return false;
+  persist();
+  if(!storageOK){setUpdateStatus("No se ha podido guardar el progreso. No se recargará la aplicación.");return false}
+  location.reload();return true
+ }
+ $("applyUpdate").onclick=applyUpdate;
+ const queryVersion=()=>new Promise(resolve=>{
+  const c=navigator.serviceWorker.controller;if(!ownWorker(c)){resolve(null);return}
+  let timer;
+  const done=value=>{clearTimeout(timer);navigator.serviceWorker.removeEventListener("message",receive);resolve(value)};
+  const receive=e=>{if(ownWorker(e.source)&&e.data?.type==="SYNTAXIS_VERSION")done(e.data.version||null)};
+  navigator.serviceWorker.addEventListener("message",receive);timer=setTimeout(()=>done(null),3500);c.postMessage({type:"SYNTAXIS_VERSION"})
+ });
+ function waitForWorker(worker){return new Promise(resolve=>{
+  let timer;const finish=state=>{clearTimeout(timer);worker.removeEventListener("statechange",changed);resolve(state)};
+  const changed=()=>{if(["activated","redundant"].includes(worker.state))finish(worker.state)};
+  timer=setTimeout(()=>finish(worker.state),25000);worker.addEventListener("statechange",changed);changed()
+ })}
+ async function checkForUpdate(){
+  if(checking)return;
+  if(availableVersion){applyUpdate();return}
+  checking=true;button.disabled=true;button.setAttribute("aria-busy","true");setUpdateStatus("Buscando actualizaciones…");
+  try{
+   if(!navigator.onLine)throw Error("offline");
+   const reg=registration||await registrationReady;
+   if(!reg||reg.scope!==appScope.href)throw Error("scope");
+   await reg.update();
+   const installing=reg.installing||reg.waiting||(reg.active?.state==="activating"?reg.active:null);
+   if(installing){
+    const state=await waitForWorker(installing);
+    if(state==="redundant")throw Error("incomplete");
+    if(state!=="activated"){setUpdateStatus("La actualización todavía se está preparando. Conservas la versión actual.");return}
+   }
+   const installed=await queryVersion();
+   if(installed&&installed!==version)announce(installed);
+   if(availableVersion){setUpdateStatus("Nueva versión disponible.");applyUpdate()}
+   else if(installed===version)setUpdateStatus("Syntaxis está actualizado.");
+   else setUpdateStatus("No se ha podido confirmar la versión. Puedes volver a comprobarla.")
+  }catch{
+   setUpdateStatus(!navigator.onLine?"Sin conexión. Puedes seguir utilizando Syntaxis.":"No se ha podido comprobar o preparar la actualización. Se conserva la versión actual.")
+  }finally{checking=false;button.disabled=false;button.removeAttribute("aria-busy")}
+ }
+ button.onclick=checkForUpdate;
+ const registrationReady=navigator.serviceWorker.register(workerURL,{scope:appScope.href,updateViaCache:"none"}).then(reg=>{
+  if(reg.scope!==appScope.href)return null;
+  registration=reg;tellVersion();reg.update().catch(()=>{});
   let lastCheck=Date.now();
   document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="visible"&&Date.now()-lastCheck>60000){lastCheck=Date.now();reg.update().catch(()=>{})}});
- }).catch(()=>{});
+  return reg
+ }).catch(()=>null);
 }
 })();
