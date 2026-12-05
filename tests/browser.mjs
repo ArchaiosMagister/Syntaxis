@@ -48,7 +48,7 @@ assert(['chromium','webkit'].includes(engine));
 const browser=await ({chromium,webkit}[engine]).launch({headless:true});
 try {
 const context=await browser.newContext({viewport:{width:390,height:844},hasTouch:true,isMobile:true});
-const page=await context.newPage();const errors=[];page.on('pageerror',e=>errors.push(String(e)));
+const page=await context.newPage();const errors=[];page.on('pageerror',e=>{errors.push(String(e));console.error('PAGE ERROR',e.stack)});
 await page.goto('http://127.0.0.1:8080/');
 await page.locator('#title').waitFor();
 assert.equal(await page.locator('#title').textContent(),'El regreso de los soldados');
@@ -57,8 +57,10 @@ const word=n=>page.locator('[data-word="'+n+'"]');
 await word(0).tap();assert.match(await page.locator('#lemma').textContent(),/miles, militis/);
 await page.locator('#note').fill('soldado');
 await page.locator('#select').tap();await word(0).tap();await word(1).tap();
-for(const [k,v] of Object.entries({case:'Nom.',number:'pl.',gender:'m.',function:'Suj.'}))await page.locator('[data-field="'+k+'"][data-value="'+v+'"]').tap();
-await page.locator('#save').tap();assert.match(await page.locator('#status').textContent(),/2 de 50/);
+assert.equal(await page.locator('#selectedText').textContent(),'Milites Romani');
+for(const [k,v] of Object.entries({case:'Nom.',number:'pl.',gender:'m.',function:'Suj.'})){const b=page.locator('[data-field="'+k+'"][data-value="'+v+'"]');await b.tap();assert.equal(await page.locator('#field-'+k).inputValue(),v,'touch did not choose '+k+' '+v);}
+console.log('First editor fields',await page.locator('#fields select').evaluateAll(es=>es.map(e=>[e.id,e.value])));
+await page.locator('#save').tap();assert.match(await page.locator('#status').textContent(),/2 de 50/,'save failed; '+await page.locator('#error').textContent()+'; fields '+JSON.stringify(await page.locator('#fields select').evaluateAll(es=>es.map(e=>[e.id,e.value])))+'; errors '+JSON.stringify(errors));
 await page.locator('#select').tap();await word(2).tap();await word(3).tap();
 await page.locator('[data-field="type"][data-value="prep"]').tap();await page.locator('[data-field="case"][data-value="ac."]').tap();await page.locator('[data-field="number"][data-value="s."]').tap();await page.locator('[data-field="function"][data-value="CC"]').tap();await page.locator('#save').tap();
 await page.locator('textarea').first().fill('Los soldados romanos llegaron a la ciudad.');
