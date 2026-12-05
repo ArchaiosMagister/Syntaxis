@@ -2,6 +2,7 @@ import { chromium, webkit } from 'playwright';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import vm from 'node:vm';
+import { createHash } from 'node:crypto';
 const corpusSource=readFileSync(new URL('../corpus.js',import.meta.url),'utf8');
 const sandbox={window:{}};vm.runInNewContext(corpusSource,sandbox);
 const {CORPUS,CORPUS_RESERVE}=sandbox.window;
@@ -44,6 +45,9 @@ assert(standalone.includes(corpusSource));
 const pwaHTML=readFileSync(new URL('../index.html',import.meta.url),'utf8'),sw=readFileSync(new URL('../sw.js',import.meta.url),'utf8');
 const version=sw.match(/VERSION="([^"]+)"/)?.[1];assert(version);
 for(const file of ['style.css','app.js','corpus.js'])assert(pwaHTML.includes(file+'?v='+version));
+const blobs=JSON.parse(sw.match(/const BLOBS=(\{[^\n]+\});/)[1]);
+assert.equal(Object.keys(blobs).length,5);
+for(const [file,expected] of Object.entries(blobs)){const data=readFileSync(new URL('../'+file,import.meta.url));assert.equal(createHash('sha1').update('blob '+data.length+'\0').update(data).digest('hex'),expected,'Release asset '+file)}
 assert(standalone.includes(readFileSync(new URL('../app.js',import.meta.url),'utf8')));
 console.log('PASS: corpus integrity, lexical alignment, progression, clause ranges, standalone parity.');
 const engine=process.env.SYNTAXIS_ENGINE||'chromium';

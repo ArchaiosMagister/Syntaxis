@@ -5,7 +5,7 @@ import { createServer } from 'node:http';
 const engine=process.env.SYNTAXIS_ENGINE||'chromium';
 const source=Object.fromEntries(['index.html','app.js','style.css','corpus.js','sw.js','manifest.webmanifest','icon.svg'].map(name=>[name,readFileSync(new URL('../'+name,import.meta.url))]));
 const current=source['sw.js'].toString().match(/VERSION="([^"]+)"/)[1],next=current+'-update-test';
-let live=current,mismatch=false;
+let live=current,mismatch=false,corruptAsset=false;
 const types={'html':'text/html; charset=utf-8','js':'application/javascript; charset=utf-8','css':'text/css; charset=utf-8','svg':'image/svg+xml','webmanifest':'application/manifest+json'};
 const server=createServer((req,res)=>{
  let path=new URL(req.url,'http://127.0.0.1').pathname.replace(/^\//,'')||'index.html';
@@ -15,6 +15,7 @@ const server=createServer((req,res)=>{
   const version=path==='index.html'&&mismatch?current:live;
   data=Buffer.from(data.toString().replaceAll(current,version));
  }
+ if(path==='style.css'&&corruptAsset)data=Buffer.concat([data,Buffer.from('\n/* incomplete release */\n')]);
  res.writeHead(200,{'Content-Type':types[path.split('.').at(-1)],'Cache-Control':'no-store'});res.end(data);
 });
 await new Promise(r=>server.listen(0,'127.0.0.1',r));
@@ -38,8 +39,13 @@ try{
  await page.evaluate(async()=>{const reg=await navigator.serviceWorker.ready;await reg.update().catch(()=>{});if(reg.installing)await new Promise(resolve=>{const w=reg.installing;if(['redundant','activated'].includes(w.state))resolve();else w.addEventListener('statechange',()=>{if(['redundant','activated'].includes(w.state))resolve()})})});
  assert.equal(await activeVersion(),current,'A mismatched shell must not activate');
  assert(await page.locator('#updateNotice').isHidden());
- // Deploy the matching shell and request an update again.
- mismatch=false;
+ // Correct HTML alone is insufficient if any asset still belongs to another release.
+ mismatch=false;corruptAsset=true;
+ await page.evaluate(async()=>{const reg=await navigator.serviceWorker.ready;await reg.update().catch(()=>{});if(reg.installing)await new Promise(resolve=>{const w=reg.installing;if(['redundant','activated'].includes(w.state))resolve();else w.addEventListener('statechange',()=>{if(['redundant','activated'].includes(w.state))resolve()})})});
+ assert.equal(await activeVersion(),current,'A mismatched asset must not activate');
+ assert(await page.locator('#updateNotice').isHidden());
+ // Deploy the matching shell and all verified assets, and request an update again.
+ corruptAsset=false;
  await page.evaluate(async()=>{const reg=await navigator.serviceWorker.ready;await reg.update()});
  await page.locator('#updateNotice').waitFor({state:'visible',timeout:30000});
  assert.equal(await activeVersion(),next);
@@ -52,6 +58,6 @@ try{
  assert.equal(await page.locator('meta[name="syntaxis-version"]').getAttribute('content'),next);
  assert.equal(await page.locator('textarea').first().inputValue(),'Traducción conservada');
  assert.deepEqual(errors,[]);
- console.log('PASS: '+engine+' atomic PWA update, rejection of mismatched deployment, explicit reload, preserved progress and offline new shell.');
+ console.log('PASS: '+engine+' atomic PWA update, rejection of mismatched HTML and assets, explicit reload, preserved progress and offline new shell.');
  await context.close();
 }finally{await browser.close();await new Promise(r=>server.close(r))}

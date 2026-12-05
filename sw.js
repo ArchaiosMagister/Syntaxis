@@ -1,11 +1,24 @@
-const VERSION="20261205-ergonomia-4",CACHE="syntaxis-v1-"+VERSION;
+const VERSION="20261205-ergonomia-5",CACHE="syntaxis-v1-"+VERSION;
+// Git blob IDs are used only for byte-for-byte release consistency, not for authentication.
+const BLOBS={"style.css":"4658ef3700c2132ef62a47b860087196477bbcda","corpus.js":"22db9bd075bb424fb9cecf6c977699da1917b59a","app.js":"ac902ecd70c59995c4f4e9d536a02504ee706e82","manifest.webmanifest":"d8c5bec4c6de933e6a4a2f6eda4c564fc700e0b9","icon.svg":"a05c83f630b115c356fc10bdbebd51c12d509442"};
 const ASSETS=["./index.html","./style.css?v="+VERSION,"./corpus.js?v="+VERSION,"./app.js?v="+VERSION,"./manifest.webmanifest","./icon.svg"];
 const absolute=p=>new URL(p,self.registration.scope).href;
+async function gitBlobID(response){
+ const data=await response.arrayBuffer();
+ const header=new TextEncoder().encode("blob "+data.byteLength+"\0"),bytes=new Uint8Array(header.length+data.byteLength);
+ bytes.set(header);bytes.set(new Uint8Array(data),header.length);
+ const hash=await crypto.subtle.digest("SHA-1",bytes);
+ return Array.from(new Uint8Array(hash),b=>b.toString(16).padStart(2,"0")).join("");
+}
 self.addEventListener("install",event=>event.waitUntil((async()=>{
  const cache=await caches.open(CACHE);
  try{
   // Bypass the HTTP cache. Do not activate if a deployment has exposed a mismatched HTML shell.
   await cache.addAll(ASSETS.map(path=>new Request(absolute(path),{cache:"reload"})));
+  for(const path of ASSETS.filter(p=>p!=="./index.html")){
+   const resource=await cache.match(absolute(path)),name=path.slice(2).split("?")[0];
+   if(!resource||await gitBlobID(resource)!==BLOBS[name])throw Error("Recurso de versión incoherente: "+name);
+  }
   const shell=await cache.match(absolute("./index.html")),html=await shell.text();
   if(!html.includes('name="syntaxis-version" content="'+VERSION+'"')||!["style.css","corpus.js","app.js"].every(name=>html.includes(name+"?v="+VERSION)))throw Error("Versión de aplicación incompleta");
  }catch(error){await caches.delete(CACHE);throw error}
