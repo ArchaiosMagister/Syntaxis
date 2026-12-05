@@ -928,7 +928,7 @@ window.CORPUS = [
         ],
         [
           "est;",
-          "3.ª s. pres. ind. act.",
+          "3.ª s. pres. ind.",
           "V",
           "es",
           "sum"
@@ -956,7 +956,7 @@ window.CORPUS = [
         ],
         [
           "est.",
-          "3.ª s. pres. ind. act.",
+          "3.ª s. pres. ind.",
           "V",
           "es",
           "sum"
@@ -979,7 +979,7 @@ window.CORPUS = [
         ],
         [
           "habet",
-          "3.ª s. pres. ind. act.",
+          "3.ª s. pres. ind.",
           "V",
           "tiene",
           "habeo"
@@ -1000,7 +1000,7 @@ window.CORPUS = [
         ],
         [
           "est.",
-          "3.ª s. pres. ind. act.",
+          "3.ª s. pres. ind.",
           "V",
           "es",
           "sum"
@@ -1023,7 +1023,7 @@ window.CORPUS = [
         ],
         [
           "adiuvat;",
-          "3.ª s. pres. ind. act.",
+          "3.ª s. pres. ind.",
           "V",
           "ayuda",
           "adiuvo"
@@ -1044,7 +1044,7 @@ window.CORPUS = [
         ],
         [
           "adiuvat.",
-          "3.ª s. pres. ind. act.",
+          "3.ª s. pres. ind.",
           "V",
           "ayuda",
           "adiuvo"
@@ -1067,7 +1067,7 @@ window.CORPUS = [
         ],
         [
           "portat",
-          "3.ª s. pres. ind. act.",
+          "3.ª s. pres. ind.",
           "V",
           "lleva",
           "porto"
@@ -1095,7 +1095,7 @@ window.CORPUS = [
         ],
         [
           "dat.",
-          "3.ª s. pres. ind. act.",
+          "3.ª s. pres. ind.",
           "V",
           "da",
           "do"
@@ -1118,7 +1118,7 @@ window.CORPUS = [
         ],
         [
           "habet,",
-          "3.ª s. pres. ind. act.",
+          "3.ª s. pres. ind.",
           "V",
           "tiene",
           "habeo"
@@ -1146,7 +1146,7 @@ window.CORPUS = [
         ],
         [
           "potest.",
-          "3.ª s. pres. ind. act.",
+          "3.ª s. pres. ind.",
           "V",
           "puede",
           "possum"
@@ -1176,7 +1176,7 @@ window.CORPUS = [
         ],
         [
           "capit",
-          "3.ª s. pres. ind. act.",
+          "3.ª s. pres. ind.",
           "V",
           "coge",
           "capio"
@@ -1204,7 +1204,7 @@ window.CORPUS = [
         ],
         [
           "recitat.",
-          "3.ª s. pres. ind. act.",
+          "3.ª s. pres. ind.",
           "V",
           "recita",
           "recito"
@@ -1241,7 +1241,7 @@ window.CORPUS = [
         ],
         [
           "ludunt.",
-          "3.ª pl. pres. ind. act.",
+          "3.ª pl. pres. ind.",
           "V",
           "juegan",
           "ludo"
@@ -1425,7 +1425,7 @@ window.CORPUS = [
         ],
         [
           "vident",
-          "3.ª pl. pres. ind. act.",
+          "3.ª pl. pres. ind.",
           "V",
           "ven",
           "video"
@@ -1446,7 +1446,7 @@ window.CORPUS = [
         ],
         [
           "salutant.",
-          "3.ª pl. pres. ind. act.",
+          "3.ª pl. pres. ind.",
           "V",
           "saludan",
           "saluto"
@@ -1469,7 +1469,7 @@ window.CORPUS = [
         ],
         [
           "desiderant",
-          "3.ª pl. pres. ind. act.",
+          "3.ª pl. pres. ind.",
           "V",
           "desean",
           "desidero"
@@ -1497,7 +1497,7 @@ window.CORPUS = [
         ],
         [
           "dant.",
-          "3.ª pl. pres. ind. act.",
+          "3.ª pl. pres. ind.",
           "V",
           "dan",
           "do"
@@ -1527,7 +1527,7 @@ window.CORPUS = [
         ],
         [
           "præbent.",
-          "3.ª pl. pres. ind. act.",
+          "3.ª pl. pres. ind.",
           "V",
           "proporcionan",
           "præbeo"
@@ -1550,7 +1550,7 @@ window.CORPUS = [
         ],
         [
           "narrat",
-          "3.ª s. pres. ind. act.",
+          "3.ª s. pres. ind.",
           "V",
           "narra",
           "narro"
@@ -1578,7 +1578,7 @@ window.CORPUS = [
         ],
         [
           "audiunt.",
-          "3.ª pl. pres. ind. act.",
+          "3.ª pl. pres. ind.",
           "V",
           "escuchan",
           "audio"
@@ -1608,7 +1608,7 @@ window.CORPUS = [
         ],
         [
           "narrat.",
-          "3.ª s. pres. ind. act.",
+          "3.ª s. pres. ind.",
           "V",
           "narra",
           "narro"
@@ -1638,7 +1638,7 @@ window.CORPUS = [
         ],
         [
           "debent,",
-          "3.ª pl. pres. ind. act.",
+          "3.ª pl. pres. ind.",
           "V",
           "deben",
           "debeo"
@@ -1659,7 +1659,7 @@ window.CORPUS = [
         ],
         [
           "laudant.",
-          "3.ª pl. pres. ind. act.",
+          "3.ª pl. pres. ind.",
           "V",
           "alaban",
           "laudo"
@@ -1689,7 +1689,7 @@ window.CORPUS = [
         ],
         [
           "promittunt.",
-          "3.ª pl. pres. ind. act.",
+          "3.ª pl. pres. ind.",
           "V",
           "prometen",
           "promitto"
@@ -1719,7 +1719,7 @@ window.CORPUS = [
         ],
         [
           "dant.",
-          "3.ª pl. pres. ind. act.",
+          "3.ª pl. pres. ind.",
           "V",
           "dan",
           "do"
@@ -1894,7 +1894,7 @@ window.CORPUS = [
         ],
         [
           "habitabat.",
-          "3.ª s. impf. ind. act.",
+          "3.ª s. impf. ind.",
           "V",
           "habitaba",
           "habito"
@@ -1931,7 +1931,7 @@ window.CORPUS = [
         ],
         [
           "laborabant.",
-          "3.ª pl. impf. ind. act.",
+          "3.ª pl. impf. ind.",
           "V",
           "trabajaban",
           "laboro"
@@ -1961,7 +1961,7 @@ window.CORPUS = [
         ],
         [
           "carpebant",
-          "3.ª pl. impf. ind. act.",
+          "3.ª pl. impf. ind.",
           "V",
           "recogían",
           "carpo"
@@ -1989,7 +1989,7 @@ window.CORPUS = [
         ],
         [
           "portabant.",
-          "3.ª pl. impf. ind. act.",
+          "3.ª pl. impf. ind.",
           "V",
           "llevaban",
           "porto"
@@ -2012,7 +2012,7 @@ window.CORPUS = [
         ],
         [
           "sedebat",
-          "3.ª s. impf. ind. act.",
+          "3.ª s. impf. ind.",
           "V",
           "estaba sentado",
           "sedeo"
@@ -2033,7 +2033,7 @@ window.CORPUS = [
         ],
         [
           "videbat.",
-          "3.ª s. impf. ind. act.",
+          "3.ª s. impf. ind.",
           "V",
           "veía",
           "video"
@@ -2048,15 +2048,15 @@ window.CORPUS = [
           "servus"
         ],
         [
-          "impigre",
-          "Adv.",
+          "magna diligentia",
+          "Abl. s. f.",
           "CC",
-          "laboriosamente",
-          "impigre"
+          "con gran diligencia",
+          "magnus diligentia"
         ],
         [
           "laborabant.",
-          "3.ª pl. impf. ind. act.",
+          "3.ª pl. impf. ind.",
           "V",
           "trabajaban",
           "laboro"
@@ -2100,7 +2100,7 @@ window.CORPUS = [
         ],
         [
           "veniebant.",
-          "3.ª pl. impf. ind. act.",
+          "3.ª pl. impf. ind.",
           "V",
           "venían",
           "venio"
@@ -2108,11 +2108,32 @@ window.CORPUS = [
       ],
       [
         [
-          "Agricola",
+          "Amicus",
           "Nom. s. m.",
           "Suj.",
-          "El agricultor",
+          "Un amigo",
+          "amicus"
+        ],
+        [
+          "agricolæ",
+          "Gen. s. m.",
+          "CN",
+          "del agricultor",
           "agricola"
+        ],
+        [
+          "Romæ",
+          "Loc. s. f.",
+          "CC",
+          "en Roma",
+          "roma"
+        ],
+        [
+          "habitabat",
+          "3.ª s. impf. ind.",
+          "V",
+          "vivía",
+          "habito"
         ],
         [
           "et",
@@ -2122,25 +2143,25 @@ window.CORPUS = [
           "et"
         ],
         [
-          "filii",
-          "Nom. pl. m.",
-          "Suj.",
-          "sus hijos",
-          "filius"
+          "agricolæ",
+          "Dat. s. m.",
+          "CI",
+          "al agricultor",
+          "agricola"
         ],
         [
-          "bonam vitam",
-          "Ac. s. f.",
+          "epistulas",
+          "Ac. pl. f.",
           "CD",
-          "una buena vida",
-          "bonus vita"
+          "cartas",
+          "epistula"
         ],
         [
-          "agebant.",
-          "3.ª pl. impf. ind. act.",
+          "mittebat.",
+          "3.ª s. impf. ind.",
           "V",
-          "llevaban",
-          "ago"
+          "enviaba",
+          "mitto"
         ]
       ]
     ],
@@ -2286,11 +2307,6 @@ window.CORPUS = [
         "(2.ª)",
         true
       ],
-      "impigre": [
-        "impigre",
-        "(adv.)",
-        true
-      ],
       "postea": [
         "postea",
         "(adv.)",
@@ -2301,18 +2317,33 @@ window.CORPUS = [
         "(4.ª)",
         true
       ],
-      "bonus": [
-        "bonus, –a, –um",
+      "magnus": [
+        "magnus, –a, –um",
         "",
         true
       ],
-      "vita": [
-        "vita, –æ",
+      "diligentia": [
+        "diligentia, –æ",
         "",
         true
       ],
-      "ago": [
-        "ago, egi, actum",
+      "amicus": [
+        "amicus, –i",
+        "",
+        true
+      ],
+      "roma": [
+        "Roma, –æ",
+        "",
+        true
+      ],
+      "epistula": [
+        "epistula, –æ",
+        "",
+        true
+      ],
+      "mitto": [
+        "mitto, misi, missum",
         "(3.ª)",
         true
       ]
@@ -2322,13 +2353,16 @@ window.CORPUS = [
       "Los hijos del agricultor trabajaban en los extensos campos con los esclavos.",
       "Las niñas recogían rosas en el jardín y llevaban agua a la granja.",
       "El dueño estaba sentado al pie de un alto muro y veía a los niños.",
-      "Los esclavos trabajaban laboriosamente.",
+      "Los esclavos trabajaban con gran diligencia.",
       "Después los niños y las niñas venían a la granja.",
-      "El agricultor y sus hijos llevaban una buena vida."
+      "Un amigo del agricultor vivía en Roma y le enviaba cartas."
     ],
-    "notes": {},
-    "translation": "Antaño un agricultor romano habitaba en una pequeña granja. Los hijos del agricultor trabajaban en los extensos campos con los esclavos. Las niñas recogían rosas en el jardín y llevaban agua a la granja. El dueño estaba sentado al pie de un alto muro y veía a los niños. Los esclavos trabajaban laboriosamente. Después los niños y las niñas venían a la granja. El agricultor y sus hijos llevaban una buena vida.",
-    "wordCount": 49,
+    "notes": {
+      "4:1": "Ablativo de modo sin preposición.",
+      "6:2": "Locativo de nombre de ciudad de la primera declinación."
+    },
+    "translation": "Antaño un agricultor romano habitaba en una pequeña granja. Los hijos del agricultor trabajaban en los extensos campos con los esclavos. Las niñas recogían rosas en el jardín y llevaban agua a la granja. El dueño estaba sentado al pie de un alto muro y veía a los niños. Los esclavos trabajaban con gran diligencia. Después los niños y las niñas venían a la granja. Un amigo del agricultor vivía en Roma y le enviaba cartas.",
+    "wordCount": 52,
     "vocabularyChecked": true
   },
   {
@@ -2354,7 +2388,7 @@ window.CORPUS = [
         ],
         [
           "habitabant.",
-          "3.ª pl. impf. ind. act.",
+          "3.ª pl. impf. ind.",
           "V",
           "habitaban",
           "habito"
@@ -2384,7 +2418,7 @@ window.CORPUS = [
         ],
         [
           "erat.",
-          "3.ª s. impf. ind. act.",
+          "3.ª s. impf. ind.",
           "V",
           "había",
           "sum"
@@ -2407,7 +2441,7 @@ window.CORPUS = [
         ],
         [
           "florebant.",
-          "3.ª pl. impf. ind. act.",
+          "3.ª pl. impf. ind.",
           "V",
           "florecían",
           "floreo"
@@ -2437,7 +2471,7 @@ window.CORPUS = [
         ],
         [
           "erat",
-          "3.ª s. impf. ind. act.",
+          "3.ª s. impf. ind.",
           "V",
           "había",
           "sum"
@@ -2465,7 +2499,7 @@ window.CORPUS = [
         ],
         [
           "colebant.",
-          "3.ª pl. impf. ind. act.",
+          "3.ª pl. impf. ind.",
           "V",
           "veneraban",
           "colo"
@@ -2488,7 +2522,7 @@ window.CORPUS = [
         ],
         [
           "manebant",
-          "3.ª pl. impf. ind. act.",
+          "3.ª pl. impf. ind.",
           "V",
           "permanecían",
           "maneo"
@@ -2516,7 +2550,7 @@ window.CORPUS = [
         ],
         [
           "implorabant.",
-          "3.ª pl. impf. ind. act.",
+          "3.ª pl. impf. ind.",
           "V",
           "imploraban",
           "imploro"
@@ -2539,7 +2573,7 @@ window.CORPUS = [
         ],
         [
           "timebant.",
-          "3.ª pl. impf. ind. act.",
+          "3.ª pl. impf. ind.",
           "V",
           "temían",
           "timeo"
@@ -2569,7 +2603,7 @@ window.CORPUS = [
         ],
         [
           "præbebat.",
-          "3.ª s. impf. ind. act.",
+          "3.ª s. impf. ind.",
           "V",
           "proporcionaba",
           "præbeo"
@@ -2599,7 +2633,7 @@ window.CORPUS = [
         ],
         [
           "dabant.",
-          "3.ª pl. impf. ind. act.",
+          "3.ª pl. impf. ind.",
           "V",
           "daban",
           "do"
@@ -3012,7 +3046,14 @@ window.CORPUS = [
           "dico"
         ],
         [
-          "«Disce",
+          "«Discipule,",
+          "Voc. s. m.",
+          "Apel.",
+          "Alumno",
+          "discipulus"
+        ],
+        [
+          "disce",
           "2.ª s. pres. imper. act.",
           "V",
           "aprende",
@@ -3271,7 +3312,7 @@ window.CORPUS = [
       "Yo os enseño; vosotros respondedme».",
       "Pero el perezoso no leía el libro.",
       "El maestro lo amonestaba, pero los buenos eran alabados.",
-      "Después el maestro decía al perezoso: «Aprende y escucha a tus amigos».",
+      "Después el maestro decía al perezoso: «Alumno, aprende y escucha a tus amigos».",
       "Los buenos daban libros al perezoso.",
       "Después el perezoso leía bien y aprendía."
     ],
@@ -3279,8 +3320,8 @@ window.CORPUS = [
       "2:0": "Pronombre personal de 1.ª persona singular, sin género morfológico.",
       "2:1": "Pronombre personal de 2.ª persona plural, sin género morfológico."
     },
-    "translation": "En la escuela el maestro enseñaba a los alumnos. Decía a los niños: «Leed libros y escuchad mis palabras. Yo os enseño; vosotros respondedme». Pero el perezoso no leía el libro. El maestro lo amonestaba, pero los buenos eran alabados. Después el maestro decía al perezoso: «Aprende y escucha a tus amigos». Los buenos daban libros al perezoso. Después el perezoso leía bien y aprendía.",
-    "wordCount": 49,
+    "translation": "En la escuela el maestro enseñaba a los alumnos. Decía a los niños: «Leed libros y escuchad mis palabras. Yo os enseño; vosotros respondedme». Pero el perezoso no leía el libro. El maestro lo amonestaba, pero los buenos eran alabados. Después el maestro decía al perezoso: «Alumno, aprende y escucha a tus amigos». Los buenos daban libros al perezoso. Después el perezoso leía bien y aprendía.",
+    "wordCount": 50,
     "vocabularyChecked": true
   },
   {
@@ -5482,6 +5523,43 @@ window.CORPUS = [
           "salvaron",
           "conservo"
         ]
+      ],
+      [
+        [
+          "Qui",
+          "Nom. pl. m.",
+          "Suj.",
+          "quienes",
+          "qui"
+        ],
+        [
+          "deam",
+          "Ac. s. f.",
+          "CD",
+          "a la diosa",
+          "dea"
+        ],
+        [
+          "colunt",
+          "3.ª pl. pres. ind. act.",
+          "V",
+          "veneran",
+          "colo"
+        ],
+        [
+          "templum",
+          "Ac. s. n.",
+          "CD",
+          "el templo",
+          "templum"
+        ],
+        [
+          "amant.",
+          "3.ª pl. pres. ind. act.",
+          "V",
+          "aman",
+          "amo"
+        ]
       ]
     ],
     "lexicon": {
@@ -5637,6 +5715,11 @@ window.CORPUS = [
         "conservo, conservavi, conservatum",
         "(1.ª)",
         true
+      ],
+      "amo": [
+        "amo, amavi, amatum",
+        "(1.ª)",
+        true
       ]
     },
     "sentenceTranslations": [
@@ -5645,7 +5728,8 @@ window.CORPUS = [
       "Allí hay una estatua de la diosa que hicieron los griegos.",
       "Los ciudadanos que viven en esta ciudad veneran a la diosa.",
       "Antaño los enemigos, que asediaban la ciudad, deseaban capturar la estatua.",
-      "Pero los guardianes, a quienes el cónsul había prestado ayuda, salvaron el templo."
+      "Pero los guardianes, a quienes el cónsul había prestado ayuda, salvaron el templo.",
+      "Quienes veneran a la diosa aman el templo."
     ],
     "notes": {
       "1:1": "Dativo complemento adjetival de sacrum.",
@@ -5698,10 +5782,19 @@ window.CORPUS = [
         "CN",
         "a quienes el cónsul había prestado ayuda",
         "Relativa explicativa; antecedente: custodes."
+      ],
+      [
+        6,
+        0,
+        2,
+        "Rel.",
+        "Suj.",
+        "Quienes veneran a la diosa",
+        "Relativa sustantivada sin antecedente expreso; toda la oración es sujeto de amant."
       ]
     ],
-    "wordCount": 45,
-    "translation": "En esta ciudad hay un templo que los habitantes construyeron antaño. Aquel templo está consagrado a Minerva. Allí hay una estatua de la diosa que hicieron los griegos. Los ciudadanos que viven en esta ciudad veneran a la diosa. Antaño los enemigos, que asediaban la ciudad, deseaban capturar la estatua. Pero los guardianes, a quienes el cónsul había prestado ayuda, salvaron el templo.",
+    "wordCount": 50,
+    "translation": "En esta ciudad hay un templo que los habitantes construyeron antaño. Aquel templo está consagrado a Minerva. Allí hay una estatua de la diosa que hicieron los griegos. Los ciudadanos que viven en esta ciudad veneran a la diosa. Antaño los enemigos, que asediaban la ciudad, deseaban capturar la estatua. Pero los guardianes, a quienes el cónsul había prestado ayuda, salvaron el templo. Quienes veneran a la diosa aman el templo.",
     "vocabularyChecked": true
   },
   {
@@ -6106,10 +6199,9 @@ window.CORPUS = [
         "él, ella, ello; ese"
       ],
       "terra": [
-        "terra",
+        "terra, –æ",
         "",
-        false,
-        "PENDIENTE DE REVISIÓN"
+        true
       ],
       "novus": [
         "novus, –a, –um",
@@ -6181,7 +6273,7 @@ window.CORPUS = [
     ],
     "wordCount": 45,
     "translation": "Leo a menudo este libro, que me dio el maestro. En este libro hay relatos que los niños leen a menudo. Aquel niño, a quien el maestro había dado el otro libro, estaba sentado conmigo en la biblioteca. Allí recitamos un relato de Eneas. Eneas, que había huido de Troya, se dirigió a Italia. En aquella tierra fundó una nueva ciudad.",
-    "vocabularyChecked": false
+    "vocabularyChecked": true
   },
   {
     "id": "lat7a",
@@ -6275,7 +6367,7 @@ window.CORPUS = [
           "Militibus",
           "Dat. pl. m.",
           "Dat. pos.",
-          "Los soldados tienen",
+          "a los soldados",
           "miles"
         ],
         [
@@ -6685,7 +6777,7 @@ window.CORPUS = [
           "Mercatori",
           "Dat. s. m.",
           "Dat. pos.",
-          "El mercader tiene",
+          "al mercader",
           "mercator"
         ],
         [
@@ -7377,6 +7469,36 @@ window.CORPUS = [
           "haber huido",
           "fugio"
         ]
+      ],
+      [
+        [
+          "Dux",
+          "Nom. s. m.",
+          "Suj.",
+          "El general",
+          "dux"
+        ],
+        [
+          "in eodem loco",
+          "Prep. + abl. s.",
+          "CC",
+          "en el mismo lugar",
+          "in idem locus"
+        ],
+        [
+          "exercitum",
+          "Ac. s. m.",
+          "CD",
+          "al ejército",
+          "exercitus"
+        ],
+        [
+          "collocavit.",
+          "3.ª s. perf. ind. act.",
+          "V",
+          "situó",
+          "colloco"
+        ]
       ]
     ],
     "lexicon": {
@@ -7559,6 +7681,21 @@ window.CORPUS = [
         "fugio, fugi",
         "(mx.)",
         true
+      ],
+      "locus": [
+        "locus, –i",
+        "",
+        true
+      ],
+      "exercitus": [
+        "exercitus, –us",
+        "(m.)",
+        true
+      ],
+      "colloco": [
+        "colloco, collocavi, collocatum",
+        "(1.ª)",
+        true
       ]
     },
     "sentenceTranslations": [
@@ -7566,7 +7703,8 @@ window.CORPUS = [
       "El propio general sabía que tenían el campamento en el bosque.",
       "Ese mismo día los soldados se alegraban porque llegaba la ayuda de los aliados.",
       "El cónsul decía que los enemigos podían ser vencidos por los romanos.",
-      "Después el explorador dijo que gran parte de los enemigos había huido del campamento."
+      "Después el explorador dijo que gran parte de los enemigos había huido del campamento.",
+      "El general situó al ejército en el mismo lugar."
     ],
     "notes": {
       "0:5": "Sujeto en acusativo de transisse.",
@@ -7622,8 +7760,8 @@ window.CORPUS = [
         "Infinitivo de perfecto, anterioridad."
       ]
     ],
-    "wordCount": 41,
-    "translation": "Un explorador corrió hacia el general y anunció que los enemigos habían cruzado el río. El propio general sabía que tenían el campamento en el bosque. Ese mismo día los soldados se alegraban porque llegaba la ayuda de los aliados. El cónsul decía que los enemigos podían ser vencidos por los romanos. Después el explorador dijo que gran parte de los enemigos había huido del campamento.",
+    "wordCount": 47,
+    "translation": "Un explorador corrió hacia el general y anunció que los enemigos habían cruzado el río. El propio general sabía que tenían el campamento en el bosque. Ese mismo día los soldados se alegraban porque llegaba la ayuda de los aliados. El cónsul decía que los enemigos podían ser vencidos por los romanos. Después el explorador dijo que gran parte de los enemigos había huido del campamento. El general situó al ejército en el mismo lugar.",
     "vocabularyChecked": true
   },
   {
@@ -7718,7 +7856,7 @@ window.CORPUS = [
           "se",
           "Ac.",
           "Suj.",
-          "él mismo",
+          "él",
           "se"
         ],
         [
@@ -7918,6 +8056,43 @@ window.CORPUS = [
           "habían recitado",
           "recito"
         ]
+      ],
+      [
+        [
+          "Postero die",
+          "Abl. s. m.",
+          "CC",
+          "Al día siguiente",
+          "posterus dies"
+        ],
+        [
+          "amicus",
+          "Nom. s. m.",
+          "Suj.",
+          "el amigo",
+          "amicus"
+        ],
+        [
+          "Marco",
+          "Dat. s. m.",
+          "CI",
+          "a Marco",
+          "marcus"
+        ],
+        [
+          "librum",
+          "Ac. s. m.",
+          "CD",
+          "el libro",
+          "liber"
+        ],
+        [
+          "reddidit.",
+          "3.ª s. perf. ind. act.",
+          "V",
+          "devolvió",
+          "reddo"
+        ]
       ]
     ],
     "lexicon": {
@@ -8055,6 +8230,21 @@ window.CORPUS = [
         "laudo, laudavi, laudatum",
         "(1.ª)",
         true
+      ],
+      "posterus": [
+        "posterus, –a, –um",
+        "",
+        true
+      ],
+      "dies": [
+        "dies, –ei",
+        "(m. o f.)",
+        true
+      ],
+      "reddo": [
+        "reddo, reddidi, redditum",
+        "(3.ª)",
+        true
       ]
     },
     "sentenceTranslations": [
@@ -8064,7 +8254,8 @@ window.CORPUS = [
       "El propio maestro sabía que el niño recitaba bien todos los poemas.",
       "Lucio se alegraba porque su amigo podía darle el libro.",
       "Después los niños recitaron la misma fábula.",
-      "El maestro los alabó porque habían recitado bien."
+      "El maestro los alabó porque habían recitado bien.",
+      "Al día siguiente el amigo devolvió el libro a Marco."
     ],
     "notes": {
       "2:3": "Se es el sujeto en acusativo de legisse; se refiere a Marcus y carece de género y número morfológicos.",
@@ -8109,8 +8300,8 @@ window.CORPUS = [
         "Quod causal."
       ]
     ],
-    "wordCount": 43,
-    "translation": "El maestro había dado un libro a Marco. Lucio deseaba leer el mismo libro. Marco dijo al maestro que ya había leído el libro. El propio maestro sabía que el niño recitaba bien todos los poemas. Lucio se alegraba porque su amigo podía darle el libro. Después los niños recitaron la misma fábula. El maestro los alabó porque habían recitado bien.",
+    "wordCount": 49,
+    "translation": "El maestro había dado un libro a Marco. Lucio deseaba leer el mismo libro. Marco dijo al maestro que ya había leído el libro. El propio maestro sabía que el niño recitaba bien todos los poemas. Lucio se alegraba porque su amigo podía darle el libro. Después los niños recitaron la misma fábula. El maestro los alabó porque habían recitado bien. Al día siguiente el amigo devolvió el libro a Marco.",
     "vocabularyChecked": true
   }
 ];
