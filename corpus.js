@@ -776,7 +776,8 @@ window.CORPUS = [
       "διδάσκω": [
         "διδάσκω",
         "",
-        true
+        false,
+        "enseñar"
       ],
       "μέν": [
         "μέν… δέ",
@@ -791,7 +792,8 @@ window.CORPUS = [
       "βούλομαι": [
         "βούλομαι",
         "",
-        true
+        false,
+        "querer, desear"
       ],
       "γράφω": [
         "γράφω",
@@ -801,7 +803,8 @@ window.CORPUS = [
       "λόγος": [
         "λόγος, –ου",
         "",
-        true
+        false,
+        "palabra, discurso"
       ],
       "ἀκούω": [
         "ἀκούω",
@@ -821,7 +824,8 @@ window.CORPUS = [
       "λαμβάνω": [
         "λαμβάνω",
         "",
-        true
+        false,
+        "coger, recibir"
       ],
       "ἀλήθεια": [
         "ἀλήθεια, –ας",
@@ -836,7 +840,8 @@ window.CORPUS = [
       "ἐθέλω": [
         "ἐθέλω",
         "",
-        true
+        false,
+        "querer"
       ],
       "ἀγαθός": [
         "ἀγαθός, –ή, –όν",
@@ -846,7 +851,8 @@ window.CORPUS = [
       "γίγνομαι": [
         "γίγνομαι",
         "",
-        true
+        false,
+        "llegar a ser"
       ],
       "καλῶς": [
         "καλῶς",
@@ -2855,10 +2861,10 @@ window.CORPUS = [
     "vocabularyChecked": true
   },
   {
-    "id": "lat3a",
+    "id": "lat3a-r2",
     "lang": "la",
     "unit": 3,
-    "title": "Un alumno perezoso",
+    "title": "La lectura de un poeta",
     "sentences": [
       [
         [
@@ -2987,55 +2993,32 @@ window.CORPUS = [
       ],
       [
         [
-          "Sed",
-          "Nx.",
-          "Nx.",
-          "Pero",
-          "sed"
-        ],
-        [
-          "piger",
-          "Nom. s. m.",
+          "Discipuli",
+          "Nom. pl. m.",
           "Suj.",
-          "el perezoso",
-          "piger"
+          "los alumnos",
+          "discipulus"
         ],
         [
-          "librum",
-          "Ac. s. m.",
+          "libros",
+          "Ac. pl. m.",
           "CD",
-          "el libro",
+          "libros",
           "liber"
         ],
         [
-          "non",
-          "Adv.",
-          "CC",
-          "no",
-          "non"
+          "poetarum",
+          "Gen. pl. m.",
+          "CN",
+          "de poetas",
+          "poeta"
         ],
         [
-          "legebat.",
-          "3.ª s. impf. ind. act.",
+          "legebant,",
+          "3.ª pl. impf. ind. act.",
           "V",
-          "leía",
+          "leían",
           "lego"
-        ]
-      ],
-      [
-        [
-          "A magistro",
-          "Prep. + abl. s.",
-          "CAg.",
-          "Por el maestro",
-          "ab magister"
-        ],
-        [
-          "monebatur,",
-          "3.ª s. impf. ind. pas.",
-          "V",
-          "era amonestado",
-          "moneo"
         ],
         [
           "sed",
@@ -3045,18 +3028,55 @@ window.CORPUS = [
           "sed"
         ],
         [
-          "boni",
-          "Nom. pl. m.",
+          "verba",
+          "Nom. pl. n.",
           "Suj.",
-          "los buenos",
-          "bonus"
+          "las palabras",
+          "verbum"
         ],
         [
-          "laudabantur.",
-          "3.ª pl. impf. ind. pas.",
+          "obscura",
+          "Nom. pl. n.",
+          "Atr.",
+          "oscuras",
+          "obscurus"
+        ],
+        [
+          "erant.",
+          "3.ª pl. impf. ind. act.",
           "V",
-          "eran alabados",
-          "laudo"
+          "eran",
+          "sum"
+        ]
+      ],
+      [
+        [
+          "A magistro",
+          "Prep. + abl. s.",
+          "CAg.",
+          "por el maestro",
+          "ab magister"
+        ],
+        [
+          "fabula",
+          "Nom. s. f.",
+          "Suj.",
+          "el relato",
+          "fabula"
+        ],
+        [
+          "poetæ",
+          "Gen. s. m.",
+          "CN",
+          "del poeta",
+          "poeta"
+        ],
+        [
+          "explicabatur.",
+          "3.ª s. impf. ind. pas.",
+          "V",
+          "era explicado",
+          "explico"
         ]
       ],
       [
@@ -3064,7 +3084,7 @@ window.CORPUS = [
           "Postea",
           "Adv.",
           "CC",
-          "Después",
+          "después",
           "postea"
         ],
         [
@@ -3075,11 +3095,11 @@ window.CORPUS = [
           "magister"
         ],
         [
-          "pigro",
+          "Marco",
           "Dat. s. m.",
           "CI",
-          "al perezoso",
-          "piger"
+          "a Marco",
+          "marcus"
         ],
         [
           "dicebat:",
@@ -3092,96 +3112,52 @@ window.CORPUS = [
           "«Discipule,",
           "Voc. s. m.",
           "Apel.",
-          "Alumno",
+          "alumno",
           "discipulus"
         ],
         [
-          "disce",
-          "2.ª s. pres. imper. act.",
-          "V",
-          "aprende",
-          "disco"
-        ],
-        [
-          "et",
-          "Nx.",
-          "Nx.",
-          "y",
-          "et"
-        ],
-        [
-          "amicos tuos",
-          "Ac. pl. m.",
+          "fabulam",
+          "Ac. s. f.",
           "CD",
-          "a tus amigos",
-          "amicus tuus"
+          "el relato",
+          "fabula"
         ],
         [
-          "audi».",
+          "recita».",
           "2.ª s. pres. imper. act.",
           "V",
-          "escucha",
-          "audio"
+          "recita",
+          "recito"
         ]
       ],
       [
         [
-          "Boni",
-          "Nom. pl. m.",
-          "Suj.",
-          "Los buenos",
-          "bonus"
-        ],
-        [
-          "libros",
-          "Ac. pl. m.",
-          "CD",
-          "libros",
-          "liber"
-        ],
-        [
-          "pigro",
-          "Dat. s. m.",
-          "CI",
-          "al perezoso",
-          "piger"
-        ],
-        [
-          "dabant.",
-          "3.ª pl. impf. ind. act.",
-          "V",
-          "daban",
-          "do"
-        ]
-      ],
-      [
-        [
-          "Piger",
+          "Marcus",
           "Nom. s. m.",
           "Suj.",
-          "El perezoso",
-          "piger"
+          "Marco",
+          "marcus"
         ],
         [
-          "postea",
-          "Adv.",
-          "CC",
-          "después",
-          "postea"
+          "fabulam",
+          "Ac. s. f.",
+          "CD",
+          "el relato",
+          "fabula"
         ],
         [
-          "bene",
-          "Adv.",
-          "CC",
-          "bien",
-          "bene"
+          "amicis",
+          "Dat. pl. m.",
+          "CI",
+          "a sus amigos",
+          "amicus"
         ],
         [
-          "legebat",
+          "recitabat",
           "3.ª s. impf. ind. act.",
           "V",
-          "leía",
-          "lego"
+          "recitaba",
+          "recito"
         ],
         [
           "et",
@@ -3191,15 +3167,141 @@ window.CORPUS = [
           "et"
         ],
         [
-          "discebat.",
-          "3.ª s. impf. ind. act.",
+          "discipuli",
+          "Nom. pl. m.",
+          "Suj.",
+          "los alumnos",
+          "discipulus"
+        ],
+        [
+          "verba",
+          "Ac. pl. n.",
+          "CD",
+          "las palabras",
+          "verbum"
+        ],
+        [
+          "memoria",
+          "Abl. s. f.",
+          "CC",
+          "de memoria",
+          "memoria"
+        ],
+        [
+          "tenebant.",
+          "3.ª pl. impf. ind. act.",
           "V",
-          "aprendía",
-          "disco"
+          "retenían",
+          "teneo"
         ]
       ]
     ],
     "lexicon": {
+      "discipulus": [
+        "discipulus, –i",
+        "",
+        true
+      ],
+      "liber": [
+        "liber, –bri",
+        "",
+        true
+      ],
+      "poeta": [
+        "poeta, –æ",
+        "(m.)",
+        true
+      ],
+      "lego": [
+        "lego, legi, lectum",
+        "(3.ª)",
+        true
+      ],
+      "sed": [
+        "sed",
+        "(conj.)",
+        true
+      ],
+      "verbum": [
+        "verbum, –i",
+        "",
+        true
+      ],
+      "obscurus": [
+        "obscurus, –a, –um",
+        "",
+        false,
+        "oscuro, difícil de entender"
+      ],
+      "sum": [
+        "sum, fui",
+        "(irr.)",
+        true
+      ],
+      "ab": [
+        "a, ab",
+        "(prep.)",
+        true
+      ],
+      "magister": [
+        "magister, –tri",
+        "",
+        true
+      ],
+      "fabula": [
+        "fabula, –æ",
+        "",
+        true
+      ],
+      "explico": [
+        "explico, explicavi, explicatum",
+        "(1.ª)",
+        false,
+        "explicar"
+      ],
+      "postea": [
+        "postea",
+        "(adv.)",
+        true
+      ],
+      "marcus": [
+        "Marcus, –i",
+        "",
+        true
+      ],
+      "dico": [
+        "dico, dixi, dictum",
+        "(3.ª)",
+        true
+      ],
+      "recito": [
+        "recito, recitavi, recitatum",
+        "(1.ª)",
+        true
+      ],
+      "amicus": [
+        "amicus, –i",
+        "",
+        true
+      ],
+      "et": [
+        "et",
+        "(conj.)",
+        false,
+        "y"
+      ],
+      "memoria": [
+        "memoria, –æ",
+        "",
+        false,
+        "memoria"
+      ],
+      "teneo": [
+        "teneo, tenui, tentum",
+        "(2.ª)",
+        false,
+        "retener, mantener"
+      ],
       "in": [
         "in",
         "(prep.)",
@@ -3210,16 +3312,6 @@ window.CORPUS = [
         "",
         true
       ],
-      "magister": [
-        "magister, –tri",
-        "",
-        true
-      ],
-      "discipulus": [
-        "discipulus, –i",
-        "",
-        true
-      ],
       "doceo": [
         "doceo, docui, doctum",
         "(2.ª)",
@@ -3227,32 +3319,6 @@ window.CORPUS = [
       ],
       "puer": [
         "puer, –i",
-        "",
-        true
-      ],
-      "dico": [
-        "dico, dixi, dictum",
-        "(3.ª)",
-        true
-      ],
-      "liber": [
-        "liber, –bri",
-        "",
-        true
-      ],
-      "lego": [
-        "lego, legi, lectum",
-        "(3.ª)",
-        true
-      ],
-      "et": [
-        "et",
-        "(conj.)",
-        false,
-        "y"
-      ],
-      "verbum": [
-        "verbum, –i",
         "",
         true
       ],
@@ -3281,93 +3347,19 @@ window.CORPUS = [
       "respondeo": [
         "respondeo, respondi, responsum",
         "(2.ª)",
-        true
-      ],
-      "sed": [
-        "sed",
-        "(conj.)",
-        true
-      ],
-      "piger": [
-        "piger, –gra, –grum",
-        "",
-        true
-      ],
-      "non": [
-        "non",
-        "(adv.)",
-        true
-      ],
-      "ab": [
-        "a, ab",
-        "(prep.)",
-        true
-      ],
-      "moneo": [
-        "moneo, monui, monitum",
-        "(2.ª)",
-        true
-      ],
-      "bonus": [
-        "bonus, –a, –um",
-        "",
-        true
-      ],
-      "laudo": [
-        "laudo, laudavi, laudatum",
-        "(1.ª)",
-        true
-      ],
-      "postea": [
-        "postea",
-        "(adv.)",
-        true
-      ],
-      "disco": [
-        "disco, didici, discitum",
-        "(3.ª)",
-        true
-      ],
-      "amicus": [
-        "amicus, –i",
-        "",
-        true
-      ],
-      "tuus": [
-        "tuus, –a, –um",
-        "",
-        true
-      ],
-      "do": [
-        "do, dedi, datum",
-        "(1.ª)",
-        true
-      ],
-      "bene": [
-        "bene",
-        "(adv.)",
-        true
+        false,
+        "responder"
       ]
     },
     "sentenceTranslations": [
       "En la escuela el maestro enseñaba a los alumnos.",
       "Decía a los niños: «Leed libros y escuchad mis palabras.",
       "Yo os enseño; vosotros respondedme».",
-      "Pero el perezoso no leía el libro.",
-      "El maestro lo amonestaba, pero los buenos eran alabados.",
-      "Después el maestro decía al perezoso: «Alumno, aprende y escucha a tus amigos».",
-      "Los buenos daban libros al perezoso.",
-      "Después el perezoso leía bien y aprendía."
+      "Los alumnos leían libros de poetas, pero las palabras eran oscuras.",
+      "El maestro explicaba el relato del poeta.",
+      "Después el maestro decía a Marco: «Alumno, recita el relato».",
+      "Marco recitaba el relato a sus amigos y los alumnos retenían de memoria las palabras."
     ],
-    "notes": {
-      "2:0": "Pronombre personal de 1.ª persona singular, sin género morfológico.",
-      "2:1": "Pronombre personal de 2.ª persona plural, sin género morfológico.",
-      "2:3": "Pronombre personal de 2.ª persona plural; género no marcado.",
-      "2:4": "Pronombre personal de 1.ª persona singular; género no marcado."
-    },
-    "translation": "En la escuela el maestro enseñaba a los alumnos. Decía a los niños: «Leed libros y escuchad mis palabras. Yo os enseño; vosotros respondedme». Pero el perezoso no leía el libro. El maestro lo amonestaba, pero los buenos eran alabados. Después el maestro decía al perezoso: «Alumno, aprende y escucha a tus amigos». Los buenos daban libros al perezoso. Después el perezoso leía bien y aprendía.",
-    "wordCount": 50,
-    "vocabularyChecked": true,
     "alternatives": [
       [
         2,
@@ -3405,95 +3397,90 @@ window.CORPUS = [
         "a mí",
         "Masculino contextual por el referente del pronombre personal; el género no está marcado formalmente."
       ]
-    ]
+    ],
+    "notes": {
+      "2:0": "Pronombre personal de 1.ª persona singular, sin género morfológico.",
+      "2:1": "Pronombre personal de 2.ª persona plural, sin género morfológico.",
+      "2:3": "Pronombre personal de 2.ª persona plural; género no marcado.",
+      "2:4": "Pronombre personal de 1.ª persona singular; género no marcado."
+    },
+    "vocabularyChecked": true,
+    "translation": "En la escuela el maestro enseñaba a los alumnos. Decía a los niños: «Leed libros y escuchad mis palabras. Yo os enseño; vosotros respondedme». Los alumnos leían libros de poetas, pero las palabras eran oscuras. El maestro explicaba el relato del poeta. Después el maestro decía a Marco: «Alumno, recita el relato». Marco recitaba el relato a sus amigos y los alumnos retenían de memoria las palabras.",
+    "wordCount": 48
   },
   {
-    "id": "lat3b",
+    "id": "lat3b-r2",
     "lang": "la",
     "unit": 3,
-    "title": "El ataque de los piratas",
+    "title": "La construcción de un templo",
     "sentences": [
       [
         [
-          "Oppidum",
+          "Templum novum",
           "Nom. s. n.",
           "Suj.",
-          "La ciudad",
-          "oppidum"
+          "un nuevo templo",
+          "templum novus"
         ],
         [
-          "a piratis",
-          "Prep. + abl. pl.",
-          "CAg.",
-          "por los piratas",
-          "ab pirata"
+          "in oppido",
+          "Prep. + abl. s.",
+          "CC",
+          "en la ciudad",
+          "in oppidum"
         ],
         [
-          "oppugnabatur.",
+          "ædificabatur.",
           "3.ª s. impf. ind. pas.",
           "V",
-          "era asediada",
-          "oppugno"
+          "era construido",
+          "ædifico"
         ]
       ],
       [
         [
-          "Incolæ",
+          "Servi",
           "Nom. pl. m.",
           "Suj.",
-          "Los habitantes",
-          "incola"
+          "los esclavos",
+          "servus"
         ],
         [
-          "portam",
-          "Ac. s. f.",
-          "CD",
-          "la puerta",
-          "porta"
-        ],
-        [
-          "muniebant",
-          "3.ª pl. impf. ind. act.",
-          "V",
-          "reforzaban",
-          "munio"
-        ],
-        [
-          "et",
-          "Nx.",
-          "Nx.",
-          "y",
-          "et"
-        ],
-        [
-          "arma",
+          "saxa",
           "Ac. pl. n.",
           "CD",
-          "las armas",
-          "arma"
+          "piedras",
+          "saxum"
         ],
         [
-          "parabant.",
+          "ad templum",
+          "Prep. + ac. s.",
+          "CC",
+          "al templo",
+          "ad templum"
+        ],
+        [
+          "portabant.",
           "3.ª pl. impf. ind. act.",
           "V",
-          "preparaban",
-          "paro"
+          "llevaban",
+          "porto"
         ]
       ],
       [
         [
-          "Legatus Romanus",
+          "Architectus",
           "Nom. s. m.",
           "Suj.",
-          "El legado romano",
-          "legatus romanus"
+          "el arquitecto",
+          "architectus"
         ],
         [
-          "nautis",
+          "servis",
           "Dat. pl. m.",
           "CI",
-          "a los marineros",
-          "nauta"
+          "a los esclavos",
+          "servus"
         ],
         [
           "dicebat:",
@@ -3503,18 +3490,18 @@ window.CORPUS = [
           "dico"
         ],
         [
-          "«Defendite",
-          "2.ª pl. pres. imper. act.",
-          "V",
-          "defended",
-          "defendo"
+          "«Saxa",
+          "Ac. pl. n.",
+          "CD",
+          "piedras",
+          "saxum"
         ],
         [
-          "oppidum;",
-          "Ac. s. n.",
-          "CD",
-          "la ciudad",
-          "oppidum"
+          "portate;",
+          "2.ª pl. pres. imper. act.",
+          "V",
+          "traed",
+          "porto"
         ],
         [
           "ego",
@@ -3547,83 +3534,62 @@ window.CORPUS = [
       ],
       [
         [
-          "Nuntius",
-          "Nom. s. m.",
+          "Incolæ",
+          "Nom. pl. m.",
           "Suj.",
-          "Un mensajero",
-          "nuntius"
+          "los habitantes",
+          "incola"
         ],
         [
-          "servos",
-          "Ac. pl. m.",
+          "statuas",
+          "Ac. pl. f.",
           "CD",
-          "a los esclavos",
-          "servus"
+          "estatuas",
+          "statua"
         ],
         [
-          "vocabat:",
-          "3.ª s. impf. ind. act.",
+          "deorum",
+          "Gen. pl. m.",
+          "CN",
+          "de los dioses",
+          "deus"
+        ],
+        [
+          "parabant.",
+          "3.ª pl. impf. ind. act.",
           "V",
-          "llamaba",
-          "voco"
-        ],
-        [
-          "«Aquam",
-          "Ac. s. f.",
-          "CD",
-          "agua",
-          "aqua"
-        ],
-        [
-          "portate».",
-          "2.ª pl. pres. imper. act.",
-          "V",
-          "traed",
-          "porto"
+          "preparaban",
+          "paro"
         ]
       ],
       [
         [
-          "Boni",
-          "Nom. pl. m.",
+          "Statua",
+          "Nom. s. f.",
           "Suj.",
-          "Los buenos",
-          "bonus"
+          "la estatua",
+          "statua"
         ],
         [
-          "a legato",
+          "Minervæ",
+          "Gen. s. f.",
+          "CN",
+          "de Minerva",
+          "minerva"
+        ],
+        [
+          "a fabro",
           "Prep. + abl. s.",
           "CAg.",
-          "por el legado",
-          "ab legatus"
+          "por el artesano",
+          "ab faber"
         ],
         [
-          "laudabantur;",
-          "3.ª pl. impf. ind. pas.",
+          "sculpebatur.",
+          "3.ª s. impf. ind. pas.",
           "V",
-          "eran alabados",
-          "laudo"
-        ],
-        [
-          "pigri",
-          "Nom. pl. m.",
-          "Suj.",
-          "los perezosos",
-          "piger"
-        ],
-        [
-          "a domino",
-          "Prep. + abl. s.",
-          "CAg.",
-          "por el dueño",
-          "ab dominus"
-        ],
-        [
-          "monebantur.",
-          "3.ª pl. impf. ind. pas.",
-          "V",
-          "eran amonestados",
-          "moneo"
+          "era tallada",
+          "sculpo"
         ]
       ],
       [
@@ -3631,50 +3597,36 @@ window.CORPUS = [
           "Postea",
           "Adv.",
           "CC",
-          "Después",
+          "después",
           "postea"
         ],
         [
-          "piratæ",
-          "Nom. pl. m.",
+          "portæ",
+          "Nom. pl. f.",
           "Suj.",
-          "los piratas",
-          "pirata"
+          "las puertas",
+          "porta"
         ],
         [
-          "fugiebant",
-          "3.ª pl. impf. ind. act.",
+          "templi",
+          "Gen. s. n.",
+          "CN",
+          "del templo",
+          "templum"
+        ],
+        [
+          "ab incolis",
+          "Prep. + abl. pl.",
+          "CAg.",
+          "por los habitantes",
+          "ab incola"
+        ],
+        [
+          "ornabantur.",
+          "3.ª pl. impf. ind. pas.",
           "V",
-          "huían",
-          "fugio"
-        ],
-        [
-          "et",
-          "Nx.",
-          "Nx.",
-          "y",
-          "et"
-        ],
-        [
-          "incolæ",
-          "Nom. pl. m.",
-          "Suj.",
-          "los habitantes",
-          "incola"
-        ],
-        [
-          "Romanos",
-          "Ac. pl. m.",
-          "CD",
-          "a los romanos",
-          "romanus"
-        ],
-        [
-          "salutabant.",
-          "3.ª pl. impf. ind. act.",
-          "V",
-          "saludaban",
-          "saluto"
+          "eran adornadas",
+          "orno"
         ]
       ],
       [
@@ -3682,113 +3634,87 @@ window.CORPUS = [
           "Incolæ",
           "Nom. pl. m.",
           "Suj.",
-          "Los habitantes",
+          "los habitantes",
           "incola"
         ],
         [
-          "a piratis",
-          "Prep. + abl. pl.",
-          "CAg.",
-          "por los piratas",
-          "ab pirata"
-        ],
-        [
-          "iam",
-          "Adv.",
+          "in novo templo",
+          "Prep. + abl. s.",
           "CC",
-          "ya",
-          "iam"
+          "en el nuevo templo",
+          "in novus templum"
         ],
         [
-          "non",
-          "Adv.",
-          "CC",
-          "no",
-          "non"
+          "deam",
+          "Ac. s. f.",
+          "CD",
+          "a la diosa",
+          "dea"
         ],
         [
-          "terrebantur.",
-          "3.ª pl. impf. ind. pas.",
+          "colebant.",
+          "3.ª pl. impf. ind. act.",
           "V",
-          "eran aterrorizados",
-          "terreo"
+          "veneraban",
+          "colo"
         ]
       ]
     ],
     "lexicon": {
+      "templum": [
+        "templum, –i",
+        "",
+        true
+      ],
+      "novus": [
+        "novus, –a, –um",
+        "",
+        false,
+        "nuevo"
+      ],
+      "in": [
+        "in",
+        "(prep.)",
+        true
+      ],
       "oppidum": [
         "oppidum, –i",
         "",
         true
       ],
-      "ab": [
-        "a, ab",
+      "ædifico": [
+        "ædifico, ædificavi, ædificatum",
+        "(1.ª)",
+        true
+      ],
+      "servus": [
+        "servus, –i",
+        "",
+        true
+      ],
+      "saxum": [
+        "saxum, –i",
+        "",
+        true
+      ],
+      "ad": [
+        "ad",
         "(prep.)",
         true
       ],
-      "pirata": [
-        "pirata, –æ",
-        "(m.)",
-        true
-      ],
-      "oppugno": [
-        "oppugno, oppugnavi, oppugnatum",
+      "porto": [
+        "porto, portavi, portatum",
         "(1.ª)",
         true
       ],
-      "incola": [
-        "incola, –æ",
-        "(m. o f.)",
-        true
-      ],
-      "porta": [
-        "porta, –æ",
+      "architectus": [
+        "architectus, –i",
         "",
-        true
-      ],
-      "munio": [
-        "munio, munivi, munitum",
-        "(4.ª)",
-        true
-      ],
-      "et": [
-        "et",
-        "(conj.)",
         false,
-        "y"
-      ],
-      "arma": [
-        "arma, –orum",
-        "(n. pl.)",
-        true
-      ],
-      "paro": [
-        "paro, paravi, paratum",
-        "(1.ª)",
-        true
-      ],
-      "legatus": [
-        "legatus, –i",
-        "",
-        true
-      ],
-      "romanus": [
-        "Romanus, –a, –um",
-        "",
-        true
-      ],
-      "nauta": [
-        "nauta, –æ",
-        "(m.)",
-        true
+        "arquitecto"
       ],
       "dico": [
         "dico, dixi, dictum",
-        "(3.ª)",
-        true
-      ],
-      "defendo": [
-        "defendo, defendi, defensum",
         "(3.ª)",
         true
       ],
@@ -3814,110 +3740,86 @@ window.CORPUS = [
         "(1.ª)",
         true
       ],
-      "nuntius": [
-        "nuntius, –i",
+      "incola": [
+        "incola, –æ",
+        "(m. o f.)",
+        true
+      ],
+      "statua": [
+        "statua, –æ",
+        "",
+        false,
+        "estatua"
+      ],
+      "deus": [
+        "deus, –i",
         "",
         true
       ],
-      "servus": [
-        "servus, –i",
-        "",
-        true
-      ],
-      "voco": [
-        "voco, vocavi, vocatum",
+      "paro": [
+        "paro, paravi, paratum",
         "(1.ª)",
         true
       ],
-      "aqua": [
-        "aqua, –æ",
+      "minerva": [
+        "Minerva, –æ",
         "",
         true
       ],
-      "porto": [
-        "porto, portavi, portatum",
-        "(1.ª)",
+      "ab": [
+        "a, ab",
+        "(prep.)",
         true
       ],
-      "bonus": [
-        "bonus, –a, –um",
+      "faber": [
+        "faber, –bri",
         "",
-        true
+        false,
+        "artesano"
       ],
-      "laudo": [
-        "laudo, laudavi, laudatum",
-        "(1.ª)",
-        true
-      ],
-      "piger": [
-        "piger, –gra, –grum",
-        "",
-        true
-      ],
-      "dominus": [
-        "dominus, –i",
-        "",
-        true
-      ],
-      "moneo": [
-        "moneo, monui, monitum",
-        "(2.ª)",
-        true
+      "sculpo": [
+        "sculpo, sculpsi, sculptum",
+        "(3.ª)",
+        false,
+        "esculpir, tallar"
       ],
       "postea": [
         "postea",
         "(adv.)",
         true
       ],
-      "fugio": [
-        "fugio, fugi",
-        "(mx.)",
+      "porta": [
+        "porta, –æ",
+        "",
         true
       ],
-      "saluto": [
-        "saluto, salutavi, salutatum",
+      "orno": [
+        "orno, ornavi, ornatum",
         "(1.ª)",
+        false,
+        "adornar"
+      ],
+      "dea": [
+        "dea, –æ",
+        "",
         true
       ],
-      "iam": [
-        "iam",
-        "(adv.)",
-        true
-      ],
-      "non": [
-        "non",
-        "(adv.)",
-        true
-      ],
-      "terreo": [
-        "terreo, terrui, territum",
-        "(2.ª)",
+      "colo": [
+        "colo, colui, cultum",
+        "(3.ª)",
         true
       ]
     },
     "sentenceTranslations": [
-      "La ciudad era asediada por los piratas.",
-      "Los habitantes reforzaban la puerta y preparaban las armas.",
-      "El legado romano decía a los marineros: «Defended la ciudad; yo os doy ayuda».",
-      "Un mensajero llamaba a los esclavos: «Traed agua».",
-      "Los buenos eran alabados por el legado; los perezosos eran amonestados por el dueño.",
-      "Después los piratas huían y los habitantes saludaban a los romanos.",
-      "Los habitantes ya no eran aterrorizados por los piratas."
+      "Se construía un nuevo templo en la ciudad.",
+      "Los esclavos llevaban piedras al templo.",
+      "El arquitecto decía a los esclavos: «Traed piedras; yo os presto ayuda».",
+      "Los habitantes preparaban estatuas de los dioses.",
+      "La estatua de Minerva era tallada por el artesano.",
+      "Después las puertas del templo eran adornadas por los habitantes.",
+      "Los habitantes veneraban a la diosa en el nuevo templo."
     ],
-    "notes": {},
-    "translation": "La ciudad era asediada por los piratas. Los habitantes reforzaban la puerta y preparaban las armas. El legado romano decía a los marineros: «Defended la ciudad; yo os doy ayuda». Un mensajero llamaba a los esclavos: «Traed agua». Los buenos eran alabados por el legado; los perezosos eran amonestados por el dueño. Después los piratas huían y los habitantes saludaban a los romanos. Los habitantes ya no eran aterrorizados por los piratas.",
-    "wordCount": 46,
-    "vocabularyChecked": true,
     "alternatives": [
-      [
-        6,
-        2,
-        3,
-        "Adv.",
-        "CC",
-        "ya no",
-        "Unidad adverbial de negación temporal; también se admite analizar los dos adverbios por separado."
-      ],
       [
         2,
         5,
@@ -3925,7 +3827,7 @@ window.CORPUS = [
         "Nom. s. m.",
         "Suj.",
         "yo",
-        "Masculino contextual por el referente del pronombre personal; el género no está marcado formalmente."
+        "Género contextual del referente, no marcado morfológicamente."
       ],
       [
         2,
@@ -3934,9 +3836,12 @@ window.CORPUS = [
         "Dat. pl. m.",
         "CI",
         "a vosotros",
-        "Masculino contextual por el referente del pronombre personal; el género no está marcado formalmente."
+        "Género contextual del referente, no marcado morfológicamente."
       ]
-    ]
+    ],
+    "vocabularyChecked": true,
+    "translation": "Se construía un nuevo templo en la ciudad. Los esclavos llevaban piedras al templo. El arquitecto decía a los esclavos: «Traed piedras; yo os presto ayuda». Los habitantes preparaban estatuas de los dioses. La estatua de Minerva era tallada por el artesano. Después las puertas del templo eran adornadas por los habitantes. Los habitantes veneraban a la diosa en el nuevo templo.",
+    "wordCount": 40
   },
   {
     "id": "lat4b",
@@ -4415,46 +4320,46 @@ window.CORPUS = [
     ]
   },
   {
-    "id": "lat5a",
+    "id": "lat5a-r2",
     "lang": "la",
     "unit": 5,
-    "title": "El valor de los soldados",
+    "title": "Una consulta médica",
     "sentences": [
       [
         [
-          "Dux,",
+          "Medicus,",
           "Nom. s. m.",
           "Suj.",
-          "El general",
-          "dux"
+          "un médico",
+          "medicus"
         ],
         [
           "vir prudens,",
           "Nom. s. m.",
           "Apos.",
-          "un hombre previsor",
+          "hombre prudente",
           "vir prudens"
         ],
         [
-          "omnes milites",
-          "Ac. pl. m.",
-          "CD",
-          "a todos los soldados",
-          "omnis miles"
-        ],
-        [
-          "ad flumen",
+          "ad villam",
           "Prep. + ac. s.",
           "CC",
-          "al río",
-          "ad flumen"
+          "a la granja",
+          "ad villa"
         ],
         [
-          "duxit.",
+          "agricolæ",
+          "Gen. s. m.",
+          "CN",
+          "del agricultor",
+          "agricola"
+        ],
+        [
+          "venit.",
           "3.ª s. perf. ind. act.",
           "V",
-          "condujo",
-          "duco"
+          "llegó",
+          "venio"
         ]
       ],
       [
@@ -4462,58 +4367,65 @@ window.CORPUS = [
           "Ibi",
           "Adv.",
           "CC",
-          "Allí",
+          "allí",
           "ibi"
         ],
         [
-          "eos",
-          "Ac. pl. m.",
+          "eum",
+          "Ac. s. m.",
           "CD",
-          "a ellos",
+          "a él",
           "is"
         ],
         [
-          "hostes",
-          "Nom. pl. m.",
+          "uxor",
+          "Nom. s. f.",
           "Suj.",
-          "los enemigos",
-          "hostis"
+          "la esposa",
+          "uxor"
         ],
         [
-          "exspectabant.",
-          "3.ª pl. impf. ind. act.",
+          "agricolæ",
+          "Gen. s. m.",
+          "CN",
+          "del agricultor",
+          "agricola"
+        ],
+        [
+          "exspectabat.",
+          "3.ª s. impf. ind. act.",
           "V",
-          "esperaban",
+          "esperaba",
           "exspecto"
         ]
       ],
       [
         [
-          "Hostes",
-          "Nom. pl. m.",
+          "Uxor",
+          "Nom. s. f.",
           "Suj.",
-          "Los enemigos",
-          "hostis"
+          "la esposa",
+          "uxor"
         ],
         [
-          "Romanos",
-          "Ac. pl. m.",
+          "maritum",
+          "Ac. s. m.",
           "CD",
-          "a los romanos",
-          "romanus"
+          "a su marido",
+          "maritus"
         ],
         [
-          "fessos",
-          "Ac. pl. m.",
+          "ægrum",
+          "Ac. s. m.",
           "CPred. CD",
-          "cansados",
-          "fessus"
+          "enfermo",
+          "æger"
         ],
         [
-          "putabant,",
-          "3.ª pl. impf. ind. act.",
+          "putabat,",
+          "3.ª s. impf. ind. act.",
           "V",
-          "consideraban",
+          "consideraba",
           "puto"
         ],
         [
@@ -4524,11 +4436,11 @@ window.CORPUS = [
           "sed"
         ],
         [
-          "milites",
-          "Nom. pl. m.",
+          "agricola",
+          "Nom. s. m.",
           "Suj.",
-          "los soldados",
-          "miles"
+          "el agricultor",
+          "agricola"
         ],
         [
           "se",
@@ -4538,129 +4450,69 @@ window.CORPUS = [
           "se"
         ],
         [
-          "armis",
-          "Abl. pl. n.",
-          "CC",
-          "con las armas",
-          "arma"
-        ],
-        [
-          "exercebant.",
-          "3.ª pl. impf. ind. act.",
-          "V",
-          "ejercitaban",
-          "exerceo"
-        ]
-      ],
-      [
-        [
-          "Dux",
-          "Nom. s. m.",
-          "Suj.",
-          "El general",
-          "dux"
-        ],
-        [
-          "eos",
-          "Ac. pl. m.",
-          "CD",
-          "a ellos",
-          "is"
-        ],
-        [
-          "fortes",
-          "Ac. pl. m.",
-          "CPred. CD",
-          "valientes",
-          "fortis"
-        ],
-        [
-          "putabat.",
-          "3.ª s. impf. ind. act.",
-          "V",
-          "consideraba",
-          "puto"
-        ]
-      ],
-      [
-        [
-          "Post breve prœlium",
-          "Prep. + ac. s.",
-          "CC",
-          "Tras un breve combate",
-          "post brevis prœlium"
-        ],
-        [
-          "hostes",
-          "Nom. pl. m.",
-          "Suj.",
-          "los enemigos",
-          "hostis"
-        ],
-        [
-          "fugerunt.",
-          "3.ª pl. perf. ind. act.",
-          "V",
-          "huyeron",
-          "fugio"
-        ]
-      ],
-      [
-        [
-          "Milites",
-          "Nom. pl. m.",
-          "Suj.",
-          "Los soldados",
-          "miles"
-        ],
-        [
-          "ad castra",
-          "Prep. + ac. pl.",
-          "CC",
-          "al campamento",
-          "ad castra"
-        ],
-        [
-          "felices",
-          "Nom. pl. m.",
-          "CPred. Suj.",
-          "felices",
-          "felix"
-        ],
-        [
-          "redierunt;",
-          "3.ª pl. perf. ind. act.",
-          "V",
-          "regresaron",
-          "redeo"
-        ],
-        [
-          "ibi",
+          "bene",
           "Adv.",
           "CC",
-          "allí",
-          "ibi"
+          "bien",
+          "bene"
         ],
         [
-          "dux",
+          "habebat.",
+          "3.ª s. impf. ind. act.",
+          "V",
+          "encontraba",
+          "habeo"
+        ]
+      ],
+      [
+        [
+          "Medicus",
           "Nom. s. m.",
           "Suj.",
-          "el general",
-          "dux"
+          "el médico",
+          "medicus"
         ],
         [
-          "eis",
-          "Dat. pl. m.",
-          "CI",
-          "a ellos",
+          "eum",
+          "Ac. s. m.",
+          "CD",
+          "a él",
           "is"
         ],
         [
-          "præmia",
-          "Ac. pl. n.",
+          "fessum",
+          "Ac. s. m.",
+          "CPred. CD",
+          "cansado",
+          "fessus"
+        ],
+        [
+          "putavit",
+          "3.ª s. perf. ind. act.",
+          "V",
+          "consideró",
+          "puto"
+        ],
+        [
+          "et",
+          "Nx.",
+          "Nx.",
+          "y",
+          "et"
+        ],
+        [
+          "ei",
+          "Dat. s. m.",
+          "CI",
+          "a él",
+          "is"
+        ],
+        [
+          "consilium",
+          "Ac. s. n.",
           "CD",
-          "recompensas",
-          "præmium"
+          "un consejo",
+          "consilium"
         ],
         [
           "dedit.",
@@ -4672,40 +4524,101 @@ window.CORPUS = [
       ],
       [
         [
-          "Cives",
-          "Nom. pl. m.",
-          "Suj.",
-          "Los ciudadanos",
-          "civis"
+          "Post breve tempus",
+          "Prep. + ac. s.",
+          "CC",
+          "después de un breve tiempo",
+          "post brevis tempus"
         ],
         [
-          "eorum",
-          "Gen. pl. m.",
+          "agricola",
+          "Nom. s. m.",
+          "Suj.",
+          "el agricultor",
+          "agricola"
+        ],
+        [
+          "e lecto",
+          "Prep. + abl. s.",
+          "CC",
+          "de la cama",
+          "ex lectus"
+        ],
+        [
+          "surrexit.",
+          "3.ª s. perf. ind. act.",
+          "V",
+          "se levantó",
+          "surgo"
+        ]
+      ],
+      [
+        [
+          "Ad agros",
+          "Prep. + ac. pl.",
+          "CC",
+          "a los campos",
+          "ad ager"
+        ],
+        [
+          "felix",
+          "Nom. s. m.",
+          "CPred. Suj.",
+          "feliz",
+          "felix"
+        ],
+        [
+          "rediit.",
+          "3.ª s. perf. ind. act.",
+          "V",
+          "regresó",
+          "redeo"
+        ]
+      ],
+      [
+        [
+          "Uxor",
+          "Nom. s. f.",
+          "Suj.",
+          "la esposa",
+          "uxor"
+        ],
+        [
+          "eius",
+          "Gen. s. m.",
           "CN",
-          "de ellos",
+          "de él",
           "is"
         ],
         [
-          "virtutem",
-          "Ac. s. f.",
+          "consilium",
+          "Ac. s. n.",
           "CD",
-          "el valor",
-          "virtus"
+          "el consejo",
+          "consilium"
         ],
         [
-          "laudaverunt.",
-          "3.ª pl. perf. ind. act.",
+          "medici",
+          "Gen. s. m.",
+          "CN",
+          "del médico",
+          "medicus"
+        ],
+        [
+          "laudavit.",
+          "3.ª s. perf. ind. act.",
           "V",
-          "alabaron",
+          "alabó",
           "laudo"
         ]
       ]
     ],
     "lexicon": {
-      "dux": [
-        "dux, ducis",
-        "(m.)",
-        true
+      "medicus": [
+        "medicus, –i",
+        "",
+        false,
+        "médico"
       ],
       "vir": [
         "vir, –i",
@@ -4717,29 +4630,24 @@ window.CORPUS = [
         "",
         true
       ],
-      "omnis": [
-        "omnis, –e",
-        "",
-        true
-      ],
-      "miles": [
-        "miles, militis",
-        "(m.)",
-        true
-      ],
       "ad": [
         "ad",
         "(prep.)",
         true
       ],
-      "flumen": [
-        "flumen, fluminis",
-        "(n.)",
+      "villa": [
+        "villa, –æ",
+        "",
         true
       ],
-      "duco": [
-        "duco, duxi, ductum",
-        "(3.ª)",
+      "agricola": [
+        "agricola, –æ",
+        "(m.)",
+        true
+      ],
+      "venio": [
+        "venio, veni, ventum",
+        "(4.ª)",
         true
       ],
       "ibi": [
@@ -4753,9 +4661,9 @@ window.CORPUS = [
         false,
         "él, ella, ello; ese"
       ],
-      "hostis": [
-        "hostis, –is",
-        "(m.)",
+      "uxor": [
+        "uxor, uxoris",
+        "(f.)",
         true
       ],
       "exspecto": [
@@ -4763,15 +4671,17 @@ window.CORPUS = [
         "(1.ª)",
         true
       ],
-      "romanus": [
-        "Romanus, –a, –um",
+      "maritus": [
+        "maritus, –i",
         "",
-        true
+        false,
+        "marido"
       ],
-      "fessus": [
-        "fessus, –a, –um",
+      "æger": [
+        "æger, –gra, –grum",
         "",
-        true
+        false,
+        "enfermo"
       ],
       "puto": [
         "puto, putavi, putatum",
@@ -4789,20 +4699,35 @@ window.CORPUS = [
         false,
         "se, a sí"
       ],
-      "arma": [
-        "arma, –orum",
-        "(n. pl.)",
+      "bene": [
+        "bene",
+        "(adv.)",
         true
       ],
-      "exerceo": [
-        "exerceo, exercui, exercitum",
+      "habeo": [
+        "habeo, habui, habitum",
         "(2.ª)",
-        false,
-        "ejercitar"
+        true
       ],
-      "fortis": [
-        "fortis, –e",
+      "fessus": [
+        "fessus, –a, –um",
         "",
+        true
+      ],
+      "et": [
+        "et",
+        "(conj.)",
+        false,
+        "y"
+      ],
+      "consilium": [
+        "consilium, –i",
+        "",
+        true
+      ],
+      "do": [
+        "do, dedi, datum",
+        "(1.ª)",
         true
       ],
       "post": [
@@ -4815,19 +4740,31 @@ window.CORPUS = [
         "",
         true
       ],
-      "prœlium": [
-        "prœlium, –i",
+      "tempus": [
+        "tempus, temporis",
+        "(n.)",
+        true
+      ],
+      "ex": [
+        "e, ex",
+        "(prep.)",
+        true
+      ],
+      "lectus": [
+        "lectus, –i",
         "",
-        true
+        false,
+        "cama"
       ],
-      "fugio": [
-        "fugio, fugi",
-        "(mx.)",
-        true
+      "surgo": [
+        "surgo, surrexi, surrectum",
+        "(3.ª)",
+        false,
+        "levantarse"
       ],
-      "castra": [
-        "castra, –orum",
-        "(n. pl.)",
+      "ager": [
+        "ager, –gri",
+        "",
         true
       ],
       "felix": [
@@ -4840,26 +4777,6 @@ window.CORPUS = [
         "(irr.)",
         true
       ],
-      "præmium": [
-        "præmium, –i",
-        "",
-        true
-      ],
-      "do": [
-        "do, dedi, datum",
-        "(1.ª)",
-        true
-      ],
-      "civis": [
-        "civis, –is",
-        "(m. o f.)",
-        true
-      ],
-      "virtus": [
-        "virtus, virtutis",
-        "(f.)",
-        true
-      ],
       "laudo": [
         "laudo, laudavi, laudatum",
         "(1.ª)",
@@ -4867,55 +4784,68 @@ window.CORPUS = [
       ]
     },
     "sentenceTranslations": [
-      "El general, un hombre previsor, condujo a todos los soldados al río.",
-      "Allí los esperaban los enemigos.",
-      "Los enemigos consideraban cansados a los romanos, pero los soldados se ejercitaban con las armas.",
-      "El general los consideraba valientes.",
-      "Tras un breve combate los enemigos huyeron.",
-      "Los soldados regresaron felices al campamento; allí el general les dio recompensas.",
-      "Los ciudadanos alabaron su valor."
+      "Un médico, hombre prudente, llegó a la granja del agricultor.",
+      "Allí lo esperaba la esposa del agricultor.",
+      "La esposa consideraba enfermo a su marido, pero el agricultor se encontraba bien.",
+      "El médico lo consideró cansado y le dio un consejo.",
+      "Después de un breve tiempo, el agricultor se levantó de la cama.",
+      "Regresó feliz a los campos.",
+      "Su esposa alabó el consejo del médico."
     ],
-    "notes": {
-      "2:6": "Reflexivo sin distinción formal de género ni número; acusativo, referido al sujeto plural milites.",
-      "5:2": "Predicativo del sujeto en la lectura narrativa: regresaron felices."
-    },
-    "clauses": [],
-    "wordCount": 44,
-    "translation": "El general, un hombre previsor, condujo a todos los soldados al río. Allí los esperaban los enemigos. Los enemigos consideraban cansados a los romanos, pero los soldados se ejercitaban con las armas. El general los consideraba valientes. Tras un breve combate los enemigos huyeron. Los soldados regresaron felices al campamento; allí el general les dio recompensas. Los ciudadanos alabaron su valor.",
-    "vocabularyChecked": true,
     "alternatives": [
       [
         2,
         6,
         6,
-        "Ac. pl.",
+        "Ac. s.",
         "CD",
         "se",
-        "Número contextual por el antecedente; la forma del reflexivo no marca número ni género."
+        "Número contextual del reflexivo; no marcado en la forma."
       ],
       [
         2,
         6,
         6,
-        "Ac. pl. m.",
+        "Ac. s. m.",
         "CD",
         "se",
-        "Número y género contextuales del referente; no son marcas morfológicas de se."
+        "Número y género contextuales del reflexivo."
+      ],
+      [
+        3,
+        5,
+        5,
+        "Dat. s.",
+        "CI",
+        "a él",
+        "Forma común a los tres géneros; referente masculino."
+      ],
+      [
+        6,
+        1,
+        1,
+        "Gen. s.",
+        "CN",
+        "de él",
+        "Forma común a los tres géneros; referente masculino."
       ]
-    ]
+    ],
+    "vocabularyChecked": true,
+    "translation": "Un médico, hombre prudente, llegó a la granja del agricultor. Allí lo esperaba la esposa del agricultor. La esposa consideraba enfermo a su marido, pero el agricultor se encontraba bien. El médico lo consideró cansado y le dio un consejo. Después de un breve tiempo, el agricultor se levantó de la cama. Regresó feliz a los campos. Su esposa alabó el consejo del médico.",
+    "wordCount": 45
   },
   {
-    "id": "lat5b",
+    "id": "lat5b-r2",
     "lang": "la",
     "unit": 5,
-    "title": "El hijo de un hombre pobre",
+    "title": "Un joven en el foro",
     "sentences": [
       [
         [
           "In urbe",
           "Prep. + abl. s.",
           "CC",
-          "En la ciudad",
+          "en la ciudad",
           "in urbs"
         ],
         [
@@ -4945,7 +4875,7 @@ window.CORPUS = [
           "Filius",
           "Nom. s. m.",
           "Suj.",
-          "El hijo",
+          "el hijo",
           "filius"
         ],
         [
@@ -4963,11 +4893,11 @@ window.CORPUS = [
           "sæpe"
         ],
         [
-          "ad ludum",
+          "ad forum",
           "Prep. + ac. s.",
           "CC",
-          "a la escuela",
-          "ad ludus"
+          "al foro",
+          "ad forum"
         ],
         [
           "veniebat.",
@@ -4979,24 +4909,24 @@ window.CORPUS = [
       ],
       [
         [
-          "Magister",
+          "Orator",
           "Nom. s. m.",
           "Suj.",
-          "El maestro",
-          "magister"
+          "un orador",
+          "orator"
         ],
         [
-          "puerum",
+          "iuvenem",
           "Ac. s. m.",
           "CD",
-          "al niño",
-          "puer"
+          "al joven",
+          "iuvenis"
         ],
         [
           "impigrum",
           "Ac. s. m.",
           "CPred. CD",
-          "trabajador",
+          "diligente",
           "impiger"
         ],
         [
@@ -5007,11 +4937,11 @@ window.CORPUS = [
           "et"
         ],
         [
-          "sapientem",
+          "prudentem",
           "Ac. s. m.",
           "CPred. CD",
-          "sabio",
-          "sapiens"
+          "prudente",
+          "prudens"
         ],
         [
           "putabat.",
@@ -5026,15 +4956,15 @@ window.CORPUS = [
           "Ei",
           "Dat. s. m.",
           "CI",
-          "A él",
+          "a él",
           "is"
         ],
         [
-          "librum",
-          "Ac. s. m.",
+          "consilium",
+          "Ac. s. n.",
           "CD",
-          "un libro",
-          "liber"
+          "un consejo",
+          "consilium"
         ],
         [
           "dedit",
@@ -5051,62 +4981,55 @@ window.CORPUS = [
           "et"
         ],
         [
-          "brevia carmina",
-          "Ac. pl. n.",
+          "brevem orationem",
+          "Ac. s. f.",
           "CD",
-          "poemas breves",
-          "brevis carmen"
+          "un discurso breve",
+          "brevis oratio"
         ],
         [
-          "recitavit.",
+          "habuit.",
           "3.ª s. perf. ind. act.",
           "V",
-          "recitó",
-          "recito"
+          "pronunció",
+          "habeo"
         ]
       ],
       [
         [
-          "Puer",
+          "Iuvenis",
           "Nom. s. m.",
           "Suj.",
-          "El niño",
-          "puer"
+          "el joven",
+          "iuvenis"
         ],
         [
-          "in ludo",
+          "in foro",
           "Prep. + abl. s.",
           "CC",
-          "en la escuela",
-          "in ludus"
+          "en el foro",
+          "in forum"
         ],
         [
-          "manebat",
-          "3.ª s. impf. ind. act.",
-          "V",
-          "permanecía",
-          "maneo"
-        ],
-        [
-          "et",
-          "Nx.",
-          "Nx.",
-          "y",
-          "et"
-        ],
-        [
-          "omnia carmina",
+          "verba",
           "Ac. pl. n.",
           "CD",
-          "todos los poemas",
-          "omnis carmen"
+          "las palabras",
+          "verbum"
         ],
         [
-          "discebat.",
+          "oratoris",
+          "Gen. s. m.",
+          "CN",
+          "del orador",
+          "orator"
+        ],
+        [
+          "audiebat.",
           "3.ª s. impf. ind. act.",
           "V",
-          "aprendía",
-          "disco"
+          "escuchaba",
+          "audio"
         ]
       ],
       [
@@ -5114,7 +5037,7 @@ window.CORPUS = [
           "Pater",
           "Nom. s. m.",
           "Suj.",
-          "El padre",
+          "el padre",
           "pater"
         ],
         [
@@ -5125,11 +5048,11 @@ window.CORPUS = [
           "filius"
         ],
         [
-          "sapientem",
+          "prudentem",
           "Ac. s. m.",
           "CPred. CD",
-          "sabio",
-          "sapiens"
+          "prudente",
+          "prudens"
         ],
         [
           "appellavit",
@@ -5146,11 +5069,11 @@ window.CORPUS = [
           "et"
         ],
         [
-          "magistrum",
+          "oratorem",
           "Ac. s. m.",
           "CD",
-          "al maestro",
-          "magister"
+          "al orador",
+          "orator"
         ],
         [
           "laudavit.",
@@ -5165,36 +5088,36 @@ window.CORPUS = [
           "Postea",
           "Adv.",
           "CC",
-          "Después",
+          "después",
           "postea"
         ],
         [
-          "magister",
+          "iuvenis",
           "Nom. s. m.",
           "Suj.",
-          "el maestro",
-          "magister"
+          "el joven",
+          "iuvenis"
         ],
         [
-          "ei",
-          "Dat. s. m.",
-          "CI",
-          "a él",
-          "is"
+          "apud cives",
+          "Prep. + ac. pl.",
+          "CC",
+          "ante los ciudadanos",
+          "apud civis"
         ],
         [
-          "librum",
-          "Ac. s. m.",
+          "brevem orationem",
+          "Ac. s. f.",
           "CD",
-          "un libro",
-          "liber"
+          "un breve discurso",
+          "brevis oratio"
         ],
         [
-          "dedit.",
+          "habuit.",
           "3.ª s. perf. ind. act.",
           "V",
-          "dio",
-          "do"
+          "pronunció",
+          "habeo"
         ]
       ]
     ],
@@ -5250,24 +5173,25 @@ window.CORPUS = [
         "(prep.)",
         true
       ],
-      "ludus": [
-        "ludus, –i",
+      "forum": [
+        "forum, –i",
         "",
-        true
+        false,
+        "foro"
       ],
       "venio": [
         "venio, veni, ventum",
         "(4.ª)",
         true
       ],
-      "magister": [
-        "magister, –tri",
-        "",
+      "orator": [
+        "orator, oratoris",
+        "(m.)",
         true
       ],
-      "puer": [
-        "puer, –i",
-        "",
+      "iuvenis": [
+        "iuvenis, –is",
+        "(m. o f.)",
         true
       ],
       "impiger": [
@@ -5281,8 +5205,8 @@ window.CORPUS = [
         false,
         "y"
       ],
-      "sapiens": [
-        "sapiens, sapientis",
+      "prudens": [
+        "prudens, prudentis",
         "",
         true
       ],
@@ -5291,8 +5215,8 @@ window.CORPUS = [
         "(1.ª)",
         true
       ],
-      "liber": [
-        "liber, –bri",
+      "consilium": [
+        "consilium, –i",
         "",
         true
       ],
@@ -5306,29 +5230,25 @@ window.CORPUS = [
         "",
         true
       ],
-      "carmen": [
-        "carmen, carminis",
-        "(n.)",
-        true
+      "oratio": [
+        "oratio, orationis",
+        "(f.)",
+        false,
+        "discurso"
       ],
-      "recito": [
-        "recito, recitavi, recitatum",
-        "(1.ª)",
-        true
-      ],
-      "maneo": [
-        "maneo, mansi, mansum",
+      "habeo": [
+        "habeo, habui, habitum",
         "(2.ª)",
         true
       ],
-      "omnis": [
-        "omnis, –e",
+      "verbum": [
+        "verbum, –i",
         "",
         true
       ],
-      "disco": [
-        "disco, didici, discitum",
-        "(3.ª)",
+      "audio": [
+        "audio, audivi, auditum",
+        "(4.ª)",
         true
       ],
       "pater": [
@@ -5350,34 +5270,28 @@ window.CORPUS = [
         "postea",
         "(adv.)",
         true
+      ],
+      "apud": [
+        "apud",
+        "(prep.)",
+        true
+      ],
+      "civis": [
+        "civis, –is",
+        "(m. o f.)",
+        true
       ]
     },
     "sentenceTranslations": [
       "En la ciudad vivía un hombre pobre con su hijo.",
-      "Su hijo acudía con frecuencia a la escuela.",
-      "El maestro consideraba al niño trabajador y sabio.",
-      "Le dio un libro y recitó poemas breves.",
-      "El niño permanecía en la escuela y aprendía todos los poemas.",
-      "El padre llamó sabio a su hijo y alabó al maestro.",
-      "Después el maestro le dio un libro."
+      "Su hijo acudía con frecuencia al foro.",
+      "Un orador consideraba al joven diligente y prudente.",
+      "Le dio un consejo y pronunció un discurso breve.",
+      "El joven escuchaba las palabras del orador en el foro.",
+      "El padre llamó prudente a su hijo y alabó al orador.",
+      "Después el joven pronunció un breve discurso ante los ciudadanos."
     ],
-    "notes": {
-      "2:2": "Predicativos del CD puerum, coordinados."
-    },
-    "clauses": [],
-    "wordCount": 46,
-    "translation": "En la ciudad vivía un hombre pobre con su hijo. Su hijo acudía con frecuencia a la escuela. El maestro consideraba al niño trabajador y sabio. Le dio un libro y recitó poemas breves. El niño permanecía en la escuela y aprendía todos los poemas. El padre llamó sabio a su hijo y alabó al maestro. Después el maestro le dio un libro.",
-    "vocabularyChecked": true,
     "alternatives": [
-      [
-        2,
-        2,
-        4,
-        "Ac. s. m.",
-        "CPred. CD",
-        "trabajador y sabio",
-        "Predicativo del CD coordinado; ambos adjetivos concuerdan con puerum."
-      ],
       [
         1,
         1,
@@ -5385,7 +5299,7 @@ window.CORPUS = [
         "Gen. s.",
         "CN",
         "de él",
-        "Forma de genitivo o dativo común a los tres géneros; el referente del contexto es masculino."
+        "Forma común a los tres géneros; referente masculino."
       ],
       [
         3,
@@ -5393,19 +5307,22 @@ window.CORPUS = [
         0,
         "Dat. s.",
         "CI",
-        "A él",
-        "Forma de genitivo o dativo común a los tres géneros; el referente del contexto es masculino."
+        "a él",
+        "Forma común a los tres géneros; referente masculino."
       ],
       [
-        6,
         2,
         2,
-        "Dat. s.",
-        "CI",
-        "a él",
-        "Forma de genitivo o dativo común a los tres géneros; el referente del contexto es masculino."
+        4,
+        "Ac. s. m.",
+        "CPred. CD",
+        "diligente y prudente",
+        "Predicativos del CD coordinados, ambos referidos a iuvenem."
       ]
-    ]
+    ],
+    "vocabularyChecked": true,
+    "translation": "En la ciudad vivía un hombre pobre con su hijo. Su hijo acudía con frecuencia al foro. Un orador consideraba al joven diligente y prudente. Le dio un consejo y pronunció un discurso breve. El joven escuchaba las palabras del orador en el foro. El padre llamó prudente a su hijo y alabó al orador. Después el joven pronunció un breve discurso ante los ciudadanos.",
+    "wordCount": 46
   },
   {
     "id": "lat6a",
@@ -6468,32 +6385,32 @@ window.CORPUS = [
     ]
   },
   {
-    "id": "lat7a",
+    "id": "lat7a-r2",
     "lang": "la",
     "unit": 7,
-    "title": "La expedición del cónsul",
+    "title": "Una embajada de paz",
     "sentences": [
       [
         [
           "Postero die",
           "Abl. s. m.",
           "CC",
-          "Al día siguiente",
+          "al día siguiente",
           "posterus dies"
         ],
         [
-          "consul",
+          "legatus",
           "Nom. s. m.",
           "Suj.",
-          "el cónsul",
-          "consul"
+          "el legado",
+          "legatus"
         ],
         [
-          "exercitum",
-          "Ac. s. m.",
-          "CD",
-          "al ejército",
-          "exercitus"
+          "cum amicis",
+          "Prep. + abl. pl.",
+          "CC",
+          "con sus amigos",
+          "cum amicus"
         ],
         [
           "ad portum",
@@ -6503,11 +6420,11 @@ window.CORPUS = [
           "ad portus"
         ],
         [
-          "ducet.",
+          "veniet.",
           "3.ª s. fut. ind. act.",
           "V",
-          "conducirá",
-          "duco"
+          "llegará",
+          "venio"
         ]
       ],
       [
@@ -6515,7 +6432,7 @@ window.CORPUS = [
           "Ibi",
           "Adv.",
           "CC",
-          "Allí",
+          "allí",
           "ibi"
         ],
         [
@@ -6533,11 +6450,11 @@ window.CORPUS = [
           "qui"
         ],
         [
-          "milites",
+          "cives",
           "Nom. pl. m.",
           "Suj.",
-          "los soldados",
-          "miles"
+          "los ciudadanos",
+          "civis"
         ],
         [
           "exspectant",
@@ -6556,11 +6473,11 @@ window.CORPUS = [
       ],
       [
         [
-          "Militibus",
-          "Dat. pl. m.",
+          "Legato",
+          "Dat. s. m.",
           "Dat. pos.",
-          "a los soldados",
-          "miles"
+          "el legado tiene",
+          "legatus"
         ],
         [
           "magna spes",
@@ -6570,11 +6487,11 @@ window.CORPUS = [
           "magnus spes"
         ],
         [
-          "victoriæ",
+          "pacis",
           "Gen. s. f.",
           "CN",
-          "de victoria",
-          "victoria"
+          "de paz",
+          "pax"
         ],
         [
           "est.",
@@ -6586,11 +6503,11 @@ window.CORPUS = [
       ],
       [
         [
-          "Dux",
+          "Legatus",
           "Nom. s. m.",
           "Suj.",
-          "El general",
-          "dux"
+          "el legado",
+          "legatus"
         ],
         [
           "e portu",
@@ -6600,11 +6517,11 @@ window.CORPUS = [
           "ex portus"
         ],
         [
-          "cum exercitu",
-          "Prep. + abl. s.",
+          "cum comitibus",
+          "Prep. + abl. pl.",
           "CC",
-          "con el ejército",
-          "cum exercitus"
+          "con sus compañeros",
+          "cum comes"
         ],
         [
           "proficiscetur.",
@@ -6616,11 +6533,11 @@ window.CORPUS = [
       ],
       [
         [
-          "Milites",
+          "Comites",
           "Nom. pl. m.",
           "Suj.",
-          "Los soldados",
-          "miles"
+          "los compañeros",
+          "comes"
         ],
         [
           "eum",
@@ -6644,18 +6561,11 @@ window.CORPUS = [
           "et"
         ],
         [
-          "in fines",
-          "Prep. + ac. pl.",
+          "in insulam",
+          "Prep. + ac. s.",
           "CC",
-          "al territorio",
-          "in finis"
-        ],
-        [
-          "hostium",
-          "Gen. pl. m.",
-          "CN",
-          "de los enemigos",
-          "hostis"
+          "a la isla",
+          "in insula"
         ],
         [
           "pervenient.",
@@ -6667,25 +6577,25 @@ window.CORPUS = [
       ],
       [
         [
-          "Hostes",
+          "Nautæ",
           "Nom. pl. m.",
           "Suj.",
-          "Los enemigos",
-          "hostis"
+          "los marineros",
+          "nauta"
         ],
         [
-          "impetum",
-          "Ac. s. m.",
+          "fluctus",
+          "Ac. pl. m.",
           "CD",
-          "el ataque",
-          "impetus"
+          "las olas",
+          "fluctus"
         ],
         [
-          "equitatus",
-          "Gen. s. m.",
+          "maris",
+          "Gen. s. n.",
           "CN",
-          "de la caballería",
-          "equitatus"
+          "del mar",
+          "mare"
         ],
         [
           "verebuntur.",
@@ -6697,18 +6607,18 @@ window.CORPUS = [
       ],
       [
         [
-          "Dux",
+          "Legatus",
           "Nom. s. m.",
           "Suj.",
-          "El general",
-          "dux"
+          "el legado",
+          "legatus"
         ],
         [
-          "militibus",
+          "comitibus",
           "Dat. pl. m.",
           "CI",
-          "a los soldados",
-          "miles"
+          "a los compañeros",
+          "comes"
         ],
         [
           "pollicetur:",
@@ -6718,11 +6628,11 @@ window.CORPUS = [
           "polliceor"
         ],
         [
-          "«In his locis",
-          "Prep. + abl. pl.",
+          "«In illa insula",
+          "Prep. + abl. s.",
           "CC",
-          "en estos lugares",
-          "in hic locus"
+          "en aquella isla",
+          "in ille insula"
         ],
         [
           "non",
@@ -6732,10 +6642,17 @@ window.CORPUS = [
           "non"
         ],
         [
+          "diu",
+          "Adv.",
+          "CC",
+          "mucho tiempo",
+          "diu"
+        ],
+        [
           "morabimur».",
           "1.ª pl. fut. ind. pas.",
           "V",
-          "nos detendremos",
+          "permaneceremos",
           "moror"
         ]
       ]
@@ -6751,14 +6668,19 @@ window.CORPUS = [
         "(m. o f.)",
         true
       ],
-      "consul": [
-        "consul, consulis",
-        "(m.)",
+      "legatus": [
+        "legatus, –i",
+        "",
         true
       ],
-      "exercitus": [
-        "exercitus, –us",
-        "(m.)",
+      "cum": [
+        "cum",
+        "(prep.)",
+        true
+      ],
+      "amicus": [
+        "amicus, –i",
+        "",
         true
       ],
       "ad": [
@@ -6771,9 +6693,9 @@ window.CORPUS = [
         "(m.)",
         true
       ],
-      "duco": [
-        "duco, duxi, ductum",
-        "(3.ª)",
+      "venio": [
+        "venio, veni, ventum",
+        "(4.ª)",
         true
       ],
       "ibi": [
@@ -6792,9 +6714,9 @@ window.CORPUS = [
         false,
         "que, el cual, la cual"
       ],
-      "miles": [
-        "miles, militis",
-        "(m.)",
+      "civis": [
+        "civis, –is",
+        "(m. o f.)",
         true
       ],
       "exspecto": [
@@ -6817,9 +6739,9 @@ window.CORPUS = [
         "(f.)",
         true
       ],
-      "victoria": [
-        "victoria, –æ",
-        "",
+      "pax": [
+        "pax, pacis",
+        "(f.)",
         true
       ],
       "sum": [
@@ -6827,20 +6749,16 @@ window.CORPUS = [
         "(irr.)",
         true
       ],
-      "dux": [
-        "dux, ducis",
-        "(m.)",
-        true
-      ],
       "ex": [
         "e, ex",
         "(prep.)",
         true
       ],
-      "cum": [
-        "cum",
-        "(prep.)",
-        true
+      "comes": [
+        "comes, comitis",
+        "(m. o f.)",
+        false,
+        "compañero"
       ],
       "proficiscor": [
         "proficiscor, profectus sum",
@@ -6869,14 +6787,9 @@ window.CORPUS = [
         "(prep.)",
         true
       ],
-      "finis": [
-        "finis, –is",
-        "(m. en pl.: fronteras)",
-        true
-      ],
-      "hostis": [
-        "hostis, –is",
-        "(m.)",
+      "insula": [
+        "insula, –æ",
+        "",
         true
       ],
       "pervenio": [
@@ -6884,14 +6797,20 @@ window.CORPUS = [
         "(4.ª)",
         true
       ],
-      "impetus": [
-        "impetus, –us",
+      "nauta": [
+        "nauta, –æ",
         "(m.)",
         true
       ],
-      "equitatus": [
-        "equitatus, –us",
+      "fluctus": [
+        "fluctus, –us",
         "(m.)",
+        false,
+        "ola"
+      ],
+      "mare": [
+        "mare, maris",
+        "(n.)",
         true
       ],
       "vereor": [
@@ -6904,19 +6823,19 @@ window.CORPUS = [
         "(2.ª, dep.)",
         true
       ],
-      "hic": [
-        "hic, hæc, hoc",
+      "ille": [
+        "ille, illa, illud",
         "(pron. dem.)",
         false,
-        "este, esta, esto"
-      ],
-      "locus": [
-        "locus, –i",
-        "",
-        true
+        "aquel, aquella, aquello"
       ],
       "non": [
         "non",
+        "(adv.)",
+        true
+      ],
+      "diu": [
+        "diu",
         "(adv.)",
         true
       ],
@@ -6927,22 +6846,14 @@ window.CORPUS = [
       ]
     },
     "sentenceTranslations": [
-      "Al día siguiente el cónsul conducirá al ejército al puerto.",
-      "Allí aparecerán las naves que los soldados esperan.",
-      "Los soldados tienen una gran esperanza de victoria.",
-      "El general partirá del puerto con el ejército.",
-      "Los soldados lo seguirán y llegarán al territorio de los enemigos.",
-      "Los enemigos temerán el ataque de la caballería.",
-      "El general promete a los soldados: «No nos detendremos en estos lugares»."
+      "Al día siguiente el legado llegará al puerto con sus amigos.",
+      "Allí aparecerán las naves que esperan los ciudadanos.",
+      "El legado tiene una gran esperanza de paz.",
+      "El legado partirá del puerto con sus compañeros.",
+      "Sus compañeros lo seguirán y llegarán a la isla.",
+      "Los marineros temerán las olas del mar.",
+      "El legado promete a sus compañeros: «No permaneceremos mucho tiempo en aquella isla»."
     ],
-    "notes": {
-      "2:0": "Dativo posesivo con sum: literalmente, para los soldados hay una gran esperanza.",
-      "3:3": "Deponente; forma pasiva, sentido activo.",
-      "4:2": "Deponente; forma pasiva, sentido activo.",
-      "5:3": "Deponente; forma pasiva, sentido activo.",
-      "6:2": "Deponente; forma pasiva, sentido activo.",
-      "6:5": "Deponente; forma pasiva, sentido activo."
-    },
     "clauses": [
       [
         1,
@@ -6950,13 +6861,10 @@ window.CORPUS = [
         4,
         "Rel.",
         "CN",
-        "que los soldados esperan",
-        "Antecedente: naves."
+        "que esperan los ciudadanos",
+        "Quas concuerda con naves y es CD de exspectant."
       ]
     ],
-    "wordCount": 44,
-    "translation": "Al día siguiente el cónsul conducirá al ejército al puerto. Allí aparecerán las naves que los soldados esperan. Los soldados tienen una gran esperanza de victoria. El general partirá del puerto con el ejército. Los soldados lo seguirán y llegarán al territorio de los enemigos. Los enemigos temerán el ataque de la caballería. El general promete a los soldados: «No nos detendremos en estos lugares».",
-    "vocabularyChecked": true,
     "alternatives": [
       [
         3,
@@ -6965,7 +6873,7 @@ window.CORPUS = [
         "3.ª s. fut. ind. dep.",
         "V",
         "partirá",
-        "Verbo deponente: forma pasiva y significado activo o reflexivo. Se admite la indicación explícita de deponencia (Allen y Greenough §§156b, 190)."
+        "Verbo deponente: forma pasiva, significado activo o reflexivo."
       ],
       [
         4,
@@ -6974,7 +6882,7 @@ window.CORPUS = [
         "3.ª pl. fut. ind. dep.",
         "V",
         "seguirán",
-        "Verbo deponente: forma pasiva y significado activo o reflexivo. Se admite la indicación explícita de deponencia (Allen y Greenough §§156b, 190)."
+        "Verbo deponente: forma pasiva, significado activo o reflexivo."
       ],
       [
         5,
@@ -6983,7 +6891,7 @@ window.CORPUS = [
         "3.ª pl. fut. ind. dep.",
         "V",
         "temerán",
-        "Verbo deponente: forma pasiva y significado activo o reflexivo. Se admite la indicación explícita de deponencia (Allen y Greenough §§156b, 190)."
+        "Verbo deponente: forma pasiva, significado activo o reflexivo."
       ],
       [
         6,
@@ -6992,18 +6900,21 @@ window.CORPUS = [
         "3.ª s. pres. ind. dep.",
         "V",
         "promete",
-        "Verbo deponente: forma pasiva y significado activo o reflexivo. Se admite la indicación explícita de deponencia (Allen y Greenough §§156b, 190)."
+        "Verbo deponente: forma pasiva, significado activo o reflexivo."
       ],
       [
         6,
-        5,
-        5,
+        6,
+        6,
         "1.ª pl. fut. ind. dep.",
         "V",
-        "nos detendremos",
-        "Verbo deponente: forma pasiva y significado activo o reflexivo. Se admite la indicación explícita de deponencia (Allen y Greenough §§156b, 190)."
+        "permaneceremos",
+        "Verbo deponente: forma pasiva, significado activo o reflexivo."
       ]
-    ]
+    ],
+    "vocabularyChecked": true,
+    "translation": "Al día siguiente el legado llegará al puerto con sus amigos. Allí aparecerán las naves que esperan los ciudadanos. El legado tiene una gran esperanza de paz. El legado partirá del puerto con sus compañeros. Sus compañeros lo seguirán y llegarán a la isla. Los marineros temerán las olas del mar. El legado promete a sus compañeros: «No permaneceremos mucho tiempo en aquella isla».",
+    "wordCount": 45
   },
   {
     "id": "lat7b",
@@ -7343,7 +7254,8 @@ window.CORPUS = [
       "res": [
         "res, rei",
         "(f.)",
-        true
+        false,
+        "cosa, asunto"
       ],
       "emo": [
         "emo, emi, emptum",
@@ -8466,7 +8378,8 @@ window.CORPUS = [
       "iam": [
         "iam",
         "(adv.)",
-        true
+        false,
+        "ya"
       ],
       "ipse": [
         "ipse, ipsa, ipsum",
@@ -8946,7 +8859,7 @@ window.CORPUS = [
         "tirano"
       ],
       "enemy": [
-        "ἐχθρός, –όν",
+        "ἐχθρός, –ά, –όν",
         "",
         false,
         "enemigo (también sustantivado)"
@@ -8975,8 +8888,98 @@ window.CORPUS = [
     "id": "gr1b",
     "lang": "grc",
     "unit": 1,
-    "title": "El médico y sus amigos",
+    "title": "Una familia de agricultores y comerciantes",
     "sentences": [
+      [
+        [
+          "ὁ γεωργὸς",
+          "Nom. s. m.",
+          "Suj.",
+          "el agricultor",
+          "a farmer"
+        ],
+        [
+          "τῶν ἀγρῶν",
+          "Gen. pl. m.",
+          "CN",
+          "de los campos",
+          "a field"
+        ],
+        [
+          "κύριός",
+          "Nom. s. m.",
+          "Atr.",
+          "dueño",
+          "lord"
+        ],
+        [
+          "ἐστιν.",
+          "3.ª s. pres. ind. act.",
+          "V",
+          "es",
+          "eimi"
+        ]
+      ],
+      [
+        [
+          "ὁ γεωργὸς",
+          "Nom. s. m.",
+          "Suj.",
+          "el agricultor",
+          "a farmer"
+        ],
+        [
+          "τοῦ ἐμπόρου",
+          "Gen. s. m.",
+          "CN",
+          "del mercader",
+          "a merchant"
+        ],
+        [
+          "ἀδελφός",
+          "Nom. s. m.",
+          "Atr.",
+          "hermano",
+          "brother"
+        ],
+        [
+          "ἐστιν.",
+          "3.ª s. pres. ind. act.",
+          "V",
+          "es",
+          "eimi"
+        ]
+      ],
+      [
+        [
+          "ὁ υἱὸς",
+          "Nom. s. m.",
+          "Suj.",
+          "el hijo",
+          "a son"
+        ],
+        [
+          "τοῦ ἐμπόρου",
+          "Gen. s. m.",
+          "CN",
+          "del mercader",
+          "a merchant"
+        ],
+        [
+          "ἰατρός",
+          "Nom. s. m.",
+          "Atr.",
+          "médico",
+          "med"
+        ],
+        [
+          "ἐστιν.",
+          "3.ª s. pres. ind. act.",
+          "V",
+          "es",
+          "eimi"
+        ]
+      ],
       [
         [
           "ὁ ἰατρὸς",
@@ -8986,11 +8989,11 @@ window.CORPUS = [
           "a med"
         ],
         [
-          "τοῦ φιλοσόφου",
-          "Gen. s. m.",
+          "τῶν ἀνθρώπων",
+          "Gen. pl. m.",
           "CN",
-          "del filósofo",
-          "a philos"
+          "de los hombres",
+          "a human"
         ],
         [
           "φίλος",
@@ -9009,25 +9012,25 @@ window.CORPUS = [
       ],
       [
         [
-          "ὁ φιλόσοφος",
+          "ὁ ἔμπορος",
           "Nom. s. m.",
           "Suj.",
-          "el filósofo",
-          "a philos"
+          "el mercader",
+          "a merchant"
         ],
         [
-          "οὐ",
-          "Adv.",
-          "CC",
-          "no",
-          "no"
+          "τῶν ἵππων",
+          "Gen. pl. m.",
+          "CN",
+          "de los caballos",
+          "a horse"
         ],
         [
-          "δοῦλός",
+          "κύριός",
           "Nom. s. m.",
           "Atr.",
-          "esclavo",
-          "slave"
+          "dueño",
+          "lord"
         ],
         [
           "ἐστιν.",
@@ -9039,18 +9042,18 @@ window.CORPUS = [
       ],
       [
         [
-          "οἱ δοῦλοι",
+          "οἱ γεωργοὶ",
           "Nom. pl. m.",
           "Suj.",
-          "los esclavos",
-          "a slave"
+          "los agricultores",
+          "a farmer"
         ],
         [
-          "τοῦ ἰατροῦ",
+          "τοῦ ἐμπόρου",
           "Gen. s. m.",
           "CN",
-          "del médico",
-          "a med"
+          "del mercader",
+          "a merchant"
         ],
         [
           "φίλοι",
@@ -9069,125 +9072,35 @@ window.CORPUS = [
       ],
       [
         [
-          "οἱ ἵπποι",
-          "Nom. pl. m.",
-          "Suj.",
-          "los caballos",
-          "a horse"
-        ],
-        [
-          "τῶν φίλων",
-          "Gen. pl. m.",
-          "Atr.",
-          "de los amigos",
-          "a phil"
-        ],
-        [
-          "εἰσίν.",
-          "3.ª pl. pres. ind. act.",
-          "V",
-          "son",
-          "eimi"
-        ]
-      ],
-      [
-        [
-          "οἱ φίλοι",
-          "Nom. pl. m.",
-          "Suj.",
-          "los amigos",
-          "a phil"
-        ],
-        [
-          "τῶν ἵππων",
-          "Gen. pl. m.",
-          "CN",
-          "de los caballos",
-          "a horse"
-        ],
-        [
-          "κύριοί",
-          "Nom. pl. m.",
-          "Atr.",
-          "dueños",
-          "lord"
-        ],
-        [
-          "εἰσιν.",
-          "3.ª pl. pres. ind. act.",
-          "V",
-          "son",
-          "eimi"
-        ]
-      ],
-      [
-        [
-          "οἱ ἄνθρωποι",
-          "Nom. pl. m.",
-          "Suj.",
-          "los seres humanos",
-          "a human"
-        ],
-        [
-          "τῶν θεῶν",
-          "Gen. pl. m.",
-          "CN",
-          "de los dioses",
-          "a god"
-        ],
-        [
-          "οὐ",
-          "Adv.",
-          "CC",
-          "no",
-          "no"
-        ],
-        [
-          "κύριοί",
-          "Nom. pl. m.",
-          "Atr.",
-          "dueños",
-          "lord"
-        ],
-        [
-          "εἰσιν.",
-          "3.ª pl. pres. ind. act.",
-          "V",
-          "son",
-          "eimi"
-        ]
-      ],
-      [
-        [
-          "ὁ ἰατρὸς",
+          "ὁ υἱὸς",
           "Nom. s. m.",
           "Suj.",
-          "el médico",
+          "el hijo",
+          "a son"
+        ],
+        [
+          "τοῦ γεωργοῦ",
+          "Gen. s. m.",
+          "CN",
+          "del agricultor",
+          "a farmer"
+        ],
+        [
+          "φίλος",
+          "Nom. s. m.",
+          "Atr.",
+          "amigo",
+          "phil"
+        ],
+        [
+          "τοῦ ἰατροῦ",
+          "Gen. s. m.",
+          "CN",
+          "del médico",
           "a med"
         ],
         [
-          "τῶν δούλων",
-          "Gen. pl. m.",
-          "CN",
-          "de los esclavos",
-          "a slave"
-        ],
-        [
-          "οὐ",
-          "Adv.",
-          "CC",
-          "no",
-          "no"
-        ],
-        [
-          "θεός",
-          "Nom. s. m.",
-          "Atr.",
-          "dios",
-          "god"
-        ],
-        [
-          "ἐστιν.",
+          "ἐστίν.",
           "3.ª s. pres. ind. act.",
           "V",
           "es",
@@ -9202,46 +9115,17 @@ window.CORPUS = [
         false,
         "el, la, lo"
       ],
-      "med": [
-        "ἰατρός, –οῦ",
+      "farmer": [
+        "γεωργός, –οῦ",
         "",
         false,
-        "médico"
+        "agricultor"
       ],
-      "philos": [
-        "φιλόσοφος, –ου",
+      "field": [
+        "ἀγρός, –οῦ",
         "",
         false,
-        "filósofo"
-      ],
-      "phil": [
-        "φίλος, –ου",
-        "",
-        false,
-        "amigo"
-      ],
-      "eimi": [
-        "εἰμί",
-        "",
-        false,
-        "ser, estar"
-      ],
-      "no": [
-        "οὐ, οὐκ, οὐχ",
-        "(adv.)",
-        true
-      ],
-      "slave": [
-        "δοῦλος, –ου",
-        "",
-        false,
-        "esclavo"
-      ],
-      "horse": [
-        "ἵππος, –ου",
-        "",
-        false,
-        "caballo"
+        "campo"
       ],
       "lord": [
         "κύριος, –ου",
@@ -9249,37 +9133,73 @@ window.CORPUS = [
         false,
         "señor"
       ],
+      "eimi": [
+        "εἰμί",
+        "",
+        false,
+        "ser, estar"
+      ],
+      "merchant": [
+        "ἔμπορος, –ου",
+        "",
+        false,
+        "comerciante"
+      ],
+      "brother": [
+        "ἀδελφός, –οῦ",
+        "",
+        false,
+        "hermano"
+      ],
+      "son": [
+        "υἱός, –οῦ",
+        "",
+        false,
+        "hijo"
+      ],
+      "med": [
+        "ἰατρός, –οῦ",
+        "",
+        false,
+        "médico"
+      ],
       "human": [
         "ἄνθρωπος, –ου",
         "",
         false,
         "ser humano"
       ],
-      "god": [
-        "θεός, –οῦ",
+      "phil": [
+        "φίλος, –ου",
         "",
         false,
-        "dios"
+        "amigo"
+      ],
+      "horse": [
+        "ἵππος, –ου",
+        "",
+        false,
+        "caballo"
       ]
     },
     "sentenceTranslations": [
-      "El médico es amigo del filósofo.",
-      "El filósofo no es un esclavo.",
-      "Los esclavos son amigos del médico.",
-      "Los caballos son de los amigos.",
-      "Los amigos son dueños de los caballos.",
-      "Los seres humanos no son dueños de los dioses.",
-      "El médico de los esclavos no es un dios."
+      "El agricultor es dueño de campos.",
+      "El agricultor es hermano del mercader.",
+      "El hijo del mercader es médico.",
+      "El médico es amigo de los hombres.",
+      "El mercader es dueño de los caballos.",
+      "Los agricultores son amigos del mercader.",
+      "El hijo del agricultor es amigo del médico."
     ],
     "vocabularyChecked": true,
-    "translation": "El médico es amigo del filósofo. El filósofo no es un esclavo. Los esclavos son amigos del médico. Los caballos son de los amigos. Los amigos son dueños de los caballos. Los seres humanos no son dueños de los dioses. El médico de los esclavos no es un dios.",
-    "wordCount": 42
+    "translation": "El agricultor es dueño de campos. El agricultor es hermano del mercader. El hijo del mercader es médico. El médico es amigo de los hombres. El mercader es dueño de los caballos. Los agricultores son amigos del mercader. El hijo del agricultor es amigo del médico.",
+    "wordCount": 44
   },
   {
     "id": "gr2a",
     "lang": "grc",
     "unit": 2,
-    "title": "Los regalos del médico",
+    "title": "Los libros del médico",
     "sentences": [
       [
         [
@@ -9463,25 +9383,25 @@ window.CORPUS = [
           "a med"
         ],
         [
-          "ὅπλα",
+          "τοῖς φίλοις",
+          "Dat. pl. m.",
+          "CI",
+          "a sus amigos",
+          "a phil"
+        ],
+        [
+          "τὰ βιβλία",
           "Ac. pl. n.",
           "CD",
-          "armas",
-          "weapon"
+          "los libros",
+          "a book"
         ],
         [
-          "οὐκ",
-          "Adv.",
-          "CC",
-          "no",
-          "no"
-        ],
-        [
-          "ἔχει.",
+          "παρέχει.",
           "3.ª s. pres. ind. act.",
           "V",
-          "tiene",
-          "have"
+          "proporciona",
+          "provide"
         ]
       ],
       [
@@ -9581,17 +9501,6 @@ window.CORPUS = [
         "",
         false,
         "filósofo"
-      ],
-      "weapon": [
-        "ὅπλον, –ου",
-        "",
-        false,
-        "arma"
-      ],
-      "no": [
-        "οὐ, οὐκ, οὐχ",
-        "(adv.)",
-        true
       ]
     },
     "sentenceTranslations": [
@@ -9601,26 +9510,26 @@ window.CORPUS = [
       "Los esclavos llevan los regalos del médico.",
       "Los amigos del médico tienen los libros.",
       "El filósofo escribe libros para el médico.",
-      "El médico no tiene armas.",
+      "El médico proporciona los libros a sus amigos.",
       "Los amigos proporcionan libros a los esclavos."
     ],
     "vocabularyChecked": true,
-    "translation": "El médico tiene libros. El esclavo del médico escribe un libro. El médico proporciona regalos a sus amigos. Los esclavos llevan los regalos del médico. Los amigos del médico tienen los libros. El filósofo escribe libros para el médico. El médico no tiene armas. Los amigos proporcionan libros a los esclavos.",
-    "wordCount": 47
+    "translation": "El médico tiene libros. El esclavo del médico escribe un libro. El médico proporciona regalos a sus amigos. Los esclavos llevan los regalos del médico. Los amigos del médico tienen los libros. El filósofo escribe libros para el médico. El médico proporciona los libros a sus amigos. Los amigos proporcionan libros a los esclavos.",
+    "wordCount": 49
   },
   {
     "id": "gr2b",
     "lang": "grc",
     "unit": 2,
-    "title": "Los caballos del tirano",
+    "title": "La explotación agrícola",
     "sentences": [
       [
         [
-          "ὁ τύραννος",
+          "ὁ γεωργὸς",
           "Nom. s. m.",
           "Suj.",
-          "el tirano",
-          "a tyr"
+          "el agricultor",
+          "a farmer"
         ],
         [
           "ἵππους",
@@ -9646,11 +9555,11 @@ window.CORPUS = [
           "a slave"
         ],
         [
-          "τοῦ τυράννου",
+          "τοῦ γεωργοῦ",
           "Gen. s. m.",
           "CN",
-          "del tirano",
-          "a tyr"
+          "del agricultor",
+          "a farmer"
         ],
         [
           "ξύλα",
@@ -9676,18 +9585,11 @@ window.CORPUS = [
           "a horse"
         ],
         [
-          "τῶν δούλων",
-          "Gen. pl. m.",
-          "CN",
-          "de los esclavos",
-          "a slave"
-        ],
-        [
-          "ὅπλα",
-          "Ac. pl. n.",
+          "τὸν σῖτον",
+          "Ac. s. m.",
           "CD",
-          "armas",
-          "weapon"
+          "el trigo",
+          "a grain"
         ],
         [
           "φέρουσιν.",
@@ -9699,11 +9601,11 @@ window.CORPUS = [
       ],
       [
         [
-          "ὁ τύραννος",
+          "ὁ γεωργὸς",
           "Nom. s. m.",
           "Suj.",
-          "el tirano",
-          "a tyr"
+          "el agricultor",
+          "a farmer"
         ],
         [
           "τοῖς φίλοις",
@@ -9713,11 +9615,11 @@ window.CORPUS = [
           "a phil"
         ],
         [
-          "ὅπλα",
-          "Ac. pl. n.",
+          "σῖτον",
+          "Ac. s. m.",
           "CD",
-          "armas",
-          "weapon"
+          "trigo",
+          "grain"
         ],
         [
           "παρέχει.",
@@ -9736,85 +9638,85 @@ window.CORPUS = [
           "a phil"
         ],
         [
-          "τοῦ τυράννου",
+          "τοῦ γεωργοῦ",
           "Gen. s. m.",
           "CN",
-          "del tirano",
-          "a tyr"
+          "del agricultor",
+          "a farmer"
         ],
         [
-          "τοὺς δούλους",
-          "Ac. pl. m.",
-          "CD",
-          "a los esclavos",
-          "a slave"
-        ],
-        [
-          "διώκουσιν.",
-          "3.ª pl. pres. ind. act.",
-          "V",
-          "persiguen",
-          "chase"
-        ]
-      ],
-      [
-        [
-          "οἱ δοῦλοι",
-          "Nom. pl. m.",
-          "Suj.",
-          "los esclavos",
-          "a slave"
-        ],
-        [
-          "τὸν τύραννον",
+          "οἶνον",
           "Ac. s. m.",
           "CD",
-          "del tirano",
-          "a tyr"
+          "vino",
+          "wine"
         ],
         [
-          "φεύγουσιν.",
+          "ἔχουσιν.",
           "3.ª pl. pres. ind. act.",
           "V",
-          "huyen de",
-          "flee"
+          "tienen",
+          "have"
         ]
       ],
       [
         [
-          "οἱ φίλοι",
-          "Nom. pl. m.",
-          "Suj.",
-          "los amigos",
-          "a phil"
-        ],
-        [
-          "τοῦ δήμου",
-          "Gen. s. m.",
-          "CN",
-          "del pueblo",
-          "a dem"
-        ],
-        [
-          "τοὺς δούλους",
-          "Ac. pl. m.",
-          "CD",
+          "τοῖς δούλοις",
+          "Dat. pl. m.",
+          "CI",
           "a los esclavos",
           "a slave"
         ],
         [
-          "οὐ",
-          "Adv.",
-          "CC",
-          "no",
-          "no"
+          "τοῦ γεωργοῦ",
+          "Gen. s. m.",
+          "CN",
+          "del agricultor",
+          "a farmer"
         ],
         [
-          "διώκουσιν.",
+          "οἶνον",
+          "Ac. s. m.",
+          "CD",
+          "vino",
+          "wine"
+        ],
+        [
+          "παρέχουσιν.",
           "3.ª pl. pres. ind. act.",
           "V",
-          "persiguen",
-          "chase"
+          "proporcionan",
+          "provide"
+        ]
+      ],
+      [
+        [
+          "ὁ υἱὸς",
+          "Nom. s. m.",
+          "Suj.",
+          "el hijo",
+          "a son"
+        ],
+        [
+          "τοῦ γεωργοῦ",
+          "Gen. s. m.",
+          "CN",
+          "del agricultor",
+          "a farmer"
+        ],
+        [
+          "τοὺς λόγους",
+          "Ac. pl. m.",
+          "CD",
+          "las cuentas",
+          "a word"
+        ],
+        [
+          "γράφει.",
+          "3.ª s. pres. ind. act.",
+          "V",
+          "escribe",
+          "write"
         ]
       ],
       [
@@ -9826,25 +9728,25 @@ window.CORPUS = [
           "a slave"
         ],
         [
-          "τῷ δήμῳ",
-          "Dat. s. m.",
-          "CI",
-          "al pueblo",
-          "a dem"
-        ],
-        [
-          "ὅπλα",
+          "τὰ δῶρα",
           "Ac. pl. n.",
           "CD",
-          "armas",
-          "weapon"
+          "los regalos",
+          "a gift"
         ],
         [
-          "φέρουσιν.",
+          "τοῦ γεωργοῦ",
+          "Gen. s. m.",
+          "CN",
+          "del agricultor",
+          "a farmer"
+        ],
+        [
+          "λαμβάνουσιν.",
           "3.ª pl. pres. ind. act.",
           "V",
-          "llevan",
-          "bring"
+          "reciben",
+          "take"
         ]
       ]
     ],
@@ -9855,11 +9757,11 @@ window.CORPUS = [
         false,
         "el, la, lo"
       ],
-      "tyr": [
-        "τύραννος, –ου",
+      "farmer": [
+        "γεωργός, –οῦ",
         "",
         false,
-        "tirano"
+        "agricultor"
       ],
       "horse": [
         "ἵππος, –ου",
@@ -9891,11 +9793,11 @@ window.CORPUS = [
         false,
         "llevar, traer"
       ],
-      "weapon": [
-        "ὅπλον, –ου",
+      "grain": [
+        "σῖτος, –ου",
         "",
         false,
-        "arma"
+        "trigo, cereal"
       ],
       "phil": [
         "φίλος, –ου",
@@ -9909,43 +9811,56 @@ window.CORPUS = [
         false,
         "proporcionar"
       ],
-      "chase": [
-        "διώκω",
+      "wine": [
+        "οἶνος, –ου",
         "",
         false,
-        "perseguir"
+        "vino"
       ],
-      "flee": [
-        "φεύγω",
+      "son": [
+        "υἱός, –οῦ",
         "",
         false,
-        "huir, evitar"
+        "hijo"
       ],
-      "dem": [
-        "δῆμος, –ου",
+      "word": [
+        "λόγος, –ου",
         "",
         false,
-        "pueblo"
+        "palabra, discurso"
       ],
-      "no": [
-        "οὐ, οὐκ, οὐχ",
-        "(adv.)",
-        true
+      "write": [
+        "γράφω",
+        "",
+        false,
+        "escribir"
+      ],
+      "gift": [
+        "δῶρον, –ου",
+        "",
+        false,
+        "regalo"
+      ],
+      "take": [
+        "λαμβάνω",
+        "",
+        false,
+        "coger, recibir"
       ]
     },
     "sentenceTranslations": [
-      "El tirano tiene caballos.",
-      "Los esclavos del tirano llevan madera.",
-      "Los caballos de los esclavos llevan armas.",
-      "El tirano proporciona armas a sus amigos.",
-      "Los amigos del tirano persiguen a los esclavos.",
-      "Los esclavos huyen del tirano.",
-      "Los amigos del pueblo no persiguen a los esclavos.",
-      "Los esclavos llevan armas al pueblo."
+      "El agricultor tiene caballos.",
+      "Los esclavos del agricultor llevan madera.",
+      "Los caballos llevan el trigo.",
+      "El agricultor proporciona trigo a los amigos.",
+      "Los amigos del agricultor tienen vino.",
+      "Proporcionan vino a los esclavos del agricultor.",
+      "El hijo del agricultor escribe las cuentas.",
+      "Los esclavos reciben regalos del agricultor."
     ],
     "vocabularyChecked": true,
-    "translation": "El tirano tiene caballos. Los esclavos del tirano llevan madera. Los caballos de los esclavos llevan armas. El tirano proporciona armas a sus amigos. Los amigos del tirano persiguen a los esclavos. Los esclavos huyen del tirano. Los amigos del pueblo no persiguen a los esclavos. Los esclavos llevan armas al pueblo.",
-    "wordCount": 48
+    "translation": "El agricultor tiene caballos. Los esclavos del agricultor llevan madera. Los caballos llevan el trigo. El agricultor proporciona trigo a los amigos. Los amigos del agricultor tienen vino. Proporcionan vino a los esclavos del agricultor. El hijo del agricultor escribe las cuentas. Los esclavos reciben regalos del agricultor.",
+    "wordCount": 47
   },
   {
     "id": "gr3a",
@@ -10361,6 +10276,13 @@ window.CORPUS = [
           "a phil"
         ],
         [
+          "τὰς ἐπιστολὰς",
+          "Ac. pl. f.",
+          "CD",
+          "las cartas",
+          "a letter"
+        ],
+        [
           "τοῦ ναύτου",
           "Gen. s. m.",
           "CN",
@@ -10368,18 +10290,11 @@ window.CORPUS = [
           "a sailor"
         ],
         [
-          "οἰκίαν",
-          "Ac. s. f.",
-          "CD",
-          "una casa",
-          "house"
-        ],
-        [
-          "ἔχουσιν.",
+          "ἀναγιγνώσκουσιν.",
           "3.ª pl. pres. ind. act.",
           "V",
-          "tienen",
-          "have"
+          "leen",
+          "read"
         ]
       ],
       [
@@ -10540,18 +10455,6 @@ window.CORPUS = [
         false,
         "enviar"
       ],
-      "house": [
-        "οἰκία, –ας",
-        "",
-        false,
-        "casa"
-      ],
-      "have": [
-        "ἔχω",
-        "",
-        false,
-        "tener"
-      ],
       "gift": [
         "δῶρον, –ου",
         "",
@@ -10581,20 +10484,26 @@ window.CORPUS = [
         "",
         false,
         "libro"
+      ],
+      "read": [
+        "ἀναγιγνώσκω",
+        "",
+        false,
+        "leer"
       ]
     },
     "sentenceTranslations": [
       "El marinero escribe cartas.",
       "El marinero envía las cartas a los amigos.",
-      "Los amigos del marinero tienen una casa.",
+      "Los amigos leen las cartas del marinero.",
       "Los amigos envían regalos al marinero.",
       "El esclavo de los amigos lleva los regalos.",
       "El marinero lleva libros a los alumnos.",
       "Los alumnos escriben cartas al marinero."
     ],
     "vocabularyChecked": true,
-    "translation": "El marinero escribe cartas. El marinero envía las cartas a los amigos. Los amigos del marinero tienen una casa. Los amigos envían regalos al marinero. El esclavo de los amigos lleva los regalos. El marinero lleva libros a los alumnos. Los alumnos escriben cartas al marinero.",
-    "wordCount": 42
+    "translation": "El marinero escribe cartas. El marinero envía las cartas a los amigos. Los amigos leen las cartas del marinero. Los amigos envían regalos al marinero. El esclavo de los amigos lleva los regalos. El marinero lleva libros a los alumnos. Los alumnos escriben cartas al marinero.",
+    "wordCount": 43
   },
   {
     "id": "gr4a",
@@ -10910,89 +10819,96 @@ window.CORPUS = [
     "id": "gr4b",
     "lang": "grc",
     "unit": 4,
-    "title": "Desde el territorio hasta el mar",
+    "title": "El transporte de mercancías",
     "sentences": [
       [
         [
-          "ὁ στρατηγὸς",
-          "Nom. s. m.",
+          "οἱ γεωργοὶ",
+          "Nom. pl. m.",
           "Suj.",
-          "el estratego",
-          "a general"
+          "los agricultores",
+          "a farmer"
         ],
         [
-          "τῶν στρατιωτῶν",
-          "Gen. pl. m.",
-          "CRV",
-          "a los soldados",
-          "a soldier"
+          "ἐκ τῶν ἀγρῶν",
+          "Prep. + gen. pl.",
+          "CC",
+          "desde los campos",
+          "from a field"
         ],
         [
-          "ἄρχει.",
-          "3.ª s. pres. ind. act.",
+          "σῖτον",
+          "Ac. s. m.",
+          "CD",
+          "trigo",
+          "grain"
+        ],
+        [
+          "φέρουσιν.",
+          "3.ª pl. pres. ind. act.",
           "V",
-          "gobierna",
-          "rule"
+          "llevan",
+          "bring"
         ]
       ],
       [
         [
-          "ὁ στρατηγὸς",
-          "Nom. s. m.",
+          "οἱ ἔμποροι",
+          "Nom. pl. m.",
           "Suj.",
-          "el estratego",
-          "a general"
+          "los mercaderes",
+          "a merchant"
         ],
         [
-          "τοὺς στρατιώτας",
+          "ἐν τῇ ἀγορᾷ",
+          "Prep. + dat. s.",
+          "CC",
+          "en la plaza",
+          "in a market"
+        ],
+        [
+          "τοὺς γεωργοὺς",
           "Ac. pl. m.",
           "CD",
-          "a los soldados",
-          "a soldier"
+          "a los agricultores",
+          "a farmer"
         ],
         [
-          "ἐκ τῆς χώρας",
-          "Prep. + gen. s.",
-          "CC",
-          "desde el territorio",
-          "from a country"
+          "μένουσιν.",
+          "3.ª pl. pres. ind. act.",
+          "V",
+          "esperan",
+          "stay"
+        ]
+      ],
+      [
+        [
+          "οἱ δοῦλοι",
+          "Nom. pl. m.",
+          "Suj.",
+          "los esclavos",
+          "a slave"
+        ],
+        [
+          "τῶν ἐμπόρων",
+          "Gen. pl. m.",
+          "CN",
+          "de los mercaderes",
+          "a merchant"
+        ],
+        [
+          "τὸν σῖτον",
+          "Ac. s. m.",
+          "CD",
+          "el trigo",
+          "a grain"
         ],
         [
           "εἰς τὴν θάλατταν",
           "Prep. + ac. s.",
           "CC",
-          "hasta el mar",
+          "hacia el mar",
           "to a sea"
-        ],
-        [
-          "ἄγει.",
-          "3.ª s. pres. ind. act.",
-          "V",
-          "conduce",
-          "lead"
-        ]
-      ],
-      [
-        [
-          "οἱ στρατιῶται",
-          "Nom. pl. m.",
-          "Suj.",
-          "los soldados",
-          "a soldier"
-        ],
-        [
-          "ἐκ τῆς χώρας",
-          "Prep. + gen. s.",
-          "CC",
-          "desde el territorio",
-          "from a country"
-        ],
-        [
-          "ὅπλα",
-          "Ac. pl. n.",
-          "CD",
-          "armas",
-          "weapon"
         ],
         [
           "φέρουσιν.",
@@ -11011,11 +10927,11 @@ window.CORPUS = [
           "a sailor"
         ],
         [
-          "τοῦ στρατηγοῦ",
+          "τοῦ ἐμπόρου",
           "Gen. s. m.",
           "CRV",
-          "al estratego",
-          "a general"
+          "al mercader",
+          "a merchant"
         ],
         [
           "ἀκούουσιν.",
@@ -11027,69 +10943,69 @@ window.CORPUS = [
       ],
       [
         [
-          "οἱ δοῦλοι",
+          "οἱ ναῦται",
           "Nom. pl. m.",
           "Suj.",
-          "los esclavos",
-          "a slave"
+          "los marineros",
+          "a sailor"
         ],
         [
-          "σὺν τοῖς ἵπποις",
+          "σὺν τοῖς ἐμπόροις",
           "Prep. + dat. pl.",
           "CC",
-          "con los caballos",
-          "with a horse"
+          "con los mercaderes",
+          "with a merchant"
         ],
         [
-          "ξύλα",
-          "Ac. pl. n.",
-          "CD",
-          "madera",
-          "wood"
+          "εἰς τὰς Ἀθήνας",
+          "Prep. + ac. pl.",
+          "CC",
+          "hacia Atenas",
+          "to a athens"
         ],
         [
-          "φέρουσιν.",
+          "πλέουσιν.",
           "3.ª pl. pres. ind. act.",
           "V",
-          "llevan",
-          "bring"
+          "navegan",
+          "sail"
         ]
       ],
       [
         [
-          "ὁ στρατηγὸς",
-          "Nom. s. m.",
+          "ἐκεῖ",
+          "Adv.",
+          "CC",
+          "allí",
+          "there"
+        ],
+        [
+          "οἱ ἔμποροι",
+          "Nom. pl. m.",
           "Suj.",
-          "el estratego",
-          "a general"
+          "los mercaderes",
+          "a merchant"
         ],
         [
-          "τοὺς ναύτας",
-          "Ac. pl. m.",
+          "τοῖς πολίταις",
+          "Dat. pl. m.",
+          "CI",
+          "a los ciudadanos",
+          "a citizen"
+        ],
+        [
+          "σῖτον",
+          "Ac. s. m.",
           "CD",
-          "a los marineros",
-          "a sailor"
+          "trigo",
+          "grain"
         ],
         [
-          "εἰς τὴν θάλατταν",
-          "Prep. + ac. s.",
-          "CC",
-          "al mar",
-          "to a sea"
-        ],
-        [
-          "ἄνευ τῶν στρατιωτῶν",
-          "Prep. + gen. pl.",
-          "CC",
-          "sin los soldados",
-          "without a soldier"
-        ],
-        [
-          "πέμπει.",
-          "3.ª s. pres. ind. act.",
+          "παρέχουσιν.",
+          "3.ª pl. pres. ind. act.",
           "V",
-          "envía",
-          "send"
+          "proporcionan",
+          "provide"
         ]
       ]
     ],
@@ -11100,22 +11016,11 @@ window.CORPUS = [
         false,
         "el, la, lo"
       ],
-      "general": [
-        "στρατηγός, –οῦ",
+      "farmer": [
+        "γεωργός, –οῦ",
         "",
         false,
-        "estratego"
-      ],
-      "soldier": [
-        "στρατιώτης, –ου",
-        "",
-        false,
-        "soldado"
-      ],
-      "rule": [
-        "ἄρχω",
-        "",
-        true
+        "agricultor"
       ],
       "from": [
         "ἐκ, ἐξ",
@@ -11123,11 +11028,50 @@ window.CORPUS = [
         false,
         "de, desde"
       ],
-      "country": [
-        "χώρα, –ας",
+      "field": [
+        "ἀγρός, –οῦ",
         "",
         false,
-        "territorio"
+        "campo"
+      ],
+      "grain": [
+        "σῖτος, –ου",
+        "",
+        false,
+        "trigo, cereal"
+      ],
+      "bring": [
+        "φέρω",
+        "",
+        false,
+        "llevar, traer"
+      ],
+      "merchant": [
+        "ἔμπορος, –ου",
+        "",
+        false,
+        "comerciante"
+      ],
+      "in": [
+        "ἐν",
+        "(prep.)",
+        true
+      ],
+      "market": [
+        "ἀγορά, –ᾶς",
+        "",
+        true
+      ],
+      "stay": [
+        "μένω",
+        "",
+        false,
+        "permanecer"
+      ],
+      "slave": [
+        "δοῦλος, –ου",
+        "",
+        true
       ],
       "to": [
         "εἰς",
@@ -11138,24 +11082,6 @@ window.CORPUS = [
         "θάλαττα, –ης",
         "",
         true
-      ],
-      "lead": [
-        "ἄγω",
-        "",
-        false,
-        "conducir"
-      ],
-      "weapon": [
-        "ὅπλον, –ου",
-        "",
-        false,
-        "arma"
-      ],
-      "bring": [
-        "φέρω",
-        "",
-        false,
-        "llevar, traer"
       ],
       "sailor": [
         "ναύτης, –ου",
@@ -11168,154 +11094,125 @@ window.CORPUS = [
         "",
         true
       ],
-      "slave": [
-        "δοῦλος, –ου",
-        "",
-        true
-      ],
       "with": [
         "σύν",
         "(prep.)",
         true
       ],
-      "horse": [
-        "ἵππος, –ου",
+      "athens": [
+        "Ἀθῆναι, –ῶν",
         "",
         true
       ],
-      "wood": [
-        "ξύλον, –ου",
+      "sail": [
+        "πλέω",
         "",
         false,
-        "madera"
+        "navegar"
       ],
-      "without": [
-        "ἄνευ",
-        "(prep.)",
+      "there": [
+        "ἐκεῖ",
+        "(adv.)",
+        false,
+        "allí"
+      ],
+      "citizen": [
+        "πολίτης, –ου",
+        "",
         true
       ],
-      "send": [
-        "πέμπω",
+      "provide": [
+        "παρέχω",
         "",
         false,
-        "enviar"
+        "proporcionar"
       ]
     },
     "sentenceTranslations": [
-      "El estratego gobierna a los soldados.",
-      "El estratego conduce a los soldados desde el territorio hasta el mar.",
-      "Los soldados llevan armas desde el territorio.",
-      "Los marineros escuchan al estratego.",
-      "Los esclavos llevan madera con los caballos.",
-      "El estratego envía a los marineros al mar sin los soldados."
+      "Los agricultores llevan trigo desde los campos.",
+      "Los mercaderes esperan a los agricultores en la plaza.",
+      "Los esclavos de los mercaderes llevan el trigo al mar.",
+      "Los marineros escuchan al mercader.",
+      "Los marineros navegan hacia Atenas con los mercaderes.",
+      "Allí los comerciantes proporcionan trigo a los ciudadanos."
     ],
     "vocabularyChecked": true,
-    "translation": "El estratego gobierna a los soldados. El estratego conduce a los soldados desde el territorio hasta el mar. Los soldados llevan armas desde el territorio. Los marineros escuchan al estratego. Los esclavos llevan madera con los caballos. El estratego envía a los marineros al mar sin los soldados.",
+    "translation": "Los agricultores llevan trigo desde los campos. Los mercaderes esperan a los agricultores en la plaza. Los esclavos de los mercaderes llevan el trigo al mar. Los marineros escuchan al mercader. Los marineros navegan hacia Atenas con los mercaderes. Allí los comerciantes proporcionan trigo a los ciudadanos.",
     "wordCount": 46
   },
   {
     "id": "gr5a",
     "lang": "grc",
     "unit": 5,
-    "title": "El maestro justo",
+    "title": "Una isla del Egeo",
     "sentences": [
       [
         [
-          "ὁ ἀγαθὸς διδάσκαλος",
-          "Nom. s. m.",
-          "Suj.",
-          "el buen maestro",
-          "a good teacher"
+          "ἐν τῇ καλῇ νήσῳ",
+          "Prep. + dat. s.",
+          "CC",
+          "en la hermosa isla",
+          "in a beautiful island"
         ],
         [
-          "τοὺς μικροὺς μαθητὰς",
-          "Ac. pl. m.",
-          "CD",
-          "a los pequeños alumnos",
-          "a small student"
-        ],
-        [
-          "παιδεύει.",
-          "3.ª s. pres. ind. act.",
-          "V",
-          "educa",
-          "educate"
-        ]
-      ],
-      [
-        [
-          "ὁ διδάσκαλος",
-          "Nom. s. m.",
-          "Suj.",
-          "el maestro",
-          "a teacher"
-        ],
-        [
-          "δίκαιός",
-          "Nom. s. m.",
-          "Atr.",
-          "justo",
-          "fair"
-        ],
-        [
-          "ἐστι",
-          "3.ª s. pres. ind. act.",
-          "V",
-          "es",
-          "eimi"
-        ],
-        [
-          "καὶ",
-          "Nx.",
-          "Nx.",
-          "y",
-          "and"
-        ],
-        [
-          "σοφός.",
-          "Nom. s. m.",
-          "Atr.",
-          "sabio",
-          "wise"
-        ]
-      ],
-      [
-        [
-          "οἱ μαθηταὶ",
+          "πολλοὶ ἀγροί",
           "Nom. pl. m.",
           "Suj.",
-          "los alumnos",
-          "a student"
+          "muchos campos",
+          "many field"
         ],
         [
-          "τῶν καλῶν λόγων",
-          "Gen. pl. m.",
-          "CRV",
-          "los hermosos discursos",
-          "a beautiful word"
-        ],
-        [
-          "ἀκούουσιν.",
+          "εἰσιν.",
           "3.ª pl. pres. ind. act.",
           "V",
-          "escuchan",
-          "listen"
+          "hay",
+          "eimi"
         ]
       ],
       [
         [
-          "οἱ μὲν μαθηταὶ",
+          "οἱ γεωργοὶ",
           "Nom. pl. m.",
           "Suj.",
-          "unos alumnos",
-          "a men student"
+          "los agricultores",
+          "a farmer"
         ],
         [
-          "ἀγαθοί,",
+          "ἐν μικραῖς οἰκίαις",
+          "Prep. + dat. pl.",
+          "CC",
+          "en pequeñas casas",
+          "in small house"
+        ],
+        [
+          "παρὰ τὴν θάλατταν",
+          "Prep. + ac. s.",
+          "CC",
+          "junto al mar",
+          "beside a sea"
+        ],
+        [
+          "μένουσιν.",
+          "3.ª pl. pres. ind. act.",
+          "V",
+          "viven",
+          "stay"
+        ]
+      ],
+      [
+        [
+          "οἱ μὲν ἀγροὶ",
+          "Nom. pl. m.",
+          "Suj.",
+          "unos campos",
+          "a men field"
+        ],
+        [
+          "μικροί,",
           "Nom. pl. m.",
           "Atr.",
-          "buenos",
-          "good"
+          "pequeños",
+          "small"
         ],
         [
           "οἱ δὲ",
@@ -11325,34 +11222,27 @@ window.CORPUS = [
           "a de"
         ],
         [
-          "κακοί.",
+          "μεγάλοι.",
           "Nom. pl. m.",
           "Atr.",
-          "malos",
-          "bad"
+          "grandes",
+          "great"
         ]
       ],
       [
         [
-          "ὁ διδάσκαλος",
-          "Nom. s. m.",
+          "οἱ ναῦται",
+          "Nom. pl. m.",
           "Suj.",
-          "el maestro",
-          "a teacher"
+          "los marineros",
+          "a sailor"
         ],
         [
-          "καλὰ βιβλία",
-          "Ac. pl. n.",
+          "ἔλαιον",
+          "Ac. s. n.",
           "CD",
-          "libros hermosos",
-          "beautiful book"
-        ],
-        [
-          "γράφει",
-          "3.ª s. pres. ind. act.",
-          "V",
-          "escribe",
-          "write"
+          "aceite",
+          "oil"
         ],
         [
           "καὶ",
@@ -11362,34 +11252,336 @@ window.CORPUS = [
           "and"
         ],
         [
-          "τοὺς μαθητὰς",
-          "Ac. pl. m.",
+          "οἶνον",
+          "Ac. s. m.",
           "CD",
-          "a los alumnos",
-          "a student"
+          "vino",
+          "wine"
         ],
         [
-          "καλῶς",
-          "Adv.",
+          "εἰς τὰς Ἀθήνας",
+          "Prep. + ac. pl.",
           "CC",
-          "bien",
-          "well"
+          "a Atenas",
+          "to a athens"
         ],
         [
-          "παιδεύει.",
-          "3.ª s. pres. ind. act.",
+          "φέρουσιν.",
+          "3.ª pl. pres. ind. act.",
           "V",
-          "educa",
-          "educate"
+          "llevan",
+          "bring"
         ]
       ],
       [
         [
-          "οἱ ἀγαθοὶ μαθηταὶ",
+          "ἡ μὲν θάλαττα",
+          "Nom. s. f.",
+          "Suj.",
+          "el mar",
+          "a men sea"
+        ],
+        [
+          "καλή,",
+          "Nom. s. f.",
+          "Atr.",
+          "hermoso",
+          "beautiful"
+        ],
+        [
+          "οἱ δὲ κίνδυνοι",
           "Nom. pl. m.",
           "Suj.",
-          "los buenos alumnos",
-          "a good student"
+          "pero los peligros",
+          "a de danger"
+        ],
+        [
+          "πολλοί.",
+          "Nom. pl. m.",
+          "Atr.",
+          "muchos",
+          "many"
+        ]
+      ],
+      [
+        [
+          "οἱ γεωργοὶ",
+          "Nom. pl. m.",
+          "Suj.",
+          "los agricultores",
+          "a farmer"
+        ],
+        [
+          "ἐν τῇ νήσῳ",
+          "Prep. + dat. s.",
+          "CC",
+          "en la isla",
+          "in a island"
+        ],
+        [
+          "τοὺς ναύτας",
+          "Ac. pl. m.",
+          "CD",
+          "a los marineros",
+          "a sailor"
+        ],
+        [
+          "μένουσιν.",
+          "3.ª pl. pres. ind. act.",
+          "V",
+          "esperan",
+          "stay"
+        ]
+      ]
+    ],
+    "lexicon": {
+      "in": [
+        "ἐν",
+        "(prep.)",
+        true
+      ],
+      "a": [
+        "ὁ, ἡ, τό",
+        "(art.)",
+        false,
+        "el, la, lo"
+      ],
+      "beautiful": [
+        "καλός, –ή, –όν",
+        "",
+        true
+      ],
+      "island": [
+        "νῆσος, –ου",
+        "(f.)",
+        false,
+        "isla"
+      ],
+      "many": [
+        "πολύς, πολλή, πολύ",
+        "",
+        true
+      ],
+      "field": [
+        "ἀγρός, –οῦ",
+        "",
+        false,
+        "campo"
+      ],
+      "eimi": [
+        "εἰμί",
+        "",
+        false,
+        "ser, estar"
+      ],
+      "farmer": [
+        "γεωργός, –οῦ",
+        "",
+        false,
+        "agricultor"
+      ],
+      "bring": [
+        "φέρω",
+        "",
+        true
+      ],
+      "men": [
+        "μέν",
+        "(part.)",
+        true
+      ],
+      "small": [
+        "μικρός, –ά, –όν",
+        "",
+        true
+      ],
+      "de": [
+        "δέ",
+        "(part.)",
+        false,
+        "por otro, y, pero"
+      ],
+      "great": [
+        "μέγας, μεγάλη, μέγα",
+        "",
+        true
+      ],
+      "sailor": [
+        "ναύτης, –ου",
+        "",
+        false,
+        "marinero"
+      ],
+      "oil": [
+        "ἔλαιον, –ου",
+        "",
+        false,
+        "aceite"
+      ],
+      "and": [
+        "καί",
+        "(conj.)",
+        true
+      ],
+      "wine": [
+        "οἶνος, –ου",
+        "",
+        false,
+        "vino"
+      ],
+      "to": [
+        "εἰς",
+        "(prep.)",
+        true
+      ],
+      "athens": [
+        "Ἀθῆναι, –ῶν",
+        "",
+        true
+      ],
+      "sea": [
+        "θάλαττα, –ης",
+        "",
+        true
+      ],
+      "danger": [
+        "κίνδυνος, –ου",
+        "",
+        true
+      ],
+      "stay": [
+        "μένω",
+        "",
+        false,
+        "permanecer"
+      ],
+      "house": [
+        "οἰκία, –ας",
+        "",
+        true
+      ],
+      "beside": [
+        "παρά",
+        "(prep.)",
+        false,
+        "junto a"
+      ]
+    },
+    "sentenceTranslations": [
+      "En la hermosa isla hay muchos campos.",
+      "Los agricultores viven en pequeñas casas junto al mar.",
+      "Unos campos son pequeños, otros grandes.",
+      "Los marineros llevan aceite y vino a Atenas.",
+      "El mar es hermoso, pero los peligros son muchos.",
+      "Los agricultores esperan a los marineros en la isla."
+    ],
+    "vocabularyChecked": true,
+    "translation": "En la hermosa isla hay muchos campos. Los agricultores viven en pequeñas casas junto al mar. Unos campos son pequeños, otros grandes. Los marineros llevan aceite y vino a Atenas. El mar es hermoso, pero los peligros son muchos. Los agricultores esperan a los marineros en la isla.",
+    "wordCount": 48
+  },
+  {
+    "id": "gr5b",
+    "lang": "grc",
+    "unit": 5,
+    "title": "Un debate en la plaza",
+    "sentences": [
+      [
+        [
+          "ἐν ταῖς Ἀθήναις",
+          "Prep. + dat. pl.",
+          "CC",
+          "en Atenas",
+          "in a athens"
+        ],
+        [
+          "οἱ πολῖται",
+          "Nom. pl. m.",
+          "Suj.",
+          "los ciudadanos",
+          "a citizen"
+        ],
+        [
+          "εἰς τὴν ἀγορὰν",
+          "Prep. + ac. s.",
+          "CC",
+          "a la plaza",
+          "to a market"
+        ],
+        [
+          "ἥκουσιν.",
+          "3.ª pl. pres. ind. act.",
+          "V",
+          "llegan",
+          "arrive"
+        ]
+      ],
+      [
+        [
+          "ἔνδοξος πολίτης",
+          "Nom. s. m.",
+          "Suj.",
+          "un ciudadano famoso",
+          "famous citizen"
+        ],
+        [
+          "περὶ τῶν νόμων",
+          "Prep. + gen. pl.",
+          "CC",
+          "de las leyes",
+          "about a law"
+        ],
+        [
+          "λέγει.",
+          "3.ª s. pres. ind. act.",
+          "V",
+          "habla",
+          "speak"
+        ]
+      ],
+      [
+        [
+          "οἱ μὲν",
+          "Nom. pl. m.",
+          "Suj.",
+          "unos",
+          "a men"
+        ],
+        [
+          "τοῦ πολίτου",
+          "Gen. s. m.",
+          "CRV",
+          "al ciudadano",
+          "a citizen"
+        ],
+        [
+          "ἀκούουσιν,",
+          "3.ª pl. pres. ind. act.",
+          "V",
+          "escuchan",
+          "listen"
+        ],
+        [
+          "οἱ δὲ",
+          "Nom. pl. m.",
+          "Suj.",
+          "otros",
+          "a de"
+        ],
+        [
+          "τοῦ φιλοσόφου.",
+          "Gen. s. m.",
+          "CRV",
+          "al filósofo",
+          "a philos"
+        ]
+      ],
+      [
+        [
+          "ὁ φιλόσοφος",
+          "Nom. s. m.",
+          "Suj.",
+          "el filósofo",
+          "a philos"
         ],
         [
           "οὐ",
@@ -11399,18 +11591,18 @@ window.CORPUS = [
           "no"
         ],
         [
-          "τὴν ἀδικίαν",
-          "Ac. s. f.",
-          "CD",
-          "la injusticia",
-          "a injustice"
+          "περὶ πολέμου",
+          "Prep. + gen. s.",
+          "CC",
+          "de la guerra",
+          "about war"
         ],
         [
-          "διώκουσιν,",
-          "3.ª pl. pres. ind. act.",
+          "λέγει,",
+          "3.ª s. pres. ind. act.",
           "V",
-          "persiguen",
-          "chase"
+          "habla",
+          "speak"
         ],
         [
           "ἀλλὰ",
@@ -11420,379 +11612,81 @@ window.CORPUS = [
           "but"
         ],
         [
-          "τὴν δίκην.",
-          "Ac. s. f.",
-          "CD",
-          "la justicia",
-          "a justice"
+          "περὶ εἰρήνης.",
+          "Prep. + gen. s.",
+          "CC",
+          "de la paz",
+          "about peace"
         ]
-      ]
-    ],
-    "lexicon": {
-      "a": [
-        "ὁ, ἡ, τό",
-        "(art.)",
-        false,
-        "el, la, lo"
       ],
-      "good": [
-        "ἀγαθός, –ή, –όν",
-        "",
-        true
-      ],
-      "teacher": [
-        "διδάσκαλος, –ου",
-        "",
-        true
-      ],
-      "small": [
-        "μικρός, –ά, –όν",
-        "",
-        true
-      ],
-      "student": [
-        "μαθητής, –οῦ",
-        "",
-        true
-      ],
-      "educate": [
-        "παιδεύω",
-        "",
-        true
-      ],
-      "fair": [
-        "δίκαιος, –α, –ον",
-        "",
-        true
-      ],
-      "eimi": [
-        "εἰμί",
-        "",
-        false,
-        "ser, estar"
-      ],
-      "and": [
-        "καί",
-        "(conj.)",
-        true
-      ],
-      "wise": [
-        "σοφός, –ή, –όν",
-        "",
-        true
-      ],
-      "beautiful": [
-        "καλός, –ή, –όν",
-        "",
-        true
-      ],
-      "word": [
-        "λόγος, –ου",
-        "",
-        false,
-        "palabra, discurso"
-      ],
-      "listen": [
-        "ἀκούω",
-        "",
-        true
-      ],
-      "men": [
-        "μέν",
-        "(part.)",
-        true
-      ],
-      "de": [
-        "δέ",
-        "(part.)",
-        false,
-        "por otro, y, pero"
-      ],
-      "bad": [
-        "κακός, –ή, –όν",
-        "",
-        true
-      ],
-      "book": [
-        "βιβλίον, –ου",
-        "",
-        true
-      ],
-      "write": [
-        "γράφω",
-        "",
-        true
-      ],
-      "well": [
-        "καλῶς",
-        "(adv.)",
-        false,
-        "bien"
-      ],
-      "no": [
-        "οὐ, οὐκ, οὐχ",
-        "(adv.)",
-        true
-      ],
-      "injustice": [
-        "ἀδικία, –ας",
-        "",
-        true
-      ],
-      "chase": [
-        "διώκω",
-        "",
-        true
-      ],
-      "but": [
-        "ἀλλά",
-        "(conj.)",
-        true
-      ],
-      "justice": [
-        "δίκη, –ης",
-        "",
-        true
-      ]
-    },
-    "sentenceTranslations": [
-      "El buen maestro educa a los pequeños alumnos.",
-      "El maestro es justo y sabio.",
-      "Los alumnos escuchan los hermosos discursos.",
-      "Unos alumnos son buenos, otros malos.",
-      "El maestro escribe libros hermosos y educa bien a los alumnos.",
-      "Los buenos alumnos no persiguen la injusticia, sino la justicia."
-    ],
-    "vocabularyChecked": true,
-    "translation": "El buen maestro educa a los pequeños alumnos. El maestro es justo y sabio. Los alumnos escuchan los hermosos discursos. Unos alumnos son buenos, otros malos. El maestro escribe libros hermosos y educa bien a los alumnos. Los buenos alumnos no persiguen la injusticia, sino la justicia.",
-    "wordCount": 46
-  },
-  {
-    "id": "gr5b",
-    "lang": "grc",
-    "unit": 5,
-    "title": "La paz y la guerra",
-    "sentences": [
       [
         [
-          "ἡ μὲν εἰρήνη",
+          "ἡ εἰρήνη",
           "Nom. s. f.",
           "Suj.",
-          "la paz",
-          "a men peace"
-        ],
-        [
-          "καλή",
-          "Nom. s. f.",
-          "Atr.",
-          "hermosa",
-          "beautiful"
-        ],
-        [
-          "ἐστιν,",
-          "3.ª s. pres. ind. act.",
-          "V",
-          "es",
-          "eimi"
-        ],
-        [
-          "ὁ δὲ πόλεμος",
-          "Nom. s. m.",
-          "Suj.",
-          "pero la guerra",
-          "a de war"
-        ],
-        [
-          "κακός.",
-          "Nom. s. m.",
-          "Atr.",
-          "mala",
-          "bad"
-        ]
-      ],
-      [
-        [
-          "οἱ ἀγαθοὶ πολῖται",
-          "Nom. pl. m.",
-          "Suj.",
-          "los buenos ciudadanos",
-          "a good citizen"
-        ],
-        [
-          "τὸν ἄδικον πόλεμον",
-          "Ac. s. m.",
-          "CD",
-          "la guerra injusta",
-          "a unfair war"
-        ],
-        [
-          "φεύγουσιν.",
-          "3.ª pl. pres. ind. act.",
-          "V",
-          "evitan",
-          "flee"
-        ]
-      ],
-      [
-        [
-          "ὁ ἔνδοξος στρατηγὸς",
-          "Nom. s. m.",
-          "Suj.",
-          "el estratego famoso",
-          "a famous general"
-        ],
-        [
-          "τοὺς ἀγαθοὺς στρατιώτας",
-          "Ac. pl. m.",
-          "CD",
-          "a los buenos soldados",
-          "a good soldier"
-        ],
-        [
-          "ἄγει.",
-          "3.ª s. pres. ind. act.",
-          "V",
-          "conduce",
-          "lead"
-        ]
-      ],
-      [
-        [
-          "οἱ μὲν στρατιῶται",
-          "Nom. pl. m.",
-          "Suj.",
-          "los soldados",
-          "a men soldier"
-        ],
-        [
-          "τοὺς ἐχθροὺς",
-          "Ac. pl. m.",
-          "CD",
-          "a los enemigos",
-          "a enemy"
-        ],
-        [
-          "διώκουσιν,",
-          "3.ª pl. pres. ind. act.",
-          "V",
-          "persiguen",
-          "chase"
-        ],
-        [
-          "οἱ δὲ πολῖται",
-          "Nom. pl. m.",
-          "Suj.",
-          "pero los ciudadanos",
-          "a de citizen"
-        ],
-        [
-          "τὴν εἰρήνην.",
-          "Ac. s. f.",
-          "CD",
           "la paz",
           "a peace"
-        ]
-      ],
-      [
-        [
-          "ὁ στρατηγὸς",
-          "Nom. s. m.",
-          "Suj.",
-          "el estratego",
-          "a general"
         ],
         [
-          "οὐκ",
-          "Adv.",
-          "CC",
-          "no",
-          "no"
-        ],
-        [
-          "ἄδικός",
-          "Nom. s. m.",
+          "κοινὸν ἀγαθὸν",
+          "Nom. s. n.",
           "Atr.",
-          "injusto",
-          "unfair"
+          "un bien común",
+          "common good"
         ],
         [
-          "ἐστιν,",
+          "τῶν πολιτῶν",
+          "Gen. pl. m.",
+          "CN",
+          "de los ciudadanos",
+          "a citizen"
+        ],
+        [
+          "ἐστίν.",
           "3.ª s. pres. ind. act.",
           "V",
           "es",
           "eimi"
-        ],
+        ]
+      ],
+      [
         [
-          "ἀκούει",
-          "3.ª s. pres. ind. act.",
-          "V",
-          "escucha",
-          "listen"
-        ],
-        [
-          "γὰρ",
-          "Part.",
-          "Part.",
-          "pues",
-          "gar"
-        ],
-        [
-          "τῶν πολιτῶν.",
-          "Gen. pl. m.",
-          "CRV",
-          "a los ciudadanos",
+          "οἱ πολῖται",
+          "Nom. pl. m.",
+          "Suj.",
+          "los ciudadanos",
           "a citizen"
+        ],
+        [
+          "τῆς ἀρχῆς",
+          "Gen. s. f.",
+          "CRV",
+          "en el gobierno",
+          "a ruleN"
+        ],
+        [
+          "μετέχουσιν.",
+          "3.ª pl. pres. ind. act.",
+          "V",
+          "participan",
+          "share"
         ]
       ]
     ],
     "lexicon": {
+      "in": [
+        "ἐν",
+        "(prep.)",
+        true
+      ],
       "a": [
         "ὁ, ἡ, τό",
         "(art.)",
         false,
         "el, la, lo"
       ],
-      "men": [
-        "μέν",
-        "(part.)",
-        true
-      ],
-      "peace": [
-        "εἰρήνη, –ης",
-        "",
-        false,
-        "paz"
-      ],
-      "beautiful": [
-        "καλός, –ή, –όν",
-        "",
-        true
-      ],
-      "eimi": [
-        "εἰμί",
-        "",
-        false,
-        "ser, estar"
-      ],
-      "de": [
-        "δέ",
-        "(part.)",
-        false,
-        "por otro, y, pero"
-      ],
-      "war": [
-        "πόλεμος, –ου",
-        "",
-        false,
-        "guerra"
-      ],
-      "bad": [
-        "κακός, –ή, –όν",
-        "",
-        true
-      ],
-      "good": [
-        "ἀγαθός, –ή, –όν",
+      "athens": [
+        "Ἀθῆναι, –ῶν",
         "",
         true
       ],
@@ -11801,14 +11695,18 @@ window.CORPUS = [
         "",
         true
       ],
-      "unfair": [
-        "ἄδικος, –ον",
-        "",
-        false,
-        "injusto"
+      "to": [
+        "εἰς",
+        "(prep.)",
+        true
       ],
-      "flee": [
-        "φεύγω",
+      "market": [
+        "ἀγορά, –ᾶς",
+        "",
+        true
+      ],
+      "arrive": [
+        "ἥκω",
         "",
         true
       ],
@@ -11817,34 +11715,25 @@ window.CORPUS = [
         "",
         true
       ],
-      "general": [
-        "στρατηγός, –οῦ",
+      "about": [
+        "περί",
+        "(prep.)",
+        true
+      ],
+      "law": [
+        "νόμος, –ου",
+        "",
+        false,
+        "ley"
+      ],
+      "speak": [
+        "λέγω",
         "",
         true
       ],
-      "soldier": [
-        "στρατιώτης, –ου",
-        "",
-        true
-      ],
-      "lead": [
-        "ἄγω",
-        "",
-        true
-      ],
-      "enemy": [
-        "ἐχθρός, –όν",
-        "",
-        true
-      ],
-      "chase": [
-        "διώκω",
-        "",
-        true
-      ],
-      "no": [
-        "οὐ, οὐκ, οὐχ",
-        "(adv.)",
+      "men": [
+        "μέν",
+        "(part.)",
         true
       ],
       "listen": [
@@ -11852,119 +11741,93 @@ window.CORPUS = [
         "",
         true
       ],
-      "gar": [
-        "γάρ",
+      "de": [
+        "δέ",
         "(part.)",
+        false,
+        "por otro, y, pero"
+      ],
+      "philos": [
+        "φιλόσοφος, –ου",
+        "",
+        false,
+        "filósofo"
+      ],
+      "no": [
+        "οὐ, οὐκ, οὐχ",
+        "(adv.)",
+        true
+      ],
+      "war": [
+        "πόλεμος, –ου",
+        "",
+        false,
+        "guerra"
+      ],
+      "but": [
+        "ἀλλά",
+        "(conj.)",
+        true
+      ],
+      "peace": [
+        "εἰρήνη, –ης",
+        "",
+        false,
+        "paz"
+      ],
+      "common": [
+        "κοινός, –ή, –όν",
+        "",
+        false,
+        "común"
+      ],
+      "good": [
+        "ἀγαθός, –ή, –όν",
+        "",
+        true
+      ],
+      "eimi": [
+        "εἰμί",
+        "",
+        false,
+        "ser, estar"
+      ],
+      "ruleN": [
+        "ἀρχή, –ῆς",
+        "",
+        true
+      ],
+      "share": [
+        "μετέχω",
+        "",
         true
       ]
     },
     "sentenceTranslations": [
-      "La paz es hermosa, pero la guerra es mala.",
-      "Los buenos ciudadanos evitan la guerra injusta.",
-      "El estratego famoso conduce a los buenos soldados.",
-      "Los soldados persiguen a los enemigos, pero los ciudadanos persiguen la paz.",
-      "El estratego no es injusto, pues escucha a los ciudadanos."
+      "En Atenas los ciudadanos llegan a la plaza.",
+      "Un ciudadano famoso habla de las leyes.",
+      "Unos escuchan al ciudadano, otros al filósofo.",
+      "El filósofo habla no de la guerra, sino de la paz.",
+      "La paz es un bien común de los ciudadanos.",
+      "Los ciudadanos participan en el gobierno."
     ],
     "vocabularyChecked": true,
-    "translation": "La paz es hermosa, pero la guerra es mala. Los buenos ciudadanos evitan la guerra injusta. El estratego famoso conduce a los buenos soldados. Los soldados persiguen a los enemigos, pero los ciudadanos persiguen la paz. El estratego no es injusto, pues escucha a los ciudadanos.",
-    "wordCount": 43
+    "translation": "En Atenas los ciudadanos llegan a la plaza. Un ciudadano famoso habla de las leyes. Unos escuchan al ciudadano, otros al filósofo. El filósofo habla no de la guerra, sino de la paz. La paz es un bien común de los ciudadanos. Los ciudadanos participan en el gobierno.",
+    "wordCount": 45
   },
   {
     "id": "gr6b",
     "lang": "grc",
     "unit": 6,
-    "title": "Los jóvenes y la paz",
+    "title": "El médico y los enfermos",
     "sentences": [
       [
         [
-          "οἱ νεανίαι",
-          "Nom. pl. m.",
-          "Suj.",
-          "los jóvenes",
-          "a young"
-        ],
-        [
-          "βούλονται",
-          "3.ª pl. pres. ind. med.",
-          "V",
-          "quieren",
-          "wish"
-        ],
-        [
-          "ἀγαθοὶ πολῖται",
-          "Nom. pl. m.",
-          "Atr.",
-          "buenos ciudadanos",
-          "good citizen"
-        ],
-        [
-          "γίγνεσθαι.",
-          "Inf. med.",
-          "CD",
-          "llegar a ser",
-          "become"
-        ]
-      ],
-      [
-        [
-          "καλῶς",
-          "Adv.",
-          "CC",
-          "bien",
-          "well"
-        ],
-        [
-          "ὑπὸ τοῦ διδασκάλου",
-          "Prep. + gen. s.",
-          "CAg.",
-          "por el maestro",
-          "by a teacher"
-        ],
-        [
-          "παιδεύονται.",
-          "3.ª pl. pres. ind. pas.",
-          "V",
-          "son educados",
-          "educate"
-        ]
-      ],
-      [
-        [
-          "οἱ νεανίαι",
-          "Nom. pl. m.",
-          "Suj.",
-          "los jóvenes",
-          "a young"
-        ],
-        [
-          "τῶν λόγων",
-          "Gen. pl. m.",
-          "CRV",
-          "las palabras",
-          "a word"
-        ],
-        [
-          "τοῦ διδασκάλου",
-          "Gen. s. m.",
-          "CN",
-          "del maestro",
-          "a teacher"
-        ],
-        [
-          "ἀκούουσιν.",
-          "3.ª pl. pres. ind. act.",
-          "V",
-          "escuchan",
-          "listen"
-        ]
-      ],
-      [
-        [
-          "ὁ διδάσκαλος",
+          "ὁ ἰατρὸς",
           "Nom. s. m.",
           "Suj.",
-          "el maestro",
-          "a teacher"
+          "el médico",
+          "a med"
         ],
         [
           "βούλεται",
@@ -11974,114 +11837,197 @@ window.CORPUS = [
           "wish"
         ],
         [
-          "βιβλία",
-          "Ac. pl. n.",
+          "τοὺς ἀρρώστους",
+          "Ac. pl. m.",
           "CD",
-          "libros",
-          "book"
+          "a los enfermos",
+          "a ill"
         ],
         [
-          "τοῖς νεανίαις",
-          "Dat. pl. m.",
-          "CI",
-          "a los jóvenes",
-          "a young"
-        ],
-        [
-          "παρέχειν.",
+          "θεραπεύειν.",
           "Inf. act.",
           "CD",
-          "proporcionar",
-          "provide"
+          "curar",
+          "heal"
         ]
       ],
       [
         [
-          "οἱ νεανίαι",
+          "οἱ ἄρρωστοι",
           "Nom. pl. m.",
           "Suj.",
-          "los jóvenes",
-          "a young"
+          "los enfermos",
+          "a ill"
         ],
         [
-          "καλὰς ἐπιστολὰς",
-          "Ac. pl. f.",
-          "CD",
-          "hermosas cartas",
-          "beautiful letter"
+          "ὑπὸ τῶν φίλων",
+          "Prep. + gen. pl.",
+          "CAg.",
+          "por los amigos",
+          "by a phil"
         ],
         [
-          "γράφουσιν.",
-          "3.ª pl. pres. ind. act.",
+          "εἰς τὴν οἰκίαν",
+          "Prep. + ac. s.",
+          "CC",
+          "a la casa",
+          "to a house"
+        ],
+        [
+          "τοῦ ἰατροῦ",
+          "Gen. s. m.",
+          "CN",
+          "del médico",
+          "a med"
+        ],
+        [
+          "ἄγονται.",
+          "3.ª pl. pres. ind. pas.",
           "V",
-          "escriben",
-          "write"
+          "son conducidos",
+          "lead"
         ]
       ],
       [
         [
-          "οὐ",
-          "Adv.",
-          "CC",
-          "no",
-          "no"
+          "ὁ ἰατρὸς",
+          "Nom. s. m.",
+          "Suj.",
+          "el médico",
+          "a med"
         ],
         [
-          "βούλονται",
-          "3.ª pl. pres. ind. med.",
+          "τῶν ἀρρώστων",
+          "Gen. pl. m.",
+          "CRV",
+          "a los enfermos",
+          "a ill"
+        ],
+        [
+          "ἀκούει.",
+          "3.ª s. pres. ind. act.",
           "V",
-          "quieren",
-          "wish"
+          "escucha",
+          "listen"
+        ]
+      ],
+      [
+        [
+          "οἱ ἄρρωστοι",
+          "Nom. pl. m.",
+          "Suj.",
+          "los enfermos",
+          "a ill"
         ],
         [
-          "μάχεσθαι,",
+          "τῆς νόσου",
+          "Gen. s. f.",
+          "CRV",
+          "de la enfermedad",
+          "a disease"
+        ],
+        [
+          "ἀπαλλάττεσθαι",
           "Inf. med.",
           "CD",
-          "luchar",
-          "fight"
-        ],
-        [
-          "κακὸς",
-          "Nom. s. m.",
-          "Atr.",
-          "mala",
-          "bad"
-        ],
-        [
-          "γὰρ",
-          "Part.",
-          "Part.",
-          "pues",
-          "gar"
-        ],
-        [
-          "ὁ πόλεμος.",
-          "Nom. s. m.",
-          "Suj.",
-          "la guerra",
-          "a war"
-        ]
-      ],
-      [
-        [
-          "οἱ νεανίαι",
-          "Nom. pl. m.",
-          "Suj.",
-          "los jóvenes",
-          "a young"
-        ],
-        [
-          "τὴν εἰρήνην",
-          "Ac. s. f.",
-          "CD",
-          "la paz",
-          "a peace"
+          "librarse",
+          "rid"
         ],
         [
           "βούλονται.",
           "3.ª pl. pres. ind. med.",
           "V",
           "desean",
+          "wish"
+        ]
+      ],
+      [
+        [
+          "ὁ ἰατρὸς",
+          "Nom. s. m.",
+          "Suj.",
+          "el médico",
+          "a med"
+        ],
+        [
+          "τοῖς ἀρρώστοις",
+          "Dat. pl. m.",
+          "CI",
+          "a los enfermos",
+          "a ill"
+        ],
+        [
+          "βοήθειαν",
+          "Ac. s. f.",
+          "CD",
+          "ayuda",
+          "help"
+        ],
+        [
+          "παρέχει.",
+          "3.ª s. pres. ind. act.",
+          "V",
+          "proporciona",
+          "provide"
+        ]
+      ],
+      [
+        [
+          "οἱ ἄρρωστοι",
+          "Nom. pl. m.",
+          "Suj.",
+          "los enfermos",
+          "a ill"
+        ],
+        [
+          "ὑπὸ τοῦ ἰατροῦ",
+          "Prep. + gen. s.",
+          "CAg.",
+          "por el médico",
+          "by a med"
+        ],
+        [
+          "θεραπεύονται.",
+          "3.ª pl. pres. ind. pas.",
+          "V",
+          "son curados",
+          "heal"
+        ]
+      ],
+      [
+        [
+          "οἱ φίλοι",
+          "Nom. pl. m.",
+          "Suj.",
+          "los amigos",
+          "a phil"
+        ],
+        [
+          "τοῦ ἰατροῦ",
+          "Gen. s. m.",
+          "CN",
+          "del médico",
+          "a med"
+        ],
+        [
+          "τὴν τέχνην",
+          "Ac. s. f.",
+          "CD",
+          "el arte",
+          "a art"
+        ],
+        [
+          "μανθάνειν",
+          "Inf. act.",
+          "CD",
+          "aprender",
+          "learn"
+        ],
+        [
+          "βούλονται.",
+          "3.ª pl. pres. ind. med.",
+          "V",
+          "quieren",
           "wish"
         ]
       ]
@@ -12093,11 +12039,11 @@ window.CORPUS = [
         false,
         "el, la, lo"
       ],
-      "young": [
-        "νεανίας, –ου",
+      "med": [
+        "ἰατρός, –οῦ",
         "",
         false,
-        "joven"
+        "médico"
       ],
       "wish": [
         "βούλομαι",
@@ -12105,58 +12051,65 @@ window.CORPUS = [
         false,
         "querer, desear"
       ],
-      "good": [
-        "ἀγαθός, –ή, –όν",
-        "",
-        true
-      ],
-      "citizen": [
-        "πολίτης, –ου",
-        "",
-        true
-      ],
-      "become": [
-        "γίγνομαι",
+      "ill": [
+        "ἄρρωστος, –ον",
         "",
         false,
-        "llegar a ser"
+        "enfermo"
       ],
-      "well": [
-        "καλῶς",
-        "(adv.)",
+      "heal": [
+        "θεραπεύω",
+        "",
         false,
-        "bien"
+        "curar, venerar"
       ],
       "by": [
         "ὑπό",
         "(prep.)",
         true
       ],
-      "teacher": [
-        "διδάσκαλος, –ου",
+      "phil": [
+        "φίλος, –ου",
         "",
         true
       ],
-      "educate": [
-        "παιδεύω",
+      "to": [
+        "εἰς",
+        "(prep.)",
+        true
+      ],
+      "house": [
+        "οἰκία, –ας",
         "",
         true
       ],
-      "word": [
-        "λόγος, –ου",
+      "lead": [
+        "ἄγω",
         "",
-        false,
-        "palabra, discurso"
+        true
       ],
       "listen": [
         "ἀκούω",
         "",
         true
       ],
-      "book": [
-        "βιβλίον, –ου",
+      "disease": [
+        "νόσος, –ου",
+        "(f.)",
+        false,
+        "enfermedad"
+      ],
+      "rid": [
+        "ἀπαλλάττομαι",
         "",
-        true
+        false,
+        "librarse de"
+      ],
+      "help": [
+        "βοήθεια, –ας",
+        "",
+        false,
+        "ayuda"
       ],
       "provide": [
         "παρέχω",
@@ -12164,166 +12117,120 @@ window.CORPUS = [
         false,
         "proporcionar"
       ],
-      "beautiful": [
-        "καλός, –ή, –όν",
-        "",
-        true
-      ],
-      "letter": [
-        "ἐπιστολή, –ῆς",
+      "art": [
+        "τέχνη, –ης",
         "",
         false,
-        "carta"
+        "arte, técnica"
       ],
-      "write": [
-        "γράφω",
-        "",
-        true
-      ],
-      "no": [
-        "οὐ, οὐκ, οὐχ",
-        "(adv.)",
-        true
-      ],
-      "fight": [
-        "μάχομαι",
+      "learn": [
+        "μανθάνω",
         "",
         false,
-        "luchar"
-      ],
-      "bad": [
-        "κακός, –ή, –όν",
-        "",
-        true
-      ],
-      "gar": [
-        "γάρ",
-        "(part.)",
-        true
-      ],
-      "war": [
-        "πόλεμος, –ου",
-        "",
-        false,
-        "guerra"
-      ],
-      "peace": [
-        "εἰρήνη, –ης",
-        "",
-        false,
-        "paz"
+        "aprender"
       ]
     },
     "sentenceTranslations": [
-      "Los jóvenes desean llegar a ser buenos ciudadanos.",
-      "Son bien educados por el maestro.",
-      "Los jóvenes escuchan las palabras del maestro.",
-      "El maestro quiere proporcionar libros a los jóvenes.",
-      "Los jóvenes escriben hermosas cartas.",
-      "No quieren luchar, pues la guerra es mala.",
-      "Los jóvenes desean la paz."
+      "El médico quiere curar a los enfermos.",
+      "Los enfermos son conducidos por sus amigos a la casa del médico.",
+      "El médico escucha a los enfermos.",
+      "Los enfermos desean librarse de la enfermedad.",
+      "El médico proporciona ayuda a los enfermos.",
+      "Los enfermos son curados por el médico.",
+      "Los amigos del médico desean aprender el arte de la medicina."
     ],
     "alternatives": [
       [
         0,
         1,
         1,
-        "3.ª pl. pres. ind. med.-pas.",
-        "V",
-        "quieren",
-        "La forma del presente es morfológicamente común a la voz media y pasiva; la referencia elige la interpretación contextual."
-      ],
-      [
-        0,
-        3,
-        3,
-        "Inf. med.-pas.",
-        "CD",
-        "llegar a ser",
-        "La forma del presente es morfológicamente común a la voz media y pasiva; la referencia elige la interpretación contextual."
-      ],
-      [
-        0,
-        3,
-        3,
-        "Inf. med.",
-        "CInf.",
-        "llegar a ser",
-        "Infinitivo concertado como complemento del verbo modal; se admite CD según la convención del cuaderno."
-      ],
-      [
-        1,
-        2,
-        2,
-        "3.ª pl. pres. ind. med.-pas.",
-        "V",
-        "son educados",
-        "La forma del presente es morfológicamente común a la voz media y pasiva; la referencia elige la interpretación contextual."
-      ],
-      [
-        3,
-        1,
-        1,
         "3.ª s. pres. ind. med.-pas.",
         "V",
         "quiere",
-        "La forma del presente es morfológicamente común a la voz media y pasiva; la referencia elige la interpretación contextual."
+        "La forma de presente es común a media y pasiva; la referencia elige la interpretación contextual."
+      ],
+      [
+        0,
+        3,
+        3,
+        "Inf. act.",
+        "CInf.",
+        "curar",
+        "Infinitivo concertado como complemento del verbo modal; se admite CD según la convención didáctica."
+      ],
+      [
+        1,
+        4,
+        4,
+        "3.ª pl. pres. ind. med.-pas.",
+        "V",
+        "son conducidos",
+        "La forma de presente es común a media y pasiva; la referencia elige la interpretación contextual."
       ],
       [
         3,
-        4,
-        4,
-        "Inf. act.",
-        "CInf.",
-        "proporcionar",
-        "Infinitivo concertado como complemento del verbo modal; se admite CD según la convención del cuaderno."
-      ],
-      [
-        5,
-        1,
-        1,
-        "3.ª pl. pres. ind. med.-pas.",
-        "V",
-        "quieren",
-        "La forma del presente es morfológicamente común a la voz media y pasiva; la referencia elige la interpretación contextual."
-      ],
-      [
-        5,
         2,
         2,
         "Inf. med.-pas.",
         "CD",
-        "luchar",
-        "La forma del presente es morfológicamente común a la voz media y pasiva; la referencia elige la interpretación contextual."
+        "librarse",
+        "La forma de presente es común a media y pasiva; la referencia elige la interpretación contextual."
+      ],
+      [
+        3,
+        2,
+        2,
+        "Inf. med.",
+        "CInf.",
+        "librarse",
+        "Infinitivo concertado como complemento del verbo modal; se admite CD según la convención didáctica."
+      ],
+      [
+        3,
+        3,
+        3,
+        "3.ª pl. pres. ind. med.-pas.",
+        "V",
+        "desean",
+        "La forma de presente es común a media y pasiva; la referencia elige la interpretación contextual."
       ],
       [
         5,
         2,
         2,
-        "Inf. med.",
-        "CInf.",
-        "luchar",
-        "Infinitivo concertado como complemento del verbo modal; se admite CD según la convención del cuaderno."
+        "3.ª pl. pres. ind. med.-pas.",
+        "V",
+        "son curados",
+        "La forma de presente es común a media y pasiva; la referencia elige la interpretación contextual."
       ],
       [
         6,
-        2,
-        2,
+        3,
+        3,
+        "Inf. act.",
+        "CInf.",
+        "aprender",
+        "Infinitivo concertado como complemento del verbo modal; se admite CD según la convención didáctica."
+      ],
+      [
+        6,
+        4,
+        4,
         "3.ª pl. pres. ind. med.-pas.",
         "V",
-        "desean",
-        "La forma del presente es morfológicamente común a la voz media y pasiva; la referencia elige la interpretación contextual."
+        "quieren",
+        "La forma de presente es común a media y pasiva; la referencia elige la interpretación contextual."
       ]
     ],
     "vocabularyChecked": true,
-    "translation": "Los jóvenes desean llegar a ser buenos ciudadanos. Son bien educados por el maestro. Los jóvenes escuchan las palabras del maestro. El maestro quiere proporcionar libros a los jóvenes. Los jóvenes escriben hermosas cartas. No quieren luchar, pues la guerra es mala. Los jóvenes desean la paz.",
-    "wordCount": 42
+    "translation": "El médico quiere curar a los enfermos. Los enfermos son conducidos por sus amigos a la casa del médico. El médico escucha a los enfermos. Los enfermos desean librarse de la enfermedad. El médico proporciona ayuda a los enfermos. Los enfermos son curados por el médico. Los amigos del médico desean aprender el arte de la medicina.",
+    "wordCount": 48
   },
   {
     "id": "gr7a",
     "lang": "grc",
     "unit": 7,
-    "title": "Dos maestros",
+    "title": "Dos maestros y sus discípulos",
     "sentences": [
       [
         [
@@ -12440,7 +12347,21 @@ window.CORPUS = [
       ],
       [
         [
-          "ἐγὼ",
+          "ὁ νεανίας",
+          "Nom. s. m.",
+          "Suj.",
+          "el joven",
+          "a young"
+        ],
+        [
+          "λέγει·",
+          "3.ª s. pres. ind. act.",
+          "V",
+          "dice",
+          "speak"
+        ],
+        [
+          "«ἐγὼ",
           "Nom. s.",
           "Suj.",
           "yo",
@@ -12477,7 +12398,7 @@ window.CORPUS = [
           "this a letter"
         ],
         [
-          "γράφεις.",
+          "γράφεις».",
           "2.ª s. pres. ind. act.",
           "V",
           "escribes",
@@ -12595,6 +12516,11 @@ window.CORPUS = [
         "ἐπιστολή, –ῆς",
         "",
         true
+      ],
+      "speak": [
+        "λέγω",
+        "",
+        true
       ]
     },
     "sentenceTranslations": [
@@ -12602,13 +12528,13 @@ window.CORPUS = [
       "Aquel maestro escribe hermosos libros.",
       "Sus alumnos escuchan a aquel maestro.",
       "Este proporciona libros a sus alumnos.",
-      "Yo escucho al maestro.",
-      "Tú escribes estas cartas.",
+      "El joven dice: «Yo escucho al maestro.",
+      "Tú escribes estas cartas».",
       "Este maestro proporciona aquellos libros."
     ],
     "vocabularyChecked": true,
-    "translation": "Este maestro educa a los jóvenes. Aquel maestro escribe hermosos libros. Sus alumnos escuchan a aquel maestro. Este proporciona libros a sus alumnos. Yo escucho al maestro. Tú escribes estas cartas. Este maestro proporciona aquellos libros.",
-    "wordCount": 41
+    "translation": "Este maestro educa a los jóvenes. Aquel maestro escribe hermosos libros. Sus alumnos escuchan a aquel maestro. Este proporciona libros a sus alumnos. El joven dice: «Yo escucho al maestro. Tú escribes estas cartas». Este maestro proporciona aquellos libros.",
+    "wordCount": 44
   },
   {
     "id": "gr7b",
@@ -12970,7 +12896,7 @@ window.CORPUS = [
     "id": "gr8a",
     "lang": "grc",
     "unit": 8,
-    "title": "La familia del guardián",
+    "title": "La visita del médico",
     "sentences": [
       [
         [
@@ -13101,10 +13027,10 @@ window.CORPUS = [
           "a guard"
         ],
         [
-          "τοῖς παισὶν",
-          "Dat. pl. m.",
+          "τῷ παιδὶ",
+          "Dat. s. m.",
           "CI",
-          "a los niños",
+          "al niño",
           "a child"
         ],
         [
@@ -13124,32 +13050,25 @@ window.CORPUS = [
       ],
       [
         [
-          "ὁ ἀνὴρ",
+          "ὁ ἰατρὸς",
           "Nom. s. m.",
           "Suj.",
-          "el hombre",
-          "a man"
+          "el médico",
+          "a med"
         ],
         [
-          "τὰς ἀσπίδας",
-          "Ac. pl. f.",
+          "τὸν παῖδα",
+          "Ac. s. m.",
           "CD",
-          "los escudos",
-          "a shield"
+          "al niño",
+          "a child"
         ],
         [
-          "τοῖς φύλαξι",
-          "Dat. pl. m.",
-          "CI",
-          "a los guardianes",
-          "a guard"
-        ],
-        [
-          "φέρει.",
+          "θεραπεύει.",
           "3.ª s. pres. ind. act.",
           "V",
-          "lleva",
-          "bring"
+          "atiende",
+          "heal"
         ]
       ],
       [
@@ -13159,6 +13078,13 @@ window.CORPUS = [
           "Suj.",
           "la mujer",
           "a woman"
+        ],
+        [
+          "τῷ ἰατρῷ",
+          "Dat. s. m.",
+          "CI",
+          "al médico",
+          "a med"
         ],
         [
           "τὸ ὄνομα",
@@ -13175,11 +13101,11 @@ window.CORPUS = [
           "a child"
         ],
         [
-          "γράφει.",
+          "λέγει.",
           "3.ª s. pres. ind. act.",
           "V",
-          "escribe",
-          "write"
+          "dice",
+          "speak"
         ]
       ]
     ],
@@ -13253,21 +13179,6 @@ window.CORPUS = [
         false,
         "proporcionar"
       ],
-      "man": [
-        "ἀνήρ, ἀνδρός",
-        "(ὁ)",
-        true
-      ],
-      "shield": [
-        "ἀσπίς, ἀσπίδος",
-        "(ἡ)",
-        true
-      ],
-      "bring": [
-        "φέρω",
-        "",
-        true
-      ],
       "woman": [
         "γυνή, γυναικός",
         "(ἡ)",
@@ -13278,8 +13189,19 @@ window.CORPUS = [
         "(τό)",
         true
       ],
-      "write": [
-        "γράφω",
+      "med": [
+        "ἰατρός, –οῦ",
+        "",
+        true
+      ],
+      "heal": [
+        "θεραπεύω",
+        "",
+        false,
+        "curar, venerar"
+      ],
+      "speak": [
+        "λέγω",
         "",
         true
       ]
@@ -13289,96 +13211,20 @@ window.CORPUS = [
       "El guardián es el padre del niño.",
       "¿Dónde está la madre del niño?",
       "La madre está en la casa con el niño.",
-      "El guardián proporciona agua a los niños.",
-      "El hombre lleva los escudos a los guardianes.",
-      "La mujer escribe el nombre del niño."
+      "El guardián proporciona agua al niño.",
+      "El médico atiende al niño.",
+      "La mujer dice al médico el nombre del niño."
     ],
     "vocabularyChecked": true,
-    "translation": "¿Quién es el padre del niño? El guardián es el padre del niño. ¿Dónde está la madre del niño? La madre está en la casa con el niño. El guardián proporciona agua a los niños. El hombre lleva los escudos a los guardianes. La mujer escribe el nombre del niño.",
+    "translation": "¿Quién es el padre del niño? El guardián es el padre del niño. ¿Dónde está la madre del niño? La madre está en la casa con el niño. El guardián proporciona agua al niño. El médico atiende al niño. La mujer dice al médico el nombre del niño.",
     "wordCount": 47
   },
   {
     "id": "gr8b",
     "lang": "grc",
     "unit": 8,
-    "title": "Los guardianes de la patria",
+    "title": "El puerto y los viajeros",
     "sentences": [
-      [
-        [
-          "τίνος",
-          "Gen. s.",
-          "Atr.",
-          "de quién",
-          "who"
-        ],
-        [
-          "αἱ ἀσπίδες",
-          "Nom. pl. f.",
-          "Suj.",
-          "los escudos",
-          "a shield"
-        ],
-        [
-          "εἰσίν;",
-          "3.ª pl. pres. ind. act.",
-          "V",
-          "son",
-          "eimi"
-        ]
-      ],
-      [
-        [
-          "αἱ ἀσπίδες",
-          "Nom. pl. f.",
-          "Suj.",
-          "los escudos",
-          "a shield"
-        ],
-        [
-          "τῶν φυλάκων",
-          "Gen. pl. m.",
-          "Atr.",
-          "de los guardianes",
-          "a guard"
-        ],
-        [
-          "τῆς πατρίδος",
-          "Gen. s. f.",
-          "CN",
-          "de la patria",
-          "a homeland"
-        ],
-        [
-          "εἰσίν.",
-          "3.ª pl. pres. ind. act.",
-          "V",
-          "son",
-          "eimi"
-        ]
-      ],
-      [
-        [
-          "οἱ φύλακες",
-          "Nom. pl. m.",
-          "Suj.",
-          "los guardianes",
-          "a guard"
-        ],
-        [
-          "βούλονται",
-          "3.ª pl. pres. ind. med.",
-          "V",
-          "quieren",
-          "wish"
-        ],
-        [
-          "μάχεσθαι.",
-          "Inf. med.",
-          "CD",
-          "luchar",
-          "fight"
-        ]
-      ],
       [
         [
           "ποῦ",
@@ -13388,134 +13234,212 @@ window.CORPUS = [
           "where"
         ],
         [
-          "εἰσιν",
-          "3.ª pl. pres. ind. act.",
+          "ἐστιν",
+          "3.ª s. pres. ind. act.",
           "V",
-          "están",
+          "está",
           "eimi"
         ],
         [
-          "οἱ παῖδες",
-          "Nom. pl. m.",
+          "ὁ λιμὴν",
+          "Nom. s. m.",
           "Suj.",
-          "los niños",
-          "a child"
+          "el puerto",
+          "a harbor"
         ],
         [
-          "τῶν φυλάκων;",
-          "Gen. pl. m.",
+          "τῆς πόλεως;",
+          "Gen. s. f.",
           "CN",
-          "de los guardianes",
-          "a guard"
+          "de la ciudad",
+          "a city"
         ]
       ],
       [
         [
-          "οἱ παῖδες",
-          "Nom. pl. m.",
+          "ὁ λιμὴν",
+          "Nom. s. m.",
           "Suj.",
-          "los niños",
-          "a child"
+          "el puerto",
+          "a harbor"
         ],
         [
-          "ἐν τῇ οἰκίᾳ",
+          "παρὰ τῇ πόλει",
           "Prep. + dat. s.",
           "CC",
-          "en la casa",
-          "in a house"
+          "junto a la ciudad",
+          "beside a city"
         ],
         [
-          "τῶν πατέρων",
-          "Gen. pl. m.",
-          "CRV",
-          "a sus padres",
-          "a father"
-        ],
-        [
-          "ἀκούουσιν.",
-          "3.ª pl. pres. ind. act.",
+          "ἐστίν.",
+          "3.ª s. pres. ind. act.",
           "V",
-          "escuchan",
-          "listen"
+          "está",
+          "eimi"
         ]
       ],
       [
         [
-          "αἱ μητέρες",
-          "Nom. pl. f.",
+          "τίνος",
+          "Gen. s.",
+          "Atr.",
+          "de quién",
+          "who"
+        ],
+        [
+          "τὰ πλοῖα",
+          "Nom. pl. n.",
           "Suj.",
-          "las madres",
-          "a mother"
+          "las naves",
+          "a boat"
         ],
         [
-          "τοῖς παισὶ",
-          "Dat. pl. m.",
-          "CI",
-          "a los niños",
-          "a child"
-        ],
-        [
-          "καλὰς ἐπιστολὰς",
-          "Ac. pl. f.",
-          "CD",
-          "hermosas cartas",
-          "beautiful letter"
-        ],
-        [
-          "παρέχουσιν.",
-          "3.ª pl. pres. ind. act.",
+          "ἐστίν;",
+          "3.ª s. pres. ind. act.",
           "V",
-          "proporcionan",
-          "provide"
+          "son",
+          "eimi"
         ]
       ],
       [
         [
-          "οἱ παῖδες",
+          "τὰ πλοῖα",
+          "Nom. pl. n.",
+          "Suj.",
+          "las naves",
+          "a boat"
+        ],
+        [
+          "τῶν ἐμπόρων",
+          "Gen. pl. m.",
+          "Atr.",
+          "de los comerciantes",
+          "a merchant"
+        ],
+        [
+          "τῆς πόλεως",
+          "Gen. s. f.",
+          "CN",
+          "de la ciudad",
+          "a city"
+        ],
+        [
+          "ἐστίν.",
+          "3.ª s. pres. ind. act.",
+          "V",
+          "son",
+          "eimi"
+        ]
+      ],
+      [
+        [
+          "οἱ ναῦται",
           "Nom. pl. m.",
           "Suj.",
-          "los niños",
-          "a child"
+          "los marineros",
+          "a sailor"
         ],
         [
-          "τὰς ἐπιστολὰς",
-          "Ac. pl. f.",
+          "ὕδωρ",
+          "Ac. s. n.",
           "CD",
-          "las cartas",
-          "a letter"
+          "agua",
+          "water"
         ],
         [
-          "τοῖς φύλαξι",
-          "Dat. pl. m.",
-          "CI",
-          "a los guardianes",
-          "a guard"
+          "εἰς τὸν λιμένα",
+          "Prep. + ac. s.",
+          "CC",
+          "al puerto",
+          "to a harbor"
         ],
         [
-          "πέμπουσιν.",
+          "φέρουσιν.",
           "3.ª pl. pres. ind. act.",
           "V",
-          "envían",
-          "send"
+          "llevan",
+          "bring"
+        ]
+      ],
+      [
+        [
+          "οἱ μὲν ἔμποροι",
+          "Nom. pl. m.",
+          "Suj.",
+          "unos comerciantes",
+          "a men merchant"
+        ],
+        [
+          "ἐν τῇ πόλει",
+          "Prep. + dat. s.",
+          "CC",
+          "en la ciudad",
+          "in a city"
+        ],
+        [
+          "μένουσιν,",
+          "3.ª pl. pres. ind. act.",
+          "V",
+          "permanecen",
+          "stay"
+        ],
+        [
+          "οἱ δὲ",
+          "Nom. pl. m.",
+          "Suj.",
+          "otros",
+          "a de"
+        ],
+        [
+          "εἰς τὴν νῆσον",
+          "Prep. + ac. s.",
+          "CC",
+          "hacia la isla",
+          "to a island"
+        ],
+        [
+          "πλέουσιν.",
+          "3.ª pl. pres. ind. act.",
+          "V",
+          "navegan",
+          "sail"
+        ]
+      ],
+      [
+        [
+          "οἱ ἄνδρες",
+          "Nom. pl. m.",
+          "Suj.",
+          "los hombres",
+          "a man"
+        ],
+        [
+          "εἰς τὴν πατρίδα",
+          "Prep. + ac. s.",
+          "CC",
+          "a la patria",
+          "to a homeland"
+        ],
+        [
+          "ἔρχεσθαι",
+          "Inf. med.",
+          "CD",
+          "ir",
+          "go"
+        ],
+        [
+          "βούλονται.",
+          "3.ª pl. pres. ind. med.",
+          "V",
+          "desean",
+          "wish"
         ]
       ]
     ],
     "lexicon": {
-      "who": [
-        "τίς, τί",
-        "",
-        false,
-        "quién, qué"
-      ],
-      "a": [
-        "ὁ, ἡ, τό",
-        "(art.)",
-        false,
-        "el, la, lo"
-      ],
-      "shield": [
-        "ἀσπίς, ἀσπίδος",
-        "(ἡ)",
+      "where": [
+        "ποῦ",
+        "(adv.)",
         true
       ],
       "eimi": [
@@ -13524,34 +13448,71 @@ window.CORPUS = [
         false,
         "ser, estar"
       ],
-      "guard": [
-        "φύλαξ, φύλακος",
-        "(ὁ o ἡ)",
-        true
+      "a": [
+        "ὁ, ἡ, τό",
+        "(art.)",
+        false,
+        "el, la, lo"
       ],
-      "homeland": [
-        "πατρίς, πατρίδος",
+      "harbor": [
+        "λιμήν, λιμένος",
+        "(ὁ)",
+        false,
+        "puerto"
+      ],
+      "city": [
+        "πόλις, πόλεως",
         "(ἡ)",
-        true
+        false,
+        "ciudad"
       ],
-      "wish": [
-        "βούλομαι",
+      "beside": [
+        "παρά",
+        "(prep.)",
+        false,
+        "junto a"
+      ],
+      "who": [
+        "τίς, τί",
+        "",
+        false,
+        "quién, qué"
+      ],
+      "boat": [
+        "πλοῖον, –ου",
+        "",
+        false,
+        "barco"
+      ],
+      "merchant": [
+        "ἔμπορος, –ου",
+        "",
+        false,
+        "comerciante"
+      ],
+      "sailor": [
+        "ναύτης, –ου",
         "",
         true
       ],
-      "fight": [
-        "μάχομαι",
+      "water": [
+        "ὕδωρ, ὕδατος",
+        "(τό)",
+        true
+      ],
+      "to": [
+        "εἰς",
+        "(prep.)",
+        true
+      ],
+      "bring": [
+        "φέρω",
         "",
         true
       ],
-      "where": [
-        "ποῦ",
-        "(adv.)",
-        true
-      ],
-      "child": [
-        "παῖς, παιδός",
-        "(ὁ o ἡ)",
+      "men": [
+        "μέν",
+        "(part.)",
         true
       ],
       "in": [
@@ -13559,90 +13520,93 @@ window.CORPUS = [
         "(prep.)",
         true
       ],
-      "house": [
-        "οἰκία, –ας",
+      "stay": [
+        "μένω",
         "",
-        true
+        false,
+        "permanecer"
       ],
-      "father": [
-        "πατήρ, πατρός",
+      "de": [
+        "δέ",
+        "(part.)",
+        false,
+        "por otro, y, pero"
+      ],
+      "island": [
+        "νῆσος, –ου",
+        "(f.)",
+        false,
+        "isla"
+      ],
+      "sail": [
+        "πλέω",
+        "",
+        false,
+        "navegar"
+      ],
+      "man": [
+        "ἀνήρ, ἀνδρός",
         "(ὁ)",
         true
       ],
-      "listen": [
-        "ἀκούω",
-        "",
-        true
-      ],
-      "mother": [
-        "μήτηρ, μητρός",
+      "homeland": [
+        "πατρίς, πατρίδος",
         "(ἡ)",
         true
       ],
-      "beautiful": [
-        "καλός, –ή, –όν",
-        "",
-        true
-      ],
-      "letter": [
-        "ἐπιστολή, –ῆς",
-        "",
-        true
-      ],
-      "provide": [
-        "παρέχω",
+      "go": [
+        "ἔρχομαι",
         "",
         false,
-        "proporcionar"
+        "ir, venir"
       ],
-      "send": [
-        "πέμπω",
+      "wish": [
+        "βούλομαι",
         "",
-        false,
-        "enviar"
+        true
       ]
     },
     "sentenceTranslations": [
-      "¿De quién son los escudos?",
-      "Los escudos son de los guardianes de la patria.",
-      "Los guardianes quieren luchar.",
-      "¿Dónde están los hijos de los guardianes?",
-      "Los niños escuchan a sus padres en casa.",
-      "Las madres proporcionan hermosas cartas a los niños.",
-      "Los niños envían las cartas a los guardianes."
+      "¿Dónde está el puerto de la ciudad?",
+      "El puerto está junto a la ciudad.",
+      "¿De quién son las naves?",
+      "Las naves son de los comerciantes de la ciudad.",
+      "Los marineros llevan agua al puerto.",
+      "Unos comerciantes permanecen en la ciudad; otros navegan hacia la isla.",
+      "Los hombres desean ir a su patria."
     ],
     "alternatives": [
       [
-        2,
-        1,
-        1,
-        "3.ª pl. pres. ind. med.-pas.",
-        "V",
-        "quieren",
-        "La forma del presente es morfológicamente común a la voz media y pasiva; la referencia elige la interpretación contextual."
-      ],
-      [
-        2,
+        6,
         2,
         2,
         "Inf. med.-pas.",
         "CD",
-        "luchar",
-        "La forma del presente es morfológicamente común a la voz media y pasiva; la referencia elige la interpretación contextual."
+        "ir",
+        "La forma de presente es común a media y pasiva; la referencia elige la interpretación contextual."
       ],
       [
-        2,
+        6,
         2,
         2,
         "Inf. med.",
         "CInf.",
-        "luchar",
-        "Infinitivo concertado como complemento del verbo modal; se admite CD según la convención del cuaderno."
+        "ir",
+        "Infinitivo concertado como complemento del verbo modal; se admite CD según la convención didáctica."
+      ],
+      [
+        6,
+        3,
+        3,
+        "3.ª pl. pres. ind. med.-pas.",
+        "V",
+        "desean",
+        "La forma de presente es común a media y pasiva; la referencia elige la interpretación contextual."
       ]
     ],
     "vocabularyChecked": true,
-    "translation": "¿De quién son los escudos? Los escudos son de los guardianes de la patria. Los guardianes quieren luchar. ¿Dónde están los hijos de los guardianes? Los niños escuchan a sus padres en casa. Las madres proporcionan hermosas cartas a los niños. Los niños envían las cartas a los guardianes.",
-    "wordCount": 43
+    "translation": "¿Dónde está el puerto de la ciudad? El puerto está junto a la ciudad. ¿De quién son las naves? Las naves son de los comerciantes de la ciudad. Los marineros llevan agua al puerto. Unos comerciantes permanecen en la ciudad; otros navegan hacia la isla. Los hombres desean ir a su patria.",
+    "wordCount": 50
   },
   {
     "id": "gr9a",
@@ -14052,15 +14016,15 @@ window.CORPUS = [
     "id": "gr9b",
     "lang": "grc",
     "unit": 9,
-    "title": "La ciudad y sus guardianes",
+    "title": "El orador y la asamblea",
     "sentences": [
       [
         [
-          "ἡ πόλις",
+          "ἡ ἀγορὰ",
           "Nom. s. f.",
           "Suj.",
-          "la ciudad",
-          "a city"
+          "la plaza",
+          "a market"
         ],
         [
           "ἐν ᾗ",
@@ -14077,122 +14041,34 @@ window.CORPUS = [
           "a citizen"
         ],
         [
-          "μένουσιν,",
-          "3.ª pl. pres. ind. act.",
+          "συνέρχονται,",
+          "3.ª pl. pres. ind. med.",
           "V",
-          "permanecen",
-          "stay"
+          "se reúnen",
+          "assemble"
         ],
         [
-          "φύλακας",
-          "Ac. pl. m.",
-          "CD",
-          "guardianes",
-          "guard"
+          "μεγάλη",
+          "Nom. s. f.",
+          "Atr.",
+          "grande",
+          "great"
         ],
         [
-          "ἔχει.",
+          "ἐστίν.",
           "3.ª s. pres. ind. act.",
           "V",
-          "tiene",
-          "have"
+          "es",
+          "eimi"
         ]
       ],
       [
         [
-          "οἱ φύλακες",
-          "Nom. pl. m.",
-          "Suj.",
-          "los guardianes",
-          "a guard"
-        ],
-        [
-          "οἳ",
-          "Nom. pl. m.",
-          "Suj.",
-          "que",
-          "rel"
-        ],
-        [
-          "ἀσπίδας",
-          "Ac. pl. f.",
-          "CD",
-          "escudos",
-          "shield"
-        ],
-        [
-          "φέρουσιν,",
-          "3.ª pl. pres. ind. act.",
-          "V",
-          "llevan",
-          "bring"
-        ],
-        [
-          "τὴν πόλιν",
-          "Ac. s. f.",
-          "CD",
-          "la ciudad",
-          "a city"
-        ],
-        [
-          "φυλάσσουσιν.",
-          "3.ª pl. pres. ind. act.",
-          "V",
-          "protegen",
-          "protect"
-        ]
-      ],
-      [
-        [
-          "ὁ πολίτης",
+          "ὁ ῥήτωρ",
           "Nom. s. m.",
           "Suj.",
-          "el ciudadano",
-          "a citizen"
-        ],
-        [
-          "ὃν",
-          "Ac. s. m.",
-          "CD",
-          "al que",
-          "rel"
-        ],
-        [
-          "οἱ ἐχθροὶ",
-          "Nom. pl. m.",
-          "Suj.",
-          "los enemigos",
-          "a enemy"
-        ],
-        [
-          "διώκουσιν,",
-          "3.ª pl. pres. ind. act.",
-          "V",
-          "persiguen",
-          "chase"
-        ],
-        [
-          "εἰς τὴν πόλιν",
-          "Prep. + ac. s.",
-          "CC",
-          "a la ciudad",
-          "to a city"
-        ],
-        [
-          "φεύγει.",
-          "3.ª s. pres. ind. act.",
-          "V",
-          "huye",
-          "flee"
-        ]
-      ],
-      [
-        [
-          "ὁ στρατηγὸς",
-          "Nom. s. m.",
-          "Suj.",
-          "el estratego",
-          "a general"
+          "el orador",
+          "a orator"
         ],
         [
           "οὗ",
@@ -14202,11 +14078,11 @@ window.CORPUS = [
           "rel"
         ],
         [
-          "οἱ φύλακες",
+          "οἱ πολῖται",
           "Nom. pl. m.",
           "Suj.",
-          "los guardianes",
-          "a guard"
+          "los ciudadanos",
+          "a citizen"
         ],
         [
           "ἀκούουσιν,",
@@ -14216,18 +14092,18 @@ window.CORPUS = [
           "listen"
         ],
         [
-          "δίκαιός",
-          "Nom. s. m.",
-          "Atr.",
-          "justo",
-          "fair"
+          "περὶ τῶν νόμων",
+          "Prep. + gen. pl.",
+          "CC",
+          "de las leyes",
+          "about a law"
         ],
         [
-          "ἐστιν.",
+          "λέγει.",
           "3.ª s. pres. ind. act.",
           "V",
-          "es",
-          "eimi"
+          "habla",
+          "speak"
         ]
       ],
       [
@@ -14239,20 +14115,6 @@ window.CORPUS = [
           "a citizen"
         ],
         [
-          "δῶρα",
-          "Ac. pl. n.",
-          "CD",
-          "regalos",
-          "gift"
-        ],
-        [
-          "τοῖς φύλαξιν",
-          "Dat. pl. m.",
-          "CI",
-          "a los guardianes",
-          "a guard"
-        ],
-        [
           "οἳ",
           "Nom. pl. m.",
           "Suj.",
@@ -14260,25 +14122,134 @@ window.CORPUS = [
           "rel"
         ],
         [
-          "τὴν πατρίδα",
+          "τῆς ἐκκλησίας",
+          "Gen. s. f.",
+          "CRV",
+          "en la asamblea",
+          "a assembly"
+        ],
+        [
+          "μετέχουσιν,",
+          "3.ª pl. pres. ind. act.",
+          "V",
+          "participan",
+          "share"
+        ],
+        [
+          "τῶν λόγων",
+          "Gen. pl. m.",
+          "CRV",
+          "las palabras",
+          "a word"
+        ],
+        [
+          "αὐτοῦ",
+          "Gen. s. m.",
+          "CN",
+          "suyas",
+          "auto"
+        ],
+        [
+          "ἀκούουσιν.",
+          "3.ª pl. pres. ind. act.",
+          "V",
+          "escuchan",
+          "listen"
+        ]
+      ],
+      [
+        [
+          "ἀνὴρ",
+          "Nom. s. m.",
+          "Suj.",
+          "un hombre",
+          "man"
+        ],
+        [
+          "ᾧ",
+          "Dat. s. m.",
+          "CI",
+          "al que",
+          "rel"
+        ],
+        [
+          "ὁ δῆμος",
+          "Nom. s. m.",
+          "Suj.",
+          "el pueblo",
+          "a dem"
+        ],
+        [
+          "τὴν ἀρχὴν",
           "Ac. s. f.",
           "CD",
-          "la patria",
-          "a homeland"
+          "el gobierno",
+          "a ruleN"
         ],
         [
-          "φυλάσσουσιν",
-          "3.ª pl. pres. ind. act.",
+          "παρέχει,",
+          "3.ª s. pres. ind. act.",
           "V",
-          "protegen",
-          "protect"
-        ],
-        [
-          "παρέχουσιν.",
-          "3.ª pl. pres. ind. act.",
-          "V",
-          "proporcionan",
+          "concede",
           "provide"
+        ],
+        [
+          "τοῦ ῥήτορος",
+          "Gen. s. m.",
+          "CRV",
+          "al orador",
+          "a orator"
+        ],
+        [
+          "ἀκούει.",
+          "3.ª s. pres. ind. act.",
+          "V",
+          "escucha",
+          "listen"
+        ]
+      ],
+      [
+        [
+          "οἱ λόγοι",
+          "Nom. pl. m.",
+          "Suj.",
+          "los discursos",
+          "a word"
+        ],
+        [
+          "οὓς",
+          "Ac. pl. m.",
+          "CD",
+          "que",
+          "rel"
+        ],
+        [
+          "ὁ ῥήτωρ",
+          "Nom. s. m.",
+          "Suj.",
+          "el orador",
+          "a orator"
+        ],
+        [
+          "λέγει,",
+          "3.ª s. pres. ind. act.",
+          "V",
+          "pronuncia",
+          "speak"
+        ],
+        [
+          "τὸν δῆμον",
+          "Ac. s. m.",
+          "CD",
+          "al pueblo",
+          "a dem"
+        ],
+        [
+          "πείθουσιν.",
+          "3.ª pl. pres. ind. act.",
+          "V",
+          "persuaden",
+          "persuade"
         ]
       ]
     ],
@@ -14289,11 +14260,10 @@ window.CORPUS = [
         false,
         "el, la, lo"
       ],
-      "city": [
-        "πόλις, πόλεως",
-        "(ἡ)",
-        false,
-        "ciudad"
+      "market": [
+        "ἀγορά, –ᾶς",
+        "",
+        true
       ],
       "in": [
         "ἐν",
@@ -14311,70 +14281,14 @@ window.CORPUS = [
         "",
         true
       ],
-      "stay": [
-        "μένω",
+      "assemble": [
+        "συνέρχομαι",
         "",
         false,
-        "permanecer"
+        "reunirse"
       ],
-      "guard": [
-        "φύλαξ, φύλακος",
-        "(ὁ o ἡ)",
-        true
-      ],
-      "have": [
-        "ἔχω",
-        "",
-        true
-      ],
-      "shield": [
-        "ἀσπίς, ἀσπίδος",
-        "(ἡ)",
-        true
-      ],
-      "bring": [
-        "φέρω",
-        "",
-        true
-      ],
-      "protect": [
-        "φυλάσσω",
-        "",
-        false,
-        "guardar, proteger"
-      ],
-      "enemy": [
-        "ἐχθρός, –όν",
-        "",
-        true
-      ],
-      "chase": [
-        "διώκω",
-        "",
-        true
-      ],
-      "to": [
-        "εἰς",
-        "(prep.)",
-        true
-      ],
-      "flee": [
-        "φεύγω",
-        "",
-        true
-      ],
-      "general": [
-        "στρατηγός, –οῦ",
-        "",
-        true
-      ],
-      "listen": [
-        "ἀκούω",
-        "",
-        true
-      ],
-      "fair": [
-        "δίκαιος, –α, –ον",
+      "great": [
+        "μέγας, μεγάλη, μέγα",
         "",
         true
       ],
@@ -14384,14 +14298,66 @@ window.CORPUS = [
         false,
         "ser, estar"
       ],
-      "gift": [
-        "δῶρον, –ου",
+      "orator": [
+        "ῥήτωρ, ῥήτορος",
+        "(ὁ)",
+        true
+      ],
+      "listen": [
+        "ἀκούω",
         "",
         true
       ],
-      "homeland": [
-        "πατρίς, πατρίδος",
-        "(ἡ)",
+      "about": [
+        "περί",
+        "(prep.)",
+        true
+      ],
+      "law": [
+        "νόμος, –ου",
+        "",
+        true
+      ],
+      "speak": [
+        "λέγω",
+        "",
+        true
+      ],
+      "assembly": [
+        "ἐκκλησία, –ας",
+        "",
+        false,
+        "asamblea"
+      ],
+      "share": [
+        "μετέχω",
+        "",
+        true
+      ],
+      "word": [
+        "λόγος, –ου",
+        "",
+        true
+      ],
+      "auto": [
+        "αὐτός, –ή, –ό",
+        "",
+        false,
+        "él, ella; mismo"
+      ],
+      "man": [
+        "ἀνήρ, ἀνδρός",
+        "(ὁ)",
+        true
+      ],
+      "dem": [
+        "δῆμος, –ου",
+        "",
+        true
+      ],
+      "ruleN": [
+        "ἀρχή, –ῆς",
+        "",
         true
       ],
       "provide": [
@@ -14399,14 +14365,20 @@ window.CORPUS = [
         "",
         false,
         "proporcionar"
+      ],
+      "persuade": [
+        "πείθω",
+        "",
+        false,
+        "persuadir"
       ]
     },
     "sentenceTranslations": [
-      "La ciudad en la que permanecen los ciudadanos tiene guardianes.",
-      "Los guardianes que llevan escudos protegen la ciudad.",
-      "El ciudadano al que persiguen los enemigos huye a la ciudad.",
-      "El estratego al que escuchan los guardianes es justo.",
-      "Los ciudadanos proporcionan regalos a los guardianes que protegen la patria."
+      "La plaza en la que se reúnen los ciudadanos es grande.",
+      "El orador al que escuchan los ciudadanos habla de las leyes.",
+      "Los ciudadanos que participan en la asamblea escuchan sus palabras.",
+      "Un hombre al que el pueblo confía el gobierno escucha al orador.",
+      "Los discursos que pronuncia el orador persuaden al pueblo."
     ],
     "clauses": [
       [
@@ -14415,8 +14387,8 @@ window.CORPUS = [
         3,
         "Rel.",
         "CN",
-        "en la que permanecen los ciudadanos",
-        "ᾗ concuerda con πόλις y está en dativo regido por ἐν."
+        "en la que se reúnen los ciudadanos",
+        "ᾗ concuerda con ἀγορά; el dativo está regido por ἐν."
       ],
       [
         1,
@@ -14424,8 +14396,8 @@ window.CORPUS = [
         3,
         "Rel.",
         "CN",
-        "que llevan escudos",
-        "οἳ es sujeto de φέρουσιν."
+        "al que escuchan los ciudadanos",
+        "οὗ es genitivo de persona regido por ἀκούω."
       ],
       [
         2,
@@ -14433,31 +14405,42 @@ window.CORPUS = [
         3,
         "Rel.",
         "CN",
-        "al que persiguen los enemigos",
-        "ὃν funciona como CD."
+        "que participan en la asamblea",
+        "οἳ es sujeto; μετέχω rige genitivo."
       ],
       [
         3,
         1,
-        3,
+        4,
         "Rel.",
         "CN",
-        "al que escuchan los guardianes",
-        "ἀκούω rige genitivo de persona; οὗ funciona como CRV."
+        "al que el pueblo concede el gobierno",
+        "ᾧ es dativo masculino singular y CI."
       ],
       [
         4,
+        1,
         3,
-        5,
         "Rel.",
         "CN",
-        "que protegen la patria",
-        "El relativo está en nominativo, aunque su antecedente está en dativo."
+        "que pronuncia el orador",
+        "οὓς es acusativo masculino plural y CD de λέγει."
+      ]
+    ],
+    "alternatives": [
+      [
+        0,
+        3,
+        3,
+        "3.ª pl. pres. ind. med.-pas.",
+        "V",
+        "se reúnen",
+        "La forma de presente es común a media y pasiva; la referencia elige la interpretación contextual."
       ]
     ],
     "vocabularyChecked": true,
-    "translation": "La ciudad en la que permanecen los ciudadanos tiene guardianes. Los guardianes que llevan escudos protegen la ciudad. El ciudadano al que persiguen los enemigos huye a la ciudad. El estratego al que escuchan los guardianes es justo. Los ciudadanos proporcionan regalos a los guardianes que protegen la patria.",
-    "wordCount": 45
+    "translation": "La plaza en la que se reúnen los ciudadanos es grande. El orador al que escuchan los ciudadanos habla de las leyes. Los ciudadanos que participan en la asamblea escuchan sus palabras. Un hombre al que el pueblo confía el gobierno escucha al orador. Los discursos que pronuncia el orador persuaden al pueblo.",
+    "wordCount": 48
   },
   {
     "id": "gr10a",
@@ -14849,191 +14832,43 @@ window.CORPUS = [
     "id": "gr10b",
     "lang": "grc",
     "unit": 10,
-    "title": "Los guardianes en la batalla",
+    "title": "Una fiesta religiosa",
     "sentences": [
       [
         [
-          "ὁ φύλαξ",
-          "Nom. s. m.",
-          "Suj.",
-          "el guardián",
-          "a guard"
-        ],
-        [
-          "ὁ φέρων",
-          "Partic. pres. act. Nom. s. m.",
-          "CN",
-          "que lleva",
-          "a bring"
-        ],
-        [
-          "τὴν ἀσπίδα",
-          "Ac. s. f.",
-          "CD",
-          "el escudo",
-          "a shield"
-        ],
-        [
-          "τοὺς παῖδας",
-          "Ac. pl. m.",
-          "CD",
-          "a los niños",
-          "a child"
-        ],
-        [
-          "φυλάσσει.",
-          "3.ª s. pres. ind. act.",
-          "V",
-          "protege",
-          "protect"
-        ]
-      ],
-      [
-        [
-          "τῶν ἐχθρῶν",
+          "τῶν πολιτῶν",
           "Gen. pl. m.",
-          "Suj.",
-          "los enemigos",
-          "a enemy"
-        ],
-        [
-          "φευγόντων,",
-          "Partic. pres. act. Gen. pl. m.",
-          "V",
-          "huyendo",
-          "flee"
-        ],
-        [
-          "οἱ στρατιῶται",
-          "Nom. pl. m.",
-          "Suj.",
-          "los soldados",
-          "a soldier"
-        ],
-        [
-          "τοὺς παῖδας",
-          "Ac. pl. m.",
-          "CD",
-          "a los niños",
-          "a child"
-        ],
-        [
-          "εἰς τὴν πόλιν",
-          "Prep. + ac. s.",
-          "CC",
-          "a la ciudad",
-          "to a city"
-        ],
-        [
-          "ἄγουσιν.",
-          "3.ª pl. pres. ind. act.",
-          "V",
-          "conducen",
-          "lead"
-        ]
-      ],
-      [
-        [
-          "ὁ στρατηγὸς",
-          "Nom. s. m.",
-          "Suj.",
-          "el estratego",
-          "a general"
-        ],
-        [
-          "τοὺς στρατιώτας",
-          "Ac. pl. m.",
-          "CD",
-          "a los soldados",
-          "a soldier"
-        ],
-        [
-          "ἐν τῇ χώρᾳ",
-          "Prep. + dat. s.",
-          "CC",
-          "en el territorio",
-          "in a country"
-        ],
-        [
-          "μένοντας",
-          "Partic. pres. act. Ac. pl. m.",
-          "CPred. CD",
-          "que permanecen",
-          "stay"
-        ],
-        [
-          "θαυμάζει.",
-          "3.ª s. pres. ind. act.",
-          "V",
-          "admira",
-          "admire"
-        ]
-      ],
-      [
-        [
-          "οἱ στρατιῶται",
-          "Nom. pl. m.",
-          "Suj.",
-          "los soldados",
-          "a soldier"
-        ],
-        [
-          "μαχόμενοι",
-          "Partic. pres. med. Nom. pl. m.",
-          "CPred. Suj.",
-          "luchando",
-          "fight"
-        ],
-        [
-          "τὴν πατρίδα",
-          "Ac. s. f.",
-          "CD",
-          "la patria",
-          "a homeland"
-        ],
-        [
-          "φυλάσσουσιν.",
-          "3.ª pl. pres. ind. act.",
-          "V",
-          "protegen",
-          "protect"
-        ]
-      ],
-      [
-        [
-          "τοῦ στρατηγοῦ",
-          "Gen. s. m.",
-          "Suj.",
-          "el estratego",
-          "a general"
-        ],
-        [
-          "τὴν ἐπιστολὴν",
-          "Ac. s. f.",
-          "CD",
-          "la carta",
-          "a letter"
-        ],
-        [
-          "γράφοντος,",
-          "Partic. pres. act. Gen. s. m.",
-          "V",
-          "escribiendo",
-          "write"
-        ],
-        [
-          "οἱ πολῖται",
-          "Nom. pl. m.",
           "Suj.",
           "los ciudadanos",
           "a citizen"
         ],
         [
-          "δῶρα",
-          "Ac. pl. n.",
+          "εἰς τὴν ἀγορὰν",
+          "Prep. + ac. s.",
+          "CC",
+          "a la plaza",
+          "to a market"
+        ],
+        [
+          "συνερχομένων,",
+          "Partic. pres. med. Gen. pl. m.",
+          "V",
+          "reuniéndose",
+          "assemble"
+        ],
+        [
+          "οἱ ἱερεῖς",
+          "Nom. pl. m.",
+          "Suj.",
+          "los sacerdotes",
+          "a priest"
+        ],
+        [
+          "τὴν θυσίαν",
+          "Ac. s. f.",
           "CD",
-          "regalos",
-          "gift"
+          "el sacrificio",
+          "a sacrifice"
         ],
         [
           "παρασκευάζουσιν.",
@@ -15045,46 +14880,143 @@ window.CORPUS = [
       ],
       [
         [
-          "οἱ φύλακες",
+          "οἱ γεωργοὶ",
           "Nom. pl. m.",
           "Suj.",
-          "los guardianes",
-          "a guard"
+          "los agricultores",
+          "a farmer"
         ],
         [
-          "οἱ λαμβάνοντες",
+          "οἱ φέροντες",
           "Partic. pres. act. Nom. pl. m.",
           "CN",
-          "que reciben",
-          "a take"
+          "que traen",
+          "a bring"
         ],
         [
-          "τὰ δῶρα",
+          "δῶρα",
           "Ac. pl. n.",
           "CD",
-          "los regalos",
-          "a gift"
+          "regalos",
+          "gift"
         ],
         [
-          "φίλοι",
-          "Nom. pl. m.",
-          "Atr.",
-          "amigos",
-          "phil"
+          "εἰς τὸ ἱερὸν",
+          "Prep. + ac. s.",
+          "CC",
+          "al templo",
+          "to a temple"
         ],
         [
-          "τοῦ δήμου",
-          "Gen. s. m.",
-          "CN",
-          "del pueblo",
-          "a dem"
-        ],
-        [
-          "εἰσίν.",
+          "ἥκουσιν.",
           "3.ª pl. pres. ind. act.",
           "V",
-          "son",
-          "eimi"
+          "llegan",
+          "arrive"
+        ]
+      ],
+      [
+        [
+          "οἱ πολῖται",
+          "Nom. pl. m.",
+          "Suj.",
+          "los ciudadanos",
+          "a citizen"
+        ],
+        [
+          "τῶν ἱερέων",
+          "Gen. pl. m.",
+          "CRV",
+          "a los sacerdotes",
+          "a priest"
+        ],
+        [
+          "ἀκούοντες",
+          "Partic. pres. act. Nom. pl. m.",
+          "CPred. Suj.",
+          "al escuchar",
+          "listen"
+        ],
+        [
+          "τὴν θεὰν",
+          "Ac. s. f.",
+          "CD",
+          "a la diosa",
+          "a goddess"
+        ],
+        [
+          "θεραπεύουσιν.",
+          "3.ª pl. pres. ind. act.",
+          "V",
+          "veneran",
+          "heal"
+        ]
+      ],
+      [
+        [
+          "τοῦ ἱερέως",
+          "Gen. s. m.",
+          "Suj.",
+          "el sacerdote",
+          "a priest"
+        ],
+        [
+          "θύοντος,",
+          "Partic. pres. act. Gen. s. m.",
+          "V",
+          "ofreciendo un sacrificio",
+          "sacrificeV"
+        ],
+        [
+          "οἱ πολῖται",
+          "Nom. pl. m.",
+          "Suj.",
+          "los ciudadanos",
+          "a citizen"
+        ],
+        [
+          "σιγὴν",
+          "Ac. s. f.",
+          "CD",
+          "silencio",
+          "silence"
+        ],
+        [
+          "ἔχουσιν.",
+          "3.ª pl. pres. ind. act.",
+          "V",
+          "guardan",
+          "have"
+        ]
+      ],
+      [
+        [
+          "τὰ ἀγάλματα",
+          "Ac. pl. n.",
+          "CD",
+          "las estatuas",
+          "a statue"
+        ],
+        [
+          "τὰ ὄντα",
+          "Partic. pres. act. Ac. pl. n.",
+          "CN",
+          "que están",
+          "a eimi"
+        ],
+        [
+          "ἐν τῷ ἱερῷ",
+          "Prep. + dat. s.",
+          "CC",
+          "en el templo",
+          "in a temple"
+        ],
+        [
+          "θαυμάζουσιν.",
+          "3.ª pl. pres. ind. act.",
+          "V",
+          "admiran",
+          "admire"
         ]
       ]
     ],
@@ -15095,44 +15027,8 @@ window.CORPUS = [
         false,
         "el, la, lo"
       ],
-      "guard": [
-        "φύλαξ, φύλακος",
-        "(ὁ o ἡ)",
-        true
-      ],
-      "bring": [
-        "φέρω",
-        "",
-        true
-      ],
-      "shield": [
-        "ἀσπίς, ἀσπίδος",
-        "(ἡ)",
-        true
-      ],
-      "child": [
-        "παῖς, παιδός",
-        "(ὁ o ἡ)",
-        true
-      ],
-      "protect": [
-        "φυλάσσω",
-        "",
-        false,
-        "guardar, proteger"
-      ],
-      "enemy": [
-        "ἐχθρός, –όν",
-        "",
-        true
-      ],
-      "flee": [
-        "φεύγω",
-        "",
-        true
-      ],
-      "soldier": [
-        "στρατιώτης, –ου",
+      "citizen": [
+        "πολίτης, –ου",
         "",
         true
       ],
@@ -15141,66 +15037,43 @@ window.CORPUS = [
         "(prep.)",
         true
       ],
-      "city": [
-        "πόλις, πόλεως",
-        "(ἡ)",
-        false,
-        "ciudad"
-      ],
-      "lead": [
-        "ἄγω",
+      "market": [
+        "ἀγορά, –ᾶς",
         "",
         true
       ],
-      "general": [
-        "στρατηγός, –οῦ",
-        "",
-        true
-      ],
-      "in": [
-        "ἐν",
-        "(prep.)",
-        true
-      ],
-      "country": [
-        "χώρα, –ας",
+      "assemble": [
+        "συνέρχομαι",
         "",
         false,
-        "territorio"
+        "reunirse"
       ],
-      "stay": [
-        "μένω",
+      "priest": [
+        "ἱερεύς, –έως",
+        "(ὁ)",
+        false,
+        "sacerdote"
+      ],
+      "sacrifice": [
+        "θυσία, –ας",
         "",
         false,
-        "permanecer"
+        "sacrificio"
       ],
-      "admire": [
-        "θαυμάζω",
+      "prepare": [
+        "παρασκευάζω",
         "",
-        true
+        false,
+        "preparar"
       ],
-      "fight": [
-        "μάχομαι",
+      "farmer": [
+        "γεωργός, –οῦ",
         "",
-        true
+        false,
+        "agricultor"
       ],
-      "homeland": [
-        "πατρίς, πατρίδος",
-        "(ἡ)",
-        true
-      ],
-      "letter": [
-        "ἐπιστολή, –ῆς",
-        "",
-        true
-      ],
-      "write": [
-        "γράφω",
-        "",
-        true
-      ],
-      "citizen": [
-        "πολίτης, –ου",
+      "bring": [
+        "φέρω",
         "",
         true
       ],
@@ -15209,85 +15082,122 @@ window.CORPUS = [
         "",
         true
       ],
-      "prepare": [
-        "παρασκευάζω",
+      "temple": [
+        "ἱερόν, –οῦ",
         "",
         false,
-        "preparar"
+        "templo"
       ],
-      "take": [
-        "λαμβάνω",
+      "arrive": [
+        "ἥκω",
         "",
         true
       ],
-      "phil": [
-        "φίλος, –ου",
+      "listen": [
+        "ἀκούω",
         "",
         true
       ],
-      "dem": [
-        "δῆμος, –ου",
+      "goddess": [
+        "θεά, –ᾶς",
         "",
         true
+      ],
+      "heal": [
+        "θεραπεύω",
+        "",
+        true
+      ],
+      "sacrificeV": [
+        "θύω",
+        "",
+        false,
+        "ofrecer un sacrificio"
+      ],
+      "silence": [
+        "σιγή, –ῆς",
+        "",
+        false,
+        "silencio"
+      ],
+      "have": [
+        "ἔχω",
+        "",
+        true
+      ],
+      "statue": [
+        "ἄγαλμα, –ατος",
+        "(τό)",
+        false,
+        "estatua"
       ],
       "eimi": [
         "εἰμί",
         "",
         false,
         "ser, estar"
+      ],
+      "in": [
+        "ἐν",
+        "(prep.)",
+        true
+      ],
+      "admire": [
+        "θαυμάζω",
+        "",
+        true
       ]
     },
     "sentenceTranslations": [
-      "El guardián que lleva el escudo protege a los niños.",
-      "Mientras los enemigos huyen, los soldados conducen a los niños a la ciudad.",
-      "El estratego admira a los soldados que permanecen en el territorio.",
-      "Los soldados, luchando, protegen la patria.",
-      "Mientras el estratego escribe la carta, los ciudadanos preparan regalos.",
-      "Los guardianes que reciben los regalos son amigos del pueblo."
+      "Mientras los ciudadanos se reúnen en la plaza, los sacerdotes preparan el sacrificio.",
+      "Los agricultores que traen regalos llegan al templo.",
+      "Los ciudadanos, al escuchar a los sacerdotes, honran a la diosa.",
+      "Mientras el sacerdote ofrece el sacrificio, los ciudadanos guardan silencio.",
+      "Admiran las estatuas que están en el templo."
     ],
     "clauses": [
       [
-        1,
         0,
-        1,
-        "Gen. abs.",
-        "CC",
-        "mientras los enemigos huyen",
-        "Genitivo absoluto; φευγόντων concuerda con ἐχθρῶν."
-      ],
-      [
-        4,
         0,
         2,
         "Gen. abs.",
         "CC",
-        "mientras el estratego escribe la carta",
-        "El sujeto y el participio en genitivo forman una construcción independiente; ἐπιστολήν es CD interno."
+        "mientras los ciudadanos se reúnen en la plaza",
+        "Sujeto y participio medio concertados en genitivo plural."
+      ],
+      [
+        3,
+        0,
+        1,
+        "Gen. abs.",
+        "CC",
+        "mientras el sacerdote ofrece el sacrificio",
+        "El genitivo singular τοῦ ἱερέως es sujeto del participio θύοντος."
       ]
     ],
     "alternatives": [
       [
-        3,
-        1,
-        1,
-        "Partic. pres. med. Nom. pl. m.",
-        "CC",
-        "luchando",
-        "El participio apositivo concordado con el sujeto puede interpretarse como circunstancial; también se admite el análisis predicativo del sujeto."
+        0,
+        2,
+        2,
+        "Partic. pres. med.-pas. Gen. pl. m.",
+        "V",
+        "reuniéndose",
+        "Forma medio-pasiva de presente; la interpretación contextual es media."
       ],
       [
-        3,
-        1,
-        1,
-        "Partic. pres. med.-pas. Nom. pl. m.",
-        "CPred. Suj.",
-        "luchando",
-        "Morfología de presente medio-pasivo; el significado contextual es medio."
+        2,
+        2,
+        2,
+        "Partic. pres. act. Nom. pl. m.",
+        "CC",
+        "al escuchar",
+        "Participio apositivo concordado con el sujeto; puede interpretarse como circunstancial."
       ]
     ],
     "vocabularyChecked": true,
-    "translation": "El guardián que lleva el escudo protege a los niños. Mientras los enemigos huyen, los soldados conducen a los niños a la ciudad. El estratego admira a los soldados que permanecen en el territorio. Los soldados, luchando, protegen la patria. Mientras el estratego escribe la carta, los ciudadanos preparan regalos. Los guardianes que reciben los regalos son amigos del pueblo.",
-    "wordCount": 54
+    "translation": "Mientras los ciudadanos se reúnen en la plaza, los sacerdotes preparan el sacrificio. Los agricultores que traen regalos llegan al templo. Los ciudadanos, al escuchar a los sacerdotes, honran a la diosa. Mientras el sacerdote ofrece el sacrificio, los ciudadanos guardan silencio. Admiran las estatuas que están en el templo.",
+    "wordCount": 43
   },
   {
     "id": "gr11a",
@@ -15632,89 +15542,133 @@ window.CORPUS = [
     "id": "gr11b",
     "lang": "grc",
     "unit": 11,
-    "title": "La ciudad antes y después de la batalla",
+    "title": "El viaje de los comerciantes",
     "sentences": [
       [
         [
-          "οἱ ἐχθροὶ",
+          "οἱ ἔμποροι",
           "Nom. pl. m.",
           "Suj.",
-          "los enemigos",
-          "a enemy"
+          "los comerciantes",
+          "a merchant"
         ],
         [
-          "τοὺς πολίτας",
-          "Ac. pl. m.",
-          "CD",
-          "a los ciudadanos",
-          "a citizen"
-        ],
-        [
-          "ἐν τῇ χώρᾳ",
+          "ἐν τῇ νήσῳ",
           "Prep. + dat. s.",
           "CC",
-          "en el territorio",
-          "in a country"
+          "en la isla",
+          "in a island"
         ],
         [
-          "ἐδίωκον.",
+          "ἦσαν.",
           "3.ª pl. impf. ind. act.",
           "V",
-          "perseguían",
-          "chase"
+          "estaban",
+          "eimi"
         ]
       ],
       [
         [
-          "οἱ φύλακες",
+          "οἱ γεωργοὶ",
           "Nom. pl. m.",
           "Suj.",
-          "los guardianes",
-          "a guard"
+          "los agricultores",
+          "a farmer"
         ],
         [
-          "ἐν τῇ πόλει",
-          "Prep. + dat. s.",
-          "CC",
-          "en la ciudad",
-          "in a city"
+          "αὐτοῖς",
+          "Dat. pl. m.",
+          "CI",
+          "a ellos",
+          "auto"
         ],
         [
-          "τοὺς παῖδας",
-          "Ac. pl. m.",
+          "σῖτον",
+          "Ac. s. m.",
           "CD",
-          "a los niños",
-          "a child"
+          "trigo",
+          "grain"
         ],
         [
-          "ἐφύλασσον.",
+          "καὶ",
+          "Nx.",
+          "Nx.",
+          "y",
+          "and"
+        ],
+        [
+          "ἔλαιον",
+          "Ac. s. n.",
+          "CD",
+          "aceite",
+          "oil"
+        ],
+        [
+          "παρεῖχον.",
           "3.ª pl. impf. ind. act.",
           "V",
-          "protegían",
-          "protect"
+          "proporcionaban",
+          "provide"
         ]
       ],
       [
         [
-          "ὁ στρατηγὸς",
-          "Nom. s. m.",
+          "οἱ ναῦται",
+          "Nom. pl. m.",
           "Suj.",
-          "el estratego",
-          "a general"
+          "los marineros",
+          "a sailor"
         ],
         [
-          "πολλοὺς στρατιώτας",
-          "Ac. pl. m.",
+          "τὰ φορτία",
+          "Ac. pl. n.",
           "CD",
-          "muchos soldados",
-          "many soldier"
+          "las mercancías",
+          "a cargo"
         ],
         [
-          "εἶχεν.",
-          "3.ª s. impf. ind. act.",
+          "εἰς τὸν λιμένα",
+          "Prep. + ac. s.",
+          "CC",
+          "al puerto",
+          "to a harbor"
+        ],
+        [
+          "ἔφερον.",
+          "3.ª pl. impf. ind. act.",
           "V",
-          "tenía",
-          "have"
+          "llevaban",
+          "bring"
+        ]
+      ],
+      [
+        [
+          "νῦν",
+          "Adv.",
+          "CC",
+          "ahora",
+          "now"
+        ],
+        [
+          "αἱ νῆες",
+          "Nom. pl. f.",
+          "Suj.",
+          "las naves",
+          "a ship"
+        ],
+        [
+          "ἐν τῷ λιμένι",
+          "Prep. + dat. s.",
+          "CC",
+          "en el puerto",
+          "in a harbor"
+        ],
+        [
+          "εἰσίν.",
+          "3.ª pl. pres. ind. act.",
+          "V",
+          "están",
+          "eimi"
         ]
       ],
       [
@@ -15726,106 +15680,62 @@ window.CORPUS = [
           "tomorrow"
         ],
         [
-          "ὁ στρατηγὸς",
-          "Nom. s. m.",
+          "οἱ ναῦται",
+          "Nom. pl. m.",
           "Suj.",
-          "el estratego",
-          "a general"
+          "los marineros",
+          "a sailor"
         ],
         [
-          "τοὺς στρατιώτας",
-          "Ac. pl. m.",
+          "τὰ φορτία",
+          "Ac. pl. n.",
           "CD",
-          "a los soldados",
-          "a soldier"
+          "las mercancías",
+          "a cargo"
         ],
         [
-          "εἰς τὴν πόλιν",
-          "Prep. + ac. s.",
+          "εἰς τὰς Ἀθήνας",
+          "Prep. + ac. pl.",
           "CC",
-          "a la ciudad",
-          "to a city"
+          "a Atenas",
+          "to a athens"
         ],
         [
-          "πέμψει.",
-          "3.ª s. fut. ind. act.",
+          "πέμψουσιν.",
+          "3.ª pl. fut. ind. act.",
           "V",
-          "enviará",
+          "enviarán",
           "send"
         ]
       ],
       [
         [
-          "οἱ στρατιῶται",
+          "οἱ ἔμποροι",
           "Nom. pl. m.",
           "Suj.",
-          "los soldados",
-          "a soldier"
-        ],
-        [
-          "τοὺς ἐχθροὺς",
-          "Ac. pl. m.",
-          "CD",
-          "a los enemigos",
-          "a enemy"
-        ],
-        [
-          "διώξουσιν",
-          "3.ª pl. fut. ind. act.",
-          "V",
-          "perseguirán",
-          "chase"
-        ],
-        [
-          "καὶ",
-          "Nx.",
-          "Nx.",
-          "y",
-          "and"
-        ],
-        [
-          "τὴν πατρίδα",
-          "Ac. s. f.",
-          "CD",
-          "la patria",
-          "a homeland"
-        ],
-        [
-          "φυλάξουσιν.",
-          "3.ª pl. fut. ind. act.",
-          "V",
-          "protegerán",
-          "protect"
-        ]
-      ],
-      [
-        [
-          "ἡ εἰρήνη",
-          "Nom. s. f.",
-          "Suj.",
-          "la paz",
-          "a peace"
+          "los comerciantes",
+          "a merchant"
         ],
         [
           "τοῖς πολίταις",
           "Dat. pl. m.",
           "CI",
-          "para los ciudadanos",
+          "a los ciudadanos",
           "a citizen"
         ],
         [
-          "δῶρον",
-          "Nom. s. n.",
-          "Atr.",
-          "un regalo",
-          "gift"
+          "σῖτον",
+          "Ac. s. m.",
+          "CD",
+          "trigo",
+          "grain"
         ],
         [
-          "ἔσται.",
-          "3.ª s. fut. ind. med.",
+          "παρέξουσιν.",
+          "3.ª pl. fut. ind. act.",
           "V",
-          "será",
-          "eimi"
+          "proporcionarán",
+          "provide"
         ]
       ]
     ],
@@ -15836,72 +15746,100 @@ window.CORPUS = [
         false,
         "el, la, lo"
       ],
-      "enemy": [
-        "ἐχθρός, –όν",
+      "merchant": [
+        "ἔμπορος, –ου",
         "",
-        true
-      ],
-      "citizen": [
-        "πολίτης, –ου",
-        "",
-        true
+        false,
+        "comerciante"
       ],
       "in": [
         "ἐν",
         "(prep.)",
         true
       ],
-      "country": [
-        "χώρα, –ας",
+      "island": [
+        "νῆσος, –ου",
+        "(f.)",
+        false,
+        "isla"
+      ],
+      "eimi": [
+        "εἰμί",
         "",
         false,
-        "territorio"
+        "ser, estar"
       ],
-      "chase": [
-        "διώκω",
+      "farmer": [
+        "γεωργός, –οῦ",
+        "",
+        false,
+        "agricultor"
+      ],
+      "auto": [
+        "αὐτός, –ή, –ό",
+        "",
+        false,
+        "él, ella; mismo"
+      ],
+      "grain": [
+        "σῖτος, –ου",
+        "",
+        false,
+        "trigo, cereal"
+      ],
+      "and": [
+        "καί",
+        "(conj.)",
+        true
+      ],
+      "oil": [
+        "ἔλαιον, –ου",
+        "",
+        false,
+        "aceite"
+      ],
+      "provide": [
+        "παρέχω",
+        "",
+        false,
+        "proporcionar"
+      ],
+      "sailor": [
+        "ναύτης, –ου",
         "",
         true
       ],
-      "guard": [
-        "φύλαξ, φύλακος",
-        "(ὁ o ἡ)",
+      "cargo": [
+        "φορτίον, –ου",
+        "",
+        false,
+        "carga, mercancía"
+      ],
+      "to": [
+        "εἰς",
+        "(prep.)",
         true
       ],
-      "city": [
-        "πόλις, πόλεως",
+      "harbor": [
+        "λιμήν, λιμένος",
+        "(ὁ)",
+        false,
+        "puerto"
+      ],
+      "bring": [
+        "φέρω",
+        "",
+        true
+      ],
+      "now": [
+        "νῦν",
+        "(adv.)",
+        false,
+        "ahora"
+      ],
+      "ship": [
+        "ναῦς, νεώς",
         "(ἡ)",
-        false,
-        "ciudad"
-      ],
-      "child": [
-        "παῖς, παιδός",
-        "(ὁ o ἡ)",
-        true
-      ],
-      "protect": [
-        "φυλάσσω",
-        "",
-        false,
-        "guardar, proteger"
-      ],
-      "general": [
-        "στρατηγός, –οῦ",
-        "",
-        true
-      ],
-      "many": [
-        "πολύς, πολλή, πολύ",
-        "",
-        true
-      ],
-      "soldier": [
-        "στρατιώτης, –ου",
-        "",
-        true
-      ],
-      "have": [
-        "ἔχω",
-        "",
         true
       ],
       "tomorrow": [
@@ -15910,9 +15848,9 @@ window.CORPUS = [
         false,
         "mañana"
       ],
-      "to": [
-        "εἰς",
-        "(prep.)",
+      "athens": [
+        "Ἀθῆναι, –ῶν",
+        "",
         true
       ],
       "send": [
@@ -15921,44 +15859,23 @@ window.CORPUS = [
         false,
         "enviar"
       ],
-      "and": [
-        "καί",
-        "(conj.)",
-        true
-      ],
-      "homeland": [
-        "πατρίς, πατρίδος",
-        "(ἡ)",
-        true
-      ],
-      "peace": [
-        "εἰρήνη, –ης",
+      "citizen": [
+        "πολίτης, –ου",
         "",
         true
-      ],
-      "gift": [
-        "δῶρον, –ου",
-        "",
-        true
-      ],
-      "eimi": [
-        "εἰμί",
-        "",
-        false,
-        "ser, estar"
       ]
     },
     "sentenceTranslations": [
-      "Los enemigos perseguían a los ciudadanos en el territorio.",
-      "Los guardianes protegían a los niños en la ciudad.",
-      "El estratego tenía muchos soldados.",
-      "Mañana el estratego enviará a los soldados a la ciudad.",
-      "Los soldados perseguirán a los enemigos y protegerán la patria.",
-      "La paz será un regalo para los ciudadanos."
+      "Los comerciantes estaban en la isla.",
+      "Los agricultores les proporcionaban trigo y aceite.",
+      "Los marineros llevaban las mercancías al puerto.",
+      "Ahora las naves están en el puerto.",
+      "Mañana los marineros enviarán las mercancías a Atenas.",
+      "Los comerciantes proporcionarán trigo a los ciudadanos."
     ],
     "vocabularyChecked": true,
-    "translation": "Los enemigos perseguían a los ciudadanos en el territorio. Los guardianes protegían a los niños en la ciudad. El estratego tenía muchos soldados. Mañana el estratego enviará a los soldados a la ciudad. Los soldados perseguirán a los enemigos y protegerán la patria. La paz será un regalo para los ciudadanos.",
-    "wordCount": 45
+    "translation": "Los comerciantes estaban en la isla. Los agricultores les proporcionaban trigo y aceite. Los marineros llevaban las mercancías al puerto. Ahora las naves están en el puerto. Mañana los marineros enviarán las mercancías a Atenas. Los comerciantes proporcionarán trigo a los ciudadanos.",
+    "wordCount": 43
   },
   {
     "id": "gr12a",
@@ -16591,7 +16508,7 @@ window.CORPUS = [
         "enviar"
       ],
       "enemy": [
-        "ἐχθρός, –όν",
+        "ἐχθρός, –ά, –όν",
         "",
         true
       ],
@@ -17064,89 +16981,82 @@ window.CORPUS = [
     "id": "gr13b",
     "lang": "grc",
     "unit": 13,
-    "title": "La liberación de los prisioneros",
+    "title": "Un trabajo para la ciudad",
     "sentences": [
       [
         [
-          "οἱ στρατιῶται",
+          "οἱ δημιουργοὶ",
           "Nom. pl. m.",
           "Suj.",
-          "los soldados",
-          "a soldier"
+          "los artesanos",
+          "a craftsman"
         ],
         [
-          "τοὺς δούλους",
-          "Ac. pl. m.",
+          "τὸ ἱερὸν",
+          "Ac. s. n.",
           "CD",
-          "a los esclavos",
-          "a slave"
+          "el templo",
+          "a temple"
         ],
         [
-          "τῆς πόλεως",
-          "Gen. s. f.",
-          "CN",
-          "de la ciudad",
-          "a city"
-        ],
-        [
-          "λελύκασιν.",
+          "πεποιήκασιν.",
           "3.ª pl. perf. ind. act.",
           "V",
-          "han liberado",
-          "free"
+          "han hecho",
+          "do"
         ]
       ],
       [
         [
-          "ὁ στρατηγὸς",
+          "οἱ πολῖται",
+          "Nom. pl. m.",
+          "Suj.",
+          "los ciudadanos",
+          "a citizen"
+        ],
+        [
+          "τοῖς δημιουργοῖς",
+          "Dat. pl. m.",
+          "CI",
+          "a los artesanos",
+          "a craftsman"
+        ],
+        [
+          "λίθους",
+          "Ac. pl. m.",
+          "CD",
+          "piedras",
+          "stone"
+        ],
+        [
+          "ἐπεπόμφεσαν.",
+          "3.ª pl. plusc. ind. act.",
+          "V",
+          "habían enviado",
+          "send"
+        ]
+      ],
+      [
+        [
+          "ὁ δῆμος",
           "Nom. s. m.",
           "Suj.",
-          "el estratego",
-          "a general"
+          "el pueblo",
+          "a dem"
         ],
         [
-          "τοὺς παῖδας",
-          "Ac. pl. m.",
+          "χρήματα",
+          "Ac. pl. n.",
           "CD",
-          "a los niños",
-          "a child"
+          "dinero",
+          "wealth"
         ],
         [
-          "πρότερον",
-          "Adv.",
-          "CC",
-          "antes",
-          "before"
-        ],
-        [
-          "ἐλελύκει.",
-          "3.ª s. plusc. ind. act.",
-          "V",
-          "había liberado",
-          "free"
-        ]
-      ],
-      [
-        [
-          "τοὺς παῖδας",
-          "Ac. pl. m.",
-          "CD",
-          "a los niños",
-          "a child"
-        ],
-        [
-          "εἰς τὴν οἰκίαν",
+          "εἰς τὸ ἱερὸν",
           "Prep. + ac. s.",
           "CC",
-          "a la casa",
-          "to a house"
-        ],
-        [
-          "τῶν πολιτῶν",
-          "Gen. pl. m.",
-          "CN",
-          "de los ciudadanos",
-          "a citizen"
+          "al templo",
+          "to a temple"
         ],
         [
           "ἐπεπόμφει.",
@@ -17158,41 +17068,41 @@ window.CORPUS = [
       ],
       [
         [
-          "οἱ φύλακες",
+          "οἱ δημιουργοὶ",
           "Nom. pl. m.",
           "Suj.",
-          "los guardianes",
-          "a guard"
+          "los artesanos",
+          "a craftsman"
         ],
         [
-          "τῷ στρατηγῷ",
-          "Dat. s. m.",
-          "CI",
-          "al estratego",
-          "a general"
-        ],
-        [
-          "ἐπιστολὴν",
-          "Ac. s. f.",
+          "τὰ ἀγάλματα",
+          "Ac. pl. n.",
           "CD",
-          "una carta",
-          "letter"
+          "las estatuas",
+          "a statue"
         ],
         [
-          "πεπόμφασιν.",
+          "τῶν θεῶν",
+          "Gen. pl. m.",
+          "CN",
+          "de los dioses",
+          "a god"
+        ],
+        [
+          "πεποιήκασιν.",
           "3.ª pl. perf. ind. act.",
           "V",
-          "han enviado",
-          "send"
+          "han hecho",
+          "do"
         ]
       ],
       [
         [
-          "ὁ στρατηγὸς",
+          "ὁ ἱερεὺς",
           "Nom. s. m.",
           "Suj.",
-          "el estratego",
-          "a general"
+          "el sacerdote",
+          "a priest"
         ],
         [
           "τὰ ὀνόματα",
@@ -17202,11 +17112,11 @@ window.CORPUS = [
           "a name"
         ],
         [
-          "τῶν δούλων",
+          "τῶν δημιουργῶν",
           "Gen. pl. m.",
           "CN",
-          "de los esclavos",
-          "a slave"
+          "de los artesanos",
+          "a craftsman"
         ],
         [
           "γέγραφεν.",
@@ -17232,32 +17142,32 @@ window.CORPUS = [
           "rel"
         ],
         [
-          "τοὺς παῖδας",
-          "Ac. pl. m.",
+          "τὰ δῶρα",
+          "Ac. pl. n.",
           "CD",
-          "a los niños",
-          "a child"
+          "los regalos",
+          "a gift"
         ],
         [
-          "πρότερον",
-          "Adv.",
-          "CC",
-          "antes",
-          "before"
-        ],
-        [
-          "ἐπεπαιδεύκεσαν,",
+          "ἐπεπόμφεσαν,",
           "3.ª pl. plusc. ind. act.",
           "V",
-          "habían educado",
-          "educate"
+          "habían enviado",
+          "send"
         ],
         [
-          "χαίρουσιν.",
+          "τὸ ἱερὸν",
+          "Ac. s. n.",
+          "CD",
+          "el templo",
+          "a temple"
+        ],
+        [
+          "θαυμάζουσιν.",
           "3.ª pl. pres. ind. act.",
           "V",
-          "se alegran",
-          "rejoice"
+          "admiran",
+          "admire"
         ]
       ]
     ],
@@ -17268,57 +17178,34 @@ window.CORPUS = [
         false,
         "el, la, lo"
       ],
-      "soldier": [
-        "στρατιώτης, –ου",
+      "craftsman": [
+        "δημιουργός, –οῦ",
         "",
-        true
-      ],
-      "slave": [
-        "δοῦλος, –ου",
-        "",
-        true
-      ],
-      "city": [
-        "πόλις, πόλεως",
-        "(ἡ)",
         false,
-        "ciudad"
+        "artesano"
       ],
-      "free": [
-        "λύω",
+      "temple": [
+        "ἱερόν, –οῦ",
         "",
-        true
-      ],
-      "general": [
-        "στρατηγός, –οῦ",
-        "",
-        true
-      ],
-      "child": [
-        "παῖς, παιδός",
-        "(ὁ o ἡ)",
-        true
-      ],
-      "before": [
-        "πρότερον",
-        "(adv.)",
         false,
-        "antes"
+        "templo"
       ],
-      "to": [
-        "εἰς",
-        "(prep.)",
-        true
-      ],
-      "house": [
-        "οἰκία, –ας",
+      "do": [
+        "ποιέω",
         "",
-        true
+        false,
+        "hacer"
       ],
       "citizen": [
         "πολίτης, –ου",
         "",
         true
+      ],
+      "stone": [
+        "λίθος, –ου",
+        "",
+        false,
+        "piedra"
       ],
       "send": [
         "πέμπω",
@@ -17326,15 +17213,37 @@ window.CORPUS = [
         false,
         "enviar"
       ],
-      "guard": [
-        "φύλαξ, φύλακος",
-        "(ὁ o ἡ)",
-        true
-      ],
-      "letter": [
-        "ἐπιστολή, –ῆς",
+      "dem": [
+        "δῆμος, –ου",
         "",
         true
+      ],
+      "wealth": [
+        "χρῆμα, –ατος",
+        "(τό)",
+        true
+      ],
+      "to": [
+        "εἰς",
+        "(prep.)",
+        true
+      ],
+      "statue": [
+        "ἄγαλμα, –ατος",
+        "(τό)",
+        false,
+        "estatua"
+      ],
+      "god": [
+        "θεός, –οῦ",
+        "",
+        true
+      ],
+      "priest": [
+        "ἱερεύς, –έως",
+        "(ὁ)",
+        false,
+        "sacerdote"
       ],
       "name": [
         "ὄνομα, –ματος",
@@ -17352,46 +17261,45 @@ window.CORPUS = [
         false,
         "que, el cual"
       ],
-      "educate": [
-        "παιδεύω",
+      "gift": [
+        "δῶρον, –ου",
         "",
         true
       ],
-      "rejoice": [
-        "χαίρω",
+      "admire": [
+        "θαυμάζω",
         "",
-        false,
-        "alegrarse"
+        true
       ]
     },
     "sentenceTranslations": [
-      "Los soldados han liberado a los esclavos de la ciudad.",
-      "El estratego había liberado a los niños antes.",
-      "Había enviado a los niños a la casa de los ciudadanos.",
-      "Los guardianes han enviado una carta al estratego.",
-      "El estratego ha escrito los nombres de los esclavos.",
-      "Los ciudadanos, que antes habían educado a los niños, se alegran."
+      "Los artesanos han construido el templo.",
+      "Los ciudadanos habían enviado piedras a los artesanos.",
+      "El pueblo había enviado dinero al templo.",
+      "Los artesanos han hecho estatuas de los dioses.",
+      "El sacerdote ha escrito los nombres de los artesanos.",
+      "Los ciudadanos que habían enviado los regalos admiran el templo."
     ],
     "clauses": [
       [
         5,
         1,
-        4,
+        3,
         "Rel.",
         "CN",
-        "que antes habían educado a los niños",
-        "οἳ es sujeto del pluscuamperfecto ἐπεπαιδεύκεσαν."
+        "que habían enviado los regalos",
+        "οἳ es sujeto del pluscuamperfecto de πέμπω."
       ]
     ],
     "vocabularyChecked": true,
-    "translation": "Los soldados han liberado a los esclavos de la ciudad. El estratego había liberado a los niños antes. Había enviado a los niños a la casa de los ciudadanos. Los guardianes han enviado una carta al estratego. El estratego ha escrito los nombres de los esclavos. Los ciudadanos, que antes habían educado a los niños, se alegran.",
-    "wordCount": 42
+    "translation": "Los artesanos han construido el templo. Los ciudadanos habían enviado piedras a los artesanos. El pueblo había enviado dinero al templo. Los artesanos han hecho estatuas de los dioses. El sacerdote ha escrito los nombres de los artesanos. Los ciudadanos que habían enviado los regalos admiran el templo.",
+    "wordCount": 41
   },
   {
     "id": "gr14a",
     "lang": "grc",
     "unit": 14,
-    "title": "Las murallas de la ciudad",
+    "title": "Las obras públicas de Atenas",
     "sentences": [
       [
         [
@@ -17402,11 +17310,11 @@ window.CORPUS = [
           "a citizen"
         ],
         [
-          "ἐν τῇ πόλει",
+          "ἐν πόλει",
           "Prep. + dat. s.",
           "CC",
-          "en la ciudad",
-          "in a city"
+          "en una ciudad",
+          "in city"
         ],
         [
           "οἰκοῦσιν,",
@@ -17426,7 +17334,7 @@ window.CORPUS = [
           "τὰ τείχη",
           "Nom. pl. n.",
           "Suj.",
-          "los muros",
+          "las murallas",
           "a wall"
         ],
         [
@@ -17446,55 +17354,32 @@ window.CORPUS = [
       ],
       [
         [
-          "οἱ φύλακες",
-          "Nom. pl. m.",
-          "Suj.",
-          "los guardianes",
-          "a guard"
-        ],
-        [
-          "ἀπὸ τῶν τειχῶν",
-          "Prep. + gen. pl.",
-          "CC",
-          "desde las murallas",
-          "apo a wall"
-        ],
-        [
-          "τοὺς ἐχθροὺς",
-          "Ac. pl. m.",
-          "CD",
-          "a los enemigos",
-          "a enemy"
-        ],
-        [
-          "ὁρῶσιν.",
-          "3.ª pl. pres. ind. act.",
-          "V",
-          "ven",
-          "see"
-        ]
-      ],
-      [
-        [
-          "ὁ στρατηγὸς",
+          "ὁ Περικλῆς",
           "Nom. s. m.",
           "Suj.",
-          "el estratego",
-          "a general"
+          "Pericles",
+          "a pericles"
         ],
         [
-          "τοὺς φύλακας",
+          "τοὺς πολίτας",
           "Ac. pl. m.",
           "CD",
-          "a los guardianes",
-          "a guard"
+          "a los ciudadanos",
+          "a citizen"
         ],
         [
-          "περὶ τῶν ἐχθρῶν",
+          "περὶ τῶν ἔργων",
           "Prep. + gen. pl.",
           "CC",
-          "por los enemigos",
-          "about a enemy"
+          "por las obras",
+          "about a deed"
+        ],
+        [
+          "τῆς πόλεως",
+          "Gen. s. f.",
+          "CN",
+          "de la ciudad",
+          "a city"
         ],
         [
           "ἐρωτᾷ.",
@@ -17506,32 +17391,113 @@ window.CORPUS = [
       ],
       [
         [
-          "οἱ ἐχθροὶ",
+          "οἱ πολῖται",
           "Nom. pl. m.",
           "Suj.",
-          "los enemigos",
-          "a enemy"
+          "los ciudadanos",
+          "a citizen"
         ],
         [
-          "τὸ κράτος",
-          "Ac. s. n.",
+          "τὰ τείχη",
+          "Ac. pl. n.",
           "CD",
-          "el poder",
-          "a power"
+          "las murallas",
+          "a wall"
         ],
         [
-          "τῆς πόλεως",
-          "Gen. s. f.",
+          "καὶ",
+          "Nx.",
+          "Nx.",
+          "y",
+          "and"
+        ],
+        [
+          "τὰ ἱερὰ",
+          "Ac. pl. n.",
+          "CD",
+          "los templos",
+          "a temple"
+        ],
+        [
+          "θαυμάζουσιν.",
+          "3.ª pl. pres. ind. act.",
+          "V",
+          "admiran",
+          "admire"
+        ]
+      ],
+      [
+        [
+          "οἱ δημιουργοὶ",
+          "Nom. pl. m.",
+          "Suj.",
+          "los artesanos",
+          "a craftsman"
+        ],
+        [
+          "μεγάλα ἔργα",
+          "Ac. pl. n.",
+          "CD",
+          "grandes obras",
+          "great deed"
+        ],
+        [
+          "τοῖς χρήμασι",
+          "Dat. pl. n.",
+          "CC",
+          "con el dinero",
+          "a wealth"
+        ],
+        [
+          "τοῦ δήμου",
+          "Gen. s. m.",
           "CN",
-          "de la ciudad",
-          "a city"
+          "del pueblo",
+          "a dem"
         ],
         [
-          "φοβοῦνται.",
+          "ποιοῦσιν.",
+          "3.ª pl. pres. ind. act.",
+          "V",
+          "realizan",
+          "do"
+        ]
+      ],
+      [
+        [
+          "οἱ ξένοι",
+          "Nom. pl. m.",
+          "Suj.",
+          "los extranjeros",
+          "a foreign"
+        ],
+        [
+          "τὰ ἔργα",
+          "Ac. pl. n.",
+          "CD",
+          "las obras",
+          "a deed"
+        ],
+        [
+          "τοῦ Περικλέους",
+          "Gen. s. m.",
+          "CN",
+          "de Pericles",
+          "a pericles"
+        ],
+        [
+          "ὁρᾶν",
+          "Inf. act.",
+          "CD",
+          "ver",
+          "see"
+        ],
+        [
+          "βούλονται.",
           "3.ª pl. pres. ind. med.",
           "V",
-          "temen",
-          "fear"
+          "quieren",
+          "wish"
         ]
       ],
       [
@@ -17543,25 +17509,18 @@ window.CORPUS = [
           "a citizen"
         ],
         [
-          "τὸν στρατηγὸν",
-          "Ac. s. m.",
-          "CD",
-          "al estratego",
-          "a general"
-        ],
-        [
-          "καὶ",
-          "Nx.",
-          "Nx.",
-          "y",
-          "and"
-        ],
-        [
-          "τοὺς φύλακας",
+          "τοὺς δημιουργοὺς",
           "Ac. pl. m.",
           "CD",
-          "a los guardianes",
-          "a guard"
+          "a los artesanos",
+          "a craftsman"
+        ],
+        [
+          "τῆς πόλεως",
+          "Gen. s. f.",
+          "CN",
+          "de la ciudad",
+          "a city"
         ],
         [
           "τιμῶσιν.",
@@ -17569,50 +17528,6 @@ window.CORPUS = [
           "V",
           "honran",
           "honor"
-        ]
-      ],
-      [
-        [
-          "ὁ στρατηγὸς",
-          "Nom. s. m.",
-          "Suj.",
-          "el estratego",
-          "a general"
-        ],
-        [
-          "τὰ τείχη",
-          "Ac. pl. n.",
-          "CD",
-          "los muros",
-          "a wall"
-        ],
-        [
-          "ὁρῶν",
-          "Partic. pres. act. Nom. s. m.",
-          "CPred. Suj.",
-          "al ver",
-          "see"
-        ],
-        [
-          "οὐ",
-          "Adv.",
-          "CC",
-          "no",
-          "no"
-        ],
-        [
-          "τοὺς ἐχθροὺς",
-          "Ac. pl. m.",
-          "CD",
-          "a los enemigos",
-          "a enemy"
-        ],
-        [
-          "φοβεῖται.",
-          "3.ª s. pres. ind. med.",
-          "V",
-          "teme",
-          "fear"
         ]
       ]
     ],
@@ -17667,18 +17582,69 @@ window.CORPUS = [
         false,
         "ser, estar"
       ],
-      "guard": [
-        "φύλαξ, φύλακος",
-        "(ὁ o ἡ)",
-        true
+      "pericles": [
+        "Περικλῆς, Περικλέους",
+        "(ὁ)",
+        false,
+        "Pericles"
       ],
-      "apo": [
-        "ἀπό",
+      "about": [
+        "περί",
         "(prep.)",
         true
       ],
-      "enemy": [
-        "ἐχθρός, –όν",
+      "deed": [
+        "ἔργον, –ου",
+        "",
+        false,
+        "obra, acción"
+      ],
+      "ask": [
+        "ἐρωτάω",
+        "",
+        false,
+        "preguntar"
+      ],
+      "and": [
+        "καί",
+        "(conj.)",
+        true
+      ],
+      "temple": [
+        "ἱερόν, –οῦ",
+        "",
+        false,
+        "templo"
+      ],
+      "admire": [
+        "θαυμάζω",
+        "",
+        true
+      ],
+      "craftsman": [
+        "δημιουργός, –οῦ",
+        "",
+        false,
+        "artesano"
+      ],
+      "wealth": [
+        "χρῆμα, –ατος",
+        "(τό)",
+        true
+      ],
+      "dem": [
+        "δῆμος, –ου",
+        "",
+        true
+      ],
+      "do": [
+        "ποιέω",
+        "",
+        false,
+        "hacer"
+      ],
+      "foreign": [
+        "ξένος, –ου",
         "",
         true
       ],
@@ -17688,37 +17654,9 @@ window.CORPUS = [
         false,
         "ver"
       ],
-      "general": [
-        "στρατηγός, –οῦ",
+      "wish": [
+        "βούλομαι",
         "",
-        true
-      ],
-      "about": [
-        "περί",
-        "(prep.)",
-        true
-      ],
-      "ask": [
-        "ἐρωτάω",
-        "",
-        false,
-        "preguntar"
-      ],
-      "power": [
-        "κράτος, κράτους",
-        "(τό)",
-        false,
-        "poder"
-      ],
-      "fear": [
-        "φοβέομαι",
-        "",
-        false,
-        "temer"
-      ],
-      "and": [
-        "καί",
-        "(conj.)",
         true
       ],
       "honor": [
@@ -17726,20 +17664,15 @@ window.CORPUS = [
         "",
         false,
         "honrar"
-      ],
-      "no": [
-        "οὐ, οὐκ, οὐχ",
-        "(adv.)",
-        true
       ]
     },
     "sentenceTranslations": [
-      "Los ciudadanos habitan en la ciudad, cuyos muros son grandes.",
-      "Los guardianes ven a los enemigos desde las murallas.",
-      "El estratego pregunta a los guardianes por los enemigos.",
-      "Los enemigos temen el poder de la ciudad.",
-      "Los ciudadanos honran al estratego y a los guardianes.",
-      "El estratego, al ver los muros, no teme a los enemigos."
+      "Los ciudadanos habitan en una ciudad cuyos muros son grandes.",
+      "Pericles pregunta a los ciudadanos por las obras de la ciudad.",
+      "Los ciudadanos admiran las murallas y los templos.",
+      "Los artesanos realizan grandes obras con dinero del pueblo.",
+      "Los extranjeros quieren ver las obras de Pericles.",
+      "Los ciudadanos honran a los artesanos de la ciudad."
     ],
     "clauses": [
       [
@@ -17749,41 +17682,32 @@ window.CORPUS = [
         "Rel.",
         "CN",
         "cuyos muros son grandes",
-        "ἧς es genitivo femenino singular del relativo; antecedente πόλις. Su función es CN de τείχη."
+        "ἧς es genitivo femenino singular, CN de τείχη."
       ]
     ],
     "alternatives": [
       [
+        4,
         3,
         3,
-        3,
+        "Inf. act.",
+        "CInf.",
+        "ver",
+        "Infinitivo concertado como complemento del verbo modal; se admite CD según la convención didáctica."
+      ],
+      [
+        4,
+        4,
+        4,
         "3.ª pl. pres. ind. med.-pas.",
         "V",
-        "temen",
-        "La forma del presente es morfológicamente común a la voz media y pasiva; la referencia elige la interpretación contextual."
-      ],
-      [
-        5,
-        2,
-        2,
-        "Partic. pres. act. Nom. s. m.",
-        "CC",
-        "al ver",
-        "El participio apositivo concordado con el sujeto puede interpretarse como circunstancial; también se admite el análisis predicativo del sujeto."
-      ],
-      [
-        5,
-        5,
-        5,
-        "3.ª s. pres. ind. med.-pas.",
-        "V",
-        "teme",
-        "La forma del presente es morfológicamente común a la voz media y pasiva; la referencia elige la interpretación contextual."
+        "quieren",
+        "La forma de presente es común a media y pasiva; la referencia elige la interpretación contextual."
       ]
     ],
     "vocabularyChecked": true,
-    "translation": "Los ciudadanos habitan en la ciudad, cuyos muros son grandes. Los guardianes ven a los enemigos desde las murallas. El estratego pregunta a los guardianes por los enemigos. Los enemigos temen el poder de la ciudad. Los ciudadanos honran al estratego y a los guardianes. El estratego, al ver los muros, no teme a los enemigos.",
-    "wordCount": 51
+    "translation": "Los ciudadanos habitan en una ciudad cuyos muros son grandes. Pericles pregunta a los ciudadanos por las obras de la ciudad. Los ciudadanos admiran las murallas y los templos. Los artesanos realizan grandes obras con dinero del pueblo. Los extranjeros quieren ver las obras de Pericles. Los ciudadanos honran a los artesanos de la ciudad.",
+    "wordCount": 52
   },
   {
     "id": "gr14b",
@@ -18713,5 +18637,2629 @@ window.CORPUS_RESERVE = [
     "translation": "Marco, cónsul romano, condujo a los soldados al río. Los enemigos habían ocupado la orilla del río y se habían dirigido hacia la ciudad. Un bosque estaba cerca del río. El cónsul situó a una parte de los soldados en el bosque. Los demás lucharon en los campos. Después los soldados vencieron a los enemigos y condujeron a los cautivos ante el cónsul. Los ciudadanos dieron recompensas al general. En la ciudad se anunciaba la gran victoria.",
     "wordCount": 47,
     "vocabularyChecked": true
+  }
+];
+
+// Prior published editions remain available only for learners with saved work.
+window.CORPUS_LEGACY = [
+  {
+    "id": "lat3b",
+    "lang": "la",
+    "unit": 3,
+    "title": "El ataque de los piratas",
+    "sentences": [
+      [
+        [
+          "Oppidum",
+          "Nom. s. n.",
+          "Suj.",
+          "La ciudad",
+          "oppidum"
+        ],
+        [
+          "a piratis",
+          "Prep. + abl. pl.",
+          "CAg.",
+          "por los piratas",
+          "ab pirata"
+        ],
+        [
+          "oppugnabatur.",
+          "3.ª s. impf. ind. pas.",
+          "V",
+          "era asediada",
+          "oppugno"
+        ]
+      ],
+      [
+        [
+          "Incolæ",
+          "Nom. pl. m.",
+          "Suj.",
+          "Los habitantes",
+          "incola"
+        ],
+        [
+          "portam",
+          "Ac. s. f.",
+          "CD",
+          "la puerta",
+          "porta"
+        ],
+        [
+          "muniebant",
+          "3.ª pl. impf. ind. act.",
+          "V",
+          "reforzaban",
+          "munio"
+        ],
+        [
+          "et",
+          "Nx.",
+          "Nx.",
+          "y",
+          "et"
+        ],
+        [
+          "arma",
+          "Ac. pl. n.",
+          "CD",
+          "las armas",
+          "arma"
+        ],
+        [
+          "parabant.",
+          "3.ª pl. impf. ind. act.",
+          "V",
+          "preparaban",
+          "paro"
+        ]
+      ],
+      [
+        [
+          "Legatus Romanus",
+          "Nom. s. m.",
+          "Suj.",
+          "El legado romano",
+          "legatus romanus"
+        ],
+        [
+          "nautis",
+          "Dat. pl. m.",
+          "CI",
+          "a los marineros",
+          "nauta"
+        ],
+        [
+          "dicebat:",
+          "3.ª s. impf. ind. act.",
+          "V",
+          "decía",
+          "dico"
+        ],
+        [
+          "«Defendite",
+          "2.ª pl. pres. imper. act.",
+          "V",
+          "defended",
+          "defendo"
+        ],
+        [
+          "oppidum;",
+          "Ac. s. n.",
+          "CD",
+          "la ciudad",
+          "oppidum"
+        ],
+        [
+          "ego",
+          "Nom. s.",
+          "Suj.",
+          "yo",
+          "ego"
+        ],
+        [
+          "vobis",
+          "Dat. pl.",
+          "CI",
+          "a vosotros",
+          "vos"
+        ],
+        [
+          "auxilium",
+          "Ac. s. n.",
+          "CD",
+          "ayuda",
+          "auxilium"
+        ],
+        [
+          "do».",
+          "1.ª s. pres. ind. act.",
+          "V",
+          "doy",
+          "do"
+        ]
+      ],
+      [
+        [
+          "Nuntius",
+          "Nom. s. m.",
+          "Suj.",
+          "Un mensajero",
+          "nuntius"
+        ],
+        [
+          "servos",
+          "Ac. pl. m.",
+          "CD",
+          "a los esclavos",
+          "servus"
+        ],
+        [
+          "vocabat:",
+          "3.ª s. impf. ind. act.",
+          "V",
+          "llamaba",
+          "voco"
+        ],
+        [
+          "«Aquam",
+          "Ac. s. f.",
+          "CD",
+          "agua",
+          "aqua"
+        ],
+        [
+          "portate».",
+          "2.ª pl. pres. imper. act.",
+          "V",
+          "traed",
+          "porto"
+        ]
+      ],
+      [
+        [
+          "Boni",
+          "Nom. pl. m.",
+          "Suj.",
+          "Los buenos",
+          "bonus"
+        ],
+        [
+          "a legato",
+          "Prep. + abl. s.",
+          "CAg.",
+          "por el legado",
+          "ab legatus"
+        ],
+        [
+          "laudabantur;",
+          "3.ª pl. impf. ind. pas.",
+          "V",
+          "eran alabados",
+          "laudo"
+        ],
+        [
+          "pigri",
+          "Nom. pl. m.",
+          "Suj.",
+          "los perezosos",
+          "piger"
+        ],
+        [
+          "a domino",
+          "Prep. + abl. s.",
+          "CAg.",
+          "por el dueño",
+          "ab dominus"
+        ],
+        [
+          "monebantur.",
+          "3.ª pl. impf. ind. pas.",
+          "V",
+          "eran amonestados",
+          "moneo"
+        ]
+      ],
+      [
+        [
+          "Postea",
+          "Adv.",
+          "CC",
+          "Después",
+          "postea"
+        ],
+        [
+          "piratæ",
+          "Nom. pl. m.",
+          "Suj.",
+          "los piratas",
+          "pirata"
+        ],
+        [
+          "fugiebant",
+          "3.ª pl. impf. ind. act.",
+          "V",
+          "huían",
+          "fugio"
+        ],
+        [
+          "et",
+          "Nx.",
+          "Nx.",
+          "y",
+          "et"
+        ],
+        [
+          "incolæ",
+          "Nom. pl. m.",
+          "Suj.",
+          "los habitantes",
+          "incola"
+        ],
+        [
+          "Romanos",
+          "Ac. pl. m.",
+          "CD",
+          "a los romanos",
+          "romanus"
+        ],
+        [
+          "salutabant.",
+          "3.ª pl. impf. ind. act.",
+          "V",
+          "saludaban",
+          "saluto"
+        ]
+      ],
+      [
+        [
+          "Incolæ",
+          "Nom. pl. m.",
+          "Suj.",
+          "Los habitantes",
+          "incola"
+        ],
+        [
+          "a piratis",
+          "Prep. + abl. pl.",
+          "CAg.",
+          "por los piratas",
+          "ab pirata"
+        ],
+        [
+          "iam",
+          "Adv.",
+          "CC",
+          "ya",
+          "iam"
+        ],
+        [
+          "non",
+          "Adv.",
+          "CC",
+          "no",
+          "non"
+        ],
+        [
+          "terrebantur.",
+          "3.ª pl. impf. ind. pas.",
+          "V",
+          "eran aterrorizados",
+          "terreo"
+        ]
+      ]
+    ],
+    "lexicon": {
+      "oppidum": [
+        "oppidum, –i",
+        "",
+        true
+      ],
+      "ab": [
+        "a, ab",
+        "(prep.)",
+        true
+      ],
+      "pirata": [
+        "pirata, –æ",
+        "(m.)",
+        true
+      ],
+      "oppugno": [
+        "oppugno, oppugnavi, oppugnatum",
+        "(1.ª)",
+        true
+      ],
+      "incola": [
+        "incola, –æ",
+        "(m. o f.)",
+        true
+      ],
+      "porta": [
+        "porta, –æ",
+        "",
+        true
+      ],
+      "munio": [
+        "munio, munivi, munitum",
+        "(4.ª)",
+        true
+      ],
+      "et": [
+        "et",
+        "(conj.)",
+        false,
+        "y"
+      ],
+      "arma": [
+        "arma, –orum",
+        "(n. pl.)",
+        true
+      ],
+      "paro": [
+        "paro, paravi, paratum",
+        "(1.ª)",
+        true
+      ],
+      "legatus": [
+        "legatus, –i",
+        "",
+        true
+      ],
+      "romanus": [
+        "Romanus, –a, –um",
+        "",
+        true
+      ],
+      "nauta": [
+        "nauta, –æ",
+        "(m.)",
+        true
+      ],
+      "dico": [
+        "dico, dixi, dictum",
+        "(3.ª)",
+        true
+      ],
+      "defendo": [
+        "defendo, defendi, defensum",
+        "(3.ª)",
+        true
+      ],
+      "ego": [
+        "ego, mei",
+        "(pron. pers.)",
+        false,
+        "yo; me, a mí"
+      ],
+      "vos": [
+        "vos, vestri / vestrum",
+        "(pron. pers.)",
+        false,
+        "vosotros; os"
+      ],
+      "auxilium": [
+        "auxilium, –i",
+        "",
+        true
+      ],
+      "do": [
+        "do, dedi, datum",
+        "(1.ª)",
+        true
+      ],
+      "nuntius": [
+        "nuntius, –i",
+        "",
+        true
+      ],
+      "servus": [
+        "servus, –i",
+        "",
+        true
+      ],
+      "voco": [
+        "voco, vocavi, vocatum",
+        "(1.ª)",
+        true
+      ],
+      "aqua": [
+        "aqua, –æ",
+        "",
+        true
+      ],
+      "porto": [
+        "porto, portavi, portatum",
+        "(1.ª)",
+        true
+      ],
+      "bonus": [
+        "bonus, –a, –um",
+        "",
+        true
+      ],
+      "laudo": [
+        "laudo, laudavi, laudatum",
+        "(1.ª)",
+        true
+      ],
+      "piger": [
+        "piger, –gra, –grum",
+        "",
+        true
+      ],
+      "dominus": [
+        "dominus, –i",
+        "",
+        true
+      ],
+      "moneo": [
+        "moneo, monui, monitum",
+        "(2.ª)",
+        true
+      ],
+      "postea": [
+        "postea",
+        "(adv.)",
+        true
+      ],
+      "fugio": [
+        "fugio, fugi",
+        "(mx.)",
+        true
+      ],
+      "saluto": [
+        "saluto, salutavi, salutatum",
+        "(1.ª)",
+        true
+      ],
+      "iam": [
+        "iam",
+        "(adv.)",
+        true
+      ],
+      "non": [
+        "non",
+        "(adv.)",
+        true
+      ],
+      "terreo": [
+        "terreo, terrui, territum",
+        "(2.ª)",
+        true
+      ]
+    },
+    "sentenceTranslations": [
+      "La ciudad era asediada por los piratas.",
+      "Los habitantes reforzaban la puerta y preparaban las armas.",
+      "El legado romano decía a los marineros: «Defended la ciudad; yo os doy ayuda».",
+      "Un mensajero llamaba a los esclavos: «Traed agua».",
+      "Los buenos eran alabados por el legado; los perezosos eran amonestados por el dueño.",
+      "Después los piratas huían y los habitantes saludaban a los romanos.",
+      "Los habitantes ya no eran aterrorizados por los piratas."
+    ],
+    "notes": {},
+    "translation": "La ciudad era asediada por los piratas. Los habitantes reforzaban la puerta y preparaban las armas. El legado romano decía a los marineros: «Defended la ciudad; yo os doy ayuda». Un mensajero llamaba a los esclavos: «Traed agua». Los buenos eran alabados por el legado; los perezosos eran amonestados por el dueño. Después los piratas huían y los habitantes saludaban a los romanos. Los habitantes ya no eran aterrorizados por los piratas.",
+    "wordCount": 46,
+    "vocabularyChecked": true,
+    "alternatives": [
+      [
+        6,
+        2,
+        3,
+        "Adv.",
+        "CC",
+        "ya no",
+        "Unidad adverbial de negación temporal; también se admite analizar los dos adverbios por separado."
+      ],
+      [
+        2,
+        5,
+        5,
+        "Nom. s. m.",
+        "Suj.",
+        "yo",
+        "Masculino contextual por el referente del pronombre personal; el género no está marcado formalmente."
+      ],
+      [
+        2,
+        6,
+        6,
+        "Dat. pl. m.",
+        "CI",
+        "a vosotros",
+        "Masculino contextual por el referente del pronombre personal; el género no está marcado formalmente."
+      ]
+    ],
+    "replacedBy": "lat3b-r2"
+  },
+  {
+    "id": "lat5a",
+    "lang": "la",
+    "unit": 5,
+    "title": "El valor de los soldados",
+    "sentences": [
+      [
+        [
+          "Dux,",
+          "Nom. s. m.",
+          "Suj.",
+          "El general",
+          "dux"
+        ],
+        [
+          "vir prudens,",
+          "Nom. s. m.",
+          "Apos.",
+          "un hombre previsor",
+          "vir prudens"
+        ],
+        [
+          "omnes milites",
+          "Ac. pl. m.",
+          "CD",
+          "a todos los soldados",
+          "omnis miles"
+        ],
+        [
+          "ad flumen",
+          "Prep. + ac. s.",
+          "CC",
+          "al río",
+          "ad flumen"
+        ],
+        [
+          "duxit.",
+          "3.ª s. perf. ind. act.",
+          "V",
+          "condujo",
+          "duco"
+        ]
+      ],
+      [
+        [
+          "Ibi",
+          "Adv.",
+          "CC",
+          "Allí",
+          "ibi"
+        ],
+        [
+          "eos",
+          "Ac. pl. m.",
+          "CD",
+          "a ellos",
+          "is"
+        ],
+        [
+          "hostes",
+          "Nom. pl. m.",
+          "Suj.",
+          "los enemigos",
+          "hostis"
+        ],
+        [
+          "exspectabant.",
+          "3.ª pl. impf. ind. act.",
+          "V",
+          "esperaban",
+          "exspecto"
+        ]
+      ],
+      [
+        [
+          "Hostes",
+          "Nom. pl. m.",
+          "Suj.",
+          "Los enemigos",
+          "hostis"
+        ],
+        [
+          "Romanos",
+          "Ac. pl. m.",
+          "CD",
+          "a los romanos",
+          "romanus"
+        ],
+        [
+          "fessos",
+          "Ac. pl. m.",
+          "CPred. CD",
+          "cansados",
+          "fessus"
+        ],
+        [
+          "putabant,",
+          "3.ª pl. impf. ind. act.",
+          "V",
+          "consideraban",
+          "puto"
+        ],
+        [
+          "sed",
+          "Nx.",
+          "Nx.",
+          "pero",
+          "sed"
+        ],
+        [
+          "milites",
+          "Nom. pl. m.",
+          "Suj.",
+          "los soldados",
+          "miles"
+        ],
+        [
+          "se",
+          "Ac.",
+          "CD",
+          "se",
+          "se"
+        ],
+        [
+          "armis",
+          "Abl. pl. n.",
+          "CC",
+          "con las armas",
+          "arma"
+        ],
+        [
+          "exercebant.",
+          "3.ª pl. impf. ind. act.",
+          "V",
+          "ejercitaban",
+          "exerceo"
+        ]
+      ],
+      [
+        [
+          "Dux",
+          "Nom. s. m.",
+          "Suj.",
+          "El general",
+          "dux"
+        ],
+        [
+          "eos",
+          "Ac. pl. m.",
+          "CD",
+          "a ellos",
+          "is"
+        ],
+        [
+          "fortes",
+          "Ac. pl. m.",
+          "CPred. CD",
+          "valientes",
+          "fortis"
+        ],
+        [
+          "putabat.",
+          "3.ª s. impf. ind. act.",
+          "V",
+          "consideraba",
+          "puto"
+        ]
+      ],
+      [
+        [
+          "Post breve prœlium",
+          "Prep. + ac. s.",
+          "CC",
+          "Tras un breve combate",
+          "post brevis prœlium"
+        ],
+        [
+          "hostes",
+          "Nom. pl. m.",
+          "Suj.",
+          "los enemigos",
+          "hostis"
+        ],
+        [
+          "fugerunt.",
+          "3.ª pl. perf. ind. act.",
+          "V",
+          "huyeron",
+          "fugio"
+        ]
+      ],
+      [
+        [
+          "Milites",
+          "Nom. pl. m.",
+          "Suj.",
+          "Los soldados",
+          "miles"
+        ],
+        [
+          "ad castra",
+          "Prep. + ac. pl.",
+          "CC",
+          "al campamento",
+          "ad castra"
+        ],
+        [
+          "felices",
+          "Nom. pl. m.",
+          "CPred. Suj.",
+          "felices",
+          "felix"
+        ],
+        [
+          "redierunt;",
+          "3.ª pl. perf. ind. act.",
+          "V",
+          "regresaron",
+          "redeo"
+        ],
+        [
+          "ibi",
+          "Adv.",
+          "CC",
+          "allí",
+          "ibi"
+        ],
+        [
+          "dux",
+          "Nom. s. m.",
+          "Suj.",
+          "el general",
+          "dux"
+        ],
+        [
+          "eis",
+          "Dat. pl. m.",
+          "CI",
+          "a ellos",
+          "is"
+        ],
+        [
+          "præmia",
+          "Ac. pl. n.",
+          "CD",
+          "recompensas",
+          "præmium"
+        ],
+        [
+          "dedit.",
+          "3.ª s. perf. ind. act.",
+          "V",
+          "dio",
+          "do"
+        ]
+      ],
+      [
+        [
+          "Cives",
+          "Nom. pl. m.",
+          "Suj.",
+          "Los ciudadanos",
+          "civis"
+        ],
+        [
+          "eorum",
+          "Gen. pl. m.",
+          "CN",
+          "de ellos",
+          "is"
+        ],
+        [
+          "virtutem",
+          "Ac. s. f.",
+          "CD",
+          "el valor",
+          "virtus"
+        ],
+        [
+          "laudaverunt.",
+          "3.ª pl. perf. ind. act.",
+          "V",
+          "alabaron",
+          "laudo"
+        ]
+      ]
+    ],
+    "lexicon": {
+      "dux": [
+        "dux, ducis",
+        "(m.)",
+        true
+      ],
+      "vir": [
+        "vir, –i",
+        "",
+        true
+      ],
+      "prudens": [
+        "prudens, prudentis",
+        "",
+        true
+      ],
+      "omnis": [
+        "omnis, –e",
+        "",
+        true
+      ],
+      "miles": [
+        "miles, militis",
+        "(m.)",
+        true
+      ],
+      "ad": [
+        "ad",
+        "(prep.)",
+        true
+      ],
+      "flumen": [
+        "flumen, fluminis",
+        "(n.)",
+        true
+      ],
+      "duco": [
+        "duco, duxi, ductum",
+        "(3.ª)",
+        true
+      ],
+      "ibi": [
+        "ibi",
+        "(adv.)",
+        true
+      ],
+      "is": [
+        "is, ea, id",
+        "(pron. fórico)",
+        false,
+        "él, ella, ello; ese"
+      ],
+      "hostis": [
+        "hostis, –is",
+        "(m.)",
+        true
+      ],
+      "exspecto": [
+        "exspecto, exspectavi, exspectatum",
+        "(1.ª)",
+        true
+      ],
+      "romanus": [
+        "Romanus, –a, –um",
+        "",
+        true
+      ],
+      "fessus": [
+        "fessus, –a, –um",
+        "",
+        true
+      ],
+      "puto": [
+        "puto, putavi, putatum",
+        "(1.ª)",
+        true
+      ],
+      "sed": [
+        "sed",
+        "(conj.)",
+        true
+      ],
+      "se": [
+        "sui, sibi, se, se",
+        "(pron. reflex.)",
+        false,
+        "se, a sí"
+      ],
+      "arma": [
+        "arma, –orum",
+        "(n. pl.)",
+        true
+      ],
+      "exerceo": [
+        "exerceo, exercui, exercitum",
+        "(2.ª)",
+        false,
+        "ejercitar"
+      ],
+      "fortis": [
+        "fortis, –e",
+        "",
+        true
+      ],
+      "post": [
+        "post",
+        "(prep.)",
+        true
+      ],
+      "brevis": [
+        "brevis, –e",
+        "",
+        true
+      ],
+      "prœlium": [
+        "prœlium, –i",
+        "",
+        true
+      ],
+      "fugio": [
+        "fugio, fugi",
+        "(mx.)",
+        true
+      ],
+      "castra": [
+        "castra, –orum",
+        "(n. pl.)",
+        true
+      ],
+      "felix": [
+        "felix, felicis",
+        "",
+        true
+      ],
+      "redeo": [
+        "redeo, redii, reditum",
+        "(irr.)",
+        true
+      ],
+      "præmium": [
+        "præmium, –i",
+        "",
+        true
+      ],
+      "do": [
+        "do, dedi, datum",
+        "(1.ª)",
+        true
+      ],
+      "civis": [
+        "civis, –is",
+        "(m. o f.)",
+        true
+      ],
+      "virtus": [
+        "virtus, virtutis",
+        "(f.)",
+        true
+      ],
+      "laudo": [
+        "laudo, laudavi, laudatum",
+        "(1.ª)",
+        true
+      ]
+    },
+    "sentenceTranslations": [
+      "El general, un hombre previsor, condujo a todos los soldados al río.",
+      "Allí los esperaban los enemigos.",
+      "Los enemigos consideraban cansados a los romanos, pero los soldados se ejercitaban con las armas.",
+      "El general los consideraba valientes.",
+      "Tras un breve combate los enemigos huyeron.",
+      "Los soldados regresaron felices al campamento; allí el general les dio recompensas.",
+      "Los ciudadanos alabaron su valor."
+    ],
+    "notes": {
+      "2:6": "Reflexivo sin distinción formal de género ni número; acusativo, referido al sujeto plural milites.",
+      "5:2": "Predicativo del sujeto en la lectura narrativa: regresaron felices."
+    },
+    "clauses": [],
+    "wordCount": 44,
+    "translation": "El general, un hombre previsor, condujo a todos los soldados al río. Allí los esperaban los enemigos. Los enemigos consideraban cansados a los romanos, pero los soldados se ejercitaban con las armas. El general los consideraba valientes. Tras un breve combate los enemigos huyeron. Los soldados regresaron felices al campamento; allí el general les dio recompensas. Los ciudadanos alabaron su valor.",
+    "vocabularyChecked": true,
+    "alternatives": [
+      [
+        2,
+        6,
+        6,
+        "Ac. pl.",
+        "CD",
+        "se",
+        "Número contextual por el antecedente; la forma del reflexivo no marca número ni género."
+      ],
+      [
+        2,
+        6,
+        6,
+        "Ac. pl. m.",
+        "CD",
+        "se",
+        "Número y género contextuales del referente; no son marcas morfológicas de se."
+      ]
+    ],
+    "replacedBy": "lat5a-r2"
+  },
+  {
+    "id": "lat5b",
+    "lang": "la",
+    "unit": 5,
+    "title": "El hijo de un hombre pobre",
+    "sentences": [
+      [
+        [
+          "In urbe",
+          "Prep. + abl. s.",
+          "CC",
+          "En la ciudad",
+          "in urbs"
+        ],
+        [
+          "vir pauper",
+          "Nom. s. m.",
+          "Suj.",
+          "un hombre pobre",
+          "vir pauper"
+        ],
+        [
+          "cum filio",
+          "Prep. + abl. s.",
+          "CC",
+          "con su hijo",
+          "cum filius"
+        ],
+        [
+          "vivebat.",
+          "3.ª s. impf. ind. act.",
+          "V",
+          "vivía",
+          "vivo"
+        ]
+      ],
+      [
+        [
+          "Filius",
+          "Nom. s. m.",
+          "Suj.",
+          "El hijo",
+          "filius"
+        ],
+        [
+          "eius",
+          "Gen. s. m.",
+          "CN",
+          "de él",
+          "is"
+        ],
+        [
+          "sæpe",
+          "Adv.",
+          "CC",
+          "frecuentemente",
+          "sæpe"
+        ],
+        [
+          "ad ludum",
+          "Prep. + ac. s.",
+          "CC",
+          "a la escuela",
+          "ad ludus"
+        ],
+        [
+          "veniebat.",
+          "3.ª s. impf. ind. act.",
+          "V",
+          "venía",
+          "venio"
+        ]
+      ],
+      [
+        [
+          "Magister",
+          "Nom. s. m.",
+          "Suj.",
+          "El maestro",
+          "magister"
+        ],
+        [
+          "puerum",
+          "Ac. s. m.",
+          "CD",
+          "al niño",
+          "puer"
+        ],
+        [
+          "impigrum",
+          "Ac. s. m.",
+          "CPred. CD",
+          "trabajador",
+          "impiger"
+        ],
+        [
+          "et",
+          "Nx.",
+          "Nx.",
+          "y",
+          "et"
+        ],
+        [
+          "sapientem",
+          "Ac. s. m.",
+          "CPred. CD",
+          "sabio",
+          "sapiens"
+        ],
+        [
+          "putabat.",
+          "3.ª s. impf. ind. act.",
+          "V",
+          "consideraba",
+          "puto"
+        ]
+      ],
+      [
+        [
+          "Ei",
+          "Dat. s. m.",
+          "CI",
+          "A él",
+          "is"
+        ],
+        [
+          "librum",
+          "Ac. s. m.",
+          "CD",
+          "un libro",
+          "liber"
+        ],
+        [
+          "dedit",
+          "3.ª s. perf. ind. act.",
+          "V",
+          "dio",
+          "do"
+        ],
+        [
+          "et",
+          "Nx.",
+          "Nx.",
+          "y",
+          "et"
+        ],
+        [
+          "brevia carmina",
+          "Ac. pl. n.",
+          "CD",
+          "poemas breves",
+          "brevis carmen"
+        ],
+        [
+          "recitavit.",
+          "3.ª s. perf. ind. act.",
+          "V",
+          "recitó",
+          "recito"
+        ]
+      ],
+      [
+        [
+          "Puer",
+          "Nom. s. m.",
+          "Suj.",
+          "El niño",
+          "puer"
+        ],
+        [
+          "in ludo",
+          "Prep. + abl. s.",
+          "CC",
+          "en la escuela",
+          "in ludus"
+        ],
+        [
+          "manebat",
+          "3.ª s. impf. ind. act.",
+          "V",
+          "permanecía",
+          "maneo"
+        ],
+        [
+          "et",
+          "Nx.",
+          "Nx.",
+          "y",
+          "et"
+        ],
+        [
+          "omnia carmina",
+          "Ac. pl. n.",
+          "CD",
+          "todos los poemas",
+          "omnis carmen"
+        ],
+        [
+          "discebat.",
+          "3.ª s. impf. ind. act.",
+          "V",
+          "aprendía",
+          "disco"
+        ]
+      ],
+      [
+        [
+          "Pater",
+          "Nom. s. m.",
+          "Suj.",
+          "El padre",
+          "pater"
+        ],
+        [
+          "filium",
+          "Ac. s. m.",
+          "CD",
+          "a su hijo",
+          "filius"
+        ],
+        [
+          "sapientem",
+          "Ac. s. m.",
+          "CPred. CD",
+          "sabio",
+          "sapiens"
+        ],
+        [
+          "appellavit",
+          "3.ª s. perf. ind. act.",
+          "V",
+          "llamó",
+          "appello"
+        ],
+        [
+          "et",
+          "Nx.",
+          "Nx.",
+          "y",
+          "et"
+        ],
+        [
+          "magistrum",
+          "Ac. s. m.",
+          "CD",
+          "al maestro",
+          "magister"
+        ],
+        [
+          "laudavit.",
+          "3.ª s. perf. ind. act.",
+          "V",
+          "alabó",
+          "laudo"
+        ]
+      ],
+      [
+        [
+          "Postea",
+          "Adv.",
+          "CC",
+          "Después",
+          "postea"
+        ],
+        [
+          "magister",
+          "Nom. s. m.",
+          "Suj.",
+          "el maestro",
+          "magister"
+        ],
+        [
+          "ei",
+          "Dat. s. m.",
+          "CI",
+          "a él",
+          "is"
+        ],
+        [
+          "librum",
+          "Ac. s. m.",
+          "CD",
+          "un libro",
+          "liber"
+        ],
+        [
+          "dedit.",
+          "3.ª s. perf. ind. act.",
+          "V",
+          "dio",
+          "do"
+        ]
+      ]
+    ],
+    "lexicon": {
+      "in": [
+        "in",
+        "(prep.)",
+        true
+      ],
+      "urbs": [
+        "urbs, urbis",
+        "(f.)",
+        true
+      ],
+      "vir": [
+        "vir, –i",
+        "",
+        true
+      ],
+      "pauper": [
+        "pauper, pauperis",
+        "",
+        true
+      ],
+      "cum": [
+        "cum",
+        "(prep.)",
+        true
+      ],
+      "filius": [
+        "filius, –i",
+        "",
+        true
+      ],
+      "vivo": [
+        "vivo, vixi, victum",
+        "(3.ª)",
+        true
+      ],
+      "is": [
+        "is, ea, id",
+        "(pron. fórico)",
+        false,
+        "él, ella, ello; ese"
+      ],
+      "sæpe": [
+        "sæpe",
+        "(adv.)",
+        true
+      ],
+      "ad": [
+        "ad",
+        "(prep.)",
+        true
+      ],
+      "ludus": [
+        "ludus, –i",
+        "",
+        true
+      ],
+      "venio": [
+        "venio, veni, ventum",
+        "(4.ª)",
+        true
+      ],
+      "magister": [
+        "magister, –tri",
+        "",
+        true
+      ],
+      "puer": [
+        "puer, –i",
+        "",
+        true
+      ],
+      "impiger": [
+        "impiger, –gra, –grum",
+        "",
+        true
+      ],
+      "et": [
+        "et",
+        "(conj.)",
+        false,
+        "y"
+      ],
+      "sapiens": [
+        "sapiens, sapientis",
+        "",
+        true
+      ],
+      "puto": [
+        "puto, putavi, putatum",
+        "(1.ª)",
+        true
+      ],
+      "liber": [
+        "liber, –bri",
+        "",
+        true
+      ],
+      "do": [
+        "do, dedi, datum",
+        "(1.ª)",
+        true
+      ],
+      "brevis": [
+        "brevis, –e",
+        "",
+        true
+      ],
+      "carmen": [
+        "carmen, carminis",
+        "(n.)",
+        true
+      ],
+      "recito": [
+        "recito, recitavi, recitatum",
+        "(1.ª)",
+        true
+      ],
+      "maneo": [
+        "maneo, mansi, mansum",
+        "(2.ª)",
+        true
+      ],
+      "omnis": [
+        "omnis, –e",
+        "",
+        true
+      ],
+      "disco": [
+        "disco, didici, discitum",
+        "(3.ª)",
+        true
+      ],
+      "pater": [
+        "pater, patris",
+        "(m.)",
+        true
+      ],
+      "appello": [
+        "appello, appellavi, appellatum",
+        "(1.ª)",
+        true
+      ],
+      "laudo": [
+        "laudo, laudavi, laudatum",
+        "(1.ª)",
+        true
+      ],
+      "postea": [
+        "postea",
+        "(adv.)",
+        true
+      ]
+    },
+    "sentenceTranslations": [
+      "En la ciudad vivía un hombre pobre con su hijo.",
+      "Su hijo acudía con frecuencia a la escuela.",
+      "El maestro consideraba al niño trabajador y sabio.",
+      "Le dio un libro y recitó poemas breves.",
+      "El niño permanecía en la escuela y aprendía todos los poemas.",
+      "El padre llamó sabio a su hijo y alabó al maestro.",
+      "Después el maestro le dio un libro."
+    ],
+    "notes": {
+      "2:2": "Predicativos del CD puerum, coordinados."
+    },
+    "clauses": [],
+    "wordCount": 46,
+    "translation": "En la ciudad vivía un hombre pobre con su hijo. Su hijo acudía con frecuencia a la escuela. El maestro consideraba al niño trabajador y sabio. Le dio un libro y recitó poemas breves. El niño permanecía en la escuela y aprendía todos los poemas. El padre llamó sabio a su hijo y alabó al maestro. Después el maestro le dio un libro.",
+    "vocabularyChecked": true,
+    "alternatives": [
+      [
+        2,
+        2,
+        4,
+        "Ac. s. m.",
+        "CPred. CD",
+        "trabajador y sabio",
+        "Predicativo del CD coordinado; ambos adjetivos concuerdan con puerum."
+      ],
+      [
+        1,
+        1,
+        1,
+        "Gen. s.",
+        "CN",
+        "de él",
+        "Forma de genitivo o dativo común a los tres géneros; el referente del contexto es masculino."
+      ],
+      [
+        3,
+        0,
+        0,
+        "Dat. s.",
+        "CI",
+        "A él",
+        "Forma de genitivo o dativo común a los tres géneros; el referente del contexto es masculino."
+      ],
+      [
+        6,
+        2,
+        2,
+        "Dat. s.",
+        "CI",
+        "a él",
+        "Forma de genitivo o dativo común a los tres géneros; el referente del contexto es masculino."
+      ]
+    ],
+    "replacedBy": "lat5b-r2"
+  },
+  {
+    "id": "lat7a",
+    "lang": "la",
+    "unit": 7,
+    "title": "La expedición del cónsul",
+    "sentences": [
+      [
+        [
+          "Postero die",
+          "Abl. s. m.",
+          "CC",
+          "Al día siguiente",
+          "posterus dies"
+        ],
+        [
+          "consul",
+          "Nom. s. m.",
+          "Suj.",
+          "el cónsul",
+          "consul"
+        ],
+        [
+          "exercitum",
+          "Ac. s. m.",
+          "CD",
+          "al ejército",
+          "exercitus"
+        ],
+        [
+          "ad portum",
+          "Prep. + ac. s.",
+          "CC",
+          "al puerto",
+          "ad portus"
+        ],
+        [
+          "ducet.",
+          "3.ª s. fut. ind. act.",
+          "V",
+          "conducirá",
+          "duco"
+        ]
+      ],
+      [
+        [
+          "Ibi",
+          "Adv.",
+          "CC",
+          "Allí",
+          "ibi"
+        ],
+        [
+          "naves",
+          "Nom. pl. f.",
+          "Suj.",
+          "las naves",
+          "navis"
+        ],
+        [
+          "quas",
+          "Ac. pl. f.",
+          "CD",
+          "que",
+          "qui"
+        ],
+        [
+          "milites",
+          "Nom. pl. m.",
+          "Suj.",
+          "los soldados",
+          "miles"
+        ],
+        [
+          "exspectant",
+          "3.ª pl. pres. ind. act.",
+          "V",
+          "esperan",
+          "exspecto"
+        ],
+        [
+          "apparebunt.",
+          "3.ª pl. fut. ind. act.",
+          "V",
+          "aparecerán",
+          "appareo"
+        ]
+      ],
+      [
+        [
+          "Militibus",
+          "Dat. pl. m.",
+          "Dat. pos.",
+          "a los soldados",
+          "miles"
+        ],
+        [
+          "magna spes",
+          "Nom. s. f.",
+          "Suj.",
+          "una gran esperanza",
+          "magnus spes"
+        ],
+        [
+          "victoriæ",
+          "Gen. s. f.",
+          "CN",
+          "de victoria",
+          "victoria"
+        ],
+        [
+          "est.",
+          "3.ª s. pres. ind. act.",
+          "V",
+          "hay",
+          "sum"
+        ]
+      ],
+      [
+        [
+          "Dux",
+          "Nom. s. m.",
+          "Suj.",
+          "El general",
+          "dux"
+        ],
+        [
+          "e portu",
+          "Prep. + abl. s.",
+          "CC",
+          "del puerto",
+          "ex portus"
+        ],
+        [
+          "cum exercitu",
+          "Prep. + abl. s.",
+          "CC",
+          "con el ejército",
+          "cum exercitus"
+        ],
+        [
+          "proficiscetur.",
+          "3.ª s. fut. ind. pas.",
+          "V",
+          "partirá",
+          "proficiscor"
+        ]
+      ],
+      [
+        [
+          "Milites",
+          "Nom. pl. m.",
+          "Suj.",
+          "Los soldados",
+          "miles"
+        ],
+        [
+          "eum",
+          "Ac. s. m.",
+          "CD",
+          "a él",
+          "is"
+        ],
+        [
+          "sequentur",
+          "3.ª pl. fut. ind. pas.",
+          "V",
+          "seguirán",
+          "sequor"
+        ],
+        [
+          "et",
+          "Nx.",
+          "Nx.",
+          "y",
+          "et"
+        ],
+        [
+          "in fines",
+          "Prep. + ac. pl.",
+          "CC",
+          "al territorio",
+          "in finis"
+        ],
+        [
+          "hostium",
+          "Gen. pl. m.",
+          "CN",
+          "de los enemigos",
+          "hostis"
+        ],
+        [
+          "pervenient.",
+          "3.ª pl. fut. ind. act.",
+          "V",
+          "llegarán",
+          "pervenio"
+        ]
+      ],
+      [
+        [
+          "Hostes",
+          "Nom. pl. m.",
+          "Suj.",
+          "Los enemigos",
+          "hostis"
+        ],
+        [
+          "impetum",
+          "Ac. s. m.",
+          "CD",
+          "el ataque",
+          "impetus"
+        ],
+        [
+          "equitatus",
+          "Gen. s. m.",
+          "CN",
+          "de la caballería",
+          "equitatus"
+        ],
+        [
+          "verebuntur.",
+          "3.ª pl. fut. ind. pas.",
+          "V",
+          "temerán",
+          "vereor"
+        ]
+      ],
+      [
+        [
+          "Dux",
+          "Nom. s. m.",
+          "Suj.",
+          "El general",
+          "dux"
+        ],
+        [
+          "militibus",
+          "Dat. pl. m.",
+          "CI",
+          "a los soldados",
+          "miles"
+        ],
+        [
+          "pollicetur:",
+          "3.ª s. pres. ind. pas.",
+          "V",
+          "promete",
+          "polliceor"
+        ],
+        [
+          "«In his locis",
+          "Prep. + abl. pl.",
+          "CC",
+          "en estos lugares",
+          "in hic locus"
+        ],
+        [
+          "non",
+          "Adv.",
+          "CC",
+          "no",
+          "non"
+        ],
+        [
+          "morabimur».",
+          "1.ª pl. fut. ind. pas.",
+          "V",
+          "nos detendremos",
+          "moror"
+        ]
+      ]
+    ],
+    "lexicon": {
+      "posterus": [
+        "posterus, –a, –um",
+        "",
+        true
+      ],
+      "dies": [
+        "dies, –ei",
+        "(m. o f.)",
+        true
+      ],
+      "consul": [
+        "consul, consulis",
+        "(m.)",
+        true
+      ],
+      "exercitus": [
+        "exercitus, –us",
+        "(m.)",
+        true
+      ],
+      "ad": [
+        "ad",
+        "(prep.)",
+        true
+      ],
+      "portus": [
+        "portus, –us",
+        "(m.)",
+        true
+      ],
+      "duco": [
+        "duco, duxi, ductum",
+        "(3.ª)",
+        true
+      ],
+      "ibi": [
+        "ibi",
+        "(adv.)",
+        true
+      ],
+      "navis": [
+        "navis, –is",
+        "(f.)",
+        true
+      ],
+      "qui": [
+        "qui, quæ, quod",
+        "(pron. rel.)",
+        false,
+        "que, el cual, la cual"
+      ],
+      "miles": [
+        "miles, militis",
+        "(m.)",
+        true
+      ],
+      "exspecto": [
+        "exspecto, exspectavi, exspectatum",
+        "(1.ª)",
+        true
+      ],
+      "appareo": [
+        "appareo, apparui, apparitum",
+        "(2.ª)",
+        true
+      ],
+      "magnus": [
+        "magnus, –a, –um",
+        "",
+        true
+      ],
+      "spes": [
+        "spes, –ei",
+        "(f.)",
+        true
+      ],
+      "victoria": [
+        "victoria, –æ",
+        "",
+        true
+      ],
+      "sum": [
+        "sum, fui",
+        "(irr.)",
+        true
+      ],
+      "dux": [
+        "dux, ducis",
+        "(m.)",
+        true
+      ],
+      "ex": [
+        "e, ex",
+        "(prep.)",
+        true
+      ],
+      "cum": [
+        "cum",
+        "(prep.)",
+        true
+      ],
+      "proficiscor": [
+        "proficiscor, profectus sum",
+        "(3.ª, dep.)",
+        true
+      ],
+      "is": [
+        "is, ea, id",
+        "(pron. fórico)",
+        false,
+        "él, ella, ello; ese"
+      ],
+      "sequor": [
+        "sequor, secutus sum",
+        "(3.ª, dep.)",
+        true
+      ],
+      "et": [
+        "et",
+        "(conj.)",
+        false,
+        "y"
+      ],
+      "in": [
+        "in",
+        "(prep.)",
+        true
+      ],
+      "finis": [
+        "finis, –is",
+        "(m. en pl.: fronteras)",
+        true
+      ],
+      "hostis": [
+        "hostis, –is",
+        "(m.)",
+        true
+      ],
+      "pervenio": [
+        "pervenio, perveni, perventum",
+        "(4.ª)",
+        true
+      ],
+      "impetus": [
+        "impetus, –us",
+        "(m.)",
+        true
+      ],
+      "equitatus": [
+        "equitatus, –us",
+        "(m.)",
+        true
+      ],
+      "vereor": [
+        "vereor, veritus sum",
+        "(2.ª, dep.)",
+        true
+      ],
+      "polliceor": [
+        "polliceor, pollicitus sum",
+        "(2.ª, dep.)",
+        true
+      ],
+      "hic": [
+        "hic, hæc, hoc",
+        "(pron. dem.)",
+        false,
+        "este, esta, esto"
+      ],
+      "locus": [
+        "locus, –i",
+        "",
+        true
+      ],
+      "non": [
+        "non",
+        "(adv.)",
+        true
+      ],
+      "moror": [
+        "moror, moratus sum",
+        "(1.ª, dep.)",
+        true
+      ]
+    },
+    "sentenceTranslations": [
+      "Al día siguiente el cónsul conducirá al ejército al puerto.",
+      "Allí aparecerán las naves que los soldados esperan.",
+      "Los soldados tienen una gran esperanza de victoria.",
+      "El general partirá del puerto con el ejército.",
+      "Los soldados lo seguirán y llegarán al territorio de los enemigos.",
+      "Los enemigos temerán el ataque de la caballería.",
+      "El general promete a los soldados: «No nos detendremos en estos lugares»."
+    ],
+    "notes": {
+      "2:0": "Dativo posesivo con sum: literalmente, para los soldados hay una gran esperanza.",
+      "3:3": "Deponente; forma pasiva, sentido activo.",
+      "4:2": "Deponente; forma pasiva, sentido activo.",
+      "5:3": "Deponente; forma pasiva, sentido activo.",
+      "6:2": "Deponente; forma pasiva, sentido activo.",
+      "6:5": "Deponente; forma pasiva, sentido activo."
+    },
+    "clauses": [
+      [
+        1,
+        2,
+        4,
+        "Rel.",
+        "CN",
+        "que los soldados esperan",
+        "Antecedente: naves."
+      ]
+    ],
+    "wordCount": 44,
+    "translation": "Al día siguiente el cónsul conducirá al ejército al puerto. Allí aparecerán las naves que los soldados esperan. Los soldados tienen una gran esperanza de victoria. El general partirá del puerto con el ejército. Los soldados lo seguirán y llegarán al territorio de los enemigos. Los enemigos temerán el ataque de la caballería. El general promete a los soldados: «No nos detendremos en estos lugares».",
+    "vocabularyChecked": true,
+    "alternatives": [
+      [
+        3,
+        3,
+        3,
+        "3.ª s. fut. ind. dep.",
+        "V",
+        "partirá",
+        "Verbo deponente: forma pasiva y significado activo o reflexivo. Se admite la indicación explícita de deponencia (Allen y Greenough §§156b, 190)."
+      ],
+      [
+        4,
+        2,
+        2,
+        "3.ª pl. fut. ind. dep.",
+        "V",
+        "seguirán",
+        "Verbo deponente: forma pasiva y significado activo o reflexivo. Se admite la indicación explícita de deponencia (Allen y Greenough §§156b, 190)."
+      ],
+      [
+        5,
+        3,
+        3,
+        "3.ª pl. fut. ind. dep.",
+        "V",
+        "temerán",
+        "Verbo deponente: forma pasiva y significado activo o reflexivo. Se admite la indicación explícita de deponencia (Allen y Greenough §§156b, 190)."
+      ],
+      [
+        6,
+        2,
+        2,
+        "3.ª s. pres. ind. dep.",
+        "V",
+        "promete",
+        "Verbo deponente: forma pasiva y significado activo o reflexivo. Se admite la indicación explícita de deponencia (Allen y Greenough §§156b, 190)."
+      ],
+      [
+        6,
+        5,
+        5,
+        "1.ª pl. fut. ind. dep.",
+        "V",
+        "nos detendremos",
+        "Verbo deponente: forma pasiva y significado activo o reflexivo. Se admite la indicación explícita de deponencia (Allen y Greenough §§156b, 190)."
+      ]
+    ],
+    "replacedBy": "lat7a-r2"
+  },
+  {
+    "id": "lat3a",
+    "lang": "la",
+    "unit": 3,
+    "title": "Un alumno perezoso",
+    "sentences": [
+      [
+        [
+          "In schola",
+          "Prep. + abl. s.",
+          "CC",
+          "En la escuela",
+          "in schola"
+        ],
+        [
+          "magister",
+          "Nom. s. m.",
+          "Suj.",
+          "el maestro",
+          "magister"
+        ],
+        [
+          "discipulos",
+          "Ac. pl. m.",
+          "CD",
+          "a los alumnos",
+          "discipulus"
+        ],
+        [
+          "docebat.",
+          "3.ª s. impf. ind. act.",
+          "V",
+          "enseñaba",
+          "doceo"
+        ]
+      ],
+      [
+        [
+          "Pueris",
+          "Dat. pl. m.",
+          "CI",
+          "A los niños",
+          "puer"
+        ],
+        [
+          "dicebat:",
+          "3.ª s. impf. ind. act.",
+          "V",
+          "decía",
+          "dico"
+        ],
+        [
+          "«Libros",
+          "Ac. pl. m.",
+          "CD",
+          "libros",
+          "liber"
+        ],
+        [
+          "legite",
+          "2.ª pl. pres. imper. act.",
+          "V",
+          "leed",
+          "lego"
+        ],
+        [
+          "et",
+          "Nx.",
+          "Nx.",
+          "y",
+          "et"
+        ],
+        [
+          "verba mea",
+          "Ac. pl. n.",
+          "CD",
+          "mis palabras",
+          "verbum meus"
+        ],
+        [
+          "audite.",
+          "2.ª pl. pres. imper. act.",
+          "V",
+          "escuchad",
+          "audio"
+        ]
+      ],
+      [
+        [
+          "Ego",
+          "Nom. s.",
+          "Suj.",
+          "Yo",
+          "ego"
+        ],
+        [
+          "vos",
+          "Ac. pl.",
+          "CD",
+          "a vosotros",
+          "vos"
+        ],
+        [
+          "doceo;",
+          "1.ª s. pres. ind. act.",
+          "V",
+          "enseño",
+          "doceo"
+        ],
+        [
+          "vos",
+          "Nom. pl.",
+          "Suj.",
+          "vosotros",
+          "vos"
+        ],
+        [
+          "mihi",
+          "Dat. s.",
+          "CI",
+          "a mí",
+          "ego"
+        ],
+        [
+          "respondete».",
+          "2.ª pl. pres. imper. act.",
+          "V",
+          "responded",
+          "respondeo"
+        ]
+      ],
+      [
+        [
+          "Sed",
+          "Nx.",
+          "Nx.",
+          "Pero",
+          "sed"
+        ],
+        [
+          "piger",
+          "Nom. s. m.",
+          "Suj.",
+          "el perezoso",
+          "piger"
+        ],
+        [
+          "librum",
+          "Ac. s. m.",
+          "CD",
+          "el libro",
+          "liber"
+        ],
+        [
+          "non",
+          "Adv.",
+          "CC",
+          "no",
+          "non"
+        ],
+        [
+          "legebat.",
+          "3.ª s. impf. ind. act.",
+          "V",
+          "leía",
+          "lego"
+        ]
+      ],
+      [
+        [
+          "A magistro",
+          "Prep. + abl. s.",
+          "CAg.",
+          "Por el maestro",
+          "ab magister"
+        ],
+        [
+          "monebatur,",
+          "3.ª s. impf. ind. pas.",
+          "V",
+          "era amonestado",
+          "moneo"
+        ],
+        [
+          "sed",
+          "Nx.",
+          "Nx.",
+          "pero",
+          "sed"
+        ],
+        [
+          "boni",
+          "Nom. pl. m.",
+          "Suj.",
+          "los buenos",
+          "bonus"
+        ],
+        [
+          "laudabantur.",
+          "3.ª pl. impf. ind. pas.",
+          "V",
+          "eran alabados",
+          "laudo"
+        ]
+      ],
+      [
+        [
+          "Postea",
+          "Adv.",
+          "CC",
+          "Después",
+          "postea"
+        ],
+        [
+          "magister",
+          "Nom. s. m.",
+          "Suj.",
+          "el maestro",
+          "magister"
+        ],
+        [
+          "pigro",
+          "Dat. s. m.",
+          "CI",
+          "al perezoso",
+          "piger"
+        ],
+        [
+          "dicebat:",
+          "3.ª s. impf. ind. act.",
+          "V",
+          "decía",
+          "dico"
+        ],
+        [
+          "«Discipule,",
+          "Voc. s. m.",
+          "Apel.",
+          "Alumno",
+          "discipulus"
+        ],
+        [
+          "disce",
+          "2.ª s. pres. imper. act.",
+          "V",
+          "aprende",
+          "disco"
+        ],
+        [
+          "et",
+          "Nx.",
+          "Nx.",
+          "y",
+          "et"
+        ],
+        [
+          "amicos tuos",
+          "Ac. pl. m.",
+          "CD",
+          "a tus amigos",
+          "amicus tuus"
+        ],
+        [
+          "audi».",
+          "2.ª s. pres. imper. act.",
+          "V",
+          "escucha",
+          "audio"
+        ]
+      ],
+      [
+        [
+          "Boni",
+          "Nom. pl. m.",
+          "Suj.",
+          "Los buenos",
+          "bonus"
+        ],
+        [
+          "libros",
+          "Ac. pl. m.",
+          "CD",
+          "libros",
+          "liber"
+        ],
+        [
+          "pigro",
+          "Dat. s. m.",
+          "CI",
+          "al perezoso",
+          "piger"
+        ],
+        [
+          "dabant.",
+          "3.ª pl. impf. ind. act.",
+          "V",
+          "daban",
+          "do"
+        ]
+      ],
+      [
+        [
+          "Piger",
+          "Nom. s. m.",
+          "Suj.",
+          "El perezoso",
+          "piger"
+        ],
+        [
+          "postea",
+          "Adv.",
+          "CC",
+          "después",
+          "postea"
+        ],
+        [
+          "bene",
+          "Adv.",
+          "CC",
+          "bien",
+          "bene"
+        ],
+        [
+          "legebat",
+          "3.ª s. impf. ind. act.",
+          "V",
+          "leía",
+          "lego"
+        ],
+        [
+          "et",
+          "Nx.",
+          "Nx.",
+          "y",
+          "et"
+        ],
+        [
+          "discebat.",
+          "3.ª s. impf. ind. act.",
+          "V",
+          "aprendía",
+          "disco"
+        ]
+      ]
+    ],
+    "lexicon": {
+      "in": [
+        "in",
+        "(prep.)",
+        true
+      ],
+      "schola": [
+        "schola, –æ",
+        "",
+        true
+      ],
+      "magister": [
+        "magister, –tri",
+        "",
+        true
+      ],
+      "discipulus": [
+        "discipulus, –i",
+        "",
+        true
+      ],
+      "doceo": [
+        "doceo, docui, doctum",
+        "(2.ª)",
+        true
+      ],
+      "puer": [
+        "puer, –i",
+        "",
+        true
+      ],
+      "dico": [
+        "dico, dixi, dictum",
+        "(3.ª)",
+        true
+      ],
+      "liber": [
+        "liber, –bri",
+        "",
+        true
+      ],
+      "lego": [
+        "lego, legi, lectum",
+        "(3.ª)",
+        true
+      ],
+      "et": [
+        "et",
+        "(conj.)",
+        false,
+        "y"
+      ],
+      "verbum": [
+        "verbum, –i",
+        "",
+        true
+      ],
+      "meus": [
+        "meus, –a, –um",
+        "",
+        true
+      ],
+      "audio": [
+        "audio, audivi, auditum",
+        "(4.ª)",
+        true
+      ],
+      "ego": [
+        "ego, mei",
+        "(pron. pers.)",
+        false,
+        "yo; me, a mí"
+      ],
+      "vos": [
+        "vos, vestri / vestrum",
+        "(pron. pers.)",
+        false,
+        "vosotros; os"
+      ],
+      "respondeo": [
+        "respondeo, respondi, responsum",
+        "(2.ª)",
+        true
+      ],
+      "sed": [
+        "sed",
+        "(conj.)",
+        true
+      ],
+      "piger": [
+        "piger, –gra, –grum",
+        "",
+        true
+      ],
+      "non": [
+        "non",
+        "(adv.)",
+        true
+      ],
+      "ab": [
+        "a, ab",
+        "(prep.)",
+        true
+      ],
+      "moneo": [
+        "moneo, monui, monitum",
+        "(2.ª)",
+        true
+      ],
+      "bonus": [
+        "bonus, –a, –um",
+        "",
+        true
+      ],
+      "laudo": [
+        "laudo, laudavi, laudatum",
+        "(1.ª)",
+        true
+      ],
+      "postea": [
+        "postea",
+        "(adv.)",
+        true
+      ],
+      "disco": [
+        "disco, didici, discitum",
+        "(3.ª)",
+        true
+      ],
+      "amicus": [
+        "amicus, –i",
+        "",
+        true
+      ],
+      "tuus": [
+        "tuus, –a, –um",
+        "",
+        true
+      ],
+      "do": [
+        "do, dedi, datum",
+        "(1.ª)",
+        true
+      ],
+      "bene": [
+        "bene",
+        "(adv.)",
+        true
+      ]
+    },
+    "sentenceTranslations": [
+      "En la escuela el maestro enseñaba a los alumnos.",
+      "Decía a los niños: «Leed libros y escuchad mis palabras.",
+      "Yo os enseño; vosotros respondedme».",
+      "Pero el perezoso no leía el libro.",
+      "El maestro lo amonestaba, pero los buenos eran alabados.",
+      "Después el maestro decía al perezoso: «Alumno, aprende y escucha a tus amigos».",
+      "Los buenos daban libros al perezoso.",
+      "Después el perezoso leía bien y aprendía."
+    ],
+    "notes": {
+      "2:0": "Pronombre personal de 1.ª persona singular, sin género morfológico.",
+      "2:1": "Pronombre personal de 2.ª persona plural, sin género morfológico.",
+      "2:3": "Pronombre personal de 2.ª persona plural; género no marcado.",
+      "2:4": "Pronombre personal de 1.ª persona singular; género no marcado."
+    },
+    "translation": "En la escuela el maestro enseñaba a los alumnos. Decía a los niños: «Leed libros y escuchad mis palabras. Yo os enseño; vosotros respondedme». Pero el perezoso no leía el libro. El maestro lo amonestaba, pero los buenos eran alabados. Después el maestro decía al perezoso: «Alumno, aprende y escucha a tus amigos». Los buenos daban libros al perezoso. Después el perezoso leía bien y aprendía.",
+    "wordCount": 50,
+    "vocabularyChecked": true,
+    "alternatives": [
+      [
+        2,
+        0,
+        0,
+        "Nom. s. m.",
+        "Suj.",
+        "Yo",
+        "Masculino contextual por el referente del pronombre personal; el género no está marcado formalmente."
+      ],
+      [
+        2,
+        1,
+        1,
+        "Ac. pl. m.",
+        "CD",
+        "a vosotros",
+        "Masculino contextual por el referente del pronombre personal; el género no está marcado formalmente."
+      ],
+      [
+        2,
+        3,
+        3,
+        "Nom. pl. m.",
+        "Suj.",
+        "vosotros",
+        "Masculino contextual por el referente del pronombre personal; el género no está marcado formalmente."
+      ],
+      [
+        2,
+        4,
+        4,
+        "Dat. s. m.",
+        "CI",
+        "a mí",
+        "Masculino contextual por el referente del pronombre personal; el género no está marcado formalmente."
+      ]
+    ],
+    "replacedBy": "lat3a-r2"
   }
 ];

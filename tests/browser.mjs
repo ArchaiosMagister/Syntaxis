@@ -5,14 +5,17 @@ import vm from 'node:vm';
 import { createHash } from 'node:crypto';
 const corpusSource=readFileSync(new URL('../corpus.js',import.meta.url),'utf8');
 const sandbox={window:{}};vm.runInNewContext(corpusSource,sandbox);
-const {CORPUS,CORPUS_RESERVE}=sandbox.window;
+const {CORPUS,CORPUS_RESERVE,CORPUS_LEGACY}=sandbox.window;
 assert.equal(CORPUS.length,44);
 assert.equal(CORPUS_RESERVE.length,1);
 for(let unit=1;unit<=8;unit++)assert.equal(CORPUS.filter(d=>d.lang==='la'&&d.unit===unit).length,2,'UD'+unit);
 for(let unit=1;unit<=14;unit++)assert.equal(CORPUS.filter(d=>d.lang==='grc'&&d.unit===unit).length,2,'Griego UD'+unit);
 assert.equal(new Set([...CORPUS,...CORPUS_RESERVE].map(d=>d.id)).size,45);
 assert.equal(CORPUS[0].id,'lat4');assert.equal(CORPUS[1].id,'gr6');
-for(const d of [...CORPUS,...CORPUS_RESERVE]){
+assert.equal(CORPUS_LEGACY.length,5);
+assert.equal(new Set([...CORPUS,...CORPUS_RESERVE,...CORPUS_LEGACY].map(d=>d.id)).size,50);
+for(const old of CORPUS_LEGACY){const revised=CORPUS.find(d=>d.id===old.replacedBy);assert(revised&&revised.lang===old.lang&&revised.unit===old.unit,old.id);}
+for(const d of [...CORPUS,...CORPUS_RESERVE,...CORPUS_LEGACY]){
   assert.equal(d.sentenceTranslations.length,d.sentences.length,d.id);
   assert.equal(d.translation,d.sentenceTranslations.join(' '),d.id);
   let count=0;const keys=new Set();
@@ -204,6 +207,24 @@ const results=await tp.evaluate(()=>{
 assert(results.total>20);assert(results.weighted>=results.total);assert.deepEqual(tabletErrors,[]);
 console.log('PASS: '+engine+' iPad viewport portrait/landscape, '+results.total+' explicit alternatives, negative controls and stable weighted score.');
 await tablet.close();
+
+const legacyContext=await browser.newContext();
+await legacyContext.addInitScript(()=>{if(!sessionStorage.getItem('legacy-seed')){
+ localStorage.setItem('syntaxis-v1',JSON.stringify({current:'lat3b',exercises:{lat3b:{groups:[{id:'old',level:'segment',ids:[0],m:'Nom. s. n.',f:'Suj.'}],notes:{oppidum:'ciudad'},translations:['Mi traducción antigua'],finished:false,self:{}}}}));
+ sessionStorage.setItem('legacy-seed','1');
+}});
+const lp=await legacyContext.newPage();await lp.goto('http://127.0.0.1:8080/');
+assert.equal(await lp.locator('#exercisePicker').inputValue(),'lat3b');
+assert.match(await lp.locator('#title').textContent(),/versión anterior/);
+assert.match(await lp.locator('#status').textContent(),/1 de 46/);
+assert.equal(await lp.locator('#exercisePicker option[value="lat3b-r2"]').count(),1);
+await lp.locator('#exercisePicker').selectOption('lat3b-r2');assert.match(await lp.locator('#title').textContent(),/construcción de un templo/);assert.match(await lp.locator('#status').textContent(),/0 de 40/);
+await lp.locator('#exercisePicker').selectOption('lat3b');await lp.reload();assert.equal(await lp.locator('#exercisePicker').inputValue(),'lat3b');
+assert.equal(await lp.locator('textarea').first().inputValue(),'Mi traducción antigua');
+lp.once('dialog',d=>d.accept());await lp.locator('#reset').click();assert.equal(await lp.locator('#exercisePicker').inputValue(),'lat3b-r2');
+assert.equal(await lp.locator('#exercisePicker option[value="lat3b"]').count(),0);
+await legacyContext.close();
+console.log('PASS: prior editions preserve saved work and remain hidden in new sessions.');
 const standaloneContext=await browser.newContext();
 const sp=await standaloneContext.newPage();const standaloneErrors=[];sp.on('pageerror',e=>standaloneErrors.push(String(e)));
 await sp.goto(new URL('../Syntaxis.html',import.meta.url).href);

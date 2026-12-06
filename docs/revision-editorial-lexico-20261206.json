@@ -1,0 +1,682 @@
+{
+  "method": "Normalized lemma matching against the complete teacher vocabulary pages and required-by-unit catalog. OCR-free extraction; unmatched forms require manual review, not automatic rejection.",
+  "coverage": [
+    {
+      "id": "lat4",
+      "lang": "la",
+      "unit": 4,
+      "total": 37,
+      "inGeneral": 36,
+      "requiredNow": null,
+      "assisted": 1,
+      "outside": [
+        "antea"
+      ]
+    },
+    {
+      "id": "gr6",
+      "lang": "grc",
+      "unit": 6,
+      "total": 26,
+      "inGeneral": 24,
+      "requiredNow": 18,
+      "assisted": 8,
+      "outside": [
+        "ὁ, ἡ, τό",
+        "καλῶς"
+      ]
+    },
+    {
+      "id": "lat1a",
+      "lang": "la",
+      "unit": 1,
+      "total": 27,
+      "inGeneral": 26,
+      "requiredNow": null,
+      "assisted": 1,
+      "outside": [
+        "et"
+      ]
+    },
+    {
+      "id": "lat1b",
+      "lang": "la",
+      "unit": 1,
+      "total": 24,
+      "inGeneral": 23,
+      "requiredNow": null,
+      "assisted": 1,
+      "outside": [
+        "et"
+      ]
+    },
+    {
+      "id": "lat2a",
+      "lang": "la",
+      "unit": 2,
+      "total": 36,
+      "inGeneral": 35,
+      "requiredNow": null,
+      "assisted": 1,
+      "outside": [
+        "et"
+      ]
+    },
+    {
+      "id": "lat2b",
+      "lang": "la",
+      "unit": 2,
+      "total": 30,
+      "inGeneral": 29,
+      "requiredNow": null,
+      "assisted": 1,
+      "outside": [
+        "et"
+      ]
+    },
+    {
+      "id": "lat3a-r2",
+      "lang": "la",
+      "unit": 3,
+      "total": 29,
+      "inGeneral": 21,
+      "requiredNow": null,
+      "assisted": 8,
+      "outside": [
+        "obscurus, –a, –um",
+        "explico, explicavi, explicatum",
+        "et",
+        "memoria, –æ",
+        "teneo, tenui, tentum",
+        "ego, mei",
+        "vos, vestri / vestrum",
+        "respondeo, respondi, responsum"
+      ]
+    },
+    {
+      "id": "lat3b-r2",
+      "lang": "la",
+      "unit": 3,
+      "total": 28,
+      "inGeneral": 20,
+      "requiredNow": null,
+      "assisted": 8,
+      "outside": [
+        "novus, –a, –um",
+        "architectus, –i",
+        "ego, mei",
+        "vos, vestri / vestrum",
+        "statua, –æ",
+        "faber, –bri",
+        "sculpo, sculpsi, sculptum",
+        "orno, ornavi, ornatum"
+      ]
+    },
+    {
+      "id": "lat4b",
+      "lang": "la",
+      "unit": 4,
+      "total": 33,
+      "inGeneral": 32,
+      "requiredNow": null,
+      "assisted": 1,
+      "outside": [
+        "et"
+      ]
+    },
+    {
+      "id": "lat5a-r2",
+      "lang": "la",
+      "unit": 5,
+      "total": 32,
+      "inGeneral": 24,
+      "requiredNow": null,
+      "assisted": 8,
+      "outside": [
+        "medicus, –i",
+        "is, ea, id",
+        "maritus, –i",
+        "æger, –gra, –grum",
+        "sui, sibi, se, se",
+        "et",
+        "lectus, –i",
+        "surgo, surrexi, surrectum"
+      ]
+    },
+    {
+      "id": "lat5b-r2",
+      "lang": "la",
+      "unit": 5,
+      "total": 31,
+      "inGeneral": 27,
+      "requiredNow": null,
+      "assisted": 4,
+      "outside": [
+        "is, ea, id",
+        "forum, –i",
+        "et",
+        "oratio, orationis"
+      ]
+    },
+    {
+      "id": "lat6a",
+      "lang": "la",
+      "unit": 6,
+      "total": 31,
+      "inGeneral": 28,
+      "requiredNow": null,
+      "assisted": 3,
+      "outside": [
+        "hic, hæc, hoc",
+        "qui, quæ, quod",
+        "ille, illa, illud"
+      ]
+    },
+    {
+      "id": "lat6b",
+      "lang": "la",
+      "unit": 6,
+      "total": 30,
+      "inGeneral": 23,
+      "requiredNow": null,
+      "assisted": 7,
+      "outside": [
+        "hic, hæc, hoc",
+        "qui, quæ, quod",
+        "ego, mei",
+        "ille, illa, illud",
+        "ego + cum",
+        "is, ea, id",
+        "novus, –a, –um"
+      ]
+    },
+    {
+      "id": "lat7a-r2",
+      "lang": "la",
+      "unit": 7,
+      "total": 36,
+      "inGeneral": 30,
+      "requiredNow": null,
+      "assisted": 6,
+      "outside": [
+        "qui, quæ, quod",
+        "comes, comitis",
+        "is, ea, id",
+        "et",
+        "fluctus, –us",
+        "ille, illa, illud"
+      ]
+    },
+    {
+      "id": "lat7b",
+      "lang": "la",
+      "unit": 7,
+      "total": 34,
+      "inGeneral": 30,
+      "requiredNow": null,
+      "assisted": 5,
+      "outside": [
+        "hic, hæc, hoc",
+        "is, ea, id",
+        "res, rei",
+        "et"
+      ]
+    },
+    {
+      "id": "lat8a",
+      "lang": "la",
+      "unit": 8,
+      "total": 38,
+      "inGeneral": 33,
+      "requiredNow": null,
+      "assisted": 5,
+      "outside": [
+        "et",
+        "ipse, ipsa, ipsum",
+        "is, ea, id",
+        "idem, eadem, idem",
+        "quod"
+      ]
+    },
+    {
+      "id": "lat8b",
+      "lang": "la",
+      "unit": 8,
+      "total": 29,
+      "inGeneral": 23,
+      "requiredNow": null,
+      "assisted": 6,
+      "outside": [
+        "idem, eadem, idem",
+        "sui, sibi, se, se",
+        "iam",
+        "ipse, ipsa, ipsum",
+        "quod",
+        "is, ea, id"
+      ]
+    },
+    {
+      "id": "gr1a",
+      "lang": "grc",
+      "unit": 1,
+      "total": 11,
+      "inGeneral": 10,
+      "requiredNow": 0,
+      "assisted": 11,
+      "outside": [
+        "ὁ, ἡ, τό"
+      ]
+    },
+    {
+      "id": "gr1b",
+      "lang": "grc",
+      "unit": 1,
+      "total": 12,
+      "inGeneral": 9,
+      "requiredNow": 0,
+      "assisted": 12,
+      "outside": [
+        "ὁ, ἡ, τό",
+        "ἀγρός, –οῦ",
+        "ἔμπορος, –ου"
+      ]
+    },
+    {
+      "id": "gr2a",
+      "lang": "grc",
+      "unit": 2,
+      "total": 11,
+      "inGeneral": 10,
+      "requiredNow": 0,
+      "assisted": 11,
+      "outside": [
+        "ὁ, ἡ, τό"
+      ]
+    },
+    {
+      "id": "gr2b",
+      "lang": "grc",
+      "unit": 2,
+      "total": 16,
+      "inGeneral": 13,
+      "requiredNow": 0,
+      "assisted": 16,
+      "outside": [
+        "ὁ, ἡ, τό",
+        "σῖτος, –ου",
+        "οἶνος, –ου"
+      ]
+    },
+    {
+      "id": "gr3a",
+      "lang": "grc",
+      "unit": 3,
+      "total": 19,
+      "inGeneral": 18,
+      "requiredNow": 0,
+      "assisted": 19,
+      "outside": [
+        "ὁ, ἡ, τό"
+      ]
+    },
+    {
+      "id": "gr3b",
+      "lang": "grc",
+      "unit": 3,
+      "total": 12,
+      "inGeneral": 11,
+      "requiredNow": 0,
+      "assisted": 12,
+      "outside": [
+        "ὁ, ἡ, τό"
+      ]
+    },
+    {
+      "id": "gr4a",
+      "lang": "grc",
+      "unit": 4,
+      "total": 20,
+      "inGeneral": 19,
+      "requiredNow": 11,
+      "assisted": 9,
+      "outside": [
+        "ὁ, ἡ, τό"
+      ]
+    },
+    {
+      "id": "gr4b",
+      "lang": "grc",
+      "unit": 4,
+      "total": 21,
+      "inGeneral": 16,
+      "requiredNow": 9,
+      "assisted": 12,
+      "outside": [
+        "ὁ, ἡ, τό",
+        "ἀγρός, –οῦ",
+        "σῖτος, –ου",
+        "ἔμπορος, –ου",
+        "ἐκεῖ"
+      ]
+    },
+    {
+      "id": "gr5a",
+      "lang": "grc",
+      "unit": 5,
+      "total": 24,
+      "inGeneral": 20,
+      "requiredNow": 14,
+      "assisted": 11,
+      "outside": [
+        "ὁ, ἡ, τό",
+        "ἀγρός, –οῦ",
+        "ἔλαιον, –ου",
+        "οἶνος, –ου"
+      ]
+    },
+    {
+      "id": "gr5b",
+      "lang": "grc",
+      "unit": 5,
+      "total": 24,
+      "inGeneral": 23,
+      "requiredNow": 17,
+      "assisted": 8,
+      "outside": [
+        "ὁ, ἡ, τό"
+      ]
+    },
+    {
+      "id": "gr6b",
+      "lang": "grc",
+      "unit": 6,
+      "total": 17,
+      "inGeneral": 13,
+      "requiredNow": 6,
+      "assisted": 11,
+      "outside": [
+        "ὁ, ἡ, τό",
+        "ἄρρωστος, –ον",
+        "ἀπαλλάττομαι",
+        "βοήθεια, –ας"
+      ]
+    },
+    {
+      "id": "gr7a",
+      "lang": "grc",
+      "unit": 7,
+      "total": 17,
+      "inGeneral": 11,
+      "requiredNow": 10,
+      "assisted": 7,
+      "outside": [
+        "οὗτος, αὕτη, τοῦτο",
+        "ὁ, ἡ, τό",
+        "ἐκεῖνος, –η, –ο",
+        "αὐτός, –ή, –ό",
+        "ἐγώ, ἐμοῦ",
+        "σύ, σοῦ"
+      ]
+    },
+    {
+      "id": "gr7b",
+      "lang": "grc",
+      "unit": 7,
+      "total": 21,
+      "inGeneral": 17,
+      "requiredNow": 15,
+      "assisted": 6,
+      "outside": [
+        "οὗτος, αὕτη, τοῦτο",
+        "ὁ, ἡ, τό",
+        "αὐτός, –ή, –ό",
+        "ἐκεῖνος, –η, –ο"
+      ]
+    },
+    {
+      "id": "gr8a",
+      "lang": "grc",
+      "unit": 8,
+      "total": 18,
+      "inGeneral": 16,
+      "requiredNow": 13,
+      "assisted": 5,
+      "outside": [
+        "τίς, τί",
+        "ὁ, ἡ, τό"
+      ]
+    },
+    {
+      "id": "gr8b",
+      "lang": "grc",
+      "unit": 8,
+      "total": 23,
+      "inGeneral": 19,
+      "requiredNow": 11,
+      "assisted": 13,
+      "outside": [
+        "ὁ, ἡ, τό",
+        "τίς, τί",
+        "πλοῖον, –ου",
+        "ἔμπορος, –ου"
+      ]
+    },
+    {
+      "id": "gr9a",
+      "lang": "grc",
+      "unit": 9,
+      "total": 18,
+      "inGeneral": 16,
+      "requiredNow": 12,
+      "assisted": 6,
+      "outside": [
+        "ὁ, ἡ, τό",
+        "ὅς, ἥ, ὅ"
+      ]
+    },
+    {
+      "id": "gr9b",
+      "lang": "grc",
+      "unit": 9,
+      "total": 22,
+      "inGeneral": 18,
+      "requiredNow": 14,
+      "assisted": 8,
+      "outside": [
+        "ὁ, ἡ, τό",
+        "ὅς, ἥ, ὅ",
+        "συνέρχομαι",
+        "αὐτός, –ή, –ό"
+      ]
+    },
+    {
+      "id": "gr10a",
+      "lang": "grc",
+      "unit": 10,
+      "total": 19,
+      "inGeneral": 18,
+      "requiredNow": 16,
+      "assisted": 3,
+      "outside": [
+        "ὁ, ἡ, τό"
+      ]
+    },
+    {
+      "id": "gr10b",
+      "lang": "grc",
+      "unit": 10,
+      "total": 23,
+      "inGeneral": 18,
+      "requiredNow": 12,
+      "assisted": 11,
+      "outside": [
+        "ὁ, ἡ, τό",
+        "συνέρχομαι",
+        "θυσία, –ας",
+        "παρασκευάζω",
+        "σιγή, –ῆς"
+      ]
+    },
+    {
+      "id": "gr11a",
+      "lang": "grc",
+      "unit": 11,
+      "total": 21,
+      "inGeneral": 20,
+      "requiredNow": 16,
+      "assisted": 5,
+      "outside": [
+        "ὁ, ἡ, τό"
+      ]
+    },
+    {
+      "id": "gr11b",
+      "lang": "grc",
+      "unit": 11,
+      "total": 22,
+      "inGeneral": 15,
+      "requiredNow": 8,
+      "assisted": 14,
+      "outside": [
+        "ὁ, ἡ, τό",
+        "ἔμπορος, –ου",
+        "αὐτός, –ή, –ό",
+        "σῖτος, –ου",
+        "ἔλαιον, –ου",
+        "φορτίον, –ου",
+        "αὔριον"
+      ]
+    },
+    {
+      "id": "gr12a",
+      "lang": "grc",
+      "unit": 12,
+      "total": 19,
+      "inGeneral": 16,
+      "requiredNow": 15,
+      "assisted": 4,
+      "outside": [
+        "ὁ, ἡ, τό",
+        "αὐτός, –ή, –ό",
+        "ὅς, ἥ, ὅ"
+      ]
+    },
+    {
+      "id": "gr12b",
+      "lang": "grc",
+      "unit": 12,
+      "total": 26,
+      "inGeneral": 24,
+      "requiredNow": 19,
+      "assisted": 7,
+      "outside": [
+        "ὁ, ἡ, τό",
+        "ὅς, ἥ, ὅ"
+      ]
+    },
+    {
+      "id": "gr13a",
+      "lang": "grc",
+      "unit": 13,
+      "total": 20,
+      "inGeneral": 14,
+      "requiredNow": 11,
+      "assisted": 9,
+      "outside": [
+        "οὗτος, αὕτη, τοῦτο",
+        "ὁ, ἡ, τό",
+        "πρότερον",
+        "αὐτός, –ή, –ό",
+        "ὅς, ἥ, ὅ",
+        "ἤδη"
+      ]
+    },
+    {
+      "id": "gr13b",
+      "lang": "grc",
+      "unit": 13,
+      "total": 18,
+      "inGeneral": 15,
+      "requiredNow": 9,
+      "assisted": 9,
+      "outside": [
+        "ὁ, ἡ, τό",
+        "δημιουργός, –οῦ",
+        "ὅς, ἥ, ὅ"
+      ]
+    },
+    {
+      "id": "gr14a",
+      "lang": "grc",
+      "unit": 14,
+      "total": 24,
+      "inGeneral": 21,
+      "requiredNow": 11,
+      "assisted": 13,
+      "outside": [
+        "ὁ, ἡ, τό",
+        "ὅς, ἥ, ὅ",
+        "δημιουργός, –οῦ"
+      ]
+    },
+    {
+      "id": "gr14b",
+      "lang": "grc",
+      "unit": 14,
+      "total": 28,
+      "inGeneral": 27,
+      "requiredNow": 20,
+      "assisted": 8,
+      "outside": [
+        "ὁ, ἡ, τό"
+      ]
+    }
+  ],
+  "changedFlags": [
+    [
+      "gr6",
+      "διδάσκω"
+    ],
+    [
+      "gr6",
+      "βούλομαι"
+    ],
+    [
+      "gr6",
+      "λόγος"
+    ],
+    [
+      "gr6",
+      "λαμβάνω"
+    ],
+    [
+      "gr6",
+      "γίγνομαι"
+    ]
+  ],
+  "missingGloss": [],
+  "duplicates": [],
+  "manualReview": [
+    [
+      "gr6",
+      "ἐθέλω",
+      "glosa por exigibilidad posterior"
+    ],
+    [
+      "lat3a-r2",
+      "respondeo",
+      "glosa conservadora"
+    ],
+    [
+      "lat7b",
+      "res",
+      "glosa conservadora"
+    ],
+    [
+      "lat8b",
+      "iam",
+      "glosa conservadora"
+    ]
+  ],
+  "note": "Direct checks recovered defendo, celeriter, de and nox in the Latin glossary; the Greek source has the spelling ἐκκλεσία for ἐκκλησία. Unconfirmed Latin lemmas are glossed instead of presumed exigible. Grammar aids and variants are not counted as omissions. Full vocabulary and required-unit matching are separate."
+}

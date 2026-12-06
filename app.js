@@ -68,8 +68,19 @@ function build(doc){
  });
  return {tokens,groups,alternatives};
 }
+function hasSavedWork(id){
+ const v=db.exercises?.[id];if(!v||typeof v!=="object")return false;
+ return !!(v.finished||v.groups?.length||Object.keys(v.notes||{}).length||Object.keys(v.self||{}).length||Number(v.sentenceIndex)>0||(Array.isArray(v.translations)&&v.translations.some(t=>typeof t==="string"&&t.trim())));
+}
+function legacyTexts(lang){return (window.CORPUS_LEGACY||[]).filter(x=>x.lang===lang&&hasSavedWork(x.id))}
+function resolveExercise(id){
+ const active=CORPUS.find(x=>x.id===id);if(active)return active;
+ const previous=(window.CORPUS_LEGACY||[]).find(x=>x.id===id);
+ if(previous)return hasSavedWork(id)?previous:CORPUS.find(x=>x.id===previous.replacedBy);
+ return null;
+}
 function open(id){
- d=CORPUS.find(x=>x.id===id)||CORPUS[0];db.exercises??={};st=db.exercises[d.id]??=fresh();st.groups??=[];st.notes??={};st.translations??=[];st.self??={};uid=Date.now();analysisLevel="segment";({tokens:words,groups:truth,alternatives}=build(d));db.current=d.id;db.ui.lastExercises[d.lang]=d.id;mode=st.finished?"solution":"work";selecting=false;anchor=null;selected=[];editId=null;lexId=null;lexOpen=false;editorDirty=false;sheetExpanded=false;lexCollapsed=false;reviewIndex=-1;reviewIds=[];activeSentence=Math.min(d.sentences.length-1,Math.max(0,Number(st.sentenceIndex)||0));$("editor").hidden=true;$("error").textContent="";document.body.dataset.lang=d.lang;$("unit").textContent=(d.lang==="la"?"Latín I":"Griego I")+" · Unidad "+d.unit+" · "+d.wordCount+" palabras";$("title").textContent=d.title;$("lexBody").hidden=true;$("lexEmpty").hidden=false;$("details").hidden=true;persist();renderAll();syncInspector()
+ d=resolveExercise(id)||CORPUS[0];db.exercises??={};st=db.exercises[d.id]??=fresh();st.groups??=[];st.notes??={};st.translations??=[];st.self??={};uid=Date.now();analysisLevel="segment";({tokens:words,groups:truth,alternatives}=build(d));db.current=d.id;db.ui.lastExercises[d.lang]=d.id;mode=st.finished?"solution":"work";selecting=false;anchor=null;selected=[];editId=null;lexId=null;lexOpen=false;editorDirty=false;sheetExpanded=false;lexCollapsed=false;reviewIndex=-1;reviewIds=[];activeSentence=Math.min(d.sentences.length-1,Math.max(0,Number(st.sentenceIndex)||0));$("editor").hidden=true;$("error").textContent="";document.body.dataset.lang=d.lang;$("unit").textContent=(d.lang==="la"?"Latín I":"Griego I")+" · Unidad "+d.unit+" · "+d.wordCount+" palabras";$("title").textContent=d.title+(d.replacedBy?" (versión anterior)":"");$("lexBody").hidden=true;$("lexEmpty").hidden=false;$("details").hidden=true;persist();renderAll();syncInspector()
 }
 function assess(){
  const actual=new Map(st.groups.map(g=>[groupKey(g),g]));
@@ -98,16 +109,18 @@ function renderNav(){
  for(const [lang,label] of [["la","Latín I"],["grc","Griego I"]]){
    const texts=courseTexts(lang),button=elem("button","courseButton",label);
    button.type="button";button.id="course-"+lang;button.dataset.course=lang;button.setAttribute("aria-pressed",String(d.lang===lang));button.disabled=!texts.length;
-   button.onclick=()=>{if(d.lang===lang||!guardDraft())return;const remembered=texts.find(x=>x.id===db.ui.lastExercises[lang]);open((remembered||texts[0]).id);$("course-"+lang).focus({preventScroll:true})};
+   button.onclick=()=>{if(d.lang===lang||!guardDraft())return;const last=resolveExercise(db.ui.lastExercises[lang]);const remembered=last?.lang===lang?last:null;open((remembered||texts[0]).id);$("course-"+lang).focus({preventScroll:true})};
    switcher.append(button);
  }
  const picker=elem("select");picker.id="exercisePicker";picker.setAttribute("aria-label","Elegir texto de "+(d.lang==="la"?"Latín I":"Griego I"));
  const units=new Map(),texts=courseTexts(d.lang);
  texts.forEach(x=>{const label="UD"+x.unit;let group=units.get(label);if(!group){group=elem("optgroup");group.label=label;units.set(label,group);picker.append(group)}group.append(new Option(x.title,x.id))});
+ const previous=legacyTexts(d.lang);
+ if(previous.length){const group=elem("optgroup");group.label="Versiones anteriores con progreso";previous.sort((a,b)=>a.unit-b.unit||a.id.localeCompare(b.id)).forEach(x=>group.append(new Option("UD"+x.unit+" · "+x.title,x.id)));picker.append(group)}
  picker.value=d.id;picker.onchange=()=>{if(picker.value&&guardDraft()){open(picker.value);$("exercisePicker").focus({preventScroll:true})}else picker.value=d.id};
  const pickerRow=elem("div","coursePicker"),pickerLabel=elem("label","","Texto");pickerLabel.htmlFor=picker.id;
  pickerRow.append(pickerLabel,picker);
- const count=elem("span","courseCount",texts.length+" "+(texts.length===1?"texto":"textos")+" · "+units.size+" "+(units.size===1?"unidad":"unidades"));count.setAttribute("aria-live","polite");
+ const count=elem("span","courseCount",texts.length+" "+(texts.length===1?"texto":"textos")+" · "+units.size+" "+(units.size===1?"unidad":"unidades")+(previous.length?" · "+previous.length+" "+(previous.length===1?"versión anterior":"versiones anteriores"):""));count.setAttribute("aria-live","polite");
  root.append(switcher,pickerRow,count);
 }
 function renderLegend(){$("legend").replaceChildren();availableFunctions().forEach(([f,n])=>{let s=elem("span","",f+" · "+n);s.style.setProperty("--syn",color(f));$("legend").append(s)})}

@@ -52,3 +52,7 @@ Al analizar una palabra o sintagma, la forma seleccionada, la vista previa y los
 ### Selector de asignatura
 
 El selector segmentado separa Latín I (verde) y Griego I (azul), también en modo oscuro; el desplegable muestra exclusivamente los textos de la asignatura activa, agrupados por unidad. Se recuerda de forma independiente el último texto de cada asignatura, sin modificar los identificadores, las anotaciones, las traducciones ni el historial guardado. Cambiar de asignatura protege los análisis sin guardar. Los colores de funciones sintácticas se conservan.
+
+### Revisión editorial del corpus
+
+Se han revisado los 44 textos como lecturas: se han sustituido doce textos griegos y cinco latinos y se han ajustado cuatro textos griegos adicionales. Los anteriores ejercicios latinos revisados se mantienen con su identificador y se muestran exclusivamente si existe progreso guardado. Las nuevas ediciones utilizan identificadores nuevos; así no se reinterpretan índices de palabras de una edición anterior. Véase [el informe editorial y léxico](docs/revision-editorial-20261206.md).
