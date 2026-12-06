@@ -5,41 +5,73 @@ import vm from 'node:vm';
 import { createHash } from 'node:crypto';
 const corpusSource=readFileSync(new URL('../corpus.js',import.meta.url),'utf8');
 const sandbox={window:{}};vm.runInNewContext(corpusSource,sandbox);
-const {CORPUS,CORPUS_RESERVE}=sandbox.window;
-assert.equal(CORPUS.length,17);
+const {CORPUS,CORPUS_RESERVE,CORPUS_LEGACY}=sandbox.window;
+assert.equal(CORPUS.length,44);
 assert.equal(CORPUS_RESERVE.length,1);
 for(let unit=1;unit<=8;unit++)assert.equal(CORPUS.filter(d=>d.lang==='la'&&d.unit===unit).length,2,'UD'+unit);
-assert.equal(new Set([...CORPUS,...CORPUS_RESERVE].map(d=>d.id)).size,18);
+for(let unit=1;unit<=14;unit++)assert.equal(CORPUS.filter(d=>d.lang==='grc'&&d.unit===unit).length,2,'Griego UD'+unit);
+assert.equal(new Set([...CORPUS,...CORPUS_RESERVE].map(d=>d.id)).size,45);
 assert.equal(CORPUS[0].id,'lat4');assert.equal(CORPUS[1].id,'gr6');
-for(const d of [...CORPUS,...CORPUS_RESERVE]){
+assert.equal(CORPUS_LEGACY.length,5);
+assert.equal(new Set([...CORPUS,...CORPUS_RESERVE,...CORPUS_LEGACY].map(d=>d.id)).size,50);
+for(const old of CORPUS_LEGACY){const revised=CORPUS.find(d=>d.id===old.replacedBy);assert(revised&&revised.lang===old.lang&&revised.unit===old.unit,old.id);}
+// Validate function labels before launching either browser. These are the editor's admitted labels.
+const clauseFunctions=new Set(["Suj.","CD","CI","CN","Atr.","CC","CAdj."]);
+const segmentFunctions=new Set(["Suj.","CD","V","Atr.","CI","CN","CC","CPred. Suj.","CPred. CD","CRV","CAdj.","CAg.","Apos.","Apel.","Nx.","Part.","Dat. pos.","CInf."]);
+for(const d of [...CORPUS,...CORPUS_RESERVE,...CORPUS_LEGACY]){
   assert.equal(d.sentenceTranslations.length,d.sentences.length,d.id);
   assert.equal(d.translation,d.sentenceTranslations.join(' '),d.id);
   let count=0;const keys=new Set();
   for(const sentence of d.sentences)for(const a of sentence){
     assert.equal(a.length,5,d.id);assert(a.every(x=>typeof x==='string'&&x.trim()),d.id);
+    assert(segmentFunctions.has(a[2]),d.id+': invalid segment function '+a[2]);
     const lemmas=a[4].split(' ');assert.equal(a[0].split(/\s+/).length,lemmas.length,d.id+': '+a[0]);count+=lemmas.length;
     for(const k of lemmas){keys.add(k);const l=d.lexicon[k];assert(l&&l[0]&&typeof l[2]==='boolean',d.id+': '+k);assert(l[2]||l[3]&&l[3]!=='PENDIENTE DE REVISIÓN',d.id+': '+k);}
     if(d.lang==='la'&&d.unit<3){assert(!/ pas\.| act\.| imper\./.test(a[1]));assert(!a[1].startsWith('Inf. '));}
     if(d.lang==='la'&&d.unit<4)assert(!/ perf\.| plusc\./.test(a[1]));
     if(d.lang==='la'&&d.unit<7)assert(!/ fut\./.test(a[1]));
+    if(d.lang==='grc'){
+      if(d.unit<4)assert(!a[1].startsWith('Prep.'),d.id);
+      if(d.unit<5)assert(!['Nx.','Part.'].includes(a[1]),d.id);
+      if(d.unit<6)assert(!a[1].startsWith('Inf.')&&!/ (med|pas|med.-pas)\./.test(a[1]),d.id);
+      if(d.unit<10)assert(!a[1].startsWith('Partic.'),d.id);
+      if(d.unit<11)assert(!/ (impf|fut)\./.test(a[1]),d.id);
+      if(d.unit<12)assert(!/ aor\./.test(a[1]),d.id);
+      if(d.unit<13)assert(!/ (perf|plusc)\./.test(a[1]),d.id);
+    }
   }
   assert.equal(count,d.wordCount,d.id);assert(count>=40&&count<=60,d.id);
   assert.equal(keys.size,Object.keys(d.lexicon).length,d.id);
   for(const [si,first,last,m,f,tr,note] of d.clauses||[]){
-    assert(d.unit>=6&&d.lang==='la');assert(first>=0&&last>=first&&last<d.sentences[si].length);
-    assert(['Rel.','Inf. no conc.','Causal'].includes(m));assert(m==='Rel.'||d.unit>=8);
-    assert(tr&&note&&f);
-    if(m==='Rel.')assert(d.sentences[si].slice(first,last+1).some(a=>a[4].split(' ').includes('qui')));
+    assert(d.lang==='la'?d.unit>=6:d.unit>=9);assert(first>=0&&last>=first&&last<d.sentences[si].length);
+    if(d.lang==='la'){assert(['Rel.','Inf. no conc.','Causal'].includes(m));assert(m==='Rel.'||d.unit>=8);}
+    else {assert(['Rel.','Gen. abs.'].includes(m));assert(m==='Rel.'||d.unit>=10);}
+    assert(tr&&note&&clauseFunctions.has(f),d.id+': invalid clause function '+f);
+    if(m==='Rel.')assert(d.sentences[si].slice(first,last+1).some(a=>a[4].split(' ').includes(d.lang==='la'?'qui':'rel')));
+    if(m==='Gen. abs.')assert(d.sentences[si].slice(first,last+1).some(a=>a[1].startsWith('Partic.')&&a[1].includes('Gen.')));
     if(m==='Causal')assert.equal(d.sentences[si][first][4],'quod');
     if(m==='Inf. no conc.')assert(d.sentences[si].slice(first,last+1).some(a=>a[1].startsWith('Inf.')&&a[2]==='V'));
   }
   for(const [si,first,last,m,f,tr,note] of d.alternatives||[]){
-    assert(d.lang==='la'&&d.sentences[si]&&first>=0&&last>=first&&last<d.sentences[si].length,d.id);
-    assert(m&&f&&tr&&note,d.id);
+    assert(d.sentences[si]&&first>=0&&last>=first&&last<d.sentences[si].length,d.id);
+    assert(m&&segmentFunctions.has(f)&&tr&&note,d.id+': invalid alternative function '+f);
     assert(first!==last||m!==d.sentences[si][first][1]||f!==d.sentences[si][first][2],d.id);
   }
   assert(d.vocabularyChecked,d.id);
 }
+// Focused regressions for the philological corrections.
+const audited=id=>CORPUS.find(d=>d.id===id);
+assert.equal(audited('lat4b').sentences[0][0][1],'Abl. s. f.');
+assert(audited('lat4b').alternatives.some(a=>a[0]===0&&a[1]===0&&a[3]==='Adv.'));
+assert.equal(audited('gr8b').sentences[2][1][0],'τὰ πλοῖά');
+assert.equal(audited('gr8b').sentences[2][2][0],'ἐστιν;');
+assert.equal(audited('gr8b').sentences[3][2][0],'τῆς πόλεώς');
+assert.equal(audited('gr11b').sentences[3][1][1],'Nom. pl. n.');
+assert.equal(audited('gr11b').sentences[3][3][1],'3.ª s. pres. ind. act.');
+assert.equal(audited('gr13a').sentences[3][3][0],'ἔλαβεν');
+assert.deepEqual(Array.from(audited('gr13a').clauses[0].slice(0,6)),[3,1,3,'Rel.','CN','que recibió el libro']);
+assert.equal(audited('gr13b').sentences[0][2][0],'κατεσκευάκασιν.');
+assert(audited('gr6b').alternatives.some(a=>a[0]===3&&a[1]===2&&a[3]==='Inf. med.-pas.'&&a[4]==='CInf.'));
 const standalone=readFileSync(new URL('../Syntaxis.html',import.meta.url),'utf8');
 assert(standalone.includes(corpusSource));
 const pwaHTML=readFileSync(new URL('../index.html',import.meta.url),'utf8'),sw=readFileSync(new URL('../sw.js',import.meta.url),'utf8');
@@ -74,10 +106,10 @@ page.once('dialog',d=>d.accept());await page.locator('#finish').tap();assert.mat
 await word(0).tap();assert.match(await page.locator('#detailText').textContent(),/Los soldados romanos/);
 assert.equal(await page.locator('.reference').count(),7);
 await page.reload();assert.match(await page.locator('#status').textContent(),/Solución interactiva/);
-await page.locator('#exercisePicker').selectOption('gr6');assert.match(await page.locator('#status').textContent(),/0 de 51/);
-assert.equal(await word(0).textContent(),'ὁ');
-await page.locator('#exercisePicker').selectOption('lat4');assert.match(await page.locator('#score').textContent(),/^2 de 39/);
-assert.equal(await page.locator('textarea').first().inputValue(),'Los soldados romanos llegaron a la ciudad.');
+await page.locator('#course-grc').click();assert.equal(await page.locator('#course-grc').getAttribute('aria-pressed'),'true');assert.equal(await page.locator('body').getAttribute('data-lang'),'grc');assert.equal(await page.locator('#exercisePicker option[value^="lat"]').count(),0);await page.locator('#exercisePicker').selectOption('gr6');assert.match(await page.locator('#status').textContent(),/0 de 51/);
+assert.equal(await word(0).textContent(),'ὁ');assert.equal(await page.locator('#exercisePicker option').count(),28);await page.reload();assert.equal(await page.locator('#exercisePicker').inputValue(),'gr6');
+await page.locator('#course-la').click();assert.equal(await page.locator('#course-la').getAttribute('aria-pressed'),'true');assert.equal(await page.locator('body').getAttribute('data-lang'),'la');assert.equal(await page.locator('#exercisePicker').inputValue(),'lat4');assert.equal(await page.locator('#exercisePicker option[value^="gr"]').count(),0);await page.locator('#exercisePicker').selectOption('lat4');assert.match(await page.locator('#score').textContent(),/^2 de 39/);
+assert.equal(await page.locator('textarea').first().inputValue(),'Los soldados romanos llegaron a la ciudad.');assert.equal(await page.locator('#exercisePicker option').count(),16);await page.locator('#course-grc').click();assert.equal(await page.locator('#exercisePicker').inputValue(),'gr6');await page.locator('#course-la').click();assert.equal(await page.locator('#exercisePicker').inputValue(),'lat4');
 await page.evaluate(()=>navigator.serviceWorker.ready);await page.waitForFunction(()=>!!navigator.serviceWorker.controller);
 await context.setOffline(true);await page.reload();assert.match(await page.locator('#title').textContent(),/El regreso/);
 assert.deepEqual(errors,[]);console.log('PASS: mobile touch, morphology, solution, persistence, offline.');
@@ -109,16 +141,17 @@ const counts=await ep.evaluate(()=>{
   window.confirm=()=>true;
   const report=[];
   for(const d of window.CORPUS){
-    const picker=$('exercisePicker');picker.value=d.id;picker.dispatchEvent(new Event('change'));
+    $('course-'+d.lang).click();const picker=$('exercisePicker');picker.value=d.id;picker.dispatchEvent(new Event('change'));
     let offset=0,groups=0;const spans=[];
     for(const sentence of d.sentences){let row=[];for(const a of sentence){
       const size=a[0].split(/\s+/).length,from=offset,to=offset+size-1;offset+=size;row.push([from,to]);choose(from,to);
-      const m=a[1].split(' ');let type=m[0]==='Prep.'?'prep':m[0]==='Inf.'?'inf':/^[123]\.ª$/.test(m[0])?'verb':m[0]==='Adv.'?'adv':m[0]==='Nx.'?'nx':m[0]==='Part.'?'part':'nominal';
+      const m=a[1].split(' ');let type=m[0]==='Prep.'?'prep':m[0]==='Inf.'?'inf':/^[123]\.ª$/.test(m[0])?'verb':m[0]==='Adv.'?'adv':m[0]==='Nx.'?'nx':m[0]==='Part.'?'part':m[0]==='Partic.'?'ptc':'nominal';
       select('type',type);
       if(type==='nominal'){select('case',m[0]);select('number',m[1]||'none');select('gender',m[2]||'none')}
       if(type==='prep'){select('case',m[2]);select('number',m[3])}
       if(type==='verb'){select('person',m[0]);select('number',m[1]);select('tense',m[2]);select('mood',m[3]);if($('field-voice'))select('voice',m[4])}
       if(type==='inf'){if($('field-tense'))select('tense',m[1]);if($('field-voice'))select('voice',m[$('field-tense')?2:1])}
+      if(type==='ptc'){select('tense',m[1]);select('voice',m[2]);select('case',m[3]);select('number',m[4]);select('gender',m[5])}
       select('function',a[2]);save();groups++;
     }spans.push(row)}
     if(d.clauses?.length){$('clauseLevel').click();for(const [si,first,last,m,f] of d.clauses){choose(spans[si][first][0],spans[si][last][1]);select('type',m);select('function',f);save();groups++}}
@@ -127,7 +160,7 @@ const counts=await ep.evaluate(()=>{
   }
   return report;
 });
-assert.equal(counts.length,17);assert.deepEqual(fullErrors,[]);assert.deepEqual(exhaustiveErrors,[]);
+assert.equal(counts.length,44);assert.deepEqual(fullErrors,[]);assert.deepEqual(exhaustiveErrors,[]);
 console.log('PASS: overlapping syntagms/clauses, persistence, and full editor roundtrip for '+counts.length+' exercises / '+counts.reduce((s,x)=>s+x[1],0)+' reference units.');
 await exhaustive.close();
 const tablet=await browser.newContext({viewport:{width:820,height:1180},hasTouch:true,isMobile:true,deviceScaleFactor:2});
@@ -135,8 +168,8 @@ const tp=await tablet.newPage();const tabletErrors=[];tp.on('pageerror',e=>table
 await tp.goto('http://127.0.0.1:8080/');await tp.locator('#fullMode').tap();
 for(const viewport of [{width:820,height:1180},{width:1180,height:820}]){
  await tp.setViewportSize(viewport);
- for(const id of ['lat1a','lat6a','lat8a']){
-  await tp.locator('#exercisePicker').selectOption(id);
+ for(const id of ['lat1a','lat6a','lat8a','gr1a','gr10a','gr13b']){
+  await tp.locator(id.startsWith('lat')?'#course-la':'#course-grc').click();await tp.locator('#exercisePicker').selectOption(id);
   assert(await tp.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+2),'horizontal overflow '+id+' '+JSON.stringify(viewport));
   await tp.locator('#select').tap();await tp.locator('[data-word="0"]').tap();await tp.locator('[data-word="0"]').tap();
   assert(await tp.locator('#editor').isVisible());if(viewport.width<=900)await tp.locator('#sheetClose').tap();else await tp.locator('#editorClose').tap();
@@ -148,15 +181,16 @@ const results=await tp.evaluate(()=>{
  const select=(name,value)=>{const b=document.querySelector('[data-field="'+name+'"][data-value="'+value+'"]');check(b,'missing '+name+': '+value);b.click();const e=$('field-'+name);check(e&&e.value===value,'unrepresentable '+name+': '+value)};
  const choose=(from,to)=>{$('select').click();document.querySelector('[data-word="'+from+'"]').click();document.querySelector('[data-word="'+to+'"]').click()};
  const save=()=>{$('save').click();check($('editor').hidden,$('error').textContent)};
- const open=id=>{const picker=$('exercisePicker');picker.value=id;picker.dispatchEvent(new Event('change'));$('reset').click()};
+ const open=id=>{$('course-'+window.CORPUS.find(d=>d.id===id).lang).click();const picker=$('exercisePicker');picker.value=id;picker.dispatchEvent(new Event('change'));$('reset').click()};
  window.confirm=()=>true;
  const enter=(m,f,from,to)=>{
-  choose(from,to);const p=m.split(' ');const type=p[0]==='Prep.'?'prep':p[0]==='Inf.'?'inf':/^[123]\.ª$/.test(p[0])?'verb':p[0]==='Adv.'?'adv':p[0]==='Nx.'?'nx':p[0]==='Part.'?'part':'nominal';
+  choose(from,to);const p=m.split(' ');const type=p[0]==='Prep.'?'prep':p[0]==='Inf.'?'inf':/^[123]\.ª$/.test(p[0])?'verb':p[0]==='Adv.'?'adv':p[0]==='Nx.'?'nx':p[0]==='Part.'?'part':p[0]==='Partic.'?'ptc':'nominal';
   select('type',type);
   if(type==='nominal'){select('case',p[0]);select('number',p[1]||'none');select('gender',p[2]||'none')}
   if(type==='prep'){select('case',p[2]);select('number',p[3])}
   if(type==='verb'){select('person',p[0]);select('number',p[1]);select('tense',p[2]);select('mood',p[3]);if($('field-voice'))select('voice',p[4])}
   if(type==='inf'){if($('field-tense'))select('tense',p[1]);if($('field-voice'))select('voice',p[$('field-tense')?2:1])}
+      if(type==='ptc'){select('tense',p[1]);select('voice',p[2]);select('case',p[3]);select('number',p[4]);select('gender',p[5])}
   select('function',f);save();
  };
  const offsets=d=>{let n=0;return d.sentences.map(s=>s.map(a=>{const from=n;n+=a[0].split(/\s+/).length;return [from,n-1]}))};
@@ -190,6 +224,24 @@ const results=await tp.evaluate(()=>{
 assert(results.total>20);assert(results.weighted>=results.total);assert.deepEqual(tabletErrors,[]);
 console.log('PASS: '+engine+' iPad viewport portrait/landscape, '+results.total+' explicit alternatives, negative controls and stable weighted score.');
 await tablet.close();
+
+const legacyContext=await browser.newContext();
+await legacyContext.addInitScript(()=>{if(!sessionStorage.getItem('legacy-seed')){
+ localStorage.setItem('syntaxis-v1',JSON.stringify({current:'lat3b',exercises:{lat3b:{groups:[{id:'old',level:'segment',ids:[0],m:'Nom. s. n.',f:'Suj.'}],notes:{oppidum:'ciudad'},translations:['Mi traducción antigua'],finished:false,self:{}}}}));
+ sessionStorage.setItem('legacy-seed','1');
+}});
+const lp=await legacyContext.newPage();await lp.goto('http://127.0.0.1:8080/');
+assert.equal(await lp.locator('#exercisePicker').inputValue(),'lat3b');
+assert.match(await lp.locator('#title').textContent(),/versión anterior/);
+assert.match(await lp.locator('#status').textContent(),/1 de 46/);
+assert.equal(await lp.locator('#exercisePicker option[value="lat3b-r2"]').count(),1);
+await lp.locator('#exercisePicker').selectOption('lat3b-r2');assert.match(await lp.locator('#title').textContent(),/construcción de un templo/);assert.match(await lp.locator('#status').textContent(),/0 de 40/);
+await lp.locator('#exercisePicker').selectOption('lat3b');await lp.reload();assert.equal(await lp.locator('#exercisePicker').inputValue(),'lat3b');
+assert.equal(await lp.locator('textarea').first().inputValue(),'Mi traducción antigua');
+lp.once('dialog',d=>d.accept());await lp.locator('#reset').click();assert.equal(await lp.locator('#exercisePicker').inputValue(),'lat3b-r2');
+assert.equal(await lp.locator('#exercisePicker option[value="lat3b"]').count(),0);
+await legacyContext.close();
+console.log('PASS: prior editions preserve saved work and remain hidden in new sessions.');
 const standaloneContext=await browser.newContext();
 const sp=await standaloneContext.newPage();const standaloneErrors=[];sp.on('pageerror',e=>standaloneErrors.push(String(e)));
 await sp.goto(new URL('../Syntaxis.html',import.meta.url).href);

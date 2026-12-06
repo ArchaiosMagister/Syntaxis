@@ -1,0 +1,576 @@
+[
+  {
+    "id": "lat4b",
+    "sentence": 1,
+    "why": "Ablativo temporal como referencia principal, alternativa adverbial conservada; sin cambio de texto."
+  },
+  {
+    "id": "lat3a-r2",
+    "sentence": 4,
+    "segment": 3,
+    "before": [
+      "poetarum",
+      "Gen. pl. m.",
+      "CN",
+      "de poetas",
+      "poeta"
+    ],
+    "after": [
+      "poetæ",
+      "Gen. s. m.",
+      "CN",
+      "del poeta",
+      "poeta"
+    ],
+    "why": "El relato siguiente pertenece al mismo poeta, no a un referente indefinido plural."
+  },
+  {
+    "id": "lat5a-r2",
+    "sentence": 3,
+    "segment": 8,
+    "before": [
+      "bene",
+      "Adv.",
+      "CC",
+      "bien",
+      "bene"
+    ],
+    "after": [
+      "male",
+      "Adv.",
+      "CC",
+      "mal",
+      "male"
+    ],
+    "why": "Coherencia clínica: el paciente se encontraba mal antes de levantarse de la cama."
+  },
+  {
+    "id": "lat5a-r2",
+    "sentence": 3,
+    "segment": 5,
+    "before": [
+      "sed",
+      "Nx.",
+      "Nx.",
+      "pero",
+      "sed"
+    ],
+    "after": [
+      "et",
+      "Nx.",
+      "Nx.",
+      "y",
+      "et"
+    ],
+    "why": "Conjunción copulativa, no adversativa, acorde con el cuadro médico."
+  },
+  {
+    "id": "lat7a-r2",
+    "sentence": 3,
+    "segment": 1,
+    "before": [
+      "Legato",
+      "Dat. s. m.",
+      "Dat. pos.",
+      "el legado tiene",
+      "legatus"
+    ],
+    "after": [
+      "Legato",
+      "Dat. s. m.",
+      "Dat. pos.",
+      "al legado",
+      "legatus"
+    ],
+    "why": "Glosa literal del dativo posesivo; la traducción global sigue siendo «el legado tiene»."
+  },
+  {
+    "id": "gr1a",
+    "sentence": 2,
+    "before": "ὁ δῆμος τῶν νόμων φίλος ἐστίν.",
+    "after": "οἱ νόμοι τοῦ δήμου εἰσίν.",
+    "why": "Genitivo de pertenencia predicativo en vez del calco «amigo de las leyes»."
+  },
+  {
+    "id": "gr1a",
+    "sentence": 3,
+    "before": "οἱ νόμοι τοῦ δήμου κύριοί εἰσιν.",
+    "after": "ὁ τύραννος τοῦ δήμου κύριός ἐστιν.",
+    "why": "Contraste entre leyes de la comunidad y poder personal; acento añadido ante enclítica."
+  },
+  {
+    "id": "gr2a",
+    "sentence": 3,
+    "before": "ὁ ἰατρὸς τοῖς φίλοις δῶρα παρέχει.",
+    "after": "ὁ ἰατρὸς τοῖς φίλοις βιβλία παρέχει.",
+    "why": "Regalos sustituidos por libros, objeto central del texto."
+  },
+  {
+    "id": "gr2a",
+    "sentence": 4,
+    "before": "οἱ δοῦλοι τὰ δῶρα τοῦ ἰατροῦ φέρουσιν.",
+    "after": "οἱ δοῦλοι τὰ βιβλία τοῦ ἰατροῦ φέρουσιν.",
+    "why": "Continuidad referencial."
+  },
+  {
+    "id": "gr2a",
+    "sentence": 7,
+    "before": "ὁ ἰατρὸς τοῖς φίλοις τὰ βιβλία παρέχει.",
+    "after": "οἱ φίλοι τὸν φιλόσοφον θαυμάζουσιν.",
+    "why": "Evitar reiteración de la entrega de libros."
+  },
+  {
+    "id": "gr2b",
+    "sentence": 7,
+    "segment": 3,
+    "before": [
+      "τοὺς λόγους",
+      "Ac. pl. m.",
+      "CD",
+      "las cuentas",
+      "a word"
+    ],
+    "after": [
+      "τοὺς λόγους",
+      "Ac. pl. m.",
+      "CD",
+      "las cuentas",
+      "a word"
+    ],
+    "why": "λόγος puede significar cuenta o cálculo en este contexto económico."
+  },
+  {
+    "id": "gr3a",
+    "sentence": 2,
+    "before": "ἡ σοφία δῶρον τῆς θεᾶς ἐστιν.",
+    "after": "ἡ θεὰ τοῖς ἀνθρώποις τέχνην παρέχει.",
+    "why": "La relación de Atenea con la τέχνη enlaza mito y culto."
+  },
+  {
+    "id": "gr3a",
+    "sentence": 3,
+    "before": "ὁ φιλόσοφος τοῖς πολίταις τὴν ἀλήθειαν λέγει.",
+    "after": "οἱ πολῖται τῇ θεᾷ δῶρα πέμπουσιν.",
+    "why": "Práctica cultual coherente."
+  },
+  {
+    "id": "gr3a",
+    "sentence": 4,
+    "before": "οἱ μαθηταὶ τοῦ φιλοσόφου τὴν ἀδικίαν φεύγουσιν.",
+    "after": "οἱ ποιηταὶ μύθους τῆς θεᾶς λέγουσιν.",
+    "why": "Genitivo adnominal de tema."
+  },
+  {
+    "id": "gr3a",
+    "sentence": 5,
+    "before": "ὁ φιλόσοφος τῷ δήμῳ τοὺς μαθητὰς παιδεύει.",
+    "after": "οἱ μαθηταὶ τοὺς μύθους τῶν ποιητῶν ἀναγιγνώσκουσιν.",
+    "why": "El motivo narrativo tiene continuidad."
+  },
+  {
+    "id": "gr3a",
+    "sentence": 6,
+    "before": "οἱ μαθηταὶ τὴν σοφίαν τῆς θεᾶς ἔχουσιν.",
+    "after": "οἱ πολῖται ἱερὸν τῆς Ἀθηνᾶς ἔχουσιν.",
+    "why": "Vuelta al culto cívico."
+  },
+  {
+    "id": "gr3a",
+    "sentence": 7,
+    "before": "ἡ δίκη τῷ δήμῳ ἐλευθερίαν φέρει.",
+    "after": "οἱ ξένοι τὸ ἱερὸν τῆς θεᾶς θαυμάζουσιν.",
+    "why": "Conclusión temática."
+  },
+  {
+    "id": "gr3b",
+    "sentence": 6,
+    "before": "ὁ ναύτης τοῖς μαθηταῖς βιβλία φέρει.",
+    "after": "ὁ ναύτης τοῖς φίλοις βιβλία φέρει.",
+    "why": "El referente es el mismo grupo de amigos."
+  },
+  {
+    "id": "gr3b",
+    "sentence": 7,
+    "before": "οἱ μαθηταὶ τῷ ναύτῃ ἐπιστολὰς γράφουσιν.",
+    "after": "οἱ φίλοι τῷ ναύτῃ ἐπιστολὰς γράφουσιν.",
+    "why": "Correspondencia recíproca como cierre."
+  },
+  {
+    "id": "gr5a",
+    "sentence": 1,
+    "segment": 2,
+    "before": [
+      "πολλοὶ ἀγροί",
+      "Nom. pl. m.",
+      "Suj.",
+      "muchos campos",
+      "many field"
+    ],
+    "after": [
+      "πολλοὶ ἀγροί",
+      "Nom. pl. m.",
+      "Suj.",
+      "muchos campos",
+      "many field"
+    ],
+    "why": "El oxítono mantiene la aguda ante εἰσιν."
+  },
+  {
+    "id": "gr5a",
+    "sentence": 1,
+    "segment": 3,
+    "before": [
+      "εἰσιν.",
+      "3.ª pl. pres. ind. act.",
+      "V",
+      "hay",
+      "eimi"
+    ],
+    "after": [
+      "εἰσιν.",
+      "3.ª pl. pres. ind. act.",
+      "V",
+      "hay",
+      "eimi"
+    ],
+    "why": "Forma enclítica de εἰμί después de oxítono."
+  },
+  {
+    "id": "gr5a",
+    "sentence": 3,
+    "before": "οἱ μὲν ἀγροὶ μικροί, οἱ δὲ μεγάλοι.",
+    "after": "οἱ μὲν ἀγροὶ μικροί εἰσιν, οἱ δὲ μεγάλοι εἰσίν.",
+    "why": "Cópulas explícitas para analizar las dos coordinadas; μεγάλοι es paroxítono."
+  },
+  {
+    "id": "gr5a",
+    "sentence": 3,
+    "segment": 5,
+    "before": [
+      "μεγάλοι",
+      "Nom. pl. m.",
+      "Atr.",
+      "grandes",
+      "great"
+    ],
+    "after": [
+      "μεγάλοι",
+      "Nom. pl. m.",
+      "Atr.",
+      "grandes",
+      "great"
+    ],
+    "why": "Acentuación de μέγας en nominativo plural masculino."
+  },
+  {
+    "id": "gr5a",
+    "sentence": 5,
+    "segment": 2,
+    "before": [
+      "καλή,",
+      "Nom. s. f.",
+      "Atr.",
+      "hermoso",
+      "beautiful"
+    ],
+    "after": [
+      "καλή,",
+      "Nom. s. f.",
+      "Atr.",
+      "hermoso",
+      "beautiful"
+    ],
+    "why": "Aguda ante pausa."
+  },
+  {
+    "id": "gr4b",
+    "sentence": 4,
+    "segment": 2,
+    "before": [
+      "τοῦ ἐμπόρου",
+      "Gen. s. m.",
+      "CRV",
+      "al mercader",
+      "a merchant"
+    ],
+    "after": [
+      "τῶν ἐμπόρων",
+      "Gen. pl. m.",
+      "CRV",
+      "a los mercaderes",
+      "a merchant"
+    ],
+    "why": "Plural coherente con los mercaderes anteriormente introducidos."
+  },
+  {
+    "id": "gr7a",
+    "sentence": 3,
+    "segment": 2,
+    "before": [
+      "αὐτοῦ",
+      "Gen. s. m.",
+      "CN",
+      "suyos",
+      "auto"
+    ],
+    "after": [
+      "τούτου",
+      "Gen. s. m.",
+      "CN",
+      "de este",
+      "this"
+    ],
+    "why": "Identifica de forma inequívoca al primero de los maestros."
+  },
+  {
+    "id": "gr7a",
+    "sentence": 4,
+    "why": "Se elimina el posesivo no reflexivo correferente; el artículo permite expresar la posesión contextual."
+  },
+  {
+    "id": "gr8b",
+    "sentence": 3,
+    "segment": 2,
+    "before": [
+      "τὰ πλοῖα",
+      "Nom. pl. n.",
+      "Suj.",
+      "las naves",
+      "a boat"
+    ],
+    "after": [
+      "τὰ πλοῖά",
+      "Nom. pl. n.",
+      "Suj.",
+      "las naves",
+      "a boat"
+    ],
+    "why": "Acento adicional de properispómeno ante enclítico disilábico, Smyth §183c."
+  },
+  {
+    "id": "gr8b",
+    "sentence": 3,
+    "segment": 3,
+    "before": [
+      "ἐστίν;",
+      "3.ª s. pres. ind. act.",
+      "V",
+      "son",
+      "eimi"
+    ],
+    "after": [
+      "ἐστιν;",
+      "3.ª s. pres. ind. act.",
+      "V",
+      "son",
+      "eimi"
+    ],
+    "why": "La enclítica pierde su acento al recibirlo la palabra anterior."
+  },
+  {
+    "id": "gr8b",
+    "sentence": 4,
+    "segment": 3,
+    "before": [
+      "τῆς πόλεως",
+      "Gen. s. f.",
+      "CN",
+      "de la ciudad",
+      "a city"
+    ],
+    "after": [
+      "τῆς πόλεώς",
+      "Gen. s. f.",
+      "CN",
+      "de la ciudad",
+      "a city"
+    ],
+    "why": "Acento adicional en πόλεως ante enclítico; se trata como proparoxítono."
+  },
+  {
+    "id": "gr8b",
+    "sentence": 4,
+    "segment": 4,
+    "before": [
+      "ἐστίν.",
+      "3.ª s. pres. ind. act.",
+      "V",
+      "son",
+      "eimi"
+    ],
+    "after": [
+      "ἐστιν.",
+      "3.ª s. pres. ind. act.",
+      "V",
+      "son",
+      "eimi"
+    ],
+    "why": "Enclítica tras acento añadido en πόλεώς."
+  },
+  {
+    "id": "gr8a",
+    "sentence": 1,
+    "segment": 1,
+    "before": [
+      "τίς",
+      "Nom. s.",
+      "Atr.",
+      "quién",
+      "who"
+    ],
+    "after": [
+      "τίς",
+      "Nom. s. m.",
+      "Atr.",
+      "quién",
+      "who"
+    ],
+    "why": "El interrogativo τίς no marca género formalmente, pero su referente padre es masculino; se admite el análisis sin género."
+  },
+  {
+    "id": "gr11b",
+    "sentence": 4,
+    "before": "νῦν αἱ νῆες ἐν τῷ λιμένι εἰσίν.",
+    "after": "νῦν τὰ πλοῖα ἐν τῷ λιμένι ἐστίν.",
+    "why": "Evita paradigma irregular de ναῦς y conserva la concordancia ática de neutro plural con verbo singular."
+  },
+  {
+    "id": "gr9a",
+    "sentence": 1,
+    "why": "Suprimida coma aislada de la relativa especificativa."
+  },
+  {
+    "id": "gr9a",
+    "sentence": 3,
+    "why": "Suprimida coma aislada de la relativa especificativa."
+  },
+  {
+    "id": "gr9a",
+    "sentence": 4,
+    "why": "Suprimida coma aislada de la relativa especificativa."
+  },
+  {
+    "id": "gr9b",
+    "sentence": 1,
+    "why": "Suprimida coma aislada de la relativa especificativa."
+  },
+  {
+    "id": "gr9b",
+    "sentence": 2,
+    "why": "Suprimida coma aislada de la relativa especificativa."
+  },
+  {
+    "id": "gr9b",
+    "sentence": 3,
+    "why": "Suprimida coma aislada de la relativa especificativa."
+  },
+  {
+    "id": "gr9b",
+    "sentence": 4,
+    "why": "Suprimida coma aislada de la relativa especificativa."
+  },
+  {
+    "id": "gr9b",
+    "sentence": 5,
+    "why": "Suprimida coma aislada de la relativa especificativa."
+  },
+  {
+    "id": "gr12a",
+    "sentence": 2,
+    "why": "Suprimida coma aislada de la relativa especificativa."
+  },
+  {
+    "id": "gr12b",
+    "sentence": 2,
+    "why": "Suprimida coma aislada de la relativa especificativa."
+  },
+  {
+    "id": "gr13a",
+    "sentence": 4,
+    "why": "Suprimida coma aislada de la relativa especificativa."
+  },
+  {
+    "id": "gr13b",
+    "sentence": 6,
+    "why": "Suprimida coma aislada de la relativa especificativa."
+  },
+  {
+    "id": "gr13a",
+    "sentence": 4,
+    "segment": 4,
+    "before": [
+      "λαμβάνει",
+      "3.ª s. pres. ind. act.",
+      "V",
+      "recibe",
+      "take"
+    ],
+    "after": [
+      "ἔλαβεν",
+      "3.ª s. aor. ind. act.",
+      "V",
+      "recibió",
+      "take"
+    ],
+    "why": "Punto de referencia pasado para el pluscuamperfecto posterior."
+  },
+  {
+    "id": "gr13b",
+    "sentence": 1,
+    "segment": 3,
+    "before": [
+      "πεποιήκασιν.",
+      "3.ª pl. perf. ind. act.",
+      "V",
+      "han hecho",
+      "do"
+    ],
+    "after": [
+      "κατεσκευάκασιν.",
+      "3.ª pl. perf. ind. act.",
+      "V",
+      "han hecho",
+      "construct"
+    ],
+    "why": "Perfecto de κατασκευάζω; LSJ registra κατεσκεύακα, sin anticipar la conjugación de contractos de UD14."
+  },
+  {
+    "id": "gr13b",
+    "sentence": 4,
+    "segment": 4,
+    "before": [
+      "πεποιήκασιν.",
+      "3.ª pl. perf. ind. act.",
+      "V",
+      "han hecho",
+      "do"
+    ],
+    "after": [
+      "κατεσκευάκασιν.",
+      "3.ª pl. perf. ind. act.",
+      "V",
+      "han hecho",
+      "construct"
+    ],
+    "why": "Perfecto de κατασκευάζω; LSJ registra κατεσκεύακα, sin anticipar la conjugación de contractos de UD14."
+  },
+  {
+    "id": "gr14a",
+    "sentence": 1,
+    "why": "Antecedente πόλει inmediatamente anterior a ἧς."
+  },
+  {
+    "id": "gr1a",
+    "why": "Eliminación de conclusión redundante."
+  },
+  {
+    "id": "gr3a",
+    "key": "human",
+    "why": "Glosa añadida: no está confirmado como exigible por unidad."
+  },
+  {
+    "id": "gr3a",
+    "key": "foreign",
+    "why": "Glosa añadida: no está confirmado como exigible por unidad."
+  }
+]
