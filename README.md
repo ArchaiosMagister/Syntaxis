@@ -56,3 +56,5 @@ El selector segmentado separa Latín I (verde) y Griego I (azul), también en mo
 ### Revisión editorial del corpus
 
 Se han revisado los 44 textos como lecturas: se han sustituido doce textos griegos y cinco latinos y se han ajustado cuatro textos griegos adicionales. Los anteriores ejercicios latinos revisados se mantienen con su identificador y se muestran exclusivamente si existe progreso guardado. Las nuevas ediciones utilizan identificadores nuevos; así no se reinterpretan índices de palabras de una edición anterior. Véase [el informe editorial y léxico](docs/revision-editorial-20261206.md).
+
+La segunda lectura y el dictamen filológico interno están documentados en [Auditoría filológica final](docs/auditoria-filologica-20261206.md). Los datos léxicos han sido recalculados tras la revisión.

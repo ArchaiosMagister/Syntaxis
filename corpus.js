@@ -903,7 +903,90 @@ window.CORPUS = [
     },
     "translation": "El maestro enseña a los alumnos en la casa. Unos quieren escribir discursos y otros quieren escuchar al maestro. Los alumnos reciben hermosos libros. El maestro dice la verdad a los alumnos. Los alumnos quieren llegar a ser buenos. Pues son bien educados por el maestro. Y los amigos de los alumnos son educados en la casa.",
     "wordCount": 51,
-    "vocabularyChecked": true
+    "vocabularyChecked": true,
+    "alternatives": [
+      [
+        1,
+        1,
+        1,
+        "3.ª pl. pres. ind. med.-pas.",
+        "V",
+        "quieren",
+        "Sincretismo de presente medio y pasivo; la interpretación de la voz se determina por el contexto."
+      ],
+      [
+        1,
+        2,
+        2,
+        "Inf. act.",
+        "CInf.",
+        "escribir",
+        "Infinitivo concertado como complemento del verbo modal; también se admite CD."
+      ],
+      [
+        1,
+        5,
+        5,
+        "3.ª pl. pres. ind. med.-pas.",
+        "V",
+        "quieren",
+        "Sincretismo de presente medio y pasivo; la interpretación de la voz se determina por el contexto."
+      ],
+      [
+        1,
+        6,
+        6,
+        "Inf. act.",
+        "CInf.",
+        "escuchar",
+        "Infinitivo concertado como complemento del verbo modal; también se admite CD."
+      ],
+      [
+        4,
+        3,
+        3,
+        "Inf. med.-pas.",
+        "CD",
+        "llegar a ser",
+        "Sincretismo de presente medio y pasivo; la interpretación de la voz se determina por el contexto."
+      ],
+      [
+        4,
+        3,
+        3,
+        "Inf. med.-pas.",
+        "CInf.",
+        "llegar a ser",
+        "Coinciden el análisis morfológico medio-pasivo y la etiqueta de infinitivo concertado."
+      ],
+      [
+        4,
+        3,
+        3,
+        "Inf. med.",
+        "CInf.",
+        "llegar a ser",
+        "Infinitivo concertado como complemento del verbo modal; también se admite CD."
+      ],
+      [
+        5,
+        2,
+        2,
+        "3.ª pl. pres. ind. med.-pas.",
+        "V",
+        "son educados",
+        "Sincretismo de presente medio y pasivo; la interpretación de la voz se determina por el contexto."
+      ],
+      [
+        6,
+        4,
+        4,
+        "3.ª pl. pres. ind. med.-pas.",
+        "V",
+        "son educados",
+        "Sincretismo de presente medio y pasivo; la interpretación de la voz se determina por el contexto."
+      ]
+    ]
   },
   {
     "id": "lat1a",
@@ -3007,10 +3090,10 @@ window.CORPUS = [
           "liber"
         ],
         [
-          "poetarum",
-          "Gen. pl. m.",
+          "poetæ",
+          "Gen. s. m.",
           "CN",
-          "de poetas",
+          "del poeta",
           "poeta"
         ],
         [
@@ -3355,7 +3438,7 @@ window.CORPUS = [
       "En la escuela el maestro enseñaba a los alumnos.",
       "Decía a los niños: «Leed libros y escuchad mis palabras.",
       "Yo os enseño; vosotros respondedme».",
-      "Los alumnos leían libros de poetas, pero las palabras eran oscuras.",
+      "Los alumnos leían libros del poeta, pero las palabras eran oscuras.",
       "El maestro explicaba el relato del poeta.",
       "Después el maestro decía a Marco: «Alumno, recita el relato».",
       "Marco recitaba el relato a sus amigos y los alumnos retenían de memoria las palabras."
@@ -3405,7 +3488,7 @@ window.CORPUS = [
       "2:4": "Pronombre personal de 1.ª persona singular; género no marcado."
     },
     "vocabularyChecked": true,
-    "translation": "En la escuela el maestro enseñaba a los alumnos. Decía a los niños: «Leed libros y escuchad mis palabras. Yo os enseño; vosotros respondedme». Los alumnos leían libros de poetas, pero las palabras eran oscuras. El maestro explicaba el relato del poeta. Después el maestro decía a Marco: «Alumno, recita el relato». Marco recitaba el relato a sus amigos y los alumnos retenían de memoria las palabras.",
+    "translation": "En la escuela el maestro enseñaba a los alumnos. Decía a los niños: «Leed libros y escuchad mis palabras. Yo os enseño; vosotros respondedme». Los alumnos leían libros del poeta, pero las palabras eran oscuras. El maestro explicaba el relato del poeta. Después el maestro decía a Marco: «Alumno, recita el relato». Marco recitaba el relato a sus amigos y los alumnos retenían de memoria las palabras.",
     "wordCount": 48
   },
   {
@@ -3852,7 +3935,7 @@ window.CORPUS = [
       [
         [
           "Nocte",
-          "Adv.",
+          "Abl. s. f.",
           "CC",
           "De noche",
           "nocte"
@@ -4301,7 +4384,7 @@ window.CORPUS = [
       "Los ciudadanos dieron grandes recompensas a Marco."
     ],
     "notes": {
-      "0:0": "Nocte figura como adverbio en el vocabulario del curso; se admite asimismo ablativo temporal singular de nox, noctis.",
+      "0:0": "Ablativo temporal singular de nox, noctis; se admite el valor adverbial lexicalizado nocte, registrado en el vocabulario docente.",
       "5:3": "Dativo de aproximación, complemento de proximo."
     },
     "translation": "De noche se declaró un incendio en la ciudad. El fuego había destruido gran parte de los edificios. Los guardianes gritaron y los ciudadanos corrieron hacia la puerta. El padre del niño había permanecido en el edificio, pero la madre del niño llamó al padre. Marco, amigo del padre, salvó al hombre. Después la familia permaneció en un lugar cercano a la ciudad. Los ciudadanos dieron grandes recompensas a Marco.",
@@ -4312,10 +4395,10 @@ window.CORPUS = [
         0,
         0,
         0,
-        "Abl. s. f.",
+        "Adv.",
         "CC",
         "De noche",
-        "Ablativo temporal singular de nox, noctis; el cuaderno también registra nocte como adverbio. Véase Allen y Greenough §423."
+        "Nocte puede registrarse como adverbio temporal lexicalizado, como en el vocabulario docente; la referencia principal es ablativo de nox, noctis."
       ]
     ]
   },
@@ -4429,11 +4512,11 @@ window.CORPUS = [
           "puto"
         ],
         [
-          "sed",
+          "et",
           "Nx.",
           "Nx.",
-          "pero",
-          "sed"
+          "y",
+          "et"
         ],
         [
           "agricola",
@@ -4450,11 +4533,11 @@ window.CORPUS = [
           "se"
         ],
         [
-          "bene",
+          "male",
           "Adv.",
           "CC",
-          "bien",
-          "bene"
+          "mal",
+          "male"
         ],
         [
           "habebat.",
@@ -4688,21 +4771,11 @@ window.CORPUS = [
         "(1.ª)",
         true
       ],
-      "sed": [
-        "sed",
-        "(conj.)",
-        true
-      ],
       "se": [
         "sui, sibi, se, se",
         "(pron. reflex.)",
         false,
         "se, a sí"
-      ],
-      "bene": [
-        "bene",
-        "(adv.)",
-        true
       ],
       "habeo": [
         "habeo, habui, habitum",
@@ -4781,12 +4854,18 @@ window.CORPUS = [
         "laudo, laudavi, laudatum",
         "(1.ª)",
         true
+      ],
+      "male": [
+        "male",
+        "(adv.)",
+        false,
+        "mal"
       ]
     },
     "sentenceTranslations": [
       "Un médico, hombre prudente, llegó a la granja del agricultor.",
       "Allí lo esperaba la esposa del agricultor.",
-      "La esposa consideraba enfermo a su marido, pero el agricultor se encontraba bien.",
+      "La esposa consideraba enfermo a su marido, y el agricultor se encontraba mal.",
       "El médico lo consideró cansado y le dio un consejo.",
       "Después de un breve tiempo, el agricultor se levantó de la cama.",
       "Regresó feliz a los campos.",
@@ -4831,7 +4910,7 @@ window.CORPUS = [
       ]
     ],
     "vocabularyChecked": true,
-    "translation": "Un médico, hombre prudente, llegó a la granja del agricultor. Allí lo esperaba la esposa del agricultor. La esposa consideraba enfermo a su marido, pero el agricultor se encontraba bien. El médico lo consideró cansado y le dio un consejo. Después de un breve tiempo, el agricultor se levantó de la cama. Regresó feliz a los campos. Su esposa alabó el consejo del médico.",
+    "translation": "Un médico, hombre prudente, llegó a la granja del agricultor. Allí lo esperaba la esposa del agricultor. La esposa consideraba enfermo a su marido, y el agricultor se encontraba mal. El médico lo consideró cansado y le dio un consejo. Después de un breve tiempo, el agricultor se levantó de la cama. Regresó feliz a los campos. Su esposa alabó el consejo del médico.",
     "wordCount": 45
   },
   {
@@ -6476,7 +6555,7 @@ window.CORPUS = [
           "Legato",
           "Dat. s. m.",
           "Dat. pos.",
-          "el legado tiene",
+          "al legado",
           "legatus"
         ],
         [
@@ -8617,36 +8696,6 @@ window.CORPUS = [
       ],
       [
         [
-          "ὁ δῆμος",
-          "Nom. s. m.",
-          "Suj.",
-          "el pueblo",
-          "a dem"
-        ],
-        [
-          "τῶν νόμων",
-          "Gen. pl. m.",
-          "CN",
-          "de las leyes",
-          "a law"
-        ],
-        [
-          "φίλος",
-          "Nom. s. m.",
-          "Atr.",
-          "amigo",
-          "phil"
-        ],
-        [
-          "ἐστίν.",
-          "3.ª s. pres. ind. act.",
-          "V",
-          "es",
-          "eimi"
-        ]
-      ],
-      [
-        [
           "οἱ νόμοι",
           "Nom. pl. m.",
           "Suj.",
@@ -8656,22 +8705,45 @@ window.CORPUS = [
         [
           "τοῦ δήμου",
           "Gen. s. m.",
+          "Atr.",
+          "del pueblo",
+          "a dem"
+        ],
+        [
+          "εἰσίν.",
+          "3.ª pl. pres. ind. act.",
+          "V",
+          "son",
+          "eimi"
+        ]
+      ],
+      [
+        [
+          "ὁ τύραννος",
+          "Nom. s. m.",
+          "Suj.",
+          "el tirano",
+          "a tyr"
+        ],
+        [
+          "τοῦ δήμου",
+          "Gen. s. m.",
           "CN",
           "del pueblo",
           "a dem"
         ],
         [
-          "κύριοί",
-          "Nom. pl. m.",
+          "κύριός",
+          "Nom. s. m.",
           "Atr.",
-          "dueñas",
+          "dueño",
           "lord"
         ],
         [
-          "εἰσιν.",
-          "3.ª pl. pres. ind. act.",
+          "ἐστιν.",
+          "3.ª s. pres. ind. act.",
           "V",
-          "son",
+          "es",
           "eimi"
         ]
       ],
@@ -8873,16 +8945,16 @@ window.CORPUS = [
     },
     "sentenceTranslations": [
       "El médico es amigo del pueblo.",
-      "El pueblo es amigo de las leyes.",
-      "Las leyes son dueñas del pueblo.",
+      "Las leyes son del pueblo.",
+      "El tirano es dueño del pueblo.",
       "El filósofo es amigo del médico.",
       "El tirano es enemigo de las leyes.",
       "Los esclavos del tirano son amigos del pueblo.",
       "El filósofo es amigo de los esclavos."
     ],
     "vocabularyChecked": true,
-    "translation": "El médico es amigo del pueblo. El pueblo es amigo de las leyes. Las leyes son dueñas del pueblo. El filósofo es amigo del médico. El tirano es enemigo de las leyes. Los esclavos del tirano son amigos del pueblo. El filósofo es amigo de los esclavos.",
-    "wordCount": 44
+    "translation": "El médico es amigo del pueblo. Las leyes son del pueblo. El tirano es dueño del pueblo. El filósofo es amigo del médico. El tirano es enemigo de las leyes. Los esclavos del tirano son amigos del pueblo. El filósofo es amigo de los esclavos.",
+    "wordCount": 43
   },
   {
     "id": "gr1b",
@@ -9266,15 +9338,15 @@ window.CORPUS = [
           "τοῖς φίλοις",
           "Dat. pl. m.",
           "CI",
-          "a los amigos",
+          "a sus amigos",
           "a phil"
         ],
         [
-          "δῶρα",
+          "βιβλία",
           "Ac. pl. n.",
           "CD",
-          "regalos",
-          "gift"
+          "libros",
+          "book"
         ],
         [
           "παρέχει.",
@@ -9293,11 +9365,11 @@ window.CORPUS = [
           "a slave"
         ],
         [
-          "τὰ δῶρα",
+          "τὰ βιβλία",
           "Ac. pl. n.",
           "CD",
-          "los regalos",
-          "a gift"
+          "los libros",
+          "a book"
         ],
         [
           "τοῦ ἰατροῦ",
@@ -9376,32 +9448,25 @@ window.CORPUS = [
       ],
       [
         [
-          "ὁ ἰατρὸς",
-          "Nom. s. m.",
+          "οἱ φίλοι",
+          "Nom. pl. m.",
           "Suj.",
-          "el médico",
-          "a med"
-        ],
-        [
-          "τοῖς φίλοις",
-          "Dat. pl. m.",
-          "CI",
-          "a sus amigos",
+          "los amigos",
           "a phil"
         ],
         [
-          "τὰ βιβλία",
-          "Ac. pl. n.",
+          "τὸν φιλόσοφον",
+          "Ac. s. m.",
           "CD",
-          "los libros",
-          "a book"
+          "al filósofo",
+          "a philos"
         ],
         [
-          "παρέχει.",
-          "3.ª s. pres. ind. act.",
+          "θαυμάζουσιν.",
+          "3.ª pl. pres. ind. act.",
           "V",
-          "proporciona",
-          "provide"
+          "admiran",
+          "admire"
         ]
       ],
       [
@@ -9478,12 +9543,6 @@ window.CORPUS = [
         false,
         "amigo"
       ],
-      "gift": [
-        "δῶρον, –ου",
-        "",
-        false,
-        "regalo"
-      ],
       "provide": [
         "παρέχω",
         "",
@@ -9501,21 +9560,27 @@ window.CORPUS = [
         "",
         false,
         "filósofo"
+      ],
+      "admire": [
+        "θαυμάζω",
+        "",
+        false,
+        "admirar"
       ]
     },
     "sentenceTranslations": [
       "El médico tiene libros.",
       "El esclavo del médico escribe un libro.",
-      "El médico proporciona regalos a sus amigos.",
-      "Los esclavos llevan los regalos del médico.",
+      "El médico proporciona libros a sus amigos.",
+      "Los esclavos llevan los libros del médico.",
       "Los amigos del médico tienen los libros.",
       "El filósofo escribe libros para el médico.",
-      "El médico proporciona los libros a sus amigos.",
+      "Los amigos admiran al filósofo.",
       "Los amigos proporcionan libros a los esclavos."
     ],
     "vocabularyChecked": true,
-    "translation": "El médico tiene libros. El esclavo del médico escribe un libro. El médico proporciona regalos a sus amigos. Los esclavos llevan los regalos del médico. Los amigos del médico tienen los libros. El filósofo escribe libros para el médico. El médico proporciona los libros a sus amigos. Los amigos proporcionan libros a los esclavos.",
-    "wordCount": 49
+    "translation": "El médico tiene libros. El esclavo del médico escribe un libro. El médico proporciona libros a sus amigos. Los esclavos llevan los libros del médico. Los amigos del médico tienen los libros. El filósofo escribe libros para el médico. Los amigos admiran al filósofo. Los amigos proporcionan libros a los esclavos.",
+    "wordCount": 47
   },
   {
     "id": "gr2b",
@@ -9827,7 +9892,7 @@ window.CORPUS = [
         "λόγος, –ου",
         "",
         false,
-        "palabra, discurso"
+        "palabra, discurso; aquí, cuenta"
       ],
       "write": [
         "γράφω",
@@ -9866,7 +9931,7 @@ window.CORPUS = [
     "id": "gr3a",
     "lang": "grc",
     "unit": 3,
-    "title": "Atenea y la sabiduría",
+    "title": "Atenea: mito y culto",
     "sentences": [
       [
         [
@@ -9900,61 +9965,91 @@ window.CORPUS = [
       ],
       [
         [
-          "ἡ σοφία",
+          "ἡ θεὰ",
           "Nom. s. f.",
           "Suj.",
-          "la sabiduría",
-          "a wisdom"
+          "la diosa",
+          "a goddess"
         ],
         [
-          "δῶρον",
-          "Nom. s. n.",
-          "Atr.",
-          "regalo",
+          "τοῖς ἀνθρώποις",
+          "Dat. pl. m.",
+          "CI",
+          "a los seres humanos",
+          "a human"
+        ],
+        [
+          "τέχνην",
+          "Ac. s. f.",
+          "CD",
+          "el arte, la técnica",
+          "art"
+        ],
+        [
+          "παρέχει.",
+          "3.ª s. pres. ind. act.",
+          "V",
+          "proporciona",
+          "provide"
+        ]
+      ],
+      [
+        [
+          "οἱ πολῖται",
+          "Nom. pl. m.",
+          "Suj.",
+          "los ciudadanos",
+          "a citizen"
+        ],
+        [
+          "τῇ θεᾷ",
+          "Dat. s. f.",
+          "CI",
+          "a la diosa",
+          "a goddess"
+        ],
+        [
+          "δῶρα",
+          "Ac. pl. n.",
+          "CD",
+          "ofrendas",
           "gift"
+        ],
+        [
+          "πέμπουσιν.",
+          "3.ª pl. pres. ind. act.",
+          "V",
+          "envían",
+          "send"
+        ]
+      ],
+      [
+        [
+          "οἱ ποιηταὶ",
+          "Nom. pl. m.",
+          "Suj.",
+          "los poetas",
+          "a poet"
+        ],
+        [
+          "μύθους",
+          "Ac. pl. m.",
+          "CD",
+          "mitos",
+          "myth"
         ],
         [
           "τῆς θεᾶς",
           "Gen. s. f.",
           "CN",
-          "de la diosa",
+          "sobre la diosa",
           "a goddess"
         ],
         [
-          "ἐστιν.",
-          "3.ª s. pres. ind. act.",
+          "λέγουσιν.",
+          "3.ª pl. pres. ind. act.",
           "V",
-          "es",
-          "eimi"
-        ]
-      ],
-      [
-        [
-          "ὁ φιλόσοφος",
-          "Nom. s. m.",
-          "Suj.",
-          "el filósofo",
-          "a philos"
-        ],
-        [
-          "τοῖς πολίταις",
-          "Dat. pl. m.",
-          "CI",
-          "a los ciudadanos",
-          "a citizen"
-        ],
-        [
-          "τὴν ἀλήθειαν",
-          "Ac. s. f.",
-          "CD",
-          "la verdad",
-          "a truth"
-        ],
-        [
-          "λέγει.",
-          "3.ª s. pres. ind. act.",
-          "V",
-          "dice",
+          "narran",
           "speak"
         ]
       ],
@@ -9967,78 +10062,48 @@ window.CORPUS = [
           "a student"
         ],
         [
-          "τοῦ φιλοσόφου",
-          "Gen. s. m.",
-          "CN",
-          "del filósofo",
-          "a philos"
-        ],
-        [
-          "τὴν ἀδικίαν",
-          "Ac. s. f.",
-          "CD",
-          "la injusticia",
-          "a injustice"
-        ],
-        [
-          "φεύγουσιν.",
-          "3.ª pl. pres. ind. act.",
-          "V",
-          "evitan",
-          "flee"
-        ]
-      ],
-      [
-        [
-          "ὁ φιλόσοφος",
-          "Nom. s. m.",
-          "Suj.",
-          "el filósofo",
-          "a philos"
-        ],
-        [
-          "τῷ δήμῳ",
-          "Dat. s. m.",
-          "CI",
-          "para el pueblo",
-          "a dem"
-        ],
-        [
-          "τοὺς μαθητὰς",
+          "τοὺς μύθους",
           "Ac. pl. m.",
           "CD",
-          "a los alumnos",
-          "a student"
+          "los mitos",
+          "a myth"
         ],
         [
-          "παιδεύει.",
-          "3.ª s. pres. ind. act.",
+          "τῶν ποιητῶν",
+          "Gen. pl. m.",
+          "CN",
+          "de los poetas",
+          "a poet"
+        ],
+        [
+          "ἀναγιγνώσκουσιν.",
+          "3.ª pl. pres. ind. act.",
           "V",
-          "educa",
-          "educate"
+          "leen",
+          "read"
         ]
       ],
       [
         [
-          "οἱ μαθηταὶ",
+          "οἱ πολῖται",
           "Nom. pl. m.",
           "Suj.",
-          "los alumnos",
-          "a student"
+          "los ciudadanos",
+          "a citizen"
         ],
         [
-          "τὴν σοφίαν",
-          "Ac. s. f.",
+          "ἱερὸν",
+          "Ac. s. n.",
           "CD",
-          "la sabiduría",
-          "a wisdom"
+          "un templo",
+          "temple"
         ],
         [
-          "τῆς θεᾶς",
+          "τῆς Ἀθηνᾶς",
           "Gen. s. f.",
           "CN",
-          "de la diosa",
-          "a goddess"
+          "de Atenea",
+          "a athena"
         ],
         [
           "ἔχουσιν.",
@@ -10050,32 +10115,32 @@ window.CORPUS = [
       ],
       [
         [
-          "ἡ δίκη",
-          "Nom. s. f.",
+          "οἱ ξένοι",
+          "Nom. pl. m.",
           "Suj.",
-          "la justicia",
-          "a justice"
+          "los extranjeros",
+          "a foreign"
         ],
         [
-          "τῷ δήμῳ",
-          "Dat. s. m.",
-          "CI",
-          "al pueblo",
-          "a dem"
-        ],
-        [
-          "ἐλευθερίαν",
-          "Ac. s. f.",
+          "τὸ ἱερὸν",
+          "Ac. s. n.",
           "CD",
-          "libertad",
-          "freedom"
+          "el templo",
+          "a temple"
         ],
         [
-          "φέρει.",
-          "3.ª s. pres. ind. act.",
+          "τῆς θεᾶς",
+          "Gen. s. f.",
+          "CN",
+          "de la diosa",
+          "a goddess"
+        ],
+        [
+          "θαυμάζουσιν.",
+          "3.ª pl. pres. ind. act.",
           "V",
-          "trae",
-          "bring"
+          "admiran",
+          "admire"
         ]
       ]
     ],
@@ -10114,25 +10179,13 @@ window.CORPUS = [
         "δῶρον, –ου",
         "",
         false,
-        "regalo"
-      ],
-      "philos": [
-        "φιλόσοφος, –ου",
-        "",
-        false,
-        "filósofo"
+        "regalo; aquí, ofrenda"
       ],
       "citizen": [
         "πολίτης, –ου",
         "",
         false,
         "ciudadano"
-      ],
-      "truth": [
-        "ἀλήθεια, –ας",
-        "",
-        false,
-        "verdad"
       ],
       "speak": [
         "λέγω",
@@ -10146,67 +10199,85 @@ window.CORPUS = [
         false,
         "alumno"
       ],
-      "injustice": [
-        "ἀδικία, –ας",
-        "",
-        false,
-        "injusticia"
-      ],
-      "flee": [
-        "φεύγω",
-        "",
-        false,
-        "huir, evitar"
-      ],
-      "dem": [
-        "δῆμος, –ου",
-        "",
-        false,
-        "pueblo"
-      ],
-      "educate": [
-        "παιδεύω",
-        "",
-        false,
-        "educar"
-      ],
       "have": [
         "ἔχω",
         "",
         false,
         "tener"
       ],
-      "justice": [
-        "δίκη, –ης",
+      "poet": [
+        "ποιητής, –οῦ",
         "",
         false,
-        "justicia"
+        "poeta"
       ],
-      "freedom": [
-        "ἐλευθερία, –ας",
+      "myth": [
+        "μῦθος, –ου",
         "",
         false,
-        "libertad"
+        "mito, relato"
       ],
-      "bring": [
-        "φέρω",
+      "human": [
+        "ἄνθρωπος, –ου",
         "",
         false,
-        "llevar, traer"
+        "ser humano"
+      ],
+      "art": [
+        "τέχνη, –ης",
+        "",
+        false,
+        "arte, técnica"
+      ],
+      "provide": [
+        "παρέχω",
+        "",
+        false,
+        "proporcionar"
+      ],
+      "send": [
+        "πέμπω",
+        "",
+        false,
+        "enviar"
+      ],
+      "read": [
+        "ἀναγιγνώσκω",
+        "",
+        false,
+        "leer"
+      ],
+      "temple": [
+        "ἱερόν, –οῦ",
+        "",
+        false,
+        "templo"
+      ],
+      "foreign": [
+        "ξένος, –ου",
+        "",
+        false,
+        "extranjero"
+      ],
+      "admire": [
+        "θαυμάζω",
+        "",
+        false,
+        "admirar"
       ]
     },
     "sentenceTranslations": [
       "Atenea es la diosa de la sabiduría.",
-      "La sabiduría es un regalo de la diosa.",
-      "El filósofo dice la verdad a los ciudadanos.",
-      "Los alumnos del filósofo evitan la injusticia.",
-      "El filósofo educa a los alumnos para el pueblo.",
-      "Los alumnos tienen la sabiduría de la diosa.",
-      "La justicia trae libertad al pueblo."
+      "La diosa proporciona a los seres humanos el conocimiento de las artes.",
+      "Los ciudadanos envían ofrendas a la diosa.",
+      "Los poetas narran mitos sobre la diosa.",
+      "Los alumnos leen los mitos de los poetas.",
+      "Los ciudadanos tienen un templo de Atenea.",
+      "Los extranjeros admiran el templo de la diosa."
     ],
     "vocabularyChecked": true,
-    "translation": "Atenea es la diosa de la sabiduría. La sabiduría es un regalo de la diosa. El filósofo dice la verdad a los ciudadanos. Los alumnos del filósofo evitan la injusticia. El filósofo educa a los alumnos para el pueblo. Los alumnos tienen la sabiduría de la diosa. La justicia trae libertad al pueblo.",
-    "wordCount": 46
+    "translation": "Atenea es la diosa de la sabiduría. La diosa proporciona a los seres humanos el conocimiento de las artes. Los ciudadanos envían ofrendas a la diosa. Los poetas narran mitos sobre la diosa. Los alumnos leen los mitos de los poetas. Los ciudadanos tienen un templo de Atenea. Los extranjeros admiran el templo de la diosa.",
+    "wordCount": 44
   },
   {
     "id": "gr3b",
@@ -10366,11 +10437,11 @@ window.CORPUS = [
           "a sailor"
         ],
         [
-          "τοῖς μαθηταῖς",
+          "τοῖς φίλοις",
           "Dat. pl. m.",
           "CI",
-          "a los alumnos",
-          "a student"
+          "a los amigos",
+          "a phil"
         ],
         [
           "βιβλία",
@@ -10389,11 +10460,11 @@ window.CORPUS = [
       ],
       [
         [
-          "οἱ μαθηταὶ",
+          "οἱ φίλοι",
           "Nom. pl. m.",
           "Suj.",
-          "los alumnos",
-          "a student"
+          "los amigos",
+          "a phil"
         ],
         [
           "τῷ ναύτῃ",
@@ -10473,12 +10544,6 @@ window.CORPUS = [
         false,
         "llevar, traer"
       ],
-      "student": [
-        "μαθητής, –οῦ",
-        "",
-        false,
-        "alumno"
-      ],
       "book": [
         "βιβλίον, –ου",
         "",
@@ -10498,11 +10563,11 @@ window.CORPUS = [
       "Los amigos leen las cartas del marinero.",
       "Los amigos envían regalos al marinero.",
       "El esclavo de los amigos lleva los regalos.",
-      "El marinero lleva libros a los alumnos.",
-      "Los alumnos escriben cartas al marinero."
+      "El marinero lleva libros a sus amigos.",
+      "Los amigos escriben cartas al marinero."
     ],
     "vocabularyChecked": true,
-    "translation": "El marinero escribe cartas. El marinero envía las cartas a los amigos. Los amigos leen las cartas del marinero. Los amigos envían regalos al marinero. El esclavo de los amigos lleva los regalos. El marinero lleva libros a los alumnos. Los alumnos escriben cartas al marinero.",
+    "translation": "El marinero escribe cartas. El marinero envía las cartas a los amigos. Los amigos leen las cartas del marinero. Los amigos envían regalos al marinero. El esclavo de los amigos lleva los regalos. El marinero lleva libros a sus amigos. Los amigos escriben cartas al marinero.",
     "wordCount": 43
   },
   {
@@ -10927,10 +10992,10 @@ window.CORPUS = [
           "a sailor"
         ],
         [
-          "τοῦ ἐμπόρου",
-          "Gen. s. m.",
+          "τῶν ἐμπόρων",
+          "Gen. pl. m.",
           "CRV",
-          "al mercader",
+          "a los mercaderes",
           "a merchant"
         ],
         [
@@ -11066,7 +11131,7 @@ window.CORPUS = [
         "μένω",
         "",
         false,
-        "permanecer"
+        "permanecer; esperar a (+ acusativo)"
       ],
       "slave": [
         "δοῦλος, –ου",
@@ -11132,12 +11197,12 @@ window.CORPUS = [
       "Los agricultores llevan trigo desde los campos.",
       "Los mercaderes esperan a los agricultores en la plaza.",
       "Los esclavos de los mercaderes llevan el trigo al mar.",
-      "Los marineros escuchan al mercader.",
+      "Los marineros escuchan a los mercaderes.",
       "Los marineros navegan hacia Atenas con los mercaderes.",
       "Allí los comerciantes proporcionan trigo a los ciudadanos."
     ],
     "vocabularyChecked": true,
-    "translation": "Los agricultores llevan trigo desde los campos. Los mercaderes esperan a los agricultores en la plaza. Los esclavos de los mercaderes llevan el trigo al mar. Los marineros escuchan al mercader. Los marineros navegan hacia Atenas con los mercaderes. Allí los comerciantes proporcionan trigo a los ciudadanos.",
+    "translation": "Los agricultores llevan trigo desde los campos. Los mercaderes esperan a los agricultores en la plaza. Los esclavos de los mercaderes llevan el trigo al mar. Los marineros escuchan a los mercaderes. Los marineros navegan hacia Atenas con los mercaderes. Allí los comerciantes proporcionan trigo a los ciudadanos.",
     "wordCount": 46
   },
   {
@@ -11208,11 +11273,18 @@ window.CORPUS = [
           "a men field"
         ],
         [
-          "μικροί,",
+          "μικροί",
           "Nom. pl. m.",
           "Atr.",
           "pequeños",
           "small"
+        ],
+        [
+          "εἰσιν,",
+          "3.ª pl. pres. ind. act.",
+          "V",
+          "son",
+          "eimi"
         ],
         [
           "οἱ δὲ",
@@ -11222,11 +11294,18 @@ window.CORPUS = [
           "a de"
         ],
         [
-          "μεγάλοι.",
+          "μεγάλοι",
           "Nom. pl. m.",
           "Atr.",
           "grandes",
           "great"
+        ],
+        [
+          "εἰσίν.",
+          "3.ª pl. pres. ind. act.",
+          "V",
+          "son",
+          "eimi"
         ]
       ],
       [
@@ -11453,7 +11532,7 @@ window.CORPUS = [
         "μένω",
         "",
         false,
-        "permanecer"
+        "permanecer; esperar a (+ acusativo)"
       ],
       "house": [
         "οἰκία, –ας",
@@ -11470,14 +11549,14 @@ window.CORPUS = [
     "sentenceTranslations": [
       "En la hermosa isla hay muchos campos.",
       "Los agricultores viven en pequeñas casas junto al mar.",
-      "Unos campos son pequeños, otros grandes.",
+      "Unos campos son pequeños y otros son grandes.",
       "Los marineros llevan aceite y vino a Atenas.",
       "El mar es hermoso, pero los peligros son muchos.",
       "Los agricultores esperan a los marineros en la isla."
     ],
     "vocabularyChecked": true,
-    "translation": "En la hermosa isla hay muchos campos. Los agricultores viven en pequeñas casas junto al mar. Unos campos son pequeños, otros grandes. Los marineros llevan aceite y vino a Atenas. El mar es hermoso, pero los peligros son muchos. Los agricultores esperan a los marineros en la isla.",
-    "wordCount": 48
+    "translation": "En la hermosa isla hay muchos campos. Los agricultores viven en pequeñas casas junto al mar. Unos campos son pequeños y otros son grandes. Los marineros llevan aceite y vino a Atenas. El mar es hermoso, pero los peligros son muchos. Los agricultores esperan a los marineros en la isla.",
+    "wordCount": 50
   },
   {
     "id": "gr5b",
@@ -12100,10 +12179,10 @@ window.CORPUS = [
         "enfermedad"
       ],
       "rid": [
-        "ἀπαλλάττομαι",
+        "ἀπαλλάττω",
         "",
         false,
-        "librarse de"
+        "separar, liberar; en voz media, librarse de"
       ],
       "help": [
         "βοήθεια, –ας",
@@ -12220,6 +12299,15 @@ window.CORPUS = [
         "V",
         "quieren",
         "La forma de presente es común a media y pasiva; la referencia elige la interpretación contextual."
+      ],
+      [
+        3,
+        2,
+        2,
+        "Inf. med.-pas.",
+        "CInf.",
+        "librarse",
+        "Coinciden el análisis morfológico medio-pasivo y la etiqueta de infinitivo concertado."
       ]
     ],
     "vocabularyChecked": true,
@@ -12287,11 +12375,11 @@ window.CORPUS = [
           "a student"
         ],
         [
-          "αὐτοῦ",
+          "τούτου",
           "Gen. s. m.",
           "CN",
-          "suyos",
-          "auto"
+          "de este",
+          "this"
         ],
         [
           "ἐκείνου τοῦ διδασκάλου",
@@ -12322,13 +12410,6 @@ window.CORPUS = [
           "CI",
           "a los alumnos",
           "a student"
-        ],
-        [
-          "αὐτοῦ",
-          "Gen. s. m.",
-          "CN",
-          "suyos",
-          "auto"
         ],
         [
           "βιβλία",
@@ -12483,12 +12564,6 @@ window.CORPUS = [
         "",
         true
       ],
-      "auto": [
-        "αὐτός, –ή, –ό",
-        "",
-        false,
-        "él, ella; mismo"
-      ],
       "listen": [
         "ἀκούω",
         "",
@@ -12526,15 +12601,15 @@ window.CORPUS = [
     "sentenceTranslations": [
       "Este maestro educa a los jóvenes.",
       "Aquel maestro escribe hermosos libros.",
-      "Sus alumnos escuchan a aquel maestro.",
+      "Los alumnos de este escuchan a aquel maestro.",
       "Este proporciona libros a sus alumnos.",
       "El joven dice: «Yo escucho al maestro.",
       "Tú escribes estas cartas».",
       "Este maestro proporciona aquellos libros."
     ],
     "vocabularyChecked": true,
-    "translation": "Este maestro educa a los jóvenes. Aquel maestro escribe hermosos libros. Sus alumnos escuchan a aquel maestro. Este proporciona libros a sus alumnos. El joven dice: «Yo escucho al maestro. Tú escribes estas cartas». Este maestro proporciona aquellos libros.",
-    "wordCount": 44
+    "translation": "Este maestro educa a los jóvenes. Aquel maestro escribe hermosos libros. Los alumnos de este escuchan a aquel maestro. Este proporciona libros a sus alumnos. El joven dice: «Yo escucho al maestro. Tú escribes estas cartas». Este maestro proporciona aquellos libros.",
+    "wordCount": 43
   },
   {
     "id": "gr7b",
@@ -12890,7 +12965,10 @@ window.CORPUS = [
     ],
     "vocabularyChecked": true,
     "translation": "Este extranjero tiene una hermosa casa. Sus amigos llevan regalos a la casa. El extranjero les proporciona libros. Aquellos amigos escuchan sus palabras. Él mismo escribe una carta a aquel médico. El médico quiere escuchar al extranjero. Estos regalos son hermosos.",
-    "wordCount": 43
+    "wordCount": 43,
+    "notes": {
+      "6:2": "Concordancia del neutro plural con verbo en singular (Smyth §958)."
+    }
   },
   {
     "id": "gr8a",
@@ -13217,7 +13295,18 @@ window.CORPUS = [
     ],
     "vocabularyChecked": true,
     "translation": "¿Quién es el padre del niño? El guardián es el padre del niño. ¿Dónde está la madre del niño? La madre está en la casa con el niño. El guardián proporciona agua al niño. El médico atiende al niño. La mujer dice al médico el nombre del niño.",
-    "wordCount": 47
+    "wordCount": 47,
+    "alternatives": [
+      [
+        0,
+        0,
+        0,
+        "Nom. s. m.",
+        "Atr.",
+        "quién",
+        "Género masculino del referente contextual (πατήρ); τίς es común a masculino y femenino."
+      ]
+    ]
   },
   {
     "id": "gr8b",
@@ -13287,14 +13376,14 @@ window.CORPUS = [
           "who"
         ],
         [
-          "τὰ πλοῖα",
+          "τὰ πλοῖά",
           "Nom. pl. n.",
           "Suj.",
           "las naves",
           "a boat"
         ],
         [
-          "ἐστίν;",
+          "ἐστιν;",
           "3.ª s. pres. ind. act.",
           "V",
           "son",
@@ -13317,14 +13406,14 @@ window.CORPUS = [
           "a merchant"
         ],
         [
-          "τῆς πόλεως",
+          "τῆς πόλεώς",
           "Gen. s. f.",
           "CN",
           "de la ciudad",
           "a city"
         ],
         [
-          "ἐστίν.",
+          "ἐστιν.",
           "3.ª s. pres. ind. act.",
           "V",
           "son",
@@ -13602,11 +13691,33 @@ window.CORPUS = [
         "V",
         "desean",
         "La forma de presente es común a media y pasiva; la referencia elige la interpretación contextual."
+      ],
+      [
+        2,
+        0,
+        0,
+        "Gen. s. m.",
+        "Atr.",
+        "de quién",
+        "τίνος es común a los tres géneros; se admite masculino contextual por ἔμποροι."
+      ],
+      [
+        6,
+        2,
+        2,
+        "Inf. med.-pas.",
+        "CInf.",
+        "ir",
+        "Coinciden el análisis morfológico medio-pasivo y la etiqueta de infinitivo concertado."
       ]
     ],
     "vocabularyChecked": true,
     "translation": "¿Dónde está el puerto de la ciudad? El puerto está junto a la ciudad. ¿De quién son las naves? Las naves son de los comerciantes de la ciudad. Los marineros llevan agua al puerto. Unos comerciantes permanecen en la ciudad; otros navegan hacia la isla. Los hombres desean ir a su patria.",
-    "wordCount": 50
+    "wordCount": 50,
+    "notes": {
+      "2:2": "Sujeto neutro plural con verbo singular; en castellano se traduce en plural.",
+      "3:3": "Sujeto neutro plural con verbo singular; en castellano se traduce en plural."
+    }
   },
   {
     "id": "gr9a",
@@ -13637,7 +13748,7 @@ window.CORPUS = [
           "a child"
         ],
         [
-          "παιδεύει,",
+          "παιδεύει",
           "3.ª s. pres. ind. act.",
           "V",
           "educa",
@@ -13732,7 +13843,7 @@ window.CORPUS = [
           "book"
         ],
         [
-          "παρέχει,",
+          "παρέχει",
           "3.ª s. pres. ind. act.",
           "V",
           "proporciona",
@@ -13776,7 +13887,7 @@ window.CORPUS = [
           "a child"
         ],
         [
-          "γράφει,",
+          "γράφει",
           "3.ª s. pres. ind. act.",
           "V",
           "escribe",
@@ -14041,7 +14152,7 @@ window.CORPUS = [
           "a citizen"
         ],
         [
-          "συνέρχονται,",
+          "συνέρχονται",
           "3.ª pl. pres. ind. med.",
           "V",
           "se reúnen",
@@ -14085,7 +14196,7 @@ window.CORPUS = [
           "a citizen"
         ],
         [
-          "ἀκούουσιν,",
+          "ἀκούουσιν",
           "3.ª pl. pres. ind. act.",
           "V",
           "escuchan",
@@ -14129,7 +14240,7 @@ window.CORPUS = [
           "a assembly"
         ],
         [
-          "μετέχουσιν,",
+          "μετέχουσιν",
           "3.ª pl. pres. ind. act.",
           "V",
           "participan",
@@ -14187,7 +14298,7 @@ window.CORPUS = [
           "a ruleN"
         ],
         [
-          "παρέχει,",
+          "παρέχει",
           "3.ª s. pres. ind. act.",
           "V",
           "concede",
@@ -14231,7 +14342,7 @@ window.CORPUS = [
           "a orator"
         ],
         [
-          "λέγει,",
+          "λέγει",
           "3.ª s. pres. ind. act.",
           "V",
           "pronuncia",
@@ -14822,6 +14933,15 @@ window.CORPUS = [
         "CC",
         "al escuchar",
         "El participio apositivo concordado con el sujeto puede interpretarse como circunstancial; también se admite el análisis predicativo del sujeto."
+      ],
+      [
+        1,
+        3,
+        3,
+        "Partic. pres. act. Ac. pl. m.",
+        "CC",
+        "que dicen",
+        "Participio concertado con παῖδας, de valor causal: los admira porque dicen la verdad."
       ]
     ],
     "vocabularyChecked": true,
@@ -15650,11 +15770,11 @@ window.CORPUS = [
           "now"
         ],
         [
-          "αἱ νῆες",
-          "Nom. pl. f.",
+          "τὰ πλοῖα",
+          "Nom. pl. n.",
           "Suj.",
           "las naves",
-          "a ship"
+          "a boat"
         ],
         [
           "ἐν τῷ λιμένι",
@@ -15664,8 +15784,8 @@ window.CORPUS = [
           "in a harbor"
         ],
         [
-          "εἰσίν.",
-          "3.ª pl. pres. ind. act.",
+          "ἐστίν.",
+          "3.ª s. pres. ind. act.",
           "V",
           "están",
           "eimi"
@@ -15837,11 +15957,6 @@ window.CORPUS = [
         false,
         "ahora"
       ],
-      "ship": [
-        "ναῦς, νεώς",
-        "(ἡ)",
-        true
-      ],
       "tomorrow": [
         "αὔριον",
         "(adv.)",
@@ -15863,6 +15978,12 @@ window.CORPUS = [
         "πολίτης, –ου",
         "",
         true
+      ],
+      "boat": [
+        "πλοῖον, –ου",
+        "",
+        false,
+        "barco"
       ]
     },
     "sentenceTranslations": [
@@ -15875,7 +15996,10 @@ window.CORPUS = [
     ],
     "vocabularyChecked": true,
     "translation": "Los comerciantes estaban en la isla. Los agricultores les proporcionaban trigo y aceite. Los marineros llevaban las mercancías al puerto. Ahora las naves están en el puerto. Mañana los marineros enviarán las mercancías a Atenas. Los comerciantes proporcionarán trigo a los ciudadanos.",
-    "wordCount": 43
+    "wordCount": 43,
+    "notes": {
+      "3:3": "Sujeto neutro plural con verbo singular, concordancia ática habitual (Smyth §958)."
+    }
   },
   {
     "id": "gr12a",
@@ -15964,7 +16088,7 @@ window.CORPUS = [
           "a teacher"
         ],
         [
-          "ἔγραψεν,",
+          "ἔγραψεν",
           "3.ª s. aor. ind. act.",
           "V",
           "escribió",
@@ -16317,7 +16441,7 @@ window.CORPUS = [
           "in a market"
         ],
         [
-          "ἔμενον,",
+          "ἔμενον",
           "3.ª pl. impf. ind. act.",
           "V",
           "permanecían",
@@ -16747,10 +16871,10 @@ window.CORPUS = [
           "a book"
         ],
         [
-          "λαμβάνει,",
-          "3.ª s. pres. ind. act.",
+          "ἔλαβεν",
+          "3.ª s. aor. ind. act.",
           "V",
-          "recibe",
+          "recibió",
           "take"
         ],
         [
@@ -16958,7 +17082,7 @@ window.CORPUS = [
       "Este maestro ha educado a los niños de la ciudad.",
       "Antes había educado a sus padres.",
       "Ha escrito un hermoso libro para los niños.",
-      "El niño que recibe el libro ya había escrito una carta.",
+      "El niño que recibió el libro ya había escrito una carta.",
       "Los amigos del niño también han escrito cartas.",
       "El maestro ha enviado el libro a los ciudadanos."
     ],
@@ -16968,13 +17092,13 @@ window.CORPUS = [
         1,
         3,
         "Rel.",
-        "CN",
+        "que recibió el libro",
         "que recibe el libro",
-        "ὃς es sujeto de λαμβάνει."
+        "ὃς es sujeto de ἔλαβεν, aoristo temático de λαμβάνω; la relativa proporciona el punto temporal para el pluscuamperfecto."
       ]
     ],
     "vocabularyChecked": true,
-    "translation": "Este maestro ha educado a los niños de la ciudad. Antes había educado a sus padres. Ha escrito un hermoso libro para los niños. El niño que recibe el libro ya había escrito una carta. Los amigos del niño también han escrito cartas. El maestro ha enviado el libro a los ciudadanos.",
+    "translation": "Este maestro ha educado a los niños de la ciudad. Antes había educado a sus padres. Ha escrito un hermoso libro para los niños. El niño que recibió el libro ya había escrito una carta. Los amigos del niño también han escrito cartas. El maestro ha enviado el libro a los ciudadanos.",
     "wordCount": 41
   },
   {
@@ -16999,11 +17123,11 @@ window.CORPUS = [
           "a temple"
         ],
         [
-          "πεποιήκασιν.",
+          "κατεσκευάκασιν.",
           "3.ª pl. perf. ind. act.",
           "V",
           "han hecho",
-          "do"
+          "construct"
         ]
       ],
       [
@@ -17089,11 +17213,11 @@ window.CORPUS = [
           "a god"
         ],
         [
-          "πεποιήκασιν.",
+          "κατεσκευάκασιν.",
           "3.ª pl. perf. ind. act.",
           "V",
           "han hecho",
-          "do"
+          "construct"
         ]
       ],
       [
@@ -17149,7 +17273,7 @@ window.CORPUS = [
           "a gift"
         ],
         [
-          "ἐπεπόμφεσαν,",
+          "ἐπεπόμφεσαν",
           "3.ª pl. plusc. ind. act.",
           "V",
           "habían enviado",
@@ -17189,12 +17313,6 @@ window.CORPUS = [
         "",
         false,
         "templo"
-      ],
-      "do": [
-        "ποιέω",
-        "",
-        false,
-        "hacer"
       ],
       "citizen": [
         "πολίτης, –ου",
@@ -17270,6 +17388,12 @@ window.CORPUS = [
         "θαυμάζω",
         "",
         true
+      ],
+      "construct": [
+        "κατασκευάζω",
+        "",
+        false,
+        "construir, preparar, elaborar"
       ]
     },
     "sentenceTranslations": [
@@ -17310,18 +17434,18 @@ window.CORPUS = [
           "a citizen"
         ],
         [
-          "ἐν πόλει",
-          "Prep. + dat. s.",
-          "CC",
-          "en una ciudad",
-          "in city"
-        ],
-        [
-          "οἰκοῦσιν,",
+          "οἰκοῦσιν",
           "3.ª pl. pres. ind. act.",
           "V",
           "habitan",
           "inhabit"
+        ],
+        [
+          "ἐν πόλει,",
+          "Prep. + dat. s.",
+          "CC",
+          "en una ciudad",
+          "in city"
         ],
         [
           "ἧς",
@@ -17707,7 +17831,10 @@ window.CORPUS = [
     ],
     "vocabularyChecked": true,
     "translation": "Los ciudadanos habitan en una ciudad cuyos muros son grandes. Pericles pregunta a los ciudadanos por las obras de la ciudad. Los ciudadanos admiran las murallas y los templos. Los artesanos realizan grandes obras con dinero del pueblo. Los extranjeros quieren ver las obras de Pericles. Los ciudadanos honran a los artesanos de la ciudad.",
-    "wordCount": 52
+    "wordCount": 52,
+    "notes": {
+      "0:6": "Verbo singular con sujeto neutro plural τὰ τείχη, concordancia ática."
+    }
   },
   {
     "id": "gr14b",
@@ -18103,10 +18230,10 @@ window.CORPUS = [
         true
       ],
       "fear": [
-        "φοβέομαι",
+        "φοβέω",
         "",
         false,
-        "temer"
+        "asustar; en voz media, temer"
       ]
     },
     "sentenceTranslations": [
@@ -18153,6 +18280,15 @@ window.CORPUS = [
         "V",
         "teme",
         "La forma del presente es morfológicamente común a la voz media y pasiva; la referencia elige la interpretación contextual."
+      ],
+      [
+        4,
+        5,
+        5,
+        "Inf. med.-pas.",
+        "CInf.",
+        "llegar a ser",
+        "Coinciden el análisis morfológico medio-pasivo y la etiqueta de infinitivo concertado."
       ]
     ],
     "vocabularyChecked": true,

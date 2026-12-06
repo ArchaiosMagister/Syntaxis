@@ -42,3 +42,5 @@ Los cinco ejercicios latinos revisados tienen un identificador nuevo terminado e
 
 Se incorpora prueba de persistencia del texto anterior, transición entre ediciones y borrado confirmado, además del recorrido íntegro del editor de los 44 ejercicios. Las pruebas automáticas verifican estructura y representabilidad del análisis, no sustituyen la revisión humana independiente. El cotejo semántico es editorial, no certificación externa. Persisten límites de extracción del cuaderno y análisis alternativos no registrados.
 
+
+> Revisión posterior: los recuentos de esta primera revisión han sido sustituidos por los de la [auditoría filológica final](auditoria-filologica-20261206.md). El JSON léxico contiene los datos recalculados.

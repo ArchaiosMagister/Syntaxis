@@ -128,10 +128,10 @@
       "id": "lat5a-r2",
       "lang": "la",
       "unit": 5,
-      "total": 32,
-      "inGeneral": 24,
+      "total": 31,
+      "inGeneral": 22,
       "requiredNow": null,
-      "assisted": 8,
+      "assisted": 9,
       "outside": [
         "medicus, –i",
         "is, ea, id",
@@ -140,7 +140,8 @@
         "sui, sibi, se, se",
         "et",
         "lectus, –i",
-        "surgo, surrexi, surrectum"
+        "surgo, surrexi, surrectum",
+        "male"
       ]
     },
     {
@@ -311,10 +312,10 @@
       "id": "gr3a",
       "lang": "grc",
       "unit": 3,
-      "total": 19,
-      "inGeneral": 18,
+      "total": 20,
+      "inGeneral": 19,
       "requiredNow": 0,
-      "assisted": 19,
+      "assisted": 20,
       "outside": [
         "ὁ, ἡ, τό"
       ]
@@ -323,10 +324,10 @@
       "id": "gr3b",
       "lang": "grc",
       "unit": 3,
-      "total": 12,
-      "inGeneral": 11,
+      "total": 11,
+      "inGeneral": 10,
       "requiredNow": 0,
-      "assisted": 12,
+      "assisted": 11,
       "outside": [
         "ὁ, ἡ, τό"
       ]
@@ -397,7 +398,7 @@
       "outside": [
         "ὁ, ἡ, τό",
         "ἄρρωστος, –ον",
-        "ἀπαλλάττομαι",
+        "ἀπαλλάττω",
         "βοήθεια, –ας"
       ]
     },
@@ -405,15 +406,14 @@
       "id": "gr7a",
       "lang": "grc",
       "unit": 7,
-      "total": 17,
+      "total": 16,
       "inGeneral": 11,
       "requiredNow": 10,
-      "assisted": 7,
+      "assisted": 6,
       "outside": [
         "οὗτος, αὕτη, τοῦτο",
         "ὁ, ἡ, τό",
         "ἐκεῖνος, –η, –ο",
-        "αὐτός, –ή, –ό",
         "ἐγώ, ἐμοῦ",
         "σύ, σοῦ"
       ]
@@ -467,7 +467,7 @@
       "unit": 9,
       "total": 18,
       "inGeneral": 16,
-      "requiredNow": 12,
+      "requiredNow": 13,
       "assisted": 6,
       "outside": [
         "ὁ, ἡ, τό",
@@ -523,7 +523,7 @@
       "unit": 11,
       "total": 21,
       "inGeneral": 20,
-      "requiredNow": 16,
+      "requiredNow": 17,
       "assisted": 5,
       "outside": [
         "ὁ, ἡ, τό"
@@ -534,9 +534,9 @@
       "lang": "grc",
       "unit": 11,
       "total": 22,
-      "inGeneral": 15,
-      "requiredNow": 8,
-      "assisted": 14,
+      "inGeneral": 14,
+      "requiredNow": 7,
+      "assisted": 15,
       "outside": [
         "ὁ, ἡ, τό",
         "ἔμπορος, –ου",
@@ -544,7 +544,8 @@
         "σῖτος, –ου",
         "ἔλαιον, –ου",
         "φορτίον, –ου",
-        "αὔριον"
+        "αὔριον",
+        "πλοῖον, –ου"
       ]
     },
     {
@@ -580,7 +581,7 @@
       "unit": 13,
       "total": 20,
       "inGeneral": 14,
-      "requiredNow": 11,
+      "requiredNow": 12,
       "assisted": 9,
       "outside": [
         "οὗτος, αὕτη, τοῦτο",
@@ -596,13 +597,14 @@
       "lang": "grc",
       "unit": 13,
       "total": 18,
-      "inGeneral": 15,
+      "inGeneral": 14,
       "requiredNow": 9,
       "assisted": 9,
       "outside": [
         "ὁ, ἡ, τό",
         "δημιουργός, –οῦ",
-        "ὅς, ἥ, ὅ"
+        "ὅς, ἥ, ὅ",
+        "κατασκευάζω"
       ]
     },
     {
@@ -678,5 +680,6 @@
       "glosa conservadora"
     ]
   ],
-  "note": "Direct checks recovered defendo, celeriter, de and nox in the Latin glossary; the Greek source has the spelling ἐκκλεσία for ἐκκλησία. Unconfirmed Latin lemmas are glossed instead of presumed exigible. Grammar aids and variants are not counted as omissions. Full vocabulary and required-unit matching are separate."
+  "note": "Direct checks recovered defendo, celeriter, de and nox in the Latin glossary; the Greek source has the spelling ἐκκλεσία for ἐκκλησία. Unconfirmed Latin lemmas are glossed instead of presumed exigible. Grammar aids and variants are not counted as omissions. Full vocabulary and required-unit matching are separate. Recalculado sobre los 44 textos después de la lectura filológica; las glosas se mantienen de forma conservadora.",
+  "auditRevision": "20261206-philology-4"
 }

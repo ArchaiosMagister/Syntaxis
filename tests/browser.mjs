@@ -55,6 +55,18 @@ for(const d of [...CORPUS,...CORPUS_RESERVE,...CORPUS_LEGACY]){
   }
   assert(d.vocabularyChecked,d.id);
 }
+// Focused regressions for the philological corrections.
+const audited=id=>CORPUS.find(d=>d.id===id);
+assert.equal(audited('lat4b').sentences[0][0][1],'Abl. s. f.');
+assert(audited('lat4b').alternatives.some(a=>a[0]===0&&a[1]===0&&a[3]==='Adv.'));
+assert.equal(audited('gr8b').sentences[2][1][0],'τὰ πλοῖά');
+assert.equal(audited('gr8b').sentences[2][2][0],'ἐστιν;');
+assert.equal(audited('gr8b').sentences[3][2][0],'τῆς πόλεώς');
+assert.equal(audited('gr11b').sentences[3][1][1],'Nom. pl. n.');
+assert.equal(audited('gr11b').sentences[3][3][1],'3.ª s. pres. ind. act.');
+assert.equal(audited('gr13a').sentences[3][3][0],'ἔλαβεν');
+assert.equal(audited('gr13b').sentences[0][2][0],'κατεσκευάκασιν.');
+assert(audited('gr6b').alternatives.some(a=>a[0]===3&&a[1]===2&&a[3]==='Inf. med.-pas.'&&a[4]==='CInf.'));
 const standalone=readFileSync(new URL('../Syntaxis.html',import.meta.url),'utf8');
 assert(standalone.includes(corpusSource));
 const pwaHTML=readFileSync(new URL('../index.html',import.meta.url),'utf8'),sw=readFileSync(new URL('../sw.js',import.meta.url),'utf8');
