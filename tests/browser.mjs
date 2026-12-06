@@ -15,12 +15,16 @@ assert.equal(CORPUS[0].id,'lat4');assert.equal(CORPUS[1].id,'gr6');
 assert.equal(CORPUS_LEGACY.length,5);
 assert.equal(new Set([...CORPUS,...CORPUS_RESERVE,...CORPUS_LEGACY].map(d=>d.id)).size,50);
 for(const old of CORPUS_LEGACY){const revised=CORPUS.find(d=>d.id===old.replacedBy);assert(revised&&revised.lang===old.lang&&revised.unit===old.unit,old.id);}
+// Validate function labels before launching either browser. These are the editor's admitted labels.
+const clauseFunctions=new Set(["Suj.","CD","CI","CN","Atr.","CC","CAdj."]);
+const segmentFunctions=new Set(["Suj.","CD","V","Atr.","CI","CN","CC","CPred. Suj.","CPred. CD","CRV","CAdj.","CAg.","Apos.","Apel.","Nx.","Part.","Dat. pos.","CInf."]);
 for(const d of [...CORPUS,...CORPUS_RESERVE,...CORPUS_LEGACY]){
   assert.equal(d.sentenceTranslations.length,d.sentences.length,d.id);
   assert.equal(d.translation,d.sentenceTranslations.join(' '),d.id);
   let count=0;const keys=new Set();
   for(const sentence of d.sentences)for(const a of sentence){
     assert.equal(a.length,5,d.id);assert(a.every(x=>typeof x==='string'&&x.trim()),d.id);
+    assert(segmentFunctions.has(a[2]),d.id+': invalid segment function '+a[2]);
     const lemmas=a[4].split(' ');assert.equal(a[0].split(/\s+/).length,lemmas.length,d.id+': '+a[0]);count+=lemmas.length;
     for(const k of lemmas){keys.add(k);const l=d.lexicon[k];assert(l&&l[0]&&typeof l[2]==='boolean',d.id+': '+k);assert(l[2]||l[3]&&l[3]!=='PENDIENTE DE REVISIÓN',d.id+': '+k);}
     if(d.lang==='la'&&d.unit<3){assert(!/ pas\.| act\.| imper\./.test(a[1]));assert(!a[1].startsWith('Inf. '));}
@@ -42,7 +46,7 @@ for(const d of [...CORPUS,...CORPUS_RESERVE,...CORPUS_LEGACY]){
     assert(d.lang==='la'?d.unit>=6:d.unit>=9);assert(first>=0&&last>=first&&last<d.sentences[si].length);
     if(d.lang==='la'){assert(['Rel.','Inf. no conc.','Causal'].includes(m));assert(m==='Rel.'||d.unit>=8);}
     else {assert(['Rel.','Gen. abs.'].includes(m));assert(m==='Rel.'||d.unit>=10);}
-    assert(tr&&note&&f);
+    assert(tr&&note&&clauseFunctions.has(f),d.id+': invalid clause function '+f);
     if(m==='Rel.')assert(d.sentences[si].slice(first,last+1).some(a=>a[4].split(' ').includes(d.lang==='la'?'qui':'rel')));
     if(m==='Gen. abs.')assert(d.sentences[si].slice(first,last+1).some(a=>a[1].startsWith('Partic.')&&a[1].includes('Gen.')));
     if(m==='Causal')assert.equal(d.sentences[si][first][4],'quod');
@@ -50,7 +54,7 @@ for(const d of [...CORPUS,...CORPUS_RESERVE,...CORPUS_LEGACY]){
   }
   for(const [si,first,last,m,f,tr,note] of d.alternatives||[]){
     assert(d.sentences[si]&&first>=0&&last>=first&&last<d.sentences[si].length,d.id);
-    assert(m&&f&&tr&&note,d.id);
+    assert(m&&segmentFunctions.has(f)&&tr&&note,d.id+': invalid alternative function '+f);
     assert(first!==last||m!==d.sentences[si][first][1]||f!==d.sentences[si][first][2],d.id);
   }
   assert(d.vocabularyChecked,d.id);
@@ -65,6 +69,7 @@ assert.equal(audited('gr8b').sentences[3][2][0],'τῆς πόλεώς');
 assert.equal(audited('gr11b').sentences[3][1][1],'Nom. pl. n.');
 assert.equal(audited('gr11b').sentences[3][3][1],'3.ª s. pres. ind. act.');
 assert.equal(audited('gr13a').sentences[3][3][0],'ἔλαβεν');
+assert.deepEqual(Array.from(audited('gr13a').clauses[0].slice(0,6)),[3,1,3,'Rel.','CN','que recibió el libro']);
 assert.equal(audited('gr13b').sentences[0][2][0],'κατεσκευάκασιν.');
 assert(audited('gr6b').alternatives.some(a=>a[0]===3&&a[1]===2&&a[3]==='Inf. med.-pas.'&&a[4]==='CInf.'));
 const standalone=readFileSync(new URL('../Syntaxis.html',import.meta.url),'utf8');

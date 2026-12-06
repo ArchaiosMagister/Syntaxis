@@ -69,3 +69,7 @@ Fecha: 2026-12-06. Dictamen editorial interno de segunda lectura, según autoriz
 ## Cierre
 
 La lectura filológica interna se da por terminada para esta edición. No se afirma una garantía absoluta ni auditoría humana independiente. El requisito técnico restante es que la validación del **mismo commit** termine correctamente en Chromium y WebKit. No se ha fusionado ni publicado esta rama desde esta auditoría.
+
+### Corrección técnica de validación
+
+La ejecución 47700036514 detectó que en la relativa de `gr13a` (oración 4) la traducción había sustituido por error la etiqueta `CN`. Se restablece la tupla `[3,1,3,"Rel.","CN","que recibió el libro",…]` y se añade una comprobación estática de las funciones admisibles para todos los segmentos, construcciones y alternativas, además de una regresión específica. La corrección no modifica el texto griego, su traducción global ni la progresión. La versión `20261206-philology-5` vuelve a someterse a las pruebas completas.

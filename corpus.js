@@ -17092,8 +17092,8 @@ window.CORPUS = [
         1,
         3,
         "Rel.",
+        "CN",
         "que recibió el libro",
-        "que recibe el libro",
         "ὃς es sujeto de ἔλαβεν, aoristo temático de λαμβάνω; la relativa proporciona el punto temporal para el pluscuamperfecto."
       ]
     ],
