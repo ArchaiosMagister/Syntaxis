@@ -48,3 +48,7 @@ Brave: instalar desde la URL canónica con la barra final. Si existe un acceso d
 ### Cabecera del análisis y actualización manual
 
 Al analizar una palabra o sintagma, la forma seleccionada, la vista previa y los enunciados léxicos permanecen fijos dentro del editor; únicamente se desplazan las opciones gramaticales. Las glosas reservadas al vocabulario del cuaderno siguen sin mostrarse como solución. Si se amplía la selección, se actualizan los enunciados sin descartar los campos. El botón permanente «Actualizar PWA» comprueba el service worker propio, espera una versión íntegra, protege los borradores y recarga conservando el progreso guardado. Informa cuando no hay actualización o no hay conexión; no borra cachés de otras aplicaciones. El HTML autónomo no ofrece actualización PWA.
+
+### Selector de asignatura
+
+El selector segmentado separa Latín I (verde) y Griego I (azul), también en modo oscuro; el desplegable muestra exclusivamente los textos de la asignatura activa, agrupados por unidad. Se recuerda de forma independiente el último texto de cada asignatura, sin modificar los identificadores, las anotaciones, las traducciones ni el historial guardado. Cambiar de asignatura protege los análisis sin guardar. Los colores de funciones sintácticas se conservan.

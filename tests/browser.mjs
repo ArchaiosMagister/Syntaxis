@@ -74,9 +74,9 @@ page.once('dialog',d=>d.accept());await page.locator('#finish').tap();assert.mat
 await word(0).tap();assert.match(await page.locator('#detailText').textContent(),/Los soldados romanos/);
 assert.equal(await page.locator('.reference').count(),7);
 await page.reload();assert.match(await page.locator('#status').textContent(),/Solución interactiva/);
-await page.locator('#exercisePicker').selectOption('gr6');assert.match(await page.locator('#status').textContent(),/0 de 51/);
+await page.locator('#course-grc').click();assert.equal(await page.locator('#course-grc').getAttribute('aria-pressed'),'true');assert.equal(await page.locator('body').getAttribute('data-lang'),'grc');assert.equal(await page.locator('#exercisePicker option[value^="lat"]').count(),0);await page.locator('#exercisePicker').selectOption('gr6');assert.match(await page.locator('#status').textContent(),/0 de 51/);
 assert.equal(await word(0).textContent(),'ὁ');
-await page.locator('#exercisePicker').selectOption('lat4');assert.match(await page.locator('#score').textContent(),/^2 de 39/);
+await page.locator('#course-la').click();assert.equal(await page.locator('#course-la').getAttribute('aria-pressed'),'true');assert.equal(await page.locator('body').getAttribute('data-lang'),'la');assert.equal(await page.locator('#exercisePicker').inputValue(),'lat4');assert.equal(await page.locator('#exercisePicker option[value^="gr"]').count(),0);await page.locator('#exercisePicker').selectOption('lat4');assert.match(await page.locator('#score').textContent(),/^2 de 39/);
 assert.equal(await page.locator('textarea').first().inputValue(),'Los soldados romanos llegaron a la ciudad.');
 await page.evaluate(()=>navigator.serviceWorker.ready);await page.waitForFunction(()=>!!navigator.serviceWorker.controller);
 await context.setOffline(true);await page.reload();assert.match(await page.locator('#title').textContent(),/El regreso/);
@@ -109,7 +109,7 @@ const counts=await ep.evaluate(()=>{
   window.confirm=()=>true;
   const report=[];
   for(const d of window.CORPUS){
-    const picker=$('exercisePicker');picker.value=d.id;picker.dispatchEvent(new Event('change'));
+    $('course-'+d.lang).click();const picker=$('exercisePicker');picker.value=d.id;picker.dispatchEvent(new Event('change'));
     let offset=0,groups=0;const spans=[];
     for(const sentence of d.sentences){let row=[];for(const a of sentence){
       const size=a[0].split(/\s+/).length,from=offset,to=offset+size-1;offset+=size;row.push([from,to]);choose(from,to);
@@ -148,7 +148,7 @@ const results=await tp.evaluate(()=>{
  const select=(name,value)=>{const b=document.querySelector('[data-field="'+name+'"][data-value="'+value+'"]');check(b,'missing '+name+': '+value);b.click();const e=$('field-'+name);check(e&&e.value===value,'unrepresentable '+name+': '+value)};
  const choose=(from,to)=>{$('select').click();document.querySelector('[data-word="'+from+'"]').click();document.querySelector('[data-word="'+to+'"]').click()};
  const save=()=>{$('save').click();check($('editor').hidden,$('error').textContent)};
- const open=id=>{const picker=$('exercisePicker');picker.value=id;picker.dispatchEvent(new Event('change'));$('reset').click()};
+ const open=id=>{$('course-'+window.CORPUS.find(d=>d.id===id).lang).click();const picker=$('exercisePicker');picker.value=id;picker.dispatchEvent(new Event('change'));$('reset').click()};
  window.confirm=()=>true;
  const enter=(m,f,from,to)=>{
   choose(from,to);const p=m.split(' ');const type=p[0]==='Prep.'?'prep':p[0]==='Inf.'?'inf':/^[123]\.ª$/.test(p[0])?'verb':p[0]==='Adv.'?'adv':p[0]==='Nx.'?'nx':p[0]==='Part.'?'part':'nominal';
