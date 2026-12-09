@@ -198,6 +198,29 @@ try{
  m.once('dialog',d=>d.accept());await m.locator('#sheetClose').tap();
  await checkOverflow(m);
  console.log('PASS: independent recoverable drafts, course navigation, cancellation and missing-field focus.');
+ // Writing notes temporarily releases the editor space, without changing analysis fields.
+ await m.locator('#tapMode').tap();assert.equal(await m.locator('#tapMode').getAttribute('aria-pressed'),'false');
+ await word(m,5).tap();await m.locator('#lexAnalyse').tap();await choose(m,{case:'Nom.'},true);
+ await m.locator('#lexToggle').tap();await m.locator('#note').fill('Nota móvil conservada');
+ await m.waitForFunction(()=>document.body.classList.contains('writingNote'));
+ assert(await m.locator('#editor').isHidden());assert(await m.locator('#note').isVisible());
+ await m.locator('#note').press('Enter');
+ await m.waitForFunction(()=>!document.body.classList.contains('writingNote'));
+ assert(await m.locator('#editor').isVisible());assert.equal(await m.locator('#field-case').inputValue(),'Nom.');
+ m.once('dialog',d=>d.accept());await m.locator('#sheetClose').tap();
+ // A translation must remain reachable even if the lexical sheet was open.
+ await word(m,5).tap();assert(await m.locator('#inspector').isVisible());
+ const translation=m.locator('#translations textarea:visible');
+ await translation.focus();await translation.fill('Traducción escrita en el móvil');
+ await m.waitForFunction(()=>document.body.classList.contains('writingTranslation'));
+ assert(await m.locator('#inspector').isHidden());
+ await translation.blur();await m.waitForFunction(()=>!document.body.classList.contains('writingTranslation'));
+ assert(await m.locator('#inspector').isVisible());assert.equal(await m.locator('#note').inputValue(),'Nota móvil conservada');
+ await m.locator('#sheetClose').tap();await m.reload();
+ assert.equal(await m.locator('#translations textarea:visible').inputValue(),'Traducción escrita en el móvil');
+ await word(m,5).tap();assert.equal(await m.locator('#note').inputValue(),'Nota móvil conservada');
+ await m.locator('#sheetClose').tap();await checkOverflow(m);
+ console.log('PASS: mobile note focus, preserved grammatical fields, translation focus and writing persistence.');
  await mobile.close();
  assert.deepEqual(errors,[]);
 }finally{await browser.close()}

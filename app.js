@@ -75,7 +75,7 @@ function revealWord(id,focus=false){
  const top=!isSheet()&&!$("tools").hidden?Math.max(14,$("tools").getBoundingClientRect().bottom+8):14;
  if(r.top<top||r.bottom>bottom-14){window.scrollBy({top:r.top-(top+Math.max(0,(bottom-top-r.height)/3)),behavior:"instant"})}
  })}
-function closePanel(){if(abortSelectionStep())return;if(!guardDraft())return;const id=selected[0]??lexId;cancel();lexOpen=false;$("details").hidden=true;syncInspector();if(id!==null)revealWord(id,!isSheet())}
+function closePanel(){if(document.activeElement===$("note")){$("note").blur();return}if(abortSelectionStep())return;if(!guardDraft())return;const id=selected[0]??lexId;cancel();lexOpen=false;$("details").hidden=true;syncInspector();if(id!==null)revealWord(id,!isSheet())}
 
 function elem(tag,cls,txt){let e=document.createElement(tag);if(cls)e.className=cls;if(txt!==undefined)e.textContent=txt;return e}
 function color(f){return (document.body.classList.contains("dark")?DARK:COLORS)[f]||"var(--muted)"}
@@ -503,17 +503,56 @@ function zoom(delta){db.ui.zoom=zooms[Math.min(zooms.length-1,Math.max(0,zooms.i
 $("zoomIn").onclick=()=>zoom(1);$("zoomOut").onclick=()=>zoom(-1);
 $("concentrate").onclick=()=>{db.ui.focus=!db.ui.focus;$("legend").hidden=true;$("legendToggle").setAttribute("aria-expanded","false");persist();applyPreferences();scheduleBraces()};
 $("helpToggle").onclick=()=>{$("help").hidden=!$("help").hidden;$("helpToggle").setAttribute("aria-expanded",String(!$("help").hidden))};
-function onViewport(){if(selected.length)setSentence(words[selected[0]].si);refreshSentenceView();syncInspector();if(selected.length)revealWord(selected[0])}
+function onViewport(){if(selected.length)setSentence(words[selected[0]].si);refreshSentenceView();syncInspector();if(selected.length&&!document.activeElement?.matches("textarea,input"))revealWord(selected[0])}
 for(const query of [mobile,shortWide]){if(query.addEventListener)query.addEventListener("change",onViewport);else query.addListener(onViewport)}
 window.addEventListener("resize",scheduleBraces);
 if("ResizeObserver"in window){
  const ro=new ResizeObserver(()=>{if(document.body.classList.contains("inspectorOpen"))document.body.style.setProperty("--sheet-height",Math.ceil($("inspector").getBoundingClientRect().height)+"px");scheduleBraces()});
  ro.observe($("passage"));ro.observe($("inspector"));
 }
-if(window.visualViewport){
- const adjust=()=>{const v=window.visualViewport;document.body.style.setProperty("--keyboard-inset",v.scale===1?Math.max(0,window.innerHeight-v.height-v.offsetTop)+"px":"0px")};
- window.visualViewport.addEventListener("resize",adjust);window.visualViewport.addEventListener("scroll",adjust);
+// Use the visual viewport once: do not subtract the keyboard twice from a dynamic viewport.
+let writingFrame=0,writingLayoutFrame=0;
+function adjustViewport(){
+ const v=window.visualViewport,normal=v&&Math.abs(v.scale-1)<.01,style=document.body.style;
+ if(normal){
+  style.setProperty("--visible-height",Math.round(v.height)+"px");
+  style.setProperty("--keyboard-inset",Math.max(0,Math.round(window.innerHeight-v.height-v.offsetTop))+"px")
+ }else{
+  style.removeProperty("--visible-height");style.setProperty("--keyboard-inset","0px")
+ }
 }
+function writingMode(){
+ const field=document.activeElement,body=document.body;
+ const note=isSheet()&&field===$("note")&&body.classList.contains("inspectorOpen");
+ const translation=isSheet()&&field?.matches("#translations textarea:not([readonly])");
+ body.classList.toggle("writingNote",note);body.classList.toggle("writingTranslation",!!translation);
+}
+function keepWritingVisible(){
+ cancelAnimationFrame(writingLayoutFrame);
+ writingLayoutFrame=requestAnimationFrame(()=>{
+  if(!isSheet())return;
+  const field=document.activeElement;
+  if(field===$("note")&&document.body.classList.contains("writingNote")){
+    const panel=$("inspector"),r=field.getBoundingClientRect(),p=panel.getBoundingClientRect(),h=$("sheetHeader").getBoundingClientRect();
+    const top=Math.max(p.top,h.bottom)+8,bottom=p.bottom-12;
+    if(r.bottom>bottom)panel.scrollTop+=r.bottom-bottom;else if(r.top<top)panel.scrollTop-=top-r.top;
+  }else if(field?.matches("#translations textarea:not([readonly])")){
+    const v=window.visualViewport,normal=v&&Math.abs(v.scale-1)<.01;
+    const top=normal?v.offsetTop:0,bottom=normal?v.offsetTop+v.height:window.innerHeight,r=field.getBoundingClientRect();
+    if(r.bottom>bottom-14||r.top<top+8)field.scrollIntoView({block:"center",inline:"nearest",behavior:"instant"});
+  }
+ })
+}
+function updateWritingLayout(){adjustViewport();writingMode();keepWritingVisible()}
+document.addEventListener("focusin",()=>{cancelAnimationFrame(writingFrame);updateWritingLayout()});
+document.addEventListener("focusout",()=>{cancelAnimationFrame(writingFrame);writingFrame=requestAnimationFrame(updateWritingLayout)});
+$("note").addEventListener("keydown",e=>{if(e.key==="Enter"&&!e.isComposing){e.preventDefault();$("note").blur()}});
+window.addEventListener("resize",updateWritingLayout);
+if(window.visualViewport){
+ window.visualViewport.addEventListener("resize",updateWritingLayout);
+ window.visualViewport.addEventListener("scroll",adjustViewport);
+}
+adjustViewport();
 document.addEventListener("keydown",e=>{
  if(e.defaultPrevented||e.isComposing)return;
  const mod=e.ctrlKey||e.metaKey,k=e.key.toLowerCase(),writing=e.target.closest?.("input,textarea,select,[contenteditable=true]");

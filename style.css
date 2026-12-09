@@ -271,3 +271,23 @@ body.dark .courseSwitcher .courseButton[data-course=grc]:not([aria-pressed=true]
 #editor #error{flex:0 0 auto;margin:3px 0;line-height:1.25;font-size:13px}
 #editor #error:empty{display:none}
 @media(max-width:460px){#editorProgress{font-size:10px}#editor #error{font-size:12px}}
+
+/* Keyboard-safe mobile writing. Visual viewport height is an alternative to dvh, not an additional inset. */
+@media(max-width:900px){
+ #inspector{max-height:min(58dvh,max(0px,calc(var(--visible-height,100dvh) - 48px)))}
+ body.sheetExpanded #inspector{max-height:min(82dvh,max(0px,calc(var(--visible-height,100dvh) - 24px)))}
+ #inspector.editing{height:min(68dvh,max(0px,calc(var(--visible-height,100dvh) - 40px)));max-height:min(68dvh,max(0px,calc(var(--visible-height,100dvh) - 40px)))}
+ body.sheetExpanded #inspector.editing{height:min(86dvh,max(0px,calc(var(--visible-height,100dvh) - 24px)));max-height:min(86dvh,max(0px,calc(var(--visible-height,100dvh) - 24px)))}
+ body.writingTranslation.inspectorOpen #inspector{display:none!important}
+ body.writingTranslation.inspectorOpen main{padding-bottom:20px}
+ body.writingNote.inspectorOpen #inspector{display:block;height:auto;max-height:min(76dvh,max(0px,calc(var(--visible-height,100dvh) - 12px)));overflow-y:auto;scroll-padding-bottom:16px}
+ body.writingNote #inspector #editor{display:none!important}
+ body.writingNote #inspector #inspectorReference{max-height:none;overflow:visible}
+ body.writingNote #inspector .sheetHeader{position:sticky;top:-10px;background:var(--panel)}
+ body.writingNote #note{scroll-margin-block:14px}
+ body.writingNote #lexActions{display:none}
+}
+@media(min-width:620px) and (max-width:900px) and (orientation:landscape) and (max-height:540px){
+ #inspector,body.sheetExpanded #inspector{max-height:calc(var(--visible-height,100dvh) - 12px)}
+ #inspector.editing,body.sheetExpanded #inspector.editing{height:calc(var(--visible-height,100dvh) - 12px);max-height:calc(var(--visible-height,100dvh) - 12px)}
+}
