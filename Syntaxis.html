@@ -22272,7 +22272,7 @@ function keepWritingVisible(){
   if(!isSheet())return;
   const field=document.activeElement;
   if(field===$("note")&&document.body.classList.contains("writingNote")){
-    const panel=$("inspector"),r=field.getBoundingClientRect(),p=panel.getBoundingClientRect(),h=$("sheetHeader").getBoundingClientRect();
+    const panel=$("inspector"),r=field.getBoundingClientRect(),p=panel.getBoundingClientRect(),h=panel.querySelector(".sheetHeader").getBoundingClientRect();
     const top=Math.max(p.top,h.bottom)+8,bottom=p.bottom-12;
     if(r.bottom>bottom)panel.scrollTop+=r.bottom-bottom;else if(r.top<top)panel.scrollTop-=top-r.top;
   }else if(field?.matches("#translations textarea:not([readonly])")){
