@@ -4,6 +4,8 @@ Laboratorio de análisis morfosintáctico y traducción. El corpus activo contie
 
 ## Uso
 
+- El interruptor «Toque: analizar» abre directamente el análisis al tocar una palabra; «Toque: vocabulario» conserva el comportamiento anterior. «Ampliar hasta…» conserva el borrador y requiere un único extremo adicional. «Guardar y seguir» guarda y abre la próxima palabra no analizada. El acceso desde ScholaClassica puede preseleccionar Latín I o Griego I sin cambiar el progreso previo.
+
 - Abrir `Syntaxis.html` como archivo autónomo, sin conexión ni bibliotecas externas. Para la PWA, servir la raíz mediante HTTPS o localhost: `python3 -m http.server 8080`.
 - Elegir curso, unidad y texto en el selector. Tocar una palabra para consultar su enunciado; «Analizar palabra» abre el editor sin marcar dos veces el mismo término. «Desde aquí» o «Seleccionar sintagma» permiten marcar extremos; también se admite arrastre directo con ratón, y arrastre táctil (la selección por extremos evita interferir con el desplazamiento vertical). Ctrl/Cmd + clic añade o quita palabras; Mayús + clic amplía un intervalo. «Añadir tramo» permite selección discontinua dentro de una oración, conservando el borrador del análisis.
 - Disposición adaptable: panel lateral fijo durante el desplazamiento en pantallas amplias, panel inferior no modal en móvil/iPad vertical. Vista por oración automática en pantallas estrechas y texto completo en amplias; ambas son elegibles manualmente. Navegación con indicador de palabras anotadas, tamaño tipográfico regulable y modo concentración.

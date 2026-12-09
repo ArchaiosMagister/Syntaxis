@@ -243,3 +243,20 @@ body.dark .courseSwitcher .courseButton[data-course=grc]:not([aria-pressed=true]
 #exercisePicker{min-height:54px;border-radius:8px;border-color:var(--line);padding:8px;max-width:100%;min-width:0;font-size:16px}
 .courseCount{grid-column:1/-1;color:var(--muted);font-size:12px;text-align:right;line-height:1.1}
 @media(max-width:600px){#courses{grid-template-columns:minmax(0,1fr);gap:7px;margin-top:12px}.coursePicker{grid-template-columns:auto minmax(0,1fr)}#exercisePicker{min-height:44px}.courseCount{text-align:right}}
+
+/* Direct analysis and hub navigation. Keep two actions within reach on phones. */
+.hubBack{display:inline-block;margin:4px 0 0;color:var(--accent);font-size:13px;text-decoration:none;padding:6px 8px;line-height:1.35}
+.hubBack:hover,.hubBack:focus-visible{text-decoration:underline}
+#tapMode[aria-pressed=true]{color:var(--paper);background:var(--accent);border-color:var(--accent)}
+#saveNext{color:var(--accent);border-color:var(--accent);min-width:0}
+.editorActions #save,.editorActions #saveNext{flex:1;min-width:0}
+@media(max-width:600px){
+ .analysisCommands{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:5px}
+ .analysisCommands button{min-width:0;min-height:44px;padding:5px 3px;white-space:normal;line-height:1.15;font-size:12px}
+ .analysisCommands #tapMode,.analysisCommands #select,.analysisCommands #nextWord,.analysisCommands #extend{grid-column:span 2}
+ .editorActions button,.editTools button{min-height:44px;font-size:13px;line-height:1.15;padding:6px 8px}
+ .editTools{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:5px}
+ .editTools button{min-width:0;white-space:normal}
+ .hubBack{min-height:32px}
+}
+@media(max-width:360px){.editorActions button{font-size:12px;padding:6px 5px}.analysisCommands button{font-size:11px}}

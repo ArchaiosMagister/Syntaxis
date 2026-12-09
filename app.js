@@ -13,7 +13,8 @@ let d,st,words,truth,alternatives,mode="work",selecting=false,anchor=null,select
 let activeSentence=0,lexOpen=false,editorDirty=false,reviewIndex=-1,reviewIds=[],braceFrame=0,revealFrame=0,focusFrame=0,sheetExpanded=false,lexCollapsed=false;
 const mobile=matchMedia("(max-width: 900px)"),shortWide=matchMedia("(min-width:620px) and (max-width:900px) and (orientation:landscape) and (max-height:540px)"),histories=new Map(),zooms=[.85,1,1.15,1.3,1.45];
 const isSheet=()=>mobile.matches&&!shortWide.matches;
-db.ui={view:"auto",zoom:1,focus:false,...(db.ui||{})};
+db.ui={view:"auto",zoom:1,focus:false,tapAnalysis:false,...(db.ui||{})};
+ db.ui.tapAnalysis=db.ui.tapAnalysis===true;
 if(!db.ui.lastExercises||typeof db.ui.lastExercises!=="object"||Array.isArray(db.ui.lastExercises))db.ui.lastExercises={};
 if(!["auto","sentence","full"].includes(db.ui.view))db.ui.view="auto";
 if(!zooms.includes(db.ui.zoom))db.ui.zoom=1;
@@ -128,7 +129,7 @@ function groupAction(g,fieldName){
  if(mode==="solution"){setSentence(words[g.ids[0]].si);showLex(g.ids[0]);showDetails([g]);refreshSentenceView();revealWord(g.ids[0]);return}
  if(g.id===editId&&!$("editor").hidden){focusField(fieldName);return}
  if(!guardDraft())return;
- setSentence(words[g.ids[0]].si);analysisLevel=levelOf(g);selecting=false;anchor=null;selected=g.ids.slice();editId=g.id;showEditor(g);renderPassage();updateControls();focusField(fieldName);revealWord(g.ids[0]);
+ setSentence(words[g.ids[0]].si);analysisLevel=levelOf(g);selecting=false;anchor=null;selected=g.ids.slice();editId=g.id;showLex(g.ids[0]);showEditor(g);renderPassage();updateControls();focusField(fieldName);revealWord(g.ids[0]);
 }
 function annotation(g,kind,text){
  const e=elem(g?"button":"span",kind,text);if(g){e.type="button";e.dataset.group=g.id;e.setAttribute("aria-label",(kind==="morph"?"Editar morfología: ":"Editar función: ")+text+" de "+g.ids.map(id=>words[id].text).join(" "));e.title=kind==="morph"?"Editar morfología":"Editar función";e.onclick=()=>groupAction(g,kind==="func"?"function":null)}
@@ -249,7 +250,11 @@ function tap(id,e={}){
    if(words[start].si!==words[id].si){$("instruction").textContent="Amplía dentro de una sola oración.";return}
    openSelection([...selected,...rangeIds(start,id)],{extend:!!selected.length});return
  }
- if($("editor").hidden||words[id].si===words[selected[0]]?.si)setSentence(words[id].si);lexCollapsed=false;showLex(id);refreshSentenceView();
+ if(db.ui.tapAnalysis){
+    if(analysisLevel==="clause"){beginSelection(id);return}
+    analyseWord(id);return
+  }
+  if($("editor").hidden||words[id].si===words[selected[0]]?.si)setSentence(words[id].si);lexCollapsed=false;showLex(id);refreshSentenceView();
  $("passage").querySelectorAll(".lexWord").forEach(b=>b.classList.remove("lexWord"));
  $("passage").querySelector('[data-word="'+id+'"]')?.classList.add("lexWord");
  revealWord(id);
@@ -364,7 +369,7 @@ function showEditor(g=null,reuse=false){
  $("editor").hidden=false;$("editorTitle").textContent=analysisLevel==="clause"?(d.lang==="grc"?"Analizar construcción":"Analizar subordinada"):editId?"Editar análisis":selected.length===1?"Analizar palabra":"Analizar sintagma";
  $("selectedText").textContent=selected.map((id,i)=>(i>0&&id!==selected[i-1]+1?"… ":"")+words[id].text).join(" ");
  $("selectedText").lang=d.lang;renderSelectedEntries();
- $("remove").hidden=!editId;$("error").textContent="";$("editorExtend").hidden=analysisLevel==="clause";
+ $("remove").hidden=!editId;$("saveNext").hidden=!!editId||analysisLevel==="clause";$("error").textContent="";$("editorExtend").hidden=analysisLevel==="clause";$("editorGrow").hidden=analysisLevel==="clause";
  if(!reuse){createFields(detect(g?.m),g);editorDirty=false;lexCollapsed=isSheet();sheetExpanded=false;$("inspector").scrollTop=0;$("editorScroll").scrollTop=0}
  updatePreview();syncInspector()
 }
@@ -375,12 +380,13 @@ function updateControls(){
  const sol=mode==="solution",h=history();
  $("passage").classList.toggle("selecting",selecting);$("tools").hidden=sol;$("finish").hidden=st.finished||sol;$("review").hidden=!st.finished||sol;$("back").hidden=!sol;$("results").hidden=!st.finished;
  $("levels").hidden=!clauseEnabled();$("clauseLevel").textContent=d.lang==="grc"&&d.unit>=10?"Relativas / gen. abs.":"Subordinadas";$("segmentLevel").setAttribute("aria-pressed",String(analysisLevel==="segment"));$("clauseLevel").setAttribute("aria-pressed",String(analysisLevel==="clause"));
- $("extend").disabled=!selected.length||selecting||analysisLevel==="clause";$("editorExtend").disabled=$("extend").disabled;
+ $("extend").disabled=!selected.length||selecting||analysisLevel==="clause";$("editorExtend").disabled=$("extend").disabled;$("editorGrow").disabled=$("extend").disabled;
+ $("tapMode").setAttribute("aria-pressed",String(db.ui.tapAnalysis));$("tapMode").textContent=db.ui.tapAnalysis?"Toque: analizar":"Toque: vocabulario";
  $("select").setAttribute("aria-pressed",String(selecting));$("clear").disabled=!selecting&&!selected.length;
  $("undo").disabled=sol||!h.undo.length;$("redo").disabled=sol||!h.redo.length;
  $("lexActions").hidden=sol||selecting;
  const unit=analysisLevel==="clause"?(d.lang==="grc"?"construcción":"subordinada"):"sintagma";$("select").textContent=selecting?"Seleccionando…":"Seleccionar "+unit;
- $("instruction").textContent=selecting?(anchor===null?"Toca la primera palabra del tramo o arrastra sobre las palabras.":"Toca la última palabra del tramo."):(analysisLevel==="clause"?(d.lang==="grc"?"Selecciona toda la relativa o el genitivo absoluto; analiza sus componentes en Sintagmas.":"Selecciona toda la subordinada; sus componentes se analizan en Sintagmas."):"Toca para consultar vocabulario; arrastra para analizar. Edita un análisis pulsando sus etiquetas.");
+ $("instruction").textContent=selecting?(anchor===null?"Toca la primera palabra del tramo o arrastra sobre las palabras.":"Toca la última palabra del tramo."):(analysisLevel==="clause"?(d.lang==="grc"?"Selecciona toda la relativa o el genitivo absoluto; analiza sus componentes en Sintagmas.":"Selecciona toda la subordinada; sus componentes se analizan en Sintagmas."):(db.ui.tapAnalysis?"Toca para analizar o editar; arrastra para seleccionar.":"Toca para consultar vocabulario; arrastra para analizar. Edita un análisis pulsando sus etiquetas."));
  const n=new Set(st.groups.filter(g=>levelOf(g)==="segment").flatMap(g=>g.ids)).size,c=st.groups.filter(g=>levelOf(g)==="clause").length;
  $("status").textContent=(sol?"Solución interactiva · toca cualquier palabra para ver su análisis y traducción":n+" de "+words.length+" palabras analizadas"+(clauseEnabled()?" · "+c+(d.lang==="grc"?" construcciones señaladas":" subordinadas señaladas"):""))+(storageOK?"":" · almacenamiento local no disponible");
  refreshSentenceView();updateErrorNav();syncInspector()
@@ -389,13 +395,16 @@ function switchLevel(level){if((level==="clause"&&!clauseEnabled())||analysisLev
 $("segmentLevel").onclick=()=>switchLevel("segment");$("clauseLevel").onclick=()=>switchLevel("clause");
 $("select").onclick=()=>{if(selecting){if(guardDraft())cancel()}else beginSelection()};
 $("extend").onclick=$("editorExtend").onclick=()=>{if(analysisLevel==="segment")beginSelection(null,true)};
+$("editorGrow").onclick=()=>{if(analysisLevel==="segment"&&selected.length)beginSelection(selected.at(-1),true)};
+$("tapMode").onclick=()=>{db.ui.tapAnalysis=!db.ui.tapAnalysis;persist();updateControls()};
 $("clear").onclick=$("editorClose").onclick=$("sheetClose").onclick=closePanel;
 $("sheetExpand").onclick=()=>{sheetExpanded=!sheetExpanded;syncInspector();if(selected.length)revealWord(selected[0]);else if(lexId!==null)revealWord(lexId)};
 $("lexToggle").onclick=()=>{lexCollapsed=!lexCollapsed;syncInspector();if(!lexCollapsed)$("lex").scrollIntoView({block:"nearest",inline:"nearest"})};
-$("lexAnalyse").onclick=()=>{if(lexId!==null&&mode==="work"){
- const g=st.groups.filter(g=>levelOf(g)===analysisLevel&&g.ids.includes(lexId)).sort((a,b)=>a.ids.length-b.ids.length)[0];
- if(g)groupAction(g,null);else openSelection([lexId])
-}};
+function analyseWord(id){
+ const g=st.groups.filter(g=>levelOf(g)===analysisLevel&&g.ids.includes(id)).sort((a,b)=>a.ids.length-b.ids.length)[0];
+ if(g)groupAction(g,null);else openSelection([id])
+}
+$("lexAnalyse").onclick=()=>{if(lexId!==null&&mode==="work")analyseWord(lexId)};
 $("lexRange").onclick=()=>{if(lexId!==null)beginSelection(lexId)};
 function changeHistory(direction){
  if(mode!=="work"||!guardDraft())return;
@@ -407,7 +416,7 @@ $("undo").onclick=()=>changeHistory("undo");$("redo").onclick=()=>changeHistory(
 function afterMutation(){
  st.finished=false;editorDirty=false;reviewIndex=-1;reviewIds=[];$("details").hidden=true;persist();cancel();renderTranslations();renderResults();updateControls()
 }
-$("save").onclick=()=>{
+function saveAnalysis(advance=false){
  const vals=formValues();
  if(Object.values(vals).some(v=>!v)){$("error").textContent="Completa todos los campos.";return}if(!selected.length)return;
  if(selected.some(id=>words[id].si!==words[selected[0]].si)){$("error").textContent="Selecciona dentro de una sola oración.";return}
@@ -417,17 +426,18 @@ $("save").onclick=()=>{
  if(crossing){$("error").textContent=analysisLevel==="segment"?"La selección coincide con otro análisis. Elimínalo antes de asignar uno nuevo.":"Las subordinadas pueden estar contenidas unas en otras, pero no duplicarse ni cruzarse.";return}
  const m=analysisLevel==="clause"?vals.type:builders[vals.type](vals);
  const newGroup={id:editId||"u"+(++uid),level:analysisLevel,ids:selected.slice(),m,f:vals.function},last=selected.at(-1);
- remember();st.groups=st.groups.filter(g=>g.id!==editId);st.groups.push(newGroup);afterMutation();revealWord(last,!isSheet());
+ remember();st.groups=st.groups.filter(g=>g.id!==editId);st.groups.push(newGroup);afterMutation();if(advance)nextUnanalysed(last,true);else revealWord(last,!isSheet());
 };
+$("save").onclick=()=>saveAnalysis();$("saveNext").onclick=()=>saveAnalysis(true);
 $("remove").onclick=()=>{if(!editId)return;remember();st.groups=st.groups.filter(g=>g.id!==editId);afterMutation()};
-function nextUnanalysed(){
+function nextUnanalysed(after=null,forceAnalysis=false){
  if(mode!=="work"||!guardDraft())return;
- const covered=new Set(st.groups.filter(g=>levelOf(g)==="segment").flatMap(g=>g.ids)),from=selected.at(-1)??lexId??(words.find(w=>w.si===activeSentence)?.id??0)-1;
+ const covered=new Set(st.groups.filter(g=>levelOf(g)==="segment").flatMap(g=>g.ids)),from=after??selected.at(-1)??lexId??(words.find(w=>w.si===activeSentence)?.id??0)-1;
  const order=[...words.filter(w=>w.id>from),...words.filter(w=>w.id<=from)],w=order.find(w=>!covered.has(w.id));
  if(!w){$("instruction").textContent="Todas las palabras tienen un análisis asignado.";return}
- cancel();analysisLevel="segment";setSentence(w.si);showLex(w.id);renderPassage();updateControls();revealWord(w.id,true)
+ cancel();analysisLevel="segment";setSentence(w.si);if(forceAnalysis||db.ui.tapAnalysis){openSelection([w.id]);return}showLex(w.id);renderPassage();updateControls();revealWord(w.id,true)
 }
-$("nextWord").onclick=nextUnanalysed;
+$("nextWord").onclick=()=>nextUnanalysed();
 function navigateSentence(si){
  if(!guardDraft())return;
  cancel();lexOpen=false;lexId=null;$("lexBody").hidden=true;$("lexEmpty").hidden=false;$("details").hidden=true;reviewIds=[];setSentence(si);renderPassage();updateControls();
@@ -490,7 +500,10 @@ $("review").onclick=()=>{if(!guardDraft())return;mode="solution";reviewIndex=-1;
 $("reset").onclick=()=>{if(!confirm("¿Borrar todo el progreso de este ejercicio?"))return;histories.delete(d.id);db.exercises[d.id]=fresh();open(d.id)};
 $("legendToggle").onclick=()=>{if(db.ui.focus){db.ui.focus=false;persist();applyPreferences()}let el=$("legend");el.hidden=!el.hidden;$("legendToggle").setAttribute("aria-expanded",String(!el.hidden))};
 $("theme").onclick=()=>{db.dark=!document.body.classList.contains("dark");document.body.classList.toggle("dark",db.dark);$("theme").textContent=db.dark?"Modo claro":"Modo oscuro";persist();renderLegend();renderPassage();updatePreview()};
-document.body.classList.toggle("dark",!!db.dark);$("theme").textContent=db.dark?"Modo claro":"Modo oscuro";open(db.current);
+document.body.classList.toggle("dark",!!db.dark);$("theme").textContent=db.dark?"Modo claro":"Modo oscuro";const entryURL=new URL(location.href),entryCourse=entryURL.searchParams.get("course");
+const entryLast=resolveExercise(db.ui.lastExercises[entryCourse]);
+open(["la","grc"].includes(entryCourse)?(entryLast?.lang===entryCourse?entryLast:courseTexts(entryCourse)[0])?.id:db.current);
+if(["la","grc"].includes(entryCourse)&&location.protocol!=="file:"){entryURL.searchParams.delete("course");try{window.history.replaceState(null,"",entryURL.href)}catch{}}
 // The new service worker activates only after its full, matching shell is cached.
 const manifestLink=document.querySelector('link[rel="manifest"]');
 const appScope=manifestLink?new URL("./",manifestLink.href):null;

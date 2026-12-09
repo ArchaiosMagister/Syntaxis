@@ -144,6 +144,20 @@ try{
  await status(m,3);
  console.log('PASS: '+engine+' small 320 px screen, expandable sheet, collapsible vocabulary, phone landscape, and extent-only draft protection.');
  console.log('PASS: '+engine+' mobile sheet, one-tap analysis, retained extended draft, sentence navigation, portrait/landscape, wrapped clause rails and max zoom.');
+ // Fast analysis: explicit opt-in, one-endpoint extension, and save + next.
+ await m.locator('#tapMode').tap();assert.equal(await m.locator('#tapMode').getAttribute('aria-pressed'),'true');
+ await word(m,2).tap();assert.equal(await m.locator('#selectedText').textContent(),'ad');
+ await choose(m,{type:'prep',case:'ac.'},true);
+ await m.locator('#editorGrow').tap();assert(await m.locator('#inspector').isHidden());
+ await word(m,3).tap();assert.equal(await m.locator('#selectedText').textContent(),'ad oppidum');assert.equal(await m.locator('#field-case').inputValue(),'ac.');
+ await choose(m,{number:'s.',function:'CC'},true);await m.locator('#saveNext').tap();await status(m,5);
+ assert.equal(await m.locator('#selectedText').textContent(),'Dux');await m.locator('#sheetClose').tap();
+ await m.reload();assert.equal(await m.locator('#tapMode').getAttribute('aria-pressed'),'true');await status(m,5);
+ await m.goto(URL+'?course=grc');assert.equal(await m.locator('#course-grc').getAttribute('aria-pressed'),'true');
+ assert.equal(await m.evaluate(()=>new URL(location.href).searchParams.has('course')),false);
+ await m.goto(URL+'?course=la');assert.equal(await m.locator('#course-la').getAttribute('aria-pressed'),'true');await status(m,5);
+ await checkOverflow(m);
+ console.log('PASS: direct analysis, single endpoint, save and continue, course deep links and persistent preference.');
  await mobile.close();
  assert.deepEqual(errors,[]);
 }finally{await browser.close()}
