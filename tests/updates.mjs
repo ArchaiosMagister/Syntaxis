@@ -60,6 +60,8 @@ try{
  page.once('dialog',d=>d.accept());await page.locator('#checkUpdate').click();
  await page.waitForFunction(v=>document.querySelector('meta[name="syntaxis-version"]')?.content===v,next);
  assert.equal(await page.locator('textarea').first().inputValue(),'Traducción conservada');
+ assert.equal(await page.locator('#field-case').inputValue(),'Nom.','updated shell must recover the draft');
+ assert.match(await page.locator('#editorProgress').textContent(),/Borrador recuperado/);
  await page.locator('[data-word="0"]').click();assert.equal(await page.locator('#note').inputValue(),'Anotación conservada');
  await context.setOffline(true);
  await page.locator('#checkUpdate').click();await page.waitForFunction(()=>document.getElementById('updateStatus').textContent.includes('Sin conexión'));

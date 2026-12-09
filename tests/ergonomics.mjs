@@ -144,6 +144,83 @@ try{
  await status(m,3);
  console.log('PASS: '+engine+' small 320 px screen, expandable sheet, collapsible vocabulary, phone landscape, and extent-only draft protection.');
  console.log('PASS: '+engine+' mobile sheet, one-tap analysis, retained extended draft, sentence navigation, portrait/landscape, wrapped clause rails and max zoom.');
+ // Fast analysis: explicit opt-in, one-endpoint extension, and save + next.
+ await m.locator('#tapMode').tap();assert.equal(await m.locator('#tapMode').getAttribute('aria-pressed'),'true');
+ await word(m,2).tap();assert.equal(await m.locator('#selectedText').textContent(),'ad');
+ await choose(m,{type:'prep',case:'ac.'},true);
+ await m.locator('#editorGrow').tap();assert(await m.locator('#inspector').isHidden());
+ await word(m,3).tap();assert.equal(await m.locator('#selectedText').textContent(),'ad oppidum');assert.equal(await m.locator('#field-case').inputValue(),'ac.');
+ await choose(m,{number:'s.',function:'CC'},true);await m.locator('#saveNext').tap();await status(m,5);
+ assert.equal(await m.locator('#selectedText').textContent(),'Dux');await m.locator('#sheetClose').tap();
+ await m.reload();assert.equal(await m.locator('#tapMode').getAttribute('aria-pressed'),'true');await status(m,5);
+ await m.goto(URL+'?course=grc');assert.equal(await m.locator('#course-grc').getAttribute('aria-pressed'),'true');
+ assert.equal(await m.evaluate(()=>new URL(location.href).searchParams.has('course')),false);
+ await m.goto(URL+'?course=la');assert.equal(await m.locator('#course-la').getAttribute('aria-pressed'),'true');await status(m,5);
+ await checkOverflow(m);
+ console.log('PASS: direct analysis, single endpoint, save and continue, course deep links and persistent preference.');
+ // Touch-only correction of existing ranges; an aborted adjustment retains dirty fields.
+ while(await m.locator('#prevSentence').isEnabled())await m.locator('#prevSentence').tap();
+ await word(m,0).tap();assert.equal(await m.locator('#selectedText').textContent(),'Milites Romani');
+ await choose(m,{function:'CD'},true);
+ await m.locator('#editorTrim').tap();assert(await m.locator('#inspector').isHidden());
+ assert.equal(await m.locator('#clear').textContent(),'Volver');
+ await word(m,2).tap();assert.match(await m.locator('#instruction').textContent(),/del análisis seleccionado/);
+ await m.locator('#clear').tap();assert.equal(await m.locator('#selectedText').textContent(),'Milites Romani');assert.equal(await m.locator('#field-function').inputValue(),'CD');
+ await m.locator('#editorTrim').tap();await word(m,1).tap();assert.equal(await m.locator('#selectedText').textContent(),'Milites');assert.equal(await m.locator('#field-function').inputValue(),'CD');
+ assert(await m.locator('#editorTrim').isHidden());
+ await m.locator('#save').tap();await status(m,4);
+ await m.locator('#undo').tap();await status(m,5);
+ await m.locator('#exercisePicker').selectOption('lat6a');
+ await m.locator('.clauseChip:visible').first().tap();
+ const originalClause=await m.locator('#selectedText').textContent();
+ await m.locator('#editorTrim').tap();await word(m,6).tap();assert.match(await m.locator('#instruction').textContent(),/un extremo/);
+ await word(m,8).tap();assert.equal(await m.locator('#selectedText').textContent(),originalClause.slice(0,originalClause.lastIndexOf(' ')));assert.equal(await m.locator('#field-function').inputValue(),'CN');
+ await m.locator('#editorGrow').tap();await word(m,8).tap();assert.equal(await m.locator('#selectedText').textContent(),originalClause);
+ m.once('dialog',d=>d.accept());await m.locator('#sheetClose').tap();assert(await m.locator('#editor').isHidden());
+ await checkOverflow(m);
+ console.log('PASS: touch-only range reduction, aborted adjustments, clause endpoints and undo.');
+ // Drafts are separate from submitted analyses and survive mobile reload and explicit course links.
+ await m.locator('#exercisePicker').selectOption('lat4');while(await m.locator('#prevSentence').isEnabled())await m.locator('#prevSentence').tap();
+ await word(m,0).tap();await choose(m,{function:'CD'},true);
+ await m.locator('#editorTrim').tap();await word(m,1).tap();assert.equal(await m.locator('#selectedText').textContent(),'Milites');
+ await m.reload();assert.equal(await m.locator('#selectedText').textContent(),'Milites');assert.equal(await m.locator('#field-function').inputValue(),'CD');
+ assert.match(await m.locator('#editorProgress').textContent(),/Borrador recuperado/);await status(m,5);
+ await m.goto(URL+'?course=grc');await m.goto(URL+'?course=la');
+ assert.equal(await m.locator('#selectedText').textContent(),'Milites');assert.equal(await m.locator('#field-function').inputValue(),'CD');
+ m.once('dialog',d=>d.accept());await m.locator('#sheetClose').tap();await m.reload();assert(await m.locator('#editor').isHidden());await status(m,5);
+ // Incomplete analysis identifies the missing field without filling it for the learner.
+ await m.locator('#nextSentence').tap();await word(m,5).tap();
+ await m.locator('#save').tap();assert.match(await m.locator('#error').textContent(),/Completa: Caso/);
+ await m.waitForFunction(()=>document.activeElement?.dataset.field==='case');
+ assert.equal(await m.locator('#field-case').inputValue(),'');
+ await choose(m,{type:'verb',person:'3.ª',number:'pl.'},true);
+ await m.reload();assert.equal(await m.locator('#field-type').inputValue(),'verb');assert.equal(await m.locator('#field-person').inputValue(),'3.ª');assert.equal(await m.locator('#field-number').inputValue(),'pl.');assert.equal(await m.locator('#field-tense').inputValue(),'');
+ m.once('dialog',d=>d.accept());await m.locator('#sheetClose').tap();
+ await checkOverflow(m);
+ console.log('PASS: independent recoverable drafts, course navigation, cancellation and missing-field focus.');
+ // Writing notes temporarily releases the editor space, without changing analysis fields.
+ await m.locator('#tapMode').tap();assert.equal(await m.locator('#tapMode').getAttribute('aria-pressed'),'false');
+ await word(m,5).tap();await m.locator('#lexAnalyse').tap();await choose(m,{case:'Nom.'},true);
+ await m.locator('#lexToggle').tap();await m.locator('#note').fill('Nota móvil conservada');
+ await m.waitForFunction(()=>document.body.classList.contains('writingNote'));
+ assert(await m.locator('#editor').isHidden());assert(await m.locator('#note').isVisible());
+ await m.locator('#note').press('Enter');
+ await m.waitForFunction(()=>!document.body.classList.contains('writingNote'));
+ assert(await m.locator('#editor').isVisible());assert.equal(await m.locator('#field-case').inputValue(),'Nom.');
+ m.once('dialog',d=>d.accept());await m.locator('#sheetClose').tap();
+ // A translation must remain reachable even if the lexical sheet was open.
+ await word(m,5).tap();assert(await m.locator('#inspector').isVisible());
+ const translation=m.locator('#translations textarea:visible');
+ await translation.focus();await translation.fill('Traducción escrita en el móvil');
+ await m.waitForFunction(()=>document.body.classList.contains('writingTranslation'));
+ assert(await m.locator('#inspector').isHidden());
+ await translation.blur();await m.waitForFunction(()=>!document.body.classList.contains('writingTranslation'));
+ assert(await m.locator('#inspector').isVisible());assert.equal(await m.locator('#note').inputValue(),'Nota móvil conservada');
+ await m.locator('#sheetClose').tap();await m.reload();
+ assert.equal(await m.locator('#translations textarea:visible').inputValue(),'Traducción escrita en el móvil');
+ await word(m,5).tap();assert.equal(await m.locator('#note').inputValue(),'Nota móvil conservada');
+ await m.locator('#sheetClose').tap();await checkOverflow(m);
+ console.log('PASS: mobile note focus, preserved grammatical fields, translation focus and writing persistence.');
  await mobile.close();
  assert.deepEqual(errors,[]);
 }finally{await browser.close()}

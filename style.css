@@ -243,3 +243,51 @@ body.dark .courseSwitcher .courseButton[data-course=grc]:not([aria-pressed=true]
 #exercisePicker{min-height:54px;border-radius:8px;border-color:var(--line);padding:8px;max-width:100%;min-width:0;font-size:16px}
 .courseCount{grid-column:1/-1;color:var(--muted);font-size:12px;text-align:right;line-height:1.1}
 @media(max-width:600px){#courses{grid-template-columns:minmax(0,1fr);gap:7px;margin-top:12px}.coursePicker{grid-template-columns:auto minmax(0,1fr)}#exercisePicker{min-height:44px}.courseCount{text-align:right}}
+
+/* Direct analysis and hub navigation. Keep two actions within reach on phones. */
+.hubBack{display:inline-block;margin:4px 0 0;color:var(--accent);font-size:13px;text-decoration:none;padding:6px 8px;line-height:1.35}
+.hubBack:hover,.hubBack:focus-visible{text-decoration:underline}
+#tapMode[aria-pressed=true]{color:var(--paper);background:var(--accent);border-color:var(--accent)}
+#saveNext{color:var(--accent);border-color:var(--accent);min-width:0}
+.editorActions #save,.editorActions #saveNext{flex:1;min-width:0}
+@media(max-width:600px){
+ .analysisCommands{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:5px}
+ .analysisCommands button{min-width:0;min-height:44px;padding:5px 3px;white-space:normal;line-height:1.15;font-size:12px}
+ .analysisCommands #tapMode,.analysisCommands #select,.analysisCommands #nextWord,.analysisCommands #extend{grid-column:span 2}
+ .editorActions button,.editTools button{min-height:44px;font-size:13px;line-height:1.15;padding:6px 8px}
+ .editTools{display:flex;flex-wrap:wrap;gap:5px}
+ .editTools button{flex:1 1 28%;min-width:0;white-space:normal}
+ .hubBack{min-height:32px}
+}
+@media(max-width:360px){.editorActions button{font-size:12px;padding:6px 5px}.analysisCommands button{font-size:11px}}
+
+/* A one-tap trim is not a drag gesture; allow normal vertical scrolling. */
+#passage.selecting.trimming,#passage.selecting.trimming .word{touch-action:pan-y;cursor:pointer}
+@media(max-width:360px){.editTools button{font-size:12px;padding:5px 4px}}
+
+/* Compact form completion and draft recovery; validation stays beside Save. */
+.editorTitleBlock{flex:1;min-width:0}
+#editorProgress{font-size:11px;line-height:1.25;margin:1px 0 2px;color:var(--muted);overflow-wrap:anywhere}
+#editor #error{flex:0 0 auto;margin:3px 0;line-height:1.25;font-size:13px}
+#editor #error:empty{display:none}
+@media(max-width:460px){#editorProgress{font-size:10px}#editor #error{font-size:12px}}
+
+/* Keyboard-safe mobile writing. Visual viewport height is an alternative to dvh, not an additional inset. */
+@media(max-width:900px){
+ #inspector{max-height:min(58dvh,max(0px,calc(var(--visible-height,100dvh) - 48px)))}
+ body.sheetExpanded #inspector{max-height:min(82dvh,max(0px,calc(var(--visible-height,100dvh) - 24px)))}
+ #inspector.editing{height:min(68dvh,max(0px,calc(var(--visible-height,100dvh) - 40px)));max-height:min(68dvh,max(0px,calc(var(--visible-height,100dvh) - 40px)))}
+ body.sheetExpanded #inspector.editing{height:min(86dvh,max(0px,calc(var(--visible-height,100dvh) - 24px)));max-height:min(86dvh,max(0px,calc(var(--visible-height,100dvh) - 24px)))}
+ body.writingTranslation.inspectorOpen #inspector{display:none!important}
+ body.writingTranslation.inspectorOpen main{padding-bottom:20px}
+ body.writingNote.inspectorOpen #inspector{display:block;height:auto;max-height:min(76dvh,max(0px,calc(var(--visible-height,100dvh) - 12px)));overflow-y:auto;scroll-padding-bottom:16px}
+ body.writingNote #inspector #editor{display:none!important}
+ body.writingNote #inspector #inspectorReference{max-height:none;overflow:visible}
+ body.writingNote #inspector .sheetHeader{position:sticky;top:-10px;background:var(--panel)}
+ body.writingNote #note{scroll-margin-block:14px}
+ body.writingNote #lexActions{display:none}
+}
+@media(min-width:620px) and (max-width:900px) and (orientation:landscape) and (max-height:540px){
+ #inspector,body.sheetExpanded #inspector{max-height:calc(var(--visible-height,100dvh) - 12px)}
+ #inspector.editing,body.sheetExpanded #inspector.editing{height:calc(var(--visible-height,100dvh) - 12px);max-height:calc(var(--visible-height,100dvh) - 12px)}
+}
