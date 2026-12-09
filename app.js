@@ -7,7 +7,7 @@ const FUN={"Suj.":"Sujeto","CD":"Complemento directo","V":"Verbo","Atr.":"Atribu
 COLORS["Dat. pos."]="#82622f";DARK["Dat. pos."]="#e2bb7b";FUN["Dat. pos."]="Dativo posesivo";COLORS["CInf."]="#5c748a";DARK["CInf."]="#a8c8e6";FUN["CInf."]="Complemento de infinitivo concertado";
 const CLAUSE_TYPES={"Rel.":"Oración de relativo","Inf. no conc.":"Infinitivo no concertado","Causal":"Oración causal","Gen. abs.":"Genitivo absoluto"};
 const KEY="syntaxis-v1";let db={};try{db=JSON.parse(localStorage.getItem(KEY)||"{}")||{}}catch{};let storageOK=true;
-function persist(){try{localStorage.setItem(KEY,JSON.stringify(db))}catch{storageOK=false}}
+function persist(){try{localStorage.setItem(KEY,JSON.stringify(db));return true}catch{storageOK=false;return false}}
 const fresh=()=>({groups:[],notes:{},translations:[],finished:false,self:{}});
 let d,st,words,truth,alternatives,mode="work",selecting=false,anchor=null,selected=[],editId=null,lexId=null,uid=0,analysisLevel="segment",selectionAction="range";
 let activeSentence=0,lexOpen=false,editorDirty=false,reviewIndex=-1,reviewIds=[],braceFrame=0,revealFrame=0,focusFrame=0,sheetExpanded=false,lexCollapsed=false;
@@ -23,6 +23,33 @@ const history=()=>{if(!histories.has(d.id))histories.set(d.id,{undo:[],redo:[]})
 const snapshot=()=>({groups:JSON.parse(JSON.stringify(st.groups)),finished:!!st.finished});
 function remember(){const h=history();h.undo.push(snapshot());if(h.undo.length>100)h.undo.shift();h.redo=[]}
 function guardDraft(){return !editorDirty||confirm("Hay cambios en el análisis sin guardar. ¿Descartarlos?")}
+const draftKey=id=>KEY+"::draft::"+encodeURIComponent(id);
+function readDraft(id){try{return JSON.parse(localStorage.getItem(draftKey(id))||"null")}catch{return null}}
+let draftMessage="";
+function dropDraft(){if(!d)return;try{localStorage.removeItem(draftKey(d.id))}catch{}draftMessage=""}
+function wordSignature(id){const w=words[id];return w?[w.text,w.lemma]:null}
+function saveDraft(){
+ if(!d||!editorDirty||$("editor").hidden||!selected.length)return true;
+ try{
+  const data={schema:1,exercise:d.id,level:analysisLevel,ids:selected.slice(),signature:selected.map(wordSignature),editId,values:formValues()};
+  localStorage.setItem(draftKey(d.id),JSON.stringify(data));draftMessage="Borrador local";renderEditorProgress();return true
+ }catch{draftMessage="Borrador sin copia local";renderEditorProgress();return false}
+}
+function restoreDraft(){
+ const draft=readDraft(d.id);if(!draft)return;
+ const ids=draft.ids,level=draft.level,values=draft.values,g=draft.editId?st.groups.find(x=>x.id===draft.editId):null;
+ const valid=draft.schema===1&&draft.exercise===d.id&&["segment","clause"].includes(level)&&(level!=="clause"||clauseEnabled())&&Array.isArray(ids)&&ids.length&&ids.every((id,i)=>Number.isInteger(id)&&id>=0&&id<words.length&&(!i||id>ids[i-1])&&words[id].si===words[ids[0]].si&&(level!=="clause"||!i||id===ids[i-1]+1))&&JSON.stringify(ids.map(wordSignature))===JSON.stringify(draft.signature)&&(!draft.editId||(g&&levelOf(g)===level))&&values&&typeof values==="object"&&!Array.isArray(values)&&typeof values.type==="string";
+ if(!valid){dropDraft();$("status").textContent+=" · Borrador incompatible; análisis guardados intactos.";return}
+ const wasSolution=mode==="solution";mode="work";analysisLevel=level;selected=ids.slice();editId=g?.id||null;setSentence(words[ids[0]].si);if(wasSolution)renderAll();
+ showLex(ids[0]);showEditor(g,false,true);createFields(values.type,g);
+ if(!fields.type?.value){createFields(detect(g?.m),g)}
+ let adjusted=false;
+ for(const [name,value] of Object.entries(values)){
+  const f=fields[name];if(!f||typeof value!=="string"||![...f.options].some(o=>o.value===value)){adjusted=true;continue}
+  f.value=value;f.syncChoices()
+ }
+ editorDirty=true;const copied=saveDraft();draftMessage=(adjusted?"Borrador recuperado parcialmente":"Borrador recuperado")+(copied?"":" · sin copia local");renderEditorProgress();renderPassage();updateControls();revealWord(ids[0]);
+}
 function setSentence(si){activeSentence=Math.max(0,Math.min(d.sentences.length-1,si));st.sentenceIndex=activeSentence;persist()}
 function syncInspector(){const editing=!$("editor").hidden,opened=isSheet()&&!selecting&&(editing||lexOpen||!$("details").hidden);$("inspector").classList.toggle("editing",editing&&!selecting);document.body.classList.toggle("inspectorOpen",opened);document.body.classList.toggle("sheetExpanded",opened&&sheetExpanded);$("sheetExpand").textContent=sheetExpanded?"Reducir":"Ampliar";$("sheetExpand").setAttribute("aria-expanded",String(sheetExpanded));$("lexToggle").hidden=!editing||lexId===null;$("lexToggle").textContent=lexCollapsed?"Mostrar":"Ocultar";$("lexToggle").setAttribute("aria-expanded",String(!lexCollapsed));$("lex").classList.toggle("lexCollapsed",editing&&lexCollapsed);if(!opened)document.body.style.removeProperty("--sheet-height")}
 function applyPreferences(){document.body.style.setProperty("--text-scale",String(db.ui.zoom));document.body.classList.toggle("concentrated",!!db.ui.focus);$("concentrate").setAttribute("aria-pressed",String(!!db.ui.focus));$("zoomOut").disabled=db.ui.zoom===zooms[0];$("zoomIn").disabled=db.ui.zoom===zooms.at(-1);$("sentenceMode").setAttribute("aria-pressed",String(sentenceOnly()));$("fullMode").setAttribute("aria-pressed",String(!sentenceOnly()));$("autoMode").setAttribute("aria-pressed",String(db.ui.view==="auto"))}
@@ -70,8 +97,8 @@ function build(doc){
  return {tokens,groups,alternatives};
 }
 function hasSavedWork(id){
- const v=db.exercises?.[id];if(!v||typeof v!=="object")return false;
- return !!(v.finished||v.groups?.length||Object.keys(v.notes||{}).length||Object.keys(v.self||{}).length||Number(v.sentenceIndex)>0||(Array.isArray(v.translations)&&v.translations.some(t=>typeof t==="string"&&t.trim())));
+ const v=db.exercises?.[id];if(!v||typeof v!=="object")return !!readDraft(id);
+ return !!(readDraft(id)||v.finished||v.groups?.length||Object.keys(v.notes||{}).length||Object.keys(v.self||{}).length||Number(v.sentenceIndex)>0||(Array.isArray(v.translations)&&v.translations.some(t=>typeof t==="string"&&t.trim())));
 }
 function legacyTexts(lang){return (window.CORPUS_LEGACY||[]).filter(x=>x.lang===lang&&hasSavedWork(x.id))}
 function resolveExercise(id){
@@ -81,7 +108,8 @@ function resolveExercise(id){
  return null;
 }
 function open(id){
- d=resolveExercise(id)||CORPUS[0];db.exercises??={};st=db.exercises[d.id]??=fresh();st.groups??=[];st.notes??={};st.translations??=[];st.self??={};uid=Date.now();analysisLevel="segment";({tokens:words,groups:truth,alternatives}=build(d));db.current=d.id;db.ui.lastExercises[d.lang]=d.id;mode=st.finished?"solution":"work";selecting=false;anchor=null;selectionAction="range";selected=[];editId=null;lexId=null;lexOpen=false;editorDirty=false;sheetExpanded=false;lexCollapsed=false;reviewIndex=-1;reviewIds=[];activeSentence=Math.min(d.sentences.length-1,Math.max(0,Number(st.sentenceIndex)||0));$("editor").hidden=true;$("error").textContent="";document.body.dataset.lang=d.lang;$("unit").textContent=(d.lang==="la"?"Latín I":"Griego I")+" · Unidad "+d.unit+" · "+d.wordCount+" palabras";$("title").textContent=d.title+(d.replacedBy?" (versión anterior)":"");$("lexBody").hidden=true;$("lexEmpty").hidden=false;$("details").hidden=true;persist();renderAll();syncInspector()
+ if(d&&editorDirty)dropDraft();
+ d=resolveExercise(id)||CORPUS[0];db.exercises??={};st=db.exercises[d.id]??=fresh();st.groups??=[];st.notes??={};st.translations??=[];st.self??={};uid=Date.now();analysisLevel="segment";({tokens:words,groups:truth,alternatives}=build(d));db.current=d.id;db.ui.lastExercises[d.lang]=d.id;mode=st.finished?"solution":"work";selecting=false;anchor=null;selectionAction="range";selected=[];editId=null;lexId=null;lexOpen=false;editorDirty=false;sheetExpanded=false;lexCollapsed=false;reviewIndex=-1;reviewIds=[];activeSentence=Math.min(d.sentences.length-1,Math.max(0,Number(st.sentenceIndex)||0));$("editor").hidden=true;$("error").textContent="";document.body.dataset.lang=d.lang;$("unit").textContent=(d.lang==="la"?"Latín I":"Griego I")+" · Unidad "+d.unit+" · "+d.wordCount+" palabras";$("title").textContent=d.title+(d.replacedBy?" (versión anterior)":"");$("lexBody").hidden=true;$("lexEmpty").hidden=false;$("details").hidden=true;persist();renderAll();syncInspector();restoreDraft()
 }
 function assess(){
  const actual=new Map(st.groups.map(g=>[groupKey(g),g]));
@@ -221,7 +249,7 @@ function openSelection(ids,{extend=false,prior=null}={}){
  if(reuse&&key(selected)!==key(next))editorDirty=true;
  setSentence(words[ids[0]].si);selected=next;selecting=false;anchor=null;selectionAction="range";
  if(!reuse)editId=prior?.id||null;
- showLex(selected[0]);showEditor(prior,reuse);renderPassage();updateControls();revealWord(selected[0]);
+ showLex(selected[0]);showEditor(prior,reuse);if(reuse&&editorDirty)saveDraft();renderPassage();updateControls();revealWord(selected[0]);
 }
 function beginSelection(from=null,extend=false){
  if(mode!=="work")return;
@@ -319,7 +347,7 @@ function field(name,title,opts,val){
    s.append(new Option(label,value));choices.append(b);buttons.push(b);
  });
  const sync=()=>{buttons.forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.value===s.value)));updatePreview()};
- s.value=val||"";s.addEventListener("change",()=>{editorDirty=true;sync()});s.syncChoices=sync;
+ s.value=val||"";s.addEventListener("change",()=>{editorDirty=true;sync();if(name!=="type"||analysisLevel==="clause")saveDraft()});s.syncChoices=sync;
  wrap.append(l,choices,s);$("fields").append(wrap);fields[name]=s;sync();return s
 }
 function focusField(name){
@@ -336,7 +364,7 @@ function createFields(type="nominal",g=null){
  }
  let kinds=[["nominal","Nominal"],["verb","Verbo personal"],["inf","Infinitivo"],["adv","Adverbio"],["nx","Nexo"]];
  if(d.lang==="la"?d.unit>=2:d.unit>=4)kinds.splice(1,0,["prep","Preposición + régimen"]);if(d.lang==="grc"){kinds=kinds.filter(([k])=>!(k==="inf"&&d.unit<6)&&!(k==="nx"&&d.unit<5));if(d.unit>=5)kinds.push(["part","Partícula"]);if(d.unit>=10)kinds.push(["ptc","Participio"])}
- let cat=field("type","Tipo de unidad",kinds,type);cat.onchange=()=>createFields(cat.value||"nominal");
+ let cat=field("type","Tipo de unidad",kinds,type);cat.onchange=()=>{createFields(cat.value||"nominal");saveDraft()};
  if(type==="nominal"){
    field("case","Caso",cases(),p[0]);
    field("number","Número",[...numbers,["none","No marcado"]],g?(p.find(x=>numbers.includes(x))||"none"):undefined);
@@ -358,11 +386,15 @@ function createFields(type="nominal",g=null){
 }
 const builders={nominal:v=>[v.case,v.number==="none"?null:v.number,v.gender==="none"?null:v.gender].filter(Boolean).join(" "),prep:v=>["Prep. +",v.case,v.number].filter(Boolean).join(" "),verb:v=>[v.person,v.number,v.tense,v.mood,v.voice].filter(Boolean).join(" "),inf:v=>["Inf.",v.tense,v.voice].filter(Boolean).join(" "),ptc:v=>["Partic.",v.tense,v.voice,v.case,v.number,v.gender].filter(Boolean).join(" "),adv:()=>"Adv.",nx:()=>"Nx.",part:()=>"Part."};
 const formValues=()=>Object.fromEntries(Object.entries(fields).map(([k,v])=>[k,v.value]));
+function renderEditorProgress(){
+ const values=Object.values(formValues()),done=values.filter(Boolean).length;
+ $("editorProgress").textContent=done+"/"+values.length+" campos"+(draftMessage?" · "+draftMessage:"");
+}
 function updatePreview(){
  const v=formValues(),m=analysisLevel==="clause"?v.type:builders[v.type]?.(v);
  $("previewMorph").textContent=m||"";
  $("previewFunc").textContent=v.function||"";
- $("preview").style.setProperty("--syn",v.function?color(v.function):"var(--line)");
+ $("preview").style.setProperty("--syn",v.function?color(v.function):"var(--line)");renderEditorProgress();
 }
 function renderSelectedEntries(){
  const root=$("selectedEntries");root.replaceChildren();
@@ -380,7 +412,8 @@ function renderSelectedEntries(){
  $("selectedEntryLabel").textContent=seen.size===1?"Enunciado":"Enunciados";
  $("selectedEntriesBox").hidden=!seen.size;
 }
-function showEditor(g=null,reuse=false){
+function showEditor(g=null,reuse=false,restoring=false){
+ if(!reuse&&!restoring)dropDraft();
  $("editor").hidden=false;$("editorTitle").textContent=analysisLevel==="clause"?(d.lang==="grc"?"Analizar construcción":"Analizar subordinada"):editId?"Editar análisis":selected.length===1?"Analizar palabra":"Analizar sintagma";
  $("selectedText").textContent=selected.map((id,i)=>(i>0&&id!==selected[i-1]+1?"… ":"")+words[id].text).join(" ");
  $("selectedText").lang=d.lang;renderSelectedEntries();
@@ -388,7 +421,8 @@ function showEditor(g=null,reuse=false){
  if(!reuse){createFields(detect(g?.m),g);editorDirty=false;lexCollapsed=isSheet();sheetExpanded=false;$("inspector").scrollTop=0;$("editorScroll").scrollTop=0}
  updatePreview();syncInspector()
 }
-function cancel(){
+function cancel({keepDraft=false}={}){
+ if(!keepDraft)dropDraft();else draftMessage="";
  cancelAnimationFrame(focusFrame);cancelAnimationFrame(revealFrame);selecting=false;anchor=null;selectionAction="range";selected=[];editId=null;editorDirty=false;lexOpen=false;sheetExpanded=false;lexCollapsed=false;$("editor").hidden=true;$("error").textContent="";renderPassage();updateControls();syncInspector()
 }
 function updateControls(){
@@ -431,12 +465,12 @@ function changeHistory(direction){
 }
 $("undo").onclick=()=>changeHistory("undo");$("redo").onclick=()=>changeHistory("redo");
 function afterMutation(){
- st.finished=false;editorDirty=false;reviewIndex=-1;reviewIds=[];$("details").hidden=true;persist();cancel();renderTranslations();renderResults();updateControls()
+ st.finished=false;editorDirty=false;reviewIndex=-1;reviewIds=[];$("details").hidden=true;const saved=persist();cancel({keepDraft:!saved});renderTranslations();renderResults();updateControls()
 }
 function saveAnalysis(advance=false){
  if(selecting)return;
  const vals=formValues();
- if(Object.values(vals).some(v=>!v)){$("error").textContent="Completa todos los campos.";return}if(!selected.length)return;
+ const missing=Object.keys(vals).find(name=>!vals[name]);if(missing){$("error").textContent="Completa: "+fields[missing].getAttribute("aria-label")+".";focusField(missing);return}if(!selected.length)return;
  if(selected.some(id=>words[id].si!==words[selected[0]].si)){$("error").textContent="Selecciona dentro de una sola oración.";return}
  if(analysisLevel==="clause"&&selected.some((id,i)=>i>0&&id!==selected[i-1]+1)){$("error").textContent="La subordinada debe ser un tramo continuo.";return}
  const sameLevel=st.groups.filter(g=>g.id!==editId&&levelOf(g)===analysisLevel&&g.ids.some(id=>selected.includes(id)));
@@ -515,7 +549,7 @@ function renderResults(){
 function renderAll(){applyPreferences();renderNav();renderLegend();renderPassage();renderTranslations();renderResults();updateControls()}
 $("finish").onclick=()=>{if(!guardDraft())return;let n=new Set(st.groups.filter(g=>levelOf(g)==="segment").flatMap(g=>g.ids)).size;let missing=st.translations.filter(x=>x?.trim()).length<d.sentences.length;let missingClauses=st.groups.filter(g=>levelOf(g)==="clause").length<truth.filter(g=>levelOf(g)==="clause").length;if((n<words.length||missing||missingClauses)&&!confirm("Hay análisis, subordinadas o traducciones sin completar. ¿Finalizar igualmente?"))return;st.finished=true;mode="solution";reviewIndex=-1;reviewIds=[];persist();cancel();renderAll();$("details").hidden=true;syncInspector();$("passage").scrollIntoView({block:"start"})};
 $("review").onclick=()=>{if(!guardDraft())return;mode="solution";reviewIndex=-1;reviewIds=[];cancel();renderAll();$("details").hidden=true;syncInspector()};$("back").onclick=()=>{mode="work";reviewIndex=-1;reviewIds=[];$("details").hidden=true;cancel();renderAll()};
-$("reset").onclick=()=>{if(!confirm("¿Borrar todo el progreso de este ejercicio?"))return;histories.delete(d.id);db.exercises[d.id]=fresh();open(d.id)};
+$("reset").onclick=()=>{if(!confirm("¿Borrar todo el progreso de este ejercicio?"))return;dropDraft();histories.delete(d.id);db.exercises[d.id]=fresh();open(d.id)};
 $("legendToggle").onclick=()=>{if(db.ui.focus){db.ui.focus=false;persist();applyPreferences()}let el=$("legend");el.hidden=!el.hidden;$("legendToggle").setAttribute("aria-expanded",String(!el.hidden))};
 $("theme").onclick=()=>{db.dark=!document.body.classList.contains("dark");document.body.classList.toggle("dark",db.dark);$("theme").textContent=db.dark?"Modo claro":"Modo oscuro";persist();renderLegend();renderPassage();updatePreview()};
 document.body.classList.toggle("dark",!!db.dark);$("theme").textContent=db.dark?"Modo claro":"Modo oscuro";const entryURL=new URL(location.href),entryCourse=entryURL.searchParams.get("course");
@@ -544,7 +578,7 @@ if("serviceWorker"in navigator&&location.protocol!=="file:"&&appPage&&(!canonica
  });
  navigator.serviceWorker.addEventListener("controllerchange",tellVersion);
  function applyUpdate(){
-  if(!guardDraft())return false;
+  if(editorDirty){if(!confirm("Hay un análisis sin guardar. ¿Actualizar y recuperar el borrador después?"))return false;if(!saveDraft()){setUpdateStatus("No se ha podido guardar el borrador. No se recargará la aplicación.");return false}}
   persist();
   if(!storageOK){setUpdateStatus("No se ha podido guardar el progreso. No se recargará la aplicación.");return false}
   location.reload();return true

@@ -1,8 +1,8 @@
-const VERSION="20261209-analysis-mobile-2";
+const VERSION="20261209-analysis-mobile-3";
 const SCOPE=new URL(self.registration.scope);
 const PREFIX="syntaxis::"+encodeURIComponent(SCOPE.href)+"::",CACHE=PREFIX+VERSION;
 // Git blob identifiers check release consistency, not authentication.
-const BLOBS={"style.css":"2040a39712a9d79476ab2ef3d580a52be1b83963","corpus.js":"3fe558dd0d4d921c0044cc50cc210f433baee03a","app.js":"c476450cb6666c3eb502e0b142cc03c2f7e0af01","manifest.webmanifest":"171d9be2f050480e1960df4afa39ee7bb53d917b","icon.svg":"a05c83f630b115c356fc10bdbebd51c12d509442","icons/icon-192.png":"93884e57cfb9d09a4a97eac7d652ff76ffb98315","icons/icon-512.png":"9aef1d0a8b44fc4397994ca56655189ac8fa7246"};
+const BLOBS={"style.css":"3fa34f83bd115feade5e533d52f30e90aaade9e3","corpus.js":"3fe558dd0d4d921c0044cc50cc210f433baee03a","app.js":"82b934280a52e882f04aa0422ad6fbc7d429bbd7","manifest.webmanifest":"171d9be2f050480e1960df4afa39ee7bb53d917b","icon.svg":"a05c83f630b115c356fc10bdbebd51c12d509442","icons/icon-192.png":"93884e57cfb9d09a4a97eac7d652ff76ffb98315","icons/icon-512.png":"9aef1d0a8b44fc4397994ca56655189ac8fa7246"};
 const ASSETS=["./index.html","./style.css?v="+VERSION,"./corpus.js?v="+VERSION,"./app.js?v="+VERSION,"./manifest.webmanifest","./icon.svg","./icons/icon-192.png","./icons/icon-512.png"];
 const absolute=p=>new URL(p,SCOPE).href;
 const ownURL=value=>{const url=new URL(value);return url.origin===SCOPE.origin&&url.pathname.startsWith(SCOPE.pathname)};

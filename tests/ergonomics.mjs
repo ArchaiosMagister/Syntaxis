@@ -179,6 +179,25 @@ try{
  m.once('dialog',d=>d.accept());await m.locator('#sheetClose').tap();assert(await m.locator('#editor').isHidden());
  await checkOverflow(m);
  console.log('PASS: touch-only range reduction, aborted adjustments, clause endpoints and undo.');
+ // Drafts are separate from submitted analyses and survive mobile reload and explicit course links.
+ await m.locator('#exercisePicker').selectOption('lat4');while(await m.locator('#prevSentence').isEnabled())await m.locator('#prevSentence').tap();
+ await word(m,0).tap();await choose(m,{function:'CD'},true);
+ await m.locator('#editorTrim').tap();await word(m,1).tap();assert.equal(await m.locator('#selectedText').textContent(),'Milites');
+ await m.reload();assert.equal(await m.locator('#selectedText').textContent(),'Milites');assert.equal(await m.locator('#field-function').inputValue(),'CD');
+ assert.match(await m.locator('#editorProgress').textContent(),/Borrador recuperado/);await status(m,5);
+ await m.goto(URL+'?course=grc');await m.goto(URL+'?course=la');
+ assert.equal(await m.locator('#selectedText').textContent(),'Milites');assert.equal(await m.locator('#field-function').inputValue(),'CD');
+ m.once('dialog',d=>d.accept());await m.locator('#sheetClose').tap();await m.reload();assert(await m.locator('#editor').isHidden());await status(m,5);
+ // Incomplete analysis identifies the missing field without filling it for the learner.
+ await m.locator('#nextSentence').tap();await word(m,5).tap();
+ await m.locator('#save').tap();assert.match(await m.locator('#error').textContent(),/Completa: Caso/);
+ await m.waitForFunction(()=>document.activeElement?.dataset.field==='case');
+ assert.equal(await m.locator('#field-case').inputValue(),'');
+ await choose(m,{type:'verb',person:'3.ª',number:'pl.'},true);
+ await m.reload();assert.equal(await m.locator('#field-type').inputValue(),'verb');assert.equal(await m.locator('#field-person').inputValue(),'3.ª');assert.equal(await m.locator('#field-number').inputValue(),'pl.');assert.equal(await m.locator('#field-tense').inputValue(),'');
+ m.once('dialog',d=>d.accept());await m.locator('#sheetClose').tap();
+ await checkOverflow(m);
+ console.log('PASS: independent recoverable drafts, course navigation, cancellation and missing-field focus.');
  await mobile.close();
  assert.deepEqual(errors,[]);
 }finally{await browser.close()}

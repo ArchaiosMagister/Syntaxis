@@ -264,3 +264,10 @@ body.dark .courseSwitcher .courseButton[data-course=grc]:not([aria-pressed=true]
 /* A one-tap trim is not a drag gesture; allow normal vertical scrolling. */
 #passage.selecting.trimming,#passage.selecting.trimming .word{touch-action:pan-y;cursor:pointer}
 @media(max-width:360px){.editTools button{font-size:12px;padding:5px 4px}}
+
+/* Compact form completion and draft recovery; validation stays beside Save. */
+.editorTitleBlock{flex:1;min-width:0}
+#editorProgress{font-size:11px;line-height:1.25;margin:1px 0 2px;color:var(--muted);overflow-wrap:anywhere}
+#editor #error{flex:0 0 auto;margin:3px 0;line-height:1.25;font-size:13px}
+#editor #error:empty{display:none}
+@media(max-width:460px){#editorProgress{font-size:10px}#editor #error{font-size:12px}}
