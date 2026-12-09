@@ -158,6 +158,27 @@ try{
  await m.goto(URL+'?course=la');assert.equal(await m.locator('#course-la').getAttribute('aria-pressed'),'true');await status(m,5);
  await checkOverflow(m);
  console.log('PASS: direct analysis, single endpoint, save and continue, course deep links and persistent preference.');
+ // Touch-only correction of existing ranges; an aborted adjustment retains dirty fields.
+ while(await m.locator('#prevSentence').isEnabled())await m.locator('#prevSentence').tap();
+ await word(m,0).tap();assert.equal(await m.locator('#selectedText').textContent(),'Milites Romani');
+ await choose(m,{function:'CD'},true);
+ await m.locator('#editorTrim').tap();assert(await m.locator('#inspector').isHidden());
+ assert.equal(await m.locator('#clear').textContent(),'Volver');
+ await word(m,2).tap();assert.match(await m.locator('#instruction').textContent(),/del análisis seleccionado/);
+ await m.locator('#clear').tap();assert.equal(await m.locator('#selectedText').textContent(),'Milites Romani');assert.equal(await m.locator('#field-function').inputValue(),'CD');
+ await m.locator('#editorTrim').tap();await word(m,1).tap();assert.equal(await m.locator('#selectedText').textContent(),'Milites');assert.equal(await m.locator('#field-function').inputValue(),'CD');
+ assert(await m.locator('#editorTrim').isHidden());
+ await m.locator('#save').tap();await status(m,4);
+ await m.locator('#undo').tap();await status(m,5);
+ await m.locator('#exercisePicker').selectOption('lat6a');
+ await m.locator('.clauseChip:visible').first().tap();
+ const originalClause=await m.locator('#selectedText').textContent();
+ await m.locator('#editorTrim').tap();await word(m,6).tap();assert.match(await m.locator('#instruction').textContent(),/un extremo/);
+ await word(m,8).tap();assert.equal(await m.locator('#selectedText').textContent(),originalClause.slice(0,originalClause.lastIndexOf(' ')));assert.equal(await m.locator('#field-function').inputValue(),'CN');
+ await m.locator('#editorGrow').tap();await word(m,8).tap();assert.equal(await m.locator('#selectedText').textContent(),originalClause);
+ m.once('dialog',d=>d.accept());await m.locator('#sheetClose').tap();assert(await m.locator('#editor').isHidden());
+ await checkOverflow(m);
+ console.log('PASS: touch-only range reduction, aborted adjustments, clause endpoints and undo.');
  await mobile.close();
  assert.deepEqual(errors,[]);
 }finally{await browser.close()}

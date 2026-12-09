@@ -255,8 +255,12 @@ body.dark .courseSwitcher .courseButton[data-course=grc]:not([aria-pressed=true]
  .analysisCommands button{min-width:0;min-height:44px;padding:5px 3px;white-space:normal;line-height:1.15;font-size:12px}
  .analysisCommands #tapMode,.analysisCommands #select,.analysisCommands #nextWord,.analysisCommands #extend{grid-column:span 2}
  .editorActions button,.editTools button{min-height:44px;font-size:13px;line-height:1.15;padding:6px 8px}
- .editTools{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:5px}
- .editTools button{min-width:0;white-space:normal}
+ .editTools{display:flex;flex-wrap:wrap;gap:5px}
+ .editTools button{flex:1 1 28%;min-width:0;white-space:normal}
  .hubBack{min-height:32px}
 }
 @media(max-width:360px){.editorActions button{font-size:12px;padding:6px 5px}.analysisCommands button{font-size:11px}}
+
+/* A one-tap trim is not a drag gesture; allow normal vertical scrolling. */
+#passage.selecting.trimming,#passage.selecting.trimming .word{touch-action:pan-y;cursor:pointer}
+@media(max-width:360px){.editTools button{font-size:12px;padding:5px 4px}}
