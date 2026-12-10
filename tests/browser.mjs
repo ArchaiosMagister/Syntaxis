@@ -78,7 +78,12 @@ const pwaHTML=readFileSync(new URL('../index.html',import.meta.url),'utf8'),sw=r
 const version=sw.match(/VERSION="([^"]+)"/)?.[1];assert(version);
 for(const file of ['style.css','app.js','corpus.js'])assert(pwaHTML.includes(file+'?v='+version));
 const blobs=JSON.parse(sw.match(/const BLOBS=(\{[^\n]+\});/)[1]);
-assert.equal(Object.keys(blobs).length,7);
+const opticalNames=Object.keys(blobs).filter(name=>/^glass-[a-f0-9]{16}\//.test(name));
+assert.equal(Object.keys(blobs).length,7+opticalNames.length);
+if(pwaHTML.includes('id="glassStyle"')){
+ for(const suffix of ['adapter.js','runtime.js','surface.js','engine.js','dom-snapshot.js','styles.css','syntaxis.css','LICENSE.txt','upstream.json'])
+  assert.ok(opticalNames.some(name=>name.endsWith('/'+suffix)),suffix);
+}
 for(const [file,expected] of Object.entries(blobs)){const data=readFileSync(new URL('../'+file,import.meta.url));assert.equal(createHash('sha1').update('blob '+data.length+'\0').update(data).digest('hex'),expected,'Release asset '+file)}
 assert(standalone.includes(readFileSync(new URL('../app.js',import.meta.url),'utf8')));
 console.log('PASS: corpus integrity, lexical alignment, progression, clause ranges, standalone parity.');
