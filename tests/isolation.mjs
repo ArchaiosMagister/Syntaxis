@@ -3,13 +3,15 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { createServer } from 'node:http';
 const engine=process.env.SYNTAXIS_ENGINE||'chromium';
-const files=['index.html','app.js','style.css','corpus.js','sw.js','manifest.webmanifest','icon.svg','icons/icon-192.png','icons/icon-512.png'];
+const swSource=readFileSync(new URL('../sw.js',import.meta.url),'utf8');
+const inventory=JSON.parse(swSource.match(/const BLOBS=(\{[^\n]+\});/)[1]);
+const files=[...new Set(['index.html','sw.js',...Object.keys(inventory)])];
 const source=Object.fromEntries(files.map(name=>[name,readFileSync(new URL('../'+name,import.meta.url))]));
 const manifest=JSON.parse(source['manifest.webmanifest']);
 const live='https://archaiosmagister.github.io/Syntaxis/';const manifestURL=new URL('manifest.webmanifest',live),start=new URL(manifest.start_url,manifestURL),scope=new URL(manifest.scope,manifestURL);
 assert.equal(start.href,live);assert.equal(scope.href,live);assert.equal(new URL(manifest.id,start.origin).href,live);
 for(const size of [192,512]){const i=manifest.icons.find(x=>x.type==='image/png'&&x.sizes===size+'x'+size);assert(i);const b=source[i.src.replace(/^\.\//,'')];assert.equal(b.readUInt32BE(16),size);assert.equal(b.readUInt32BE(20),size)}
-const types={html:'text/html; charset=utf-8',js:'application/javascript; charset=utf-8',css:'text/css; charset=utf-8',webmanifest:'application/manifest+json',svg:'image/svg+xml',png:'image/png'};
+const types={html:'text/html; charset=utf-8',js:'application/javascript; charset=utf-8',css:'text/css; charset=utf-8',webmanifest:'application/manifest+json',svg:'image/svg+xml',png:'image/png',json:'application/json',txt:'text/plain; charset=utf-8'};
 const siblings=['/ScholaClassica/','/GeneradorExamenes/','/ThesaurusScriptorumLatinorum/','/Syntaxis-other/'];
 const server=createServer((req,res)=>{
  const path=new URL(req.url,'http://127.0.0.1').pathname;

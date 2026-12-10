@@ -25,13 +25,18 @@ jobs:
         run: npx playwright install --with-deps ${{ matrix.engine }}
       - if: runner.os == 'macOS'
         run: npx playwright install ${{ matrix.engine }}
+      - name: Build the verified local optical PWA
+        run: node scripts/build-glass-site.mjs _site
       - run: |
+          cp -r tests _site/tests
+          cd _site
           python3 -m http.server 8080 > /tmp/syntaxis-http.log 2>&1 &
           sleep 2
           SYNTAXIS_ENGINE=${{ matrix.engine }} node tests/browser.mjs
           SYNTAXIS_ENGINE=${{ matrix.engine }} node tests/ergonomics.mjs
           SYNTAXIS_ENGINE=${{ matrix.engine }} node tests/updates.mjs
           SYNTAXIS_ENGINE=${{ matrix.engine }} node tests/isolation.mjs
+          SYNTAXIS_ENGINE=${{ matrix.engine }} node tests/glass.mjs
 
 
   publish:
@@ -62,22 +67,20 @@ jobs:
           site=$(gh api "repos/$GITHUB_REPOSITORY/pages")
           mode=$(jq -r '.build_type' <<< "$site")
           echo "mode=$mode" >> "$GITHUB_OUTPUT"
-          if [[ "$mode" == legacy ]]; then
-            jq -e '.source.branch == "main" and .source.path == "/"' <<< "$site" || { echo "::error::Select GitHub Actions or main / (root) in Settings > Pages"; exit 1; }
-          elif [[ "$mode" != workflow ]]; then
-            echo "::error::Pages publishing source is not configured"; exit 1
+          if [[ "$mode" != workflow ]]; then
+            echo "::error::The optical PWA must be built and published via the existing GitHub Actions Pages source. The root standalone/classic files are preserved."; exit 1
           fi
           echo "Pages source: $mode"
       - name: Configure Pages
         if: steps.source.outputs.mode == 'workflow'
         uses: actions/configure-pages@v5
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
       - name: Stage only public application files
         run: |
           set -euo pipefail
-          mkdir -p _site/icons
-          cp index.html app.js style.css corpus.js sw.js manifest.webmanifest icon.svg Syntaxis.html _site/
-          cp icons/icon-192.png icons/icon-512.png _site/icons/
-          touch _site/.nojekyll
+          node scripts/build-glass-site.mjs _site
           printf '%s\n' "$GITHUB_SHA" > _site/revision.txt
           test -f _site/index.html
       - uses: actions/upload-pages-artifact@v3
@@ -113,10 +116,10 @@ jobs:
           set -euo pipefail
           base="https://archaiosmagister.github.io/Syntaxis/"
           if [[ "$MODE" == workflow ]]; then test "${PAGE_URL%/}/" = "$base"; fi
-          mkdir -p /tmp/syntaxis-live/icons
-          files="index.html app.js style.css corpus.js sw.js manifest.webmanifest icon.svg Syntaxis.html icons/icon-192.png icons/icon-512.png"
-          if [[ "$MODE" == workflow ]]; then files="revision.txt $files"; fi
+          mkdir -p /tmp/syntaxis-live
+          files=$(cd _site && find . -type f ! -name .nojekyll | sed 's|^./||' | sort)
           for file in $files; do
+            mkdir -p "/tmp/syntaxis-live/$(dirname "$file")"
             ok=0
             for attempt in $(seq 1 12); do
               if curl --fail --silent --show-error --max-time 20 --header 'Cache-Control: no-cache' "$base$file?revision=$GITHUB_SHA" -o "/tmp/syntaxis-live/$file" && cmp -s "_site/$file" "/tmp/syntaxis-live/$file"; then
