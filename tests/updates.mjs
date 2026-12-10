@@ -8,7 +8,8 @@ const inventory=JSON.parse(swSource.match(/const BLOBS=(\{[^\n]+\});/)[1]);
 const files=[...new Set(['index.html','sw.js',...Object.keys(inventory)])];
 const source=Object.fromEntries(files.map(name=>[name,readFileSync(new URL('../'+name,import.meta.url))]));
 const current=source['sw.js'].toString().match(/VERSION="([^"]+)"/)[1],next=current+'-update-test';
-let live=current,mismatch=false,corruptAsset=false;
+let live=current,mismatch=false,corruptAsset=false,corruptOptics=false;
+const opticalAsset=Object.keys(inventory).find(name=>name.endsWith('/engine.js')&&name.startsWith('glass-'));
 const types={'html':'text/html; charset=utf-8','js':'application/javascript; charset=utf-8','css':'text/css; charset=utf-8','svg':'image/svg+xml','png':'image/png','webmanifest':'application/manifest+json','json':'application/json','txt':'text/plain; charset=utf-8'};
 const server=createServer((req,res)=>{
  let path=new URL(req.url,'http://127.0.0.1').pathname.replace(/^\//,'')||'index.html';
@@ -18,7 +19,7 @@ const server=createServer((req,res)=>{
   const version=path==='index.html'&&mismatch?current:live;
   data=Buffer.from(data.toString().replaceAll(current,version));
  }
- if(path==='style.css'&&corruptAsset)data=Buffer.concat([data,Buffer.from('\n/* incomplete release */\n')]);
+ if((path==='style.css'&&corruptAsset)||(path===opticalAsset&&corruptOptics))data=Buffer.concat([data,Buffer.from('\n/* incomplete release */\n')]);
  res.writeHead(200,{'Content-Type':types[path.split('.').at(-1)],'Cache-Control':'no-store'});res.end(data);
 });
 await new Promise(r=>server.listen(0,'127.0.0.1',r));
@@ -50,8 +51,17 @@ try{
  await page.evaluate(async()=>{const reg=await navigator.serviceWorker.ready;await reg.update().catch(()=>{});if(reg.installing)await new Promise(resolve=>{const w=reg.installing;if(['redundant','activated'].includes(w.state))resolve();else w.addEventListener('statechange',()=>{if(['redundant','activated'].includes(w.state))resolve()})})});
  assert.equal(await activeVersion(),current,'A mismatched asset must not activate');
  assert(await page.locator('#updateNotice').isHidden());
- // A new release is found via the permanent manual button, not the test API.
+ // A complete shell and academic assets are insufficient if the deferred
+ // optics chunk is corrupted. It must not install a broken offline release.
  corruptAsset=false;
+ if(opticalAsset){
+  corruptOptics=true;
+  await page.evaluate(async()=>{const reg=await navigator.serviceWorker.ready;await reg.update().catch(()=>{});if(reg.installing)await new Promise(resolve=>{const w=reg.installing;if(['redundant','activated'].includes(w.state))resolve();else w.addEventListener('statechange',()=>{if(['redundant','activated'].includes(w.state))resolve()})})});
+  assert.equal(await activeVersion(),current,'Corrupted optical asset must not activate');
+  assert(await page.locator('#updateNotice').isHidden());
+  corruptOptics=false;
+ }
+ // A new release is found via the permanent manual button, not the test API.
  await page.locator('[data-word="0"]').click();await page.locator('#lexAnalyse').click();
  await page.locator('[data-field="case"][data-value="Nom."]').click();
  const dismissed=new Promise(resolve=>page.once('dialog',async d=>{assert.match(d.message(),/sin guardar/);await d.dismiss();resolve()}));

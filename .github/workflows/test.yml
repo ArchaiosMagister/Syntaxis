@@ -37,6 +37,21 @@ jobs:
           SYNTAXIS_ENGINE=${{ matrix.engine }} node tests/updates.mjs
           SYNTAXIS_ENGINE=${{ matrix.engine }} node tests/isolation.mjs
           SYNTAXIS_ENGINE=${{ matrix.engine }} node tests/glass.mjs
+      - if: matrix.engine == 'chromium'
+        name: Preserve the exact tested public artifact
+        run: |
+          set -euo pipefail
+          rm -rf _site/tests
+          printf '%s\n' "$GITHUB_SHA" > _site/revision.txt
+          test -f _site/.nojekyll
+          test -f _site/index.html
+      - if: matrix.engine == 'chromium'
+        uses: actions/upload-artifact@v4
+        with:
+          name: syntaxis-verified-${{ github.run_attempt }}
+          path: _site/
+          include-hidden-files: true
+          if-no-files-found: error
 
 
   publish:
@@ -74,15 +89,19 @@ jobs:
       - name: Configure Pages
         if: steps.source.outputs.mode == 'workflow'
         uses: actions/configure-pages@v5
-      - uses: actions/setup-node@v4
+      - uses: actions/download-artifact@v4
         with:
-          node-version: '22'
-      - name: Stage only public application files
+          name: syntaxis-verified-${{ github.run_attempt }}
+          path: _site
+      - name: Verify the exact tested artifact
         run: |
           set -euo pipefail
-          node scripts/build-glass-site.mjs _site
-          printf '%s\n' "$GITHUB_SHA" > _site/revision.txt
+          test "$(cat _site/revision.txt)" = "$GITHUB_SHA"
           test -f _site/index.html
+          test -f _site/.nojekyll
+          test ! -e _site/tests
+          test ! -e _site/glass-src
+          test ! -e _site/vendor
       - uses: actions/upload-pages-artifact@v3
         if: steps.source.outputs.mode == 'workflow'
         with:
