@@ -4,7 +4,7 @@ import {readFileSync,mkdirSync} from 'node:fs';
 const html=readFileSync(new URL('../index.html',import.meta.url),'utf8');
 const adapterPath=html.match(/src="(\.\/glass-[a-f0-9]{16}\/adapter\.js)"/)?.[1];
 assert.ok(adapterPath,'Build the staged PWA before testing Cristal');
-const {readStyle,wantsGlass,STYLE_KEY,privateSnapshot,opticalAlpha,contrastRatio,parseComputedColor,localBox,panelMotion,TOAST_ARRIVE,DISCLOSURE_SPRING,arriveFrames,tapLabelState,glassSwapFrames,MAX_OPTICS,MAX_RIMS,MAX_MOTIONS}=await import(new URL('../'+adapterPath,import.meta.url));
+const {readStyle,wantsGlass,STYLE_KEY,privateSnapshot,opticalAlpha,contrastRatio,parseComputedColor,localBox,panelMotion,TOAST_ARRIVE,DISCLOSURE_SPRING,arriveFrames,tapLabelState,glassSwapFrames,isNativeGlassField,fieldLightOffsets,popoverRimFrames,MAX_OPTICS,MAX_RIMS,MAX_MOTIONS}=await import(new URL('../'+adapterPath,import.meta.url));
 assert.deepEqual([MAX_OPTICS,MAX_RIMS,MAX_MOTIONS],[6,3,5]);
 assert.equal(tapLabelState('Toque: analizar','true'),'analysis');
 assert.equal(tapLabelState('Toque: vocabulario','false'),'vocabulary');
@@ -30,6 +30,12 @@ for(const key of ['transparency','contrast','forced'])assert.equal(wantsGlass('g
 const surfacePath=adapterPath.replace('adapter.js','surface.js'),enginePath=adapterPath.replace('adapter.js','engine.js');
 const {createOpticalPull,createTouchTap,TOUCH_PULSE}=await import(new URL('../'+surfacePath,import.meta.url));
 const physics=await import(new URL('../'+enginePath,import.meta.url));
+const fieldRect={left:10,top:20,width:200,height:40};
+assert.deepEqual(fieldLightOffsets(fieldRect,10,20),{x:3,y:2});assert.deepEqual(fieldLightOffsets(fieldRect,210,60),{x:-3,y:-2});assert.equal(fieldLightOffsets(fieldRect,9,40),null);
+const native={matches:s=>s==='select:is(#exercisePicker,#glassStyle):not([multiple]):not([size])'};
+assert.equal(isNativeGlassField(native),true);assert.equal(isNativeGlassField(null),false);assert.equal(isNativeGlassField({matches:()=>false}),false);
+const pop=popoverRimFrames(physics.stepSpring,physics.MORPH,{width:320,height:500},{width:80,height:44});
+assert.equal(pop.length,41);assert.deepEqual(pop[0],{transform:'scale(0.25000,0.08800)',opacity:0});assert.deepEqual(pop.at(-1),{transform:'scale(1,1)',opacity:0});assert.ok(pop.some(f=>f.opacity>.1));assert.ok(pop.every(f=>f.opacity>=0&&f.opacity<=1));assert.deepEqual(popoverRimFrames(physics.stepSpring,physics.MORPH,{width:0,height:500},{width:80,height:44}),[]);
 assert.equal(TOUCH_PULSE,.16);
 const tap=createTouchTap(),tapRect={left:0,top:0,right:44,bottom:44};
 tap.begin(1,20,20,tapRect);tap.move(2,100,100);assert.equal(tap.finish(2,20,20,tapRect),false);assert.equal(tap.finish(1,21,21,tapRect),true);
@@ -100,6 +106,22 @@ try{
  await page.waitForFunction(()=>document.querySelector('.courseSwitcher > [data-syntaxis-rim-clip]'));
  assert.equal(await page.locator('#exercisePicker').evaluate(n=>getComputedStyle(n).appearance),'none');
  assert.match(await page.locator('#exercisePicker').evaluate(n=>getComputedStyle(n).boxShadow),/inset/);
+ // Public text picker: do not read notes or change the current exercise.
+ const field=page.locator('#exercisePicker');await field.scrollIntoViewIfNeeded();await field.focus();
+ const snapshot=()=>field.evaluate(n=>({w:n.offsetWidth,h:n.offsetHeight,arrow:getComputedStyle(n).backgroundImage,shadow:getComputedStyle(n).boxShadow,value:n.value,focused:n===document.activeElement}));
+ const beforeField=await snapshot(),fr=await field.boundingBox();assert.ok(fr&&fr.width>12&&fr.height>8);
+ assert.ok(await field.evaluate(n=>!getComputedStyle(n).transitionProperty.split(',').map(s=>s.trim()).some(s=>s==='all'||s==='box-shadow')));
+ const pointer=async(type,x,y,pointerType='mouse')=>field.dispatchEvent(type,{pointerType,isPrimary:true,pointerId:7,button:0,clientX:x,clientY:y,bubbles:true});
+ const fy=fr.y+fr.height/2,fl=fr.x+4,fx=fr.x+fr.width-4;
+ await pointer('pointermove',fl,fy);
+ await page.waitForFunction(()=>parseFloat(document.querySelector('#exercisePicker').style.getPropertyValue('--sy-field-light-x'))>2);
+ const lit=await snapshot();assert.notEqual(lit.shadow,beforeField.shadow);assert.deepEqual({...lit,shadow:beforeField.shadow},beforeField);
+ await pointer('pointermove',fx,fy);await page.waitForFunction(()=>parseFloat(document.querySelector('#exercisePicker').style.getPropertyValue('--sy-field-light-x'))< -2);
+ assert.notEqual((await snapshot()).shadow,lit.shadow);
+ await pointer('pointerout',fx,fy);await page.waitForFunction(()=>!document.querySelector('[data-syntaxis-field-glint]'));assert.deepEqual(await snapshot(),beforeField);
+ await pointer('pointerdown',fl,fy,'touch');await page.waitForFunction(()=>document.querySelector('#exercisePicker').hasAttribute('data-syntaxis-field-glint'));
+ await pointer('pointercancel',fl,fy,'touch');await page.waitForFunction(()=>!document.querySelector('[data-syntaxis-field-glint]'));
+ await field.blur();await page.locator('.courseSwitcher').scrollIntoViewIfNeeded();
  if(optical){
   await page.waitForFunction(()=>document.querySelector('.courseSwitcher').dataset.scholaOpticsReady==='tabs');
   assert.ok(await page.locator('.courseSwitcher > canvas').evaluate(canvas=>canvas.getContext('2d').getImageData(0,0,canvas.width,canvas.height).data.some((v,i)=>i%4===3&&v>12)));
@@ -178,22 +200,35 @@ try{
   await page.evaluate(id=>{
    const n=document.getElementById(id),audit={kind:null,duration:null};
    window.__panelAudit=audit;
-   const read=()=>{if(n.dataset.syntaxisMotion){audit.kind=n.dataset.syntaxisMotion;audit.duration=n.getAnimations().find(a=>a.effect?.target===n)?.effect.getTiming().duration;}};
+   const read=()=>{
+    if(!n.dataset.syntaxisMotion)return;
+    audit.kind=n.dataset.syntaxisMotion;
+    const ring=n.querySelector(':scope > [data-syntaxis-popup-clip] > [data-syntaxis-popup-ring]');
+    audit.duration=(ring||n).getAnimations().find(a=>a.effect?.target===(ring||n))?.effect.getTiming().duration;
+    if(ring){const clip=ring.parentElement,s=getComputedStyle(n),r=n.getBoundingClientRect();
+     audit.rim={inert:clip.inert,aria:clip.getAttribute('aria-hidden'),pointer:getComputedStyle(clip).pointerEvents,contained:getComputedStyle(clip).contain.includes('paint'),opacity:s.opacity,transform:s.transform,w:r.width,h:r.height};}
+   };
    const observer=new MutationObserver(read);observer.observe(n,{attributes:true,attributeFilter:['data-syntaxis-motion']});read();
    window.__stopPanelAudit=()=>observer.disconnect();
   },id);
   await trigger();
   await page.waitForFunction(()=>window.__panelAudit?.kind);
-  assert.deepEqual(await page.evaluate(()=>window.__panelAudit),{kind,duration:seconds*1000});
+  const audit=await page.evaluate(()=>window.__panelAudit),{rim,...timing}=audit;
+  assert.deepEqual(timing,{kind,duration:seconds*1000});
+  if(kind==='popup-rim'){
+   assert.ok(rim);const {w,h,...rest}=rim;assert.ok(w>0&&h>0);
+   assert.deepEqual(rest,{inert:true,aria:'true',pointer:'none',contained:true,opacity:'1',transform:'none'});
+  }
   assert.equal(await page.locator('#'+id).evaluate(n=>!n.hidden&&getComputedStyle(n).transform==='none'),true);
-  await page.waitForFunction(id=>!document.getElementById(id).hasAttribute('data-syntaxis-motion'),id);
+  await page.waitForFunction(id=>!document.getElementById(id).hasAttribute('data-syntaxis-motion')&&!document.getElementById(id).querySelector('[data-syntaxis-popup-clip]'),id);
+  if(rim)assert.deepEqual(await page.locator('#'+id).evaluate(n=>{const r=n.getBoundingClientRect();return [r.width,r.height];}),[rim.w,rim.h]);
   await page.evaluate(()=>{window.__stopPanelAudit();delete window.__stopPanelAudit;delete window.__panelAudit;});
  };
- await panelAudit('help',()=>page.locator('#helpToggle').tap(),'disclosure',.65);
+ await panelAudit('help',()=>page.locator('#helpToggle').tap(),'popup-rim',.65);
  await page.locator('#helpToggle').tap();
  assert.equal(await page.locator('#help').evaluate(n=>n.hidden),true);
  await page.locator('#legendToggle').scrollIntoViewIfNeeded();
- await panelAudit('legend',()=>page.locator('#legendToggle').tap(),'disclosure',.65);
+ await panelAudit('legend',()=>page.locator('#legendToggle').tap(),'popup-rim',.65);
  await page.locator('#legendToggle').tap();
  assert.equal(await page.locator('#legend').evaluate(n=>n.hidden),true);
  // A genuine toggle must keep the original action, accessible label and
@@ -299,7 +334,7 @@ try{
  await page.waitForFunction(()=>document.querySelectorAll('[data-schola-optics-canvas]').length===0);
  await picker.selectOption('auto');assert.equal(await page.locator('html').getAttribute('data-syntaxis-style'),'classic');
  await picker.selectOption('classic');
- await page.waitForFunction(()=>!document.querySelector('[data-schola-glass-active],[data-syntaxis-rim-clip],[data-syntaxis-motion],[data-syntaxis-gleam],[data-syntaxis-swap-label]'));
+ await page.waitForFunction(()=>!document.querySelector('[data-schola-glass-active],[data-syntaxis-rim-clip],[data-syntaxis-motion],[data-syntaxis-gleam],[data-syntaxis-swap-label],[data-syntaxis-field-glint],[data-syntaxis-popup-clip],[data-syntaxis-popup-static]'));
  assert.equal(await page.locator('textarea').first().inputValue(),'Traducción conservada');
  assert.deepEqual(errors,[]);
  await context.close();
