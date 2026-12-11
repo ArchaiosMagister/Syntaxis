@@ -13,6 +13,7 @@ export function wantsGlass(choice,{supported=true,motion=false,transparency=fals
 }
 export const MAX_OPTICS=6,MAX_RIMS=3,MAX_MOTIONS=5;
 const COMMANDS='#theme,#checkUpdate,#helpToggle,#concentrate,#zoomIn,#zoomOut,#prevSentence,#nextSentence,#legendToggle,#nextWord';
+const ELASTIC_COMMANDS='#theme,#helpToggle,#concentrate,#zoomIn,#zoomOut,#legendToggle';
 const BUTTONS=COMMANDS+',.courseSwitcher>button,.readingModes>button,#levels>button,#tapMode,#select,#extend,#clear,#prevError,#nextError,#sheetExpand,#sheetClose,#editorClose,#editorGrow,#editorExtend,#editorTrim,#lexToggle,#lexAnalyse,#lexRange,#back';
 const GROUPS=[['course','.courseSwitcher'],['reading','.readingModes'],['level','#levels']];
 const PANELS='#help,#legend,#updateNotice,#inspector,#editor,#lexBody,#results';
@@ -146,7 +147,7 @@ export function mountSyntaxisGlass(picker){
    if(item){if(item.opacity!==opacity){item.opacity=opacity;host.style.setProperty('--syntaxis-optical-alpha',String(opacity));}continue;}
    const saved=vars(host,['--syntaxis-optical-alpha','--glass-selected']);
    host.style.setProperty('--syntaxis-optical-alpha',String(opacity));host.style.setProperty('--glass-selected','var(--wash)');
-   try{const stop=session.register(host,kind,{theme,palette:palette(),captureRoot:host});records.set(host,{stop,vars:saved,opacity});changed=true;}catch{restore(host,saved);}
+   try{const stop=session.register(host,kind,{theme,palette:palette(),captureRoot:host,opticalPull:kind==='button'&&host.matches(ELASTIC_COMMANDS)});records.set(host,{stop,vars:saved,opacity});changed=true;}catch{restore(host,saved);}
   }
   if(records.size){if(changed||!enabled){enabled=true;session.setEnabled(true);}}
   else{stopOptics();root.dataset.syntaxisOptics='fallback';}

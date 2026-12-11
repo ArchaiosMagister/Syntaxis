@@ -21,6 +21,22 @@ assert.equal(readStyle({getItem(key){assert.equal(key,STYLE_KEY);return 'glass';
 assert.equal(wantsGlass('auto',{motion:true}),false);
 assert.equal(wantsGlass('glass',{motion:true}),true);
 for(const key of ['transparency','contrast','forced'])assert.equal(wantsGlass('glass',{[key]:true}),false);
+
+const surfacePath=adapterPath.replace('adapter.js','surface.js'),enginePath=adapterPath.replace('adapter.js','engine.js');
+const {createOpticalPull}=await import(new URL('../'+surfacePath,import.meta.url));
+const physics=await import(new URL('../'+enginePath,import.meta.url));
+const gel=createOpticalPull(physics);
+const step=(w,h,count=120)=>{for(let i=0;i<count;i++)gel.step(1/60,false,w,h);};
+gel.begin(1,20,20,{left:0,top:0,width:44,height:44});
+assert.equal(gel.move(2,100,20),false);
+assert.equal(gel.move(1,100,20),true);step(44,44);
+const drawn=gel.shape(44,44);assert.ok(drawn.x>1&&drawn.x<physics.PULL.smallReach+44*physics.PULL.smallReachPerPx&&drawn.sx>1&&drawn.sy<1);
+gel.release(1);step(44,44);
+assert.deepEqual(gel.shape(44,44),{x:0,y:0,sx:1,sy:1});
+gel.begin(1,20,20,{left:0,top:0,width:200,height:44});gel.move(1,100,20);step(200,44);
+assert.deepEqual(gel.shape(200,44),{x:0,y:0,sx:1,sy:1});
+gel.move(1,260,20);step(200,44);assert.ok(gel.shape(200,44).x>1);
+gel.step(1/60,true,200,44);assert.deepEqual(gel.shape(200,44),{x:0,y:0,sx:1,sy:1});
 const engine=process.env.SYNTAXIS_ENGINE||'chromium';
 const browser=await ({chromium,webkit}[engine]).launch({headless:true,...(engine==='chromium'?{args:['--use-angle=swiftshader','--enable-unsafe-swiftshader']}: {})});
 try{
@@ -59,6 +75,38 @@ try{
   await page.waitForFunction(()=>document.querySelector('.courseSwitcher').dataset.scholaOpticsReady==='tabs');
   assert.ok(await page.locator('.courseSwitcher > canvas').evaluate(canvas=>canvas.getContext('2d').getImageData(0,0,canvas.width,canvas.height).data.some((v,i)=>i%4===3&&v>12)));
  }
+
+ // Exercise the compiled surface's native pointer integration, including
+ // cancellation, without clicking an academic command or moving its host.
+ const pullAudit=await page.evaluate(async path=>{
+  const {mountGlassSurface}=await import(path),api=await import(path.replace('surface.js','engine.js'));
+  const button=document.createElement('button');button.textContent='Óptica';button.type='button';
+  Object.assign(button.style,{position:'fixed',left:'60px',top:'60px',width:'44px',height:'44px',zIndex:'9999'});
+  document.body.append(button);let view;
+  const engine={resolveColor:()=>[245,245,245,1],add:v=>{view=v;},remove(){},wake(){},light(){}};
+  const painter={drawDom(){},drawAround(){}};
+  const session=mountGlassSurface(button,'button',engine,api,painter,{opticalPull:true,captureRoot:button,theme:()=> 'light'});
+  if(!session)throw Error('elastic button not mounted');
+  const event=(type,id,x,y,buttons,pointerType='mouse')=>new PointerEvent(type,{bubbles:true,pointerType,pointerId:id,isPrimary:true,clientX:x,clientY:y,button:0,buttons});
+  const run=()=>{for(let i=0;i<120;i++)view.step(1/60,false);};
+  try{
+   view.visible=true;
+   // Let initial ResizeObserver measure settle before simulating a press.
+   await new Promise(resolve=>requestAnimationFrame(()=>requestAnimationFrame(resolve)));
+   const rect=button.getBoundingClientRect(),initial=view.lens(true);
+   button.dispatchEvent(event('pointerdown',1,rect.left+22,rect.top+22,1));
+   window.dispatchEvent(event('pointermove',1,rect.right+50,rect.top+22,1));run();
+   const moved=view.lens(true),after=button.getBoundingClientRect();
+   const fixed=rect.left===after.left&&rect.top===after.top&&rect.width===after.width&&rect.height===after.height&&!button.style.translate&&!button.style.scale;
+   window.dispatchEvent(event('pointercancel',1,rect.right+50,rect.top+22,0));run();
+   const rest=view.lens(true);
+   button.dispatchEvent(event('pointerdown',2,rect.left+22,rect.top+22,1,'touch'));
+   window.dispatchEvent(event('pointermove',2,rect.right+50,rect.top+22,1,'touch'));run();
+   const touch=view.lens(true);window.dispatchEvent(event('pointerup',2,rect.right+50,rect.top+22,0,'touch'));
+   return {pulled:moved.cx>initial.cx+1,fixed,settled:Math.abs(rest.cx-initial.cx)<.01,touchFixed:Math.abs(touch.cx-initial.cx)<.01,native:button.textContent==='Óptica'};
+  }finally{session.dispose();button.remove();}
+ },surfacePath);
+ assert.deepEqual(pullAudit,{pulled:true,fixed:true,settled:true,touchFixed:true,native:true});
  const verifyRims=async()=>{
   await page.waitForFunction(()=>document.querySelector('.courseSwitcher > [data-syntaxis-rim-clip]'));
   const r=await page.evaluate(()=>{
