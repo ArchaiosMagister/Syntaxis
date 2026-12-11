@@ -156,8 +156,20 @@ try{
  assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+2));
  if(await page.locator('#sheetClose').isVisible())await page.locator('#sheetClose').tap();
  await page.locator('#theme').tap();assert.equal(await page.locator('body').evaluate(n=>n.classList.contains('dark')),true);
+ // The renderer intentionally allocates no lenses to off-screen hosts.
+ // Bring the course group into view after the inspector/editing workflow.
+ await page.locator('.courseSwitcher').scrollIntoViewIfNeeded();
  await verifyRims();
- if(optical)await page.waitForFunction(()=>document.querySelector('.courseSwitcher[data-syntaxis-optical-theme="dark"][data-schola-optics-ready="tabs"]')&&[...document.querySelectorAll('[data-syntaxis-optical-theme]')].every(n=>n.dataset.syntaxisOpticalTheme==='dark'));
+ if(optical){
+  try{
+   await page.waitForFunction(()=>document.querySelector('.courseSwitcher[data-syntaxis-optical-theme="dark"][data-schola-optics-ready="tabs"]')&&[...document.querySelectorAll('[data-syntaxis-optical-theme]')].every(n=>n.dataset.syntaxisOpticalTheme==='dark'));
+  }catch(error){
+   const state=await page.evaluate(()=>{
+    const host=document.querySelector('.courseSwitcher'),r=host.getBoundingClientRect();
+    return {optics:document.documentElement.dataset.syntaxisOptics,theme:host.dataset.syntaxisOpticalTheme,ready:host.dataset.scholaOpticsReady,viewport:[innerWidth,innerHeight],rect:[r.left,r.top,r.right,r.bottom],editorHidden:document.querySelector('#editor').hidden,writing:document.body.matches('.writingTranslation,.writingNote'),buttons:[...host.querySelectorAll('button')].map(n=>({ink:getComputedStyle(n).color,fill:getComputedStyle(n).backgroundColor})),background:getComputedStyle(host).backgroundColor};
+   });throw Error('Dark course lens not rebuilt: '+JSON.stringify(state),{cause:error});
+  }
+ }
  await capture('oscuro-movil');
  await page.reload();await page.waitForFunction(()=>document.documentElement.dataset.syntaxisStyleChoice==='glass');
  assert.match(await page.locator('#status').textContent(),/2 de 50/);

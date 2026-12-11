@@ -154,6 +154,7 @@ export function mountSyntaxisGlass(picker){
   for(const host of [...records.keys()])if(!keep.has(host))release(host);
   let changed=false;
   for(const {host,kind,opacity} of next){
+   if(records.has(host)&&host.hasAttribute('data-schola-optics-host')&&!host.querySelector(':scope > [data-schola-optics-canvas]'))release(host);
    const item=records.get(host);
    if(item){if(item.opacity!==opacity){item.opacity=opacity;host.style.setProperty('--syntaxis-optical-alpha',String(opacity));}continue;}
    const saved=vars(host,['--syntaxis-optical-alpha','--glass-selected']);
@@ -187,6 +188,7 @@ export function mountSyntaxisGlass(picker){
     node.dataset.syntaxisRim='';node.append(clip);
    }
    keep.add(node);const item=rims.get(node);
+   if(item.clip.parentElement!==node)node.append(item.clip);
    const different=!item.box||box.some((v,i)=>Math.abs(v-item.box[i])>.5)||item.id!==id||item.theme!==theme()||resized;
    if(different){
     item.animation?.cancel();item.animation=null;
@@ -266,6 +268,7 @@ export function mountSyntaxisGlass(picker){
   if(changes.some(change=>change.type==='attributes'||[...change.addedNodes,...change.removedNodes].some(n=>n.nodeType!==1||!n.matches('[data-syntaxis-rim-clip],[data-schola-optics-canvas]'))))schedule();
  });
  observer.observe(body,{attributes:true,attributeFilter:['class','data-lang']});
+ for(const [,selector] of GROUPS){const group=doc.querySelector(selector);if(group)observer.observe(group,{childList:true,subtree:true,attributes:true,attributeFilter:['aria-pressed','hidden','disabled']});}
  if(courses)observer.observe(courses,{subtree:true,childList:true,attributes:true,attributeFilter:['aria-pressed','hidden','disabled']});
  for(const node of doc.querySelectorAll(PANELS+','+COMMANDS+',.readingModes>button,#levels,#levels>button'))
   observer.observe(node,{attributes:true,attributeFilter:['hidden','open','class','disabled','aria-pressed','aria-expanded']});
