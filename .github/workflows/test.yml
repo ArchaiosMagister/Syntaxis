@@ -37,6 +37,14 @@ jobs:
           SYNTAXIS_ENGINE=${{ matrix.engine }} node tests/updates.mjs
           SYNTAXIS_ENGINE=${{ matrix.engine }} node tests/isolation.mjs
           SYNTAXIS_ENGINE=${{ matrix.engine }} node tests/glass.mjs
+      - name: Conservar capturas del cuaderno ficticio
+        if: ${{ !cancelled() }}
+        uses: actions/upload-artifact@v4
+        with:
+          name: syntaxis-cristal-${{ matrix.engine }}
+          path: glass-screenshots/
+          if-no-files-found: ignore
+          retention-days: 7
       - if: matrix.engine == 'chromium'
         name: Preserve the exact tested public artifact
         run: |

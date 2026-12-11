@@ -1,31 +1,72 @@
-@import './styles.css';
-/* Only navigation and display controls. No academic surfaces or editor fields. */
-#help .glass-preference{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:8px 0;}
-#help .glass-preference select{width:auto;min-width:120px;max-width:100%;border-radius:8px;}
-html[data-syntaxis-style=glass] body [data-schola-glass-active]{
- --glass-face:var(--panel);--glass-rim:var(--line);--glass-radius:12px;
- --glass-selected:#dcebdc;--glass-selected-ink:#223c2b;
+/* Only the app's visual shell. No replacement of word, morph, function,
+   answer-choice, input, or editor controls; preserve authored backgrounds. */
+#help .glass-preference{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:8px 0}
+#help .glass-preference select{width:auto;min-width:120px;max-width:100%;border-radius:8px}
+@media screen{
+ html[data-syntaxis-style="glass"] body{
+  --sy-rim:var(--line);--sy-rim:color-mix(in srgb,var(--accent) 25%,var(--line));
+  --sy-shine:rgb(255 255 255 / .65);--sy-gloss:rgb(255 255 255 / .19);--sy-depth:rgb(30 45 32 / .15);
+ }
+ html[data-syntaxis-style="glass"] body.dark{--sy-shine:rgb(255 255 255 / .20);--sy-gloss:rgb(255 255 255 / .08);--sy-depth:rgb(0 0 0 / .32)}
+ html[data-syntaxis-style="glass"] :is(.courseSwitcher,.readingModes,#levels,#help,#legend,#inspector,#updateNotice){
+  box-shadow:inset 0 1px 0 var(--sy-shine),0 6px 21px var(--sy-depth);
+ }
+ html[data-syntaxis-style="glass"] :is(.readingModes,#levels){
+  border-radius:12px;background:var(--panel);
+ }
+ html[data-syntaxis-style="glass"] #inspector{box-shadow:inset 0 1px 0 var(--sy-shine),0 -4px 24px var(--sy-depth)!important}
+ html[data-syntaxis-style="glass"] :is(.courseSwitcher>button,.readingModes>button,#levels>button,#theme,#checkUpdate,#helpToggle,#concentrate,#zoomIn,#zoomOut,#prevSentence,#nextSentence,#legendToggle,#nextWord,#tapMode,#select,#extend,#clear,#prevError,#nextError,#sheetExpand,#sheetClose,#editorClose,#editorGrow,#editorExtend,#editorTrim,#lexToggle,#lexAnalyse,#lexRange,#back){
+  border-radius:999px;box-shadow:inset 0 1px 0 var(--sy-shine),0 2px 6px var(--sy-depth);
+ }
+ /* Keep the native selected fill and semantic ink even during a lens move. */
+ html[data-syntaxis-style="glass"] :is(#theme,#helpToggle,#checkUpdate,#zoomIn,#zoomOut){background:var(--panel)}
+ html[data-syntaxis-style="glass"] :is(#exercisePicker,#glassStyle){
+  -webkit-appearance:none;appearance:none;border-radius:12px;border-color:var(--sy-rim);
+  box-sizing:border-box;max-width:100%;
+  background-color:var(--panel);color:var(--ink);
+  background-image:linear-gradient(45deg,transparent 50%,currentColor 50%),linear-gradient(135deg,currentColor 50%,transparent 50%);
+  background-repeat:no-repeat;background-position:calc(100% - 13px) center,calc(100% - 9px) center;
+  background-size:4px 4px;padding-inline-end:23px;box-shadow:inset 0 1px 3px var(--sy-depth),0 1px 0 var(--sy-shine);
+ }
+ html[data-syntaxis-style="glass"] :is(#exercisePicker,#glassStyle,#note):focus{
+  box-shadow:inset 0 1px 1px var(--sy-shine),0 0 0 3px var(--sy-rim);
+ }
+ html[data-syntaxis-style="glass"] #sentenceProgress{border-radius:999px;accent-color:var(--accent)}
+ html[data-syntaxis-style="glass"] #sentenceProgress::-webkit-progress-bar{border-radius:999px;background:var(--wash);box-shadow:inset 0 1px 2px var(--sy-depth)}
+ html[data-syntaxis-style="glass"] #sentenceProgress::-webkit-progress-value{border-radius:999px;background:var(--accent)}
+ html[data-syntaxis-style="glass"] #sentenceProgress::-moz-progress-bar{border-radius:999px;background:var(--accent)}
+ html[data-syntaxis-style="glass"] [data-schola-glass-active][data-schola-optics-host]{isolation:isolate}
+ html[data-syntaxis-style="glass"] [data-schola-glass-active][data-schola-position-static]{position:relative}
+ html[data-syntaxis-style="glass"] [data-schola-glass-active]>[data-schola-optics-canvas]{
+  position:absolute;z-index:-1;pointer-events:none;width:0;height:0;
+  max-width:calc(100% + 28px);max-height:calc(100% + 48px);opacity:var(--syntaxis-optical-alpha,0);
+ }
+ html[data-syntaxis-style="glass"] [data-syntaxis-rim]{position:relative}
+ html[data-syntaxis-style="glass"] [data-syntaxis-rim]>[data-syntaxis-rim-clip]{
+  display:block;position:absolute;inset:0;min-width:0;min-height:0;
+  overflow:hidden;overflow:clip;contain:paint;pointer-events:none;z-index:2;
+ }
+ html[data-syntaxis-style="glass"] [data-syntaxis-rim-ring]{
+  position:absolute;box-sizing:border-box;left:var(--syntaxis-rim-x);top:var(--syntaxis-rim-y);
+  width:var(--syntaxis-rim-w);height:var(--syntaxis-rim-h);border-radius:var(--syntaxis-rim-radius,999px);
+  transform-origin:top left;pointer-events:none;
+  border:1px solid var(--sy-shine);box-shadow:inset 0 1px 1px var(--sy-shine),0 0 0 1px var(--sy-rim),0 3px 8px var(--sy-depth);
+ }
+ @media(prefers-reduced-motion:no-preference){
+  html[data-syntaxis-style="glass"] :is(.courseSwitcher>button,.readingModes>button,#levels>button,#theme,#checkUpdate,#helpToggle,#concentrate,#zoomIn,#zoomOut,#prevSentence,#nextSentence,#legendToggle,#nextWord,#tapMode,#select,#extend,#clear,#prevError,#nextError,#sheetExpand,#sheetClose,#editorClose,#editorGrow,#editorExtend,#editorTrim,#lexToggle,#lexAnalyse,#lexRange,#back):not([data-schola-optics-host]){
+   transition:scale .34s var(--syntaxis-press-spring,cubic-bezier(.2,.8,.2,1.15)),box-shadow .24s ease,background-color .12s,border-color .12s;
+  }
+  html[data-syntaxis-style="glass"] :is(.courseSwitcher>button,.readingModes>button,#levels>button,#theme,#checkUpdate,#helpToggle,#concentrate,#zoomIn,#zoomOut,#prevSentence,#nextSentence,#legendToggle,#nextWord,#tapMode,#select,#extend,#clear,#prevError,#nextError,#sheetExpand,#sheetClose,#editorClose,#editorGrow,#editorExtend,#editorTrim,#lexToggle,#lexAnalyse,#lexRange,#back):not([data-schola-optics-host],:disabled):active{scale:.98}
+  html[data-syntaxis-style="glass"] [data-syntaxis-gleam]:not([data-schola-optics-ready]){
+   background-image:radial-gradient(ellipse at var(--syntaxis-gleam-x,50%) var(--syntaxis-gleam-y,25%),var(--sy-gloss),transparent 74%);
+   box-shadow:inset 0 1px 0 var(--sy-shine),0 4px 12px var(--sy-depth);
+  }
+  html[data-syntaxis-style="glass"] :is(#exercisePicker,#glassStyle){outline-offset:0;transition:outline-offset .34s var(--syntaxis-press-spring,ease)}
+  html[data-syntaxis-style="glass"] :is(#exercisePicker,#glassStyle):focus{outline-offset:3px}
+ }
+ @media(prefers-reduced-motion:reduce),(prefers-reduced-transparency:reduce),(prefers-contrast:more),(forced-colors:active){
+  [data-schola-optics-canvas]{display:none!important}
+ }
+ @media(prefers-reduced-transparency:reduce),(prefers-contrast:more),(forced-colors:active){[data-syntaxis-rim-clip]{display:none!important}}
 }
-html[data-syntaxis-style=glass] body[data-lang=grc] [data-schola-glass-active]{
- --glass-selected:#dfe9f3;--glass-selected-ink:#203b58;
-}
-html[data-syntaxis-style=glass] body.dark [data-schola-glass-active]{
- --glass-selected:#304839;--glass-selected-ink:#eee9dc;
-}
-html[data-syntaxis-style=glass] body.dark[data-lang=grc] [data-schola-glass-active]{
- --glass-selected:#293e59;--glass-selected-ink:#eee9dc;
-}
-html[data-syntaxis-style=glass] :is(.courseSwitcher,#levels)[data-schola-glass-active] button[aria-pressed=true]{
- background:var(--glass-selected);color:var(--glass-selected-ink);box-shadow:none;
-}
-html[data-syntaxis-style=glass] :is(.courseSwitcher,#levels)[data-schola-optics-ready=tabs] button[aria-pressed=true]{
- background:transparent!important;border-color:transparent!important;box-shadow:none!important;
-}
-html[data-syntaxis-style=glass] [data-schola-tabs-moving] button[aria-pressed=true]{color:inherit!important;}
-html[data-syntaxis-style=glass] :is(#theme,#helpToggle,#checkUpdate)[data-schola-glass-active]{
- border-radius:999px;color:var(--glass-selected-ink);background:var(--glass-selected);
-}
-html[data-syntaxis-style=glass] :is(#theme,#helpToggle,#checkUpdate)[data-schola-optics-ready=surface]{
- background:transparent!important;box-shadow:none!important;
-}
-html[data-syntaxis-style=glass] .readingModes[data-schola-glass-active]{--glass-radius:12px;}
+@media print{[data-schola-optics-canvas],[data-syntaxis-rim-clip],.glass-preference{display:none!important}}
