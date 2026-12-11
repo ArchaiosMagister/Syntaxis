@@ -69,12 +69,19 @@ export function springCurve(step,spring,count=26){
  for(let i=0;i<count;i++){samples.push(state.x.toFixed(5));step(state,1,spring,.44/(count-1));}
  samples.push('1');return 'linear('+samples.join(',')+')';
 }
-export function arriveFrames(step,spring,{translate=false}={}){
+export const TOAST_ARRIVE=Object.freeze({omega:16,zeta:.6});
+export const DISCLOSURE_SPRING=Object.freeze({omega:Math.sqrt(300),zeta:20/(2*Math.sqrt(300))});
+export function panelMotion(id,press){
+ if(id==='updateNotice')return {kind:'notice',spring:TOAST_ARRIVE,seconds:.50};
+ if(id==='help'||id==='legend')return {kind:'disclosure',spring:DISCLOSURE_SPRING,seconds:.65};
+ return {kind:'panel',spring:press,seconds:.42};
+}
+export function arriveFrames(step,spring,{translate=false,seconds=.42}={}){
  const state={x:0,v:0},frames=[];
  for(let i=0;i<28;i++){
   const opacity=Math.min(1,.84+Math.max(0,state.x)*.16);
   frames.push(translate?{opacity,transform:'translateY('+((1-state.x)*5).toFixed(3)+'px) scale('+(.985+.015*state.x).toFixed(5)+')'}:{opacity});
-  step(state,1,spring,.42/27);
+  step(state,1,spring,seconds/27);
  }
  frames.push(translate?{opacity:1,transform:'none'}:{opacity:1});return frames;
 }
@@ -209,11 +216,12 @@ export function mountSyntaxisGlass(picker){
  }
  function cancel(node){const a=animations.get(node);if(!a)return;animations.delete(node);a.cancel();delete node.dataset.syntaxisMotion;}
  function cancelAll(){for(const node of [...animations.keys()])cancel(node);for(const item of rims.values()){item.animation?.cancel();item.animation=null;}}
- function animate(node,kind){
+ function animate(node){
   if(!moving()||!engine||!node.animate||!rect(node)||animations.size>=MAX_MOTIONS||node.contains(doc.activeElement)||[...animations.keys()].some(n=>n===node||n.contains(node)||node.contains(n)))return;
   // Opacity only: the native sheet/keyboard and scroll geometry do not move.
   try{
-   const a=node.animate(arriveFrames(engine.stepSpring,engine.SPRINGS.press),{duration:420,easing:'linear',fill:'none'});
+   const {kind,spring,seconds}=panelMotion(node.id,engine.SPRINGS.press);
+   const a=node.animate(arriveFrames(engine.stepSpring,spring,{seconds}),{duration:Math.round(seconds*1000),easing:'linear',fill:'none'});
    animations.set(node,a);node.dataset.syntaxisMotion=kind;
    a.finished.catch(()=>{}).finally(()=>{if(animations.get(node)===a){animations.delete(node);delete node.dataset.syntaxisMotion;}});
   }catch{}
@@ -257,7 +265,7 @@ export function mountSyntaxisGlass(picker){
    const shown=!node.hidden&&getComputedStyle(node).display!=='none'&&!node.closest('[hidden]'),old=visibility.get(node);
    visibility.set(node,shown);
    if(!shown)cancel(node);
-   else if(before&&old===false)animate(node,node.id==='updateNotice'?'notice':'panel');
+   else if(before&&old===false)animate(node);
   }
   if(lastTheme&&lastTheme!==currentTheme){cancelAll();removeGleam();}
   lastTheme=currentTheme;
