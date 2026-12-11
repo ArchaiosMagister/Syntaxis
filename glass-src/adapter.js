@@ -1,5 +1,8 @@
-/* Syntaxis owns the preference; no exercise state, text or scoring changes. */
+/* Syntaxis: optional visual layer only. Local copy of the validated
+   procedural material and bounded spring helpers; no shared app dependency.
+   Nothing in the passage, lexical content or editor is drawn into a texture. */
 import {createGlassSession} from './runtime.js';
+import {mountGlassSurface} from './surface.js';
 export const STYLE_KEY='syntaxis-glass-style-v1';
 export const STYLES=new Set(['classic','glass','auto']);
 export function readStyle(storage){
@@ -8,51 +11,266 @@ export function readStyle(storage){
 export function wantsGlass(choice,{supported=true,motion=false,transparency=false,contrast=false,forced=false}={}){
  return STYLES.has(choice)&&choice!=='classic'&&supported&&!transparency&&!contrast&&!forced&&(choice==='glass'||!motion);
 }
+export const MAX_OPTICS=6,MAX_RIMS=3,MAX_MOTIONS=5;
+const COMMANDS='#theme,#checkUpdate,#helpToggle,#concentrate,#zoomIn,#zoomOut,#prevSentence,#nextSentence,#legendToggle,#nextWord';
+const BUTTONS=COMMANDS+',.courseSwitcher>button,.readingModes>button,#levels>button,#tapMode,#select,#extend,#clear,#prevError,#nextError,#sheetExpand,#sheetClose,#editorClose,#editorGrow,#editorExtend,#editorTrim,#lexToggle,#lexAnalyse,#lexRange,#back';
+const GROUPS=[['course','.courseSwitcher'],['reading','.readingModes'],['level','#levels']];
+const PANELS='#help,#legend,#updateNotice,#inspector,#editor,#lexBody,#results';
+const VARS=['--syntaxis-rim-x','--syntaxis-rim-y','--syntaxis-rim-w','--syntaxis-rim-h','--syntaxis-rim-radius'];
+const GLEAM=['--syntaxis-gleam-x','--syntaxis-gleam-y'];
+export function privateSnapshot(theme,language){
+ function paint(ctx,box,reach=0){
+  const w=box?.width,h=box?.height;
+  if(!Number.isFinite(w)||!Number.isFinite(h)||w<=0||h<=0)return;
+  const dark=theme()==='dark',grc=language()==='grc';
+  const g=ctx.createLinearGradient(-reach,-reach,w+reach,h+reach);
+  g.addColorStop(0,dark?'rgba(234,246,255,.15)':'rgba(255,255,255,.7)');
+  g.addColorStop(.38,grc?'rgba(135,184,235,.16)':'rgba(138,190,154,.16)');
+  g.addColorStop(.76,dark?'rgba(11,20,20,.05)':'rgba(114,146,153,.08)');
+  g.addColorStop(1,dark?'rgba(229,247,237,.12)':'rgba(255,255,255,.45)');
+  ctx.save();ctx.fillStyle=g;ctx.fillRect(-reach,-reach,w+2*reach,h+2*reach);ctx.restore();
+ }
+ return Object.freeze({
+  drawDom(ctx,_root,{origin}){paint(ctx,origin);},
+  drawAround(ctx,_root,box,reach){paint(ctx,box,Math.max(0,Number.isFinite(reach)?reach:0));}
+ });
+}
+const rgb=value=>{
+ const m=/^rgba?\(([^)]+)\)$/.exec(String(value));if(!m)return null;
+ const n=m[1].split(/[\s,\/]+/).filter(Boolean).map(Number);
+ return n.length>=3&&n.every(Number.isFinite)&&n.slice(0,3).every(v=>v>=0&&v<=255)?[...n.slice(0,3),n[3]??1]:null;
+};
+const luminance=color=>color.slice(0,3).map(v=>v/255).map(v=>v<=.04045?v/12.92:((v+.055)/1.055)**2.4).reduce((s,v,i)=>s+v*[.2126,.7152,.0722][i],0);
+export function contrastRatio(a,b){const x=luminance(a),y=luminance(b);return (Math.max(x,y)+.05)/(Math.min(x,y)+.05);}
+export function opticalAlpha(ink,background){
+ if(!ink||!background||ink[3]!==1||background[3]!==1||contrastRatio(ink,background)<4.5)return 0;
+ const lighter=luminance(ink)>luminance(background),extreme=lighter?255:0;
+ const safe=t=>{
+  const mix=background.slice(0,3).map(v=>v*(1-t)+extreme*t);
+  return (lighter?luminance(mix)<luminance(ink):luminance(mix)>luminance(ink))&&contrastRatio(ink,mix)>=4.5;
+ };
+ let lo=0,hi=.65;for(let i=0;i<16;i++){const mid=(lo+hi)/2;if(safe(mid))lo=mid;else hi=mid;}
+ return Math.floor(lo*100)/100;
+}
+export function springCurve(step,spring,count=26){
+ const state={x:0,v:0},samples=[];
+ for(let i=0;i<count;i++){samples.push(state.x.toFixed(5));step(state,1,spring,.44/(count-1));}
+ samples.push('1');return 'linear('+samples.join(',')+')';
+}
+export function arriveFrames(step,spring,{translate=false}={}){
+ const state={x:0,v:0},frames=[];
+ for(let i=0;i<28;i++){
+  const opacity=Math.min(1,.84+Math.max(0,state.x)*.16);
+  frames.push(translate?{opacity,transform:'translateY('+((1-state.x)*5).toFixed(3)+'px) scale('+(.985+.015*state.x).toFixed(5)+')'}:{opacity});
+  step(state,1,spring,.42/27);
+ }
+ frames.push(translate?{opacity:1,transform:'none'}:{opacity:1});return frames;
+}
+
+// Auto and the effective reading mode may both be pressed. A contour
+// denotes the chosen setting, not a second or contradictory reading mode.
+export function selectedButton(group){
+ if(group.matches('.readingModes')){
+  const auto=group.querySelector('#autoMode[aria-pressed="true"]');
+  if(auto)return auto;
+ }
+ const selected=group.querySelectorAll('button[aria-pressed="true"]');
+ return selected.length===1?selected[0]:null;
+}
+export function localBox(group,button,{clientLeft=0,clientTop=0,scrollLeft=0,scrollTop=0}={}){
+ const box=[button.left-group.left-clientLeft+scrollLeft,button.top-group.top-clientTop+scrollTop,button.width,button.height];
+ return box.every(Number.isFinite)&&box[2]>1&&box[3]>1?box:null;
+}
 export function mountSyntaxisGlass(picker){
  if(!picker)return null;
- const root=document.documentElement,body=document.body,courses=document.querySelector('#courses');
+ const doc=document,root=doc.documentElement,body=doc.body,courses=doc.querySelector('#courses');
  const controller=new AbortController(),signal=controller.signal;
  const motion=matchMedia('(prefers-reduced-motion: reduce)'),transparency=matchMedia('(prefers-reduced-transparency: reduce)'),contrast=matchMedia('(prefers-contrast: more)'),forced=matchMedia('(forced-colors: active)');
- let choice='classic';
- try{choice=readStyle(localStorage);}catch{}
- picker.value=choice;
+ let choice='classic';try{choice=readStyle(localStorage);}catch{}
  const supported=Boolean(window.CSS?.supports?.('backdrop-filter','blur(1px)')||window.CSS?.supports?.('-webkit-backdrop-filter','blur(1px)'));
  const requested=()=>wantsGlass(choice,{supported,motion:motion.matches,transparency:transparency.matches,contrast:contrast.matches,forced:forced.matches});
- const session=createGlassSession({onStatus:status=>root.dataset.syntaxisOptics=status});
- const records=new Map();
- const palette={lightNeutral:'#faf8f1',darkNeutral:'#2d2d27',lightAccent:'#dcebdc',darkAccent:'#304839',lightBorder:'#a2ac99',darkBorder:'#b8c2ad'};
- const theme=()=>body.classList.contains('dark')?'dark':'light';
- // Reading modes include two true aria-pressed values when Auto is chosen.
- // Use a single neutral background rather than a misleading selection lens.
- const definitions=[['.courseSwitcher','filters'],['#levels','filters'],['.readingModes','navigation'],['#checkUpdate','button'],['#theme','button'],['#helpToggle','button']];
- function reconcile(){
-  const enabled=requested();
-  root.dataset.syntaxisStyleChoice=choice;root.dataset.syntaxisStyle=enabled?'glass':'classic';picker.value=choice;
-  if(!enabled){
-   session.setEnabled(false);for(const release of records.values())release();records.clear();return;
-  }
-  const candidates=definitions.flatMap(([selector,kind])=>Array.from(document.querySelectorAll(selector),host=>({host,kind})));
-  const hosts=new Set(candidates.map(x=>x.host));
-  for(const [host,release] of records)if(!host.isConnected||!hosts.has(host)){release();records.delete(host);}
-  for(const {host,kind} of candidates)if(!records.has(host)){
-   const captureRoot=kind==='button'?host.parentElement:host;
-   records.set(host,session.register(host,kind,{theme,palette,captureRoot}));
-  }
-  session.setEnabled(true);
+ const theme=()=>body.classList.contains('dark')?'dark':'light',language=()=>body.dataset.lang==='grc'?'grc':'la';
+ const texture=privateSnapshot(theme,language);
+ const session=createGlassSession({onStatus:s=>root.dataset.syntaxisOptics=s,
+  mount:(host,kind,gpu,api,_snapshot,options)=>mountGlassSurface(host,kind,gpu,api,texture,{...options,captureRoot:host})});
+ const records=new Map(),rims=new Map(),animations=new Map(),previousBoxes=new Map(),visibility=new WeakMap();
+ let active=false,enabled=false,disposed=false,frame=0,lastTheme='',opticalKey='',viewport='',engine=null,enginePromise=null,curves=null,gleam=null,gleamFrame=0,point=null;
+ const moving=()=>active&&!motion.matches&&!doc.hidden;
+ function vars(node,names){return names.map(n=>[n,node.style.getPropertyValue(n),node.style.getPropertyPriority(n)]);}
+ function restore(node,items){for(const [n,v,p] of items){if(v)node.style.setProperty(n,v,p);else node.style.removeProperty(n);}}
+ function rect(node){
+  if(!node?.isConnected||node.closest('[hidden],[inert]'))return null;
+  const r=node.getBoundingClientRect(),s=getComputedStyle(node);
+  return r.width>2&&r.height>2&&r.right>0&&r.bottom>0&&r.left<innerWidth&&r.top<innerHeight&&s.display!=='none'&&s.visibility!=='hidden'?r:null;
  }
- let queued=false;
- const navObserver=new MutationObserver(()=>{
-  if(!queued){queued=true;queueMicrotask(()=>{queued=false;if(!signal.aborted)reconcile();});}
+ function solidBackground(node){
+  let base=theme()==='dark'?[35,35,31,1]:[245,242,233,1],layers=[];
+  for(let n=node;n instanceof HTMLElement;n=n.parentElement){
+   const style=getComputedStyle(n),c=rgb(style.backgroundColor);
+   if(!c||style.backgroundImage!=='none'&&!n.hasAttribute('data-syntaxis-gleam'))return null;
+   if(c[3]>0)layers.push(c);
+   if(c[3]===1)break;
+  }
+  for(const c of layers.reverse())base=[...base.slice(0,3).map((v,i)=>v*(1-c[3])+c[i]*c[3]),1];
+  return base;
+ }
+ function alpha(host,kind){
+  const nodes=kind==='filters'?[...host.querySelectorAll('button[aria-pressed]')]:[host];
+  return Math.min(...nodes.map(n=>opticalAlpha(rgb(getComputedStyle(n).color),solidBackground(n))));
+ }
+ function release(host){const item=records.get(host);if(!item)return;item.stop();restore(host,item.vars);records.delete(host);}
+ function stopOptics(){if(enabled||records.size)session.setEnabled(false);enabled=false;for(const host of [...records.keys()])release(host);}
+ function palette(){return language()==='grc'?{lightNeutral:'#f4f6fb',darkNeutral:'#242c36',lightAccent:'#dfe9f3',darkAccent:'#293e59',lightBorder:'#6a91b6',darkBorder:'#b8d5f4'}:{lightNeutral:'#faf8f1',darkNeutral:'#2d2d27',lightAccent:'#dcebdc',darkAccent:'#304839',lightBorder:'#a2ac99',darkBorder:'#b8c2ad'};}
+ function updateOptics(key){
+  // The keyboard, fixed sheet and text selection are always native.
+  // Stop GPU work while entering a note or translation or using the editor.
+  if(!moving()||body.matches('.writingTranslation,.writingNote')||!doc.querySelector('#editor')?.hidden||doc.querySelector('dialog[open]')){
+   stopOptics();root.dataset.syntaxisOptics=motion.matches?'fallback':'suspended';return;
+  }
+  if(key!==opticalKey){stopOptics();opticalKey=key;}
+  const options=[...['.courseSwitcher','#levels'].map(s=>({host:doc.querySelector(s),kind:'filters'})),
+   ...[...doc.querySelectorAll(COMMANDS)].map(host=>({host,kind:'button'}))],next=[];
+  for(const item of options){
+   if(next.length>=MAX_OPTICS)break;
+   const r=rect(item.host);
+   if(!r||r.width>720||r.height>110||item.host.matches(':disabled,[aria-disabled="true"]')||item.kind==='filters'&&!selectedButton(item.host))continue;
+   const opacity=alpha(item.host,item.kind);
+   if(!Number.isFinite(opacity)||opacity<.04)continue;
+   next.push({...item,opacity});
+  }
+  const keep=new Set(next.map(x=>x.host));
+  for(const host of [...records.keys()])if(!keep.has(host))release(host);
+  let changed=false;
+  for(const {host,kind,opacity} of next){
+   const item=records.get(host);
+   if(item){if(item.opacity!==opacity){item.opacity=opacity;host.style.setProperty('--syntaxis-optical-alpha',String(opacity));}continue;}
+   const saved=vars(host,['--syntaxis-optical-alpha','--glass-selected']);
+   host.style.setProperty('--syntaxis-optical-alpha',String(opacity));host.style.setProperty('--glass-selected','var(--wash)');
+   try{const stop=session.register(host,kind,{theme,palette:palette(),captureRoot:host});records.set(host,{stop,vars:saved,opacity});changed=true;}catch{restore(host,saved);}
+  }
+  if(records.size){if(changed||!enabled){enabled=true;session.setEnabled(true);}}
+  else{stopOptics();root.dataset.syntaxisOptics='fallback';}
+ }
+ function removeRim(node){const item=rims.get(node);if(!item)return;item.animation?.cancel();item.clip.remove();restore(node,item.vars);delete node.dataset.syntaxisRim;rims.delete(node);}
+ function clearRims(){for(const node of [...rims.keys()])removeRim(node);previousBoxes.clear();viewport='';}
+ function updateRims(){
+  const size=innerWidth+'x'+innerHeight,resized=size!==viewport;
+  if(resized)previousBoxes.clear();viewport=size;
+  const keep=new Set(),boxes=new Map();
+  for(const [key,selector] of GROUPS){
+   if(keep.size>=MAX_RIMS)break;
+   const node=doc.querySelector(selector);if(!node)continue;
+   const selected=selectedButton(node),g=rect(node),r=rect(selected);
+   if(!g||!r)continue;
+   const box=localBox(g,r,node);if(!box)continue;
+   const style=getComputedStyle(node);
+   if(/auto|scroll/.test(style.overflowX)&&node.scrollWidth>node.clientWidth+2)continue;
+   const id=selected.id||String([...node.querySelectorAll('button')].indexOf(selected)),radius=getComputedStyle(selected).borderTopLeftRadius;
+   const before=previousBoxes.get(key);
+   if(!rims.has(node)){
+    const clip=doc.createElement('span'),ring=doc.createElement('span');
+    clip.dataset.syntaxisRimClip='';clip.setAttribute('aria-hidden','true');clip.setAttribute('data-glass-skip','');clip.inert=true;
+    ring.dataset.syntaxisRimRing='';clip.append(ring);
+    rims.set(node,{clip,ring,vars:vars(node,VARS),box:null,id:'',theme:'',animation:null});
+    node.dataset.syntaxisRim='';node.append(clip);
+   }
+   keep.add(node);const item=rims.get(node);
+   const different=!item.box||box.some((v,i)=>Math.abs(v-item.box[i])>.5)||item.id!==id||item.theme!==theme()||resized;
+   if(different){
+    item.animation?.cancel();item.animation=null;
+    for(let i=0;i<4;i++)node.style.setProperty(VARS[i],box[i].toFixed(2)+'px');
+    node.style.setProperty(VARS[4],radius);
+    if(!resized&&moving()&&engine&&before&&before.id!==id&&before.theme===theme()&&Math.abs(before.groupWidth-g.width)<2){
+     const x=before.box[0]-box[0],y=before.box[1]-box[1],sx=before.box[2]/box[2],sy=before.box[3]/box[3];
+     if([x,y,sx,sy].every(Number.isFinite)){
+      try{item.animation=item.ring.animate([{transform:'translate('+x+'px,'+y+'px) scale('+sx+','+sy+')'},{transform:'none'}],{duration:440,easing:springCurve(engine.stepSpring,engine.SPRINGS.slide)});}catch{}
+     }
+    }
+    item.box=box;item.id=id;item.theme=theme();
+   }
+   boxes.set(key,{box,id,theme:theme(),groupWidth:g.width});
+  }
+  for(const node of [...rims.keys()])if(!keep.has(node))removeRim(node);
+  previousBoxes.clear();for(const [key,value] of boxes)previousBoxes.set(key,value);
+ }
+ function cancel(node){const a=animations.get(node);if(!a)return;animations.delete(node);a.cancel();delete node.dataset.syntaxisMotion;}
+ function cancelAll(){for(const node of [...animations.keys()])cancel(node);for(const item of rims.values()){item.animation?.cancel();item.animation=null;}}
+ function animate(node,kind){
+  if(!moving()||!engine||!node.animate||!rect(node)||animations.size>=MAX_MOTIONS||node.contains(doc.activeElement)||[...animations.keys()].some(n=>n===node||n.contains(node)||node.contains(n)))return;
+  // Opacity only: the native sheet/keyboard and scroll geometry do not move.
+  try{
+   const a=node.animate(arriveFrames(engine.stepSpring,engine.SPRINGS.press),{duration:420,easing:'linear',fill:'none'});
+   animations.set(node,a);node.dataset.syntaxisMotion=kind;
+   a.finished.catch(()=>{}).finally(()=>{if(animations.get(node)===a){animations.delete(node);delete node.dataset.syntaxisMotion;}});
+  }catch{}
+ }
+ function removeGleam(){if(gleamFrame)cancelAnimationFrame(gleamFrame);gleamFrame=0;point=null;if(gleam){restore(gleam.node,gleam.vars);delete gleam.node.dataset.syntaxisGleam;gleam=null;}}
+ function paintGleam(){
+  gleamFrame=0;if(!moving()||!gleam||!point){removeGleam();return;}
+  const r=rect(gleam.node);if(!r||gleam.node.dataset.scholaOpticsReady){removeGleam();return;}
+  const pct=v=>Math.min(100,Math.max(0,v)).toFixed(1)+'%';
+  gleam.node.style.setProperty(GLEAM[0],pct((point.x-r.left)*100/r.width));gleam.node.style.setProperty(GLEAM[1],pct((point.y-r.top)*100/r.height));gleam.node.dataset.syntaxisGleam='';
+ }
+ function follow(event){
+  if(!moving()||!event.isPrimary||event.type!=='pointerdown'&&event.pointerType==='touch')return;
+  const node=event.target?.closest?.(BUTTONS);
+  if(!node||!rect(node)||node.dataset.scholaOpticsReady||node.matches(':disabled,[aria-disabled="true"]')){removeGleam();return;}
+  if(event.type==='pointerdown'&&event.button!==0)return;
+  if(gleam?.node!==node){removeGleam();if(getComputedStyle(node).backgroundImage!=='none')return;gleam={node,vars:vars(node,GLEAM)};}
+  point={x:event.clientX,y:event.clientY};if(!gleamFrame)gleamFrame=requestAnimationFrame(paintGleam);
+ }
+ function leave(event){if(!gleam)return;if(event.type==='pointerout'&&event.relatedTarget instanceof Node&&gleam.node.contains(event.relatedTarget))return;if(event.type==='pointerup'&&event.pointerType==='mouse')return;removeGleam();}
+ function loadEngine(){if(!enginePromise)enginePromise=import('./engine.js').then(api=>{engine=api;schedule();return api;},()=>null);}
+ function springVariables(){
+  if(!engine||curves)return;
+  curves=vars(root,['--syntaxis-press-spring']);
+  const curve=springCurve(engine.stepSpring,engine.SPRINGS.press);
+  if(CSS.supports('transition-timing-function',curve))root.style.setProperty('--syntaxis-press-spring',curve);
+ }
+ function render(){
+  frame=0;if(disposed)return;
+  const before=active;active=requested();root.dataset.syntaxisStyleChoice=choice;root.dataset.syntaxisStyle=active?'glass':'classic';if(picker.value!==choice)picker.value=choice;
+  if(!active||doc.hidden){
+   stopOptics();cancelAll();clearRims();removeGleam();if(curves){restore(root,curves);curves=null;}
+   root.dataset.syntaxisOptics='classic';opticalKey='';lastTheme='';return;
+  }
+  if(motion.matches){cancelAll();removeGleam();}
+  else{loadEngine();springVariables();}
+  const currentTheme=theme();
+  for(const node of doc.querySelectorAll(PANELS)){
+   // Track semantic visibility, not scroll position: scrolling through
+   // a vocabulary panel must not replay its entry animation.
+   const shown=!node.hidden&&getComputedStyle(node).display!=='none'&&!node.closest('[hidden]'),old=visibility.get(node);
+   visibility.set(node,shown);
+   if(!shown)cancel(node);
+   else if(before&&old===false)animate(node,node.id==='updateNotice'?'notice':'panel');
+  }
+  if(lastTheme&&lastTheme!==currentTheme){cancelAll();removeGleam();}
+  lastTheme=currentTheme;
+  updateRims();updateOptics(currentTheme+'|'+language());
+ }
+ function schedule(){if(!frame&&!disposed)frame=requestAnimationFrame(render);}
+ const observer=new MutationObserver(changes=>{
+  if(changes.some(change=>change.type==='attributes'||[...change.addedNodes,...change.removedNodes].some(n=>n.nodeType!==1||!n.matches('[data-syntaxis-rim-clip],[data-schola-optics-canvas]'))))schedule();
  });
- if(courses)navObserver.observe(courses,{childList:true});
- const themeObserver=new MutationObserver(()=>{if(requested())session.invalidate();});
- themeObserver.observe(body,{attributes:true,attributeFilter:['class','data-lang']});
- picker.addEventListener('change',()=>{
-  if(STYLES.has(picker.value)){choice=picker.value;try{localStorage.setItem(STYLE_KEY,choice);}catch{}}
-  reconcile();
- },{signal});
- for(const query of [motion,transparency,contrast,forced])query.addEventListener('change',reconcile,{signal});
- reconcile();
- return {dispose(){controller.abort();navObserver.disconnect();themeObserver.disconnect();for(const release of records.values())release();records.clear();session.dispose();delete root.dataset.syntaxisStyle;delete root.dataset.syntaxisStyleChoice;delete root.dataset.syntaxisOptics;}};
+ observer.observe(body,{attributes:true,attributeFilter:['class','data-lang']});
+ if(courses)observer.observe(courses,{subtree:true,childList:true,attributes:true,attributeFilter:['aria-pressed','hidden','disabled']});
+ for(const node of doc.querySelectorAll(PANELS+','+COMMANDS+',.readingModes>button,#levels,#levels>button'))
+  observer.observe(node,{attributes:true,attributeFilter:['hidden','open','class','disabled','aria-pressed','aria-expanded']});
+ picker.addEventListener('change',()=>{if(STYLES.has(picker.value)){choice=picker.value;try{localStorage.setItem(STYLE_KEY,choice);}catch{}}render();},{signal});
+ for(const q of [motion,transparency,contrast,forced])q.addEventListener('change',schedule,{signal});
+ function interrupt(event){for(const node of [...animations.keys()])if(node.contains(event.target))cancel(node);schedule();}
+ doc.addEventListener('focusin',interrupt,{signal,capture:true});doc.addEventListener('focusout',schedule,{signal,capture:true});doc.addEventListener('pointerdown',interrupt,{signal,capture:true,passive:true});
+ doc.addEventListener('click',schedule,{signal,capture:true,passive:true});
+ for(const type of ['pointerover','pointermove','pointerdown'])doc.addEventListener(type,follow,{signal,capture:true,passive:true});
+ for(const type of ['pointerout','pointerup','pointercancel'])doc.addEventListener(type,leave,{signal,capture:true,passive:true});
+ window.addEventListener('resize',()=>{for(const item of rims.values())item.animation?.cancel();schedule();},{signal,passive:true});
+ window.addEventListener('scroll',schedule,{signal,passive:true});
+ window.addEventListener('blur',removeGleam,{signal});doc.addEventListener('visibilitychange',schedule,{signal});
+ window.addEventListener('storage',event=>{if(event.key===STYLE_KEY){try{choice=readStyle(localStorage);}catch{}schedule();}},{signal});
+ window.addEventListener('pagehide',()=>{stopOptics();cancelAll();clearRims();removeGleam();},{signal});
+ window.addEventListener('pageshow',()=>{try{choice=readStyle(localStorage);}catch{}schedule();},{signal});
+ render();
+ return {dispose(){disposed=true;controller.abort();observer.disconnect();if(frame)cancelAnimationFrame(frame);stopOptics();cancelAll();clearRims();removeGleam();if(curves)restore(root,curves);session.dispose();delete root.dataset.syntaxisStyle;delete root.dataset.syntaxisStyleChoice;delete root.dataset.syntaxisOptics;}};
 }
 if(typeof document!=='undefined')mountSyntaxisGlass(document.querySelector('#glassStyle'));
