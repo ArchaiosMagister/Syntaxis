@@ -59,7 +59,7 @@
  }
  @media(prefers-reduced-motion:no-preference){
   html[data-syntaxis-style="glass"] :is(.courseSwitcher>button,.readingModes>button,#levels>button,#theme,#checkUpdate,#helpToggle,#concentrate,#zoomIn,#zoomOut,#prevSentence,#nextSentence,#legendToggle,#nextWord,#tapMode,#select,#extend,#clear,#prevError,#nextError,#sheetExpand,#sheetClose,#editorClose,#editorGrow,#editorExtend,#editorTrim,#lexToggle,#lexAnalyse,#lexRange,#back):not([data-schola-optics-host]){
-   transition:scale .34s var(--syntaxis-press-spring,cubic-bezier(.2,.8,.2,1.15)),box-shadow .24s ease,background-color .12s,border-color .12s;
+   transition:scale .34s var(--syntaxis-press-spring,cubic-bezier(.2,.8,.2,1.15)),box-shadow .24s ease;
   }
   html[data-syntaxis-style="glass"] :is(.courseSwitcher>button,.readingModes>button,#levels>button,#theme,#checkUpdate,#helpToggle,#concentrate,#zoomIn,#zoomOut,#prevSentence,#nextSentence,#legendToggle,#nextWord,#tapMode,#select,#extend,#clear,#prevError,#nextError,#sheetExpand,#sheetClose,#editorClose,#editorGrow,#editorExtend,#editorTrim,#lexToggle,#lexAnalyse,#lexRange,#back):not([data-schola-optics-host],:disabled):active{scale:.98}
   html[data-syntaxis-style="glass"] [data-syntaxis-gleam]:not([data-schola-optics-ready]){

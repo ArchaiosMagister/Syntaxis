@@ -277,6 +277,11 @@ export function mountSyntaxisGlass(picker){
  function interrupt(event){for(const node of [...animations.keys()])if(node.contains(event.target))cancel(node);schedule();}
  doc.addEventListener('focusin',interrupt,{signal,capture:true});doc.addEventListener('focusout',schedule,{signal,capture:true});doc.addEventListener('pointerdown',interrupt,{signal,capture:true,passive:true});
  doc.addEventListener('click',schedule,{signal,capture:true,passive:true});
+ // Some authored controls can still transition native colors. Re-evaluate
+ // contrast at the settled value even if no DOM attribute changed.
+ for(const type of ['transitionend','transitioncancel'])doc.addEventListener(type,event=>{
+  if(['background-color','color','border-color','border-top-color'].includes(event.propertyName)&&event.target?.matches?.(BUTTONS))schedule();
+ },{signal,capture:true,passive:true});
  for(const type of ['pointerover','pointermove','pointerdown'])doc.addEventListener(type,follow,{signal,capture:true,passive:true});
  for(const type of ['pointerout','pointerup','pointercancel'])doc.addEventListener(type,leave,{signal,capture:true,passive:true});
  window.addEventListener('resize',()=>{for(const item of rims.values())item.animation?.cancel();schedule();},{signal,passive:true});

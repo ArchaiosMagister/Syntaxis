@@ -160,6 +160,7 @@ try{
  // Bring the course group into view after the inspector/editing workflow.
  await page.locator('.courseSwitcher').scrollIntoViewIfNeeded();
  await verifyRims();
+ assert.ok(await page.locator('.courseSwitcher button').evaluateAll(nodes=>nodes.every(n=>!getComputedStyle(n).transitionProperty.split(',').map(s=>s.trim()).some(s=>s==='background-color'||s==='all'))));
  if(optical){
   try{
    await page.waitForFunction(()=>document.querySelector('.courseSwitcher[data-syntaxis-optical-theme="dark"][data-schola-optics-ready="tabs"]')&&[...document.querySelectorAll('[data-syntaxis-optical-theme]')].every(n=>n.dataset.syntaxisOpticalTheme==='dark'));
