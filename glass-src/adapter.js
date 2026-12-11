@@ -36,11 +36,22 @@ export function privateSnapshot(theme,language){
   drawAround(ctx,_root,box,reach){paint(ctx,box,Math.max(0,Number.isFinite(reach)?reach:0));}
  });
 }
-const rgb=value=>{
- const m=/^rgba?\(([^)]+)\)$/.exec(String(value));if(!m)return null;
- const n=m[1].split(/[\s,\/]+/).filter(Boolean).map(Number);
- return n.length>=3&&n.every(Number.isFinite)&&n.slice(0,3).every(v=>v>=0&&v<=255)?[...n.slice(0,3),n[3]??1]:null;
-};
+export function parseComputedColor(value){
+ if(value==='transparent')return [0,0,0,0];
+ const match=/^(rgba?|color)\(([^)]+)\)$/i.exec(String(value).trim());if(!match)return null;
+ let body=match[2].trim(),scale=1;
+ if(match[1].toLowerCase()==='color'){
+  if(!/^srgb\s+/i.test(body))return null;
+  body=body.replace(/^srgb\s+/i,'');scale=255;
+ }
+ const parts=body.split(/[\s,\/]+/).filter(Boolean);
+ if(parts.length!==3&&parts.length!==4)return null;
+ const component=(v,limit)=>v.endsWith('%')?Number(v.slice(0,-1))*limit/100:Number(v);
+ const channels=parts.slice(0,3).map(v=>component(v,scale===255?1:255)*scale);
+ const alpha=parts.length===4?component(parts[3],1):1;
+ return channels.every(v=>Number.isFinite(v)&&v>=0&&v<=255)&&Number.isFinite(alpha)&&alpha>=0&&alpha<=1?[...channels,alpha]:null;
+}
+const rgb=parseComputedColor;
 const luminance=color=>color.slice(0,3).map(v=>v/255).map(v=>v<=.04045?v/12.92:((v+.055)/1.055)**2.4).reduce((s,v,i)=>s+v*[.2126,.7152,.0722][i],0);
 export function contrastRatio(a,b){const x=luminance(a),y=luminance(b);return (Math.max(x,y)+.05)/(Math.min(x,y)+.05);}
 export function opticalAlpha(ink,background){
@@ -119,7 +130,7 @@ export function mountSyntaxisGlass(picker){
   const nodes=kind==='filters'?[...host.querySelectorAll('button[aria-pressed]')]:[host];
   return Math.min(...nodes.map(n=>opticalAlpha(rgb(getComputedStyle(n).color),solidBackground(n))));
  }
- function release(host){const item=records.get(host);if(!item)return;item.stop();restore(host,item.vars);records.delete(host);}
+ function release(host){const item=records.get(host);if(!item)return;item.stop();delete host.dataset.syntaxisOpticalTheme;delete host.dataset.syntaxisOpticalLanguage;restore(host,item.vars);records.delete(host);}
  function stopOptics(){if(enabled||records.size)session.setEnabled(false);enabled=false;for(const host of [...records.keys()])release(host);}
  function palette(){return language()==='grc'?{lightNeutral:'#f4f6fb',darkNeutral:'#242c36',lightAccent:'#dfe9f3',darkAccent:'#293e59',lightBorder:'#6a91b6',darkBorder:'#b8d5f4'}:{lightNeutral:'#faf8f1',darkNeutral:'#2d2d27',lightAccent:'#dcebdc',darkAccent:'#304839',lightBorder:'#a2ac99',darkBorder:'#b8c2ad'};}
  function updateOptics(key){
@@ -147,7 +158,7 @@ export function mountSyntaxisGlass(picker){
    if(item){if(item.opacity!==opacity){item.opacity=opacity;host.style.setProperty('--syntaxis-optical-alpha',String(opacity));}continue;}
    const saved=vars(host,['--syntaxis-optical-alpha','--glass-selected']);
    host.style.setProperty('--syntaxis-optical-alpha',String(opacity));host.style.setProperty('--glass-selected','var(--wash)');
-   try{const stop=session.register(host,kind,{theme,palette:palette(),captureRoot:host,opticalPull:kind==='button'&&host.matches(ELASTIC_COMMANDS)});records.set(host,{stop,vars:saved,opacity});changed=true;}catch{restore(host,saved);}
+   try{const stop=session.register(host,kind,{theme,palette:palette(),captureRoot:host,opticalPull:kind==='button'&&host.matches(ELASTIC_COMMANDS)});host.dataset.syntaxisOpticalTheme=theme();host.dataset.syntaxisOpticalLanguage=language();records.set(host,{stop,vars:saved,opacity});changed=true;}catch{restore(host,saved);}
   }
   if(records.size){if(changed||!enabled){enabled=true;session.setEnabled(true);}}
   else{stopOptics();root.dataset.syntaxisOptics='fallback';}

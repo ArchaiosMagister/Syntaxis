@@ -81,3 +81,8 @@ El código académico, el corpus, los estilos originales, el archivo autónomo, 
 ### Cristal: elasticidad óptica de los botones de utilidad
 
 La tercera fase utiliza el `PULL`, `rubberBand` y `stepSpring` del motor MIT fijado. Los botones de tema, ayuda, concentración, zoom y leyenda pueden estirar y desplazar su lente al arrastrarlos con ratón/lápiz; vuelve con el resorte de liberación original. Solo se deforma la geometría del shader, limitada al lienzo existente: no se mueve el botón, texto, foco ni región de clic. El toque conserva la pulsación normal y no se captura ningún gesto, por lo que el desplazamiento y los ejercicios siguen nativos. Se cancela al redimensionar, desplazar, ocultar, perder el contexto o reducir movimiento. No se aplica a palabras, opciones de análisis, navegación de frase ni editores. Pruebas numéricas y de geometría en navegador, sin sustituir el motor ni tocar datos. Pendiente CI completa.
+
+
+### Auditoría visual de transición de paletas
+
+Las capturas de la candidata anterior mostraron diferencias transitorias de material al cambiar de tema. Se etiqueta cada sesión óptica con la paleta de su registro y CSS oculta inmediatamente cualquier lienzo que corresponda a un tema o lengua anterior, antes de cualquier MutationObserver o requestAnimationFrame. La superficie nativa sigue visible hasta que se dibuje el nuevo cristal. Se admite la serialización CSSOM color(srgb ...) y RGB porcentual sin relajar el límite de contraste de 4,5:1; otros espacios y alfa inválida se descartan. Pruebas numéricas y de ocultación síncrona, además de captura tras reconstrucción del tema. No se toca el motor MIT ni el contenido funcional. Pendiente nueva CI.

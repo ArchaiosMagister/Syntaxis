@@ -4,7 +4,7 @@ import {readFileSync,mkdirSync} from 'node:fs';
 const html=readFileSync(new URL('../index.html',import.meta.url),'utf8');
 const adapterPath=html.match(/src="(\.\/glass-[a-f0-9]{16}\/adapter\.js)"/)?.[1];
 assert.ok(adapterPath,'Build the staged PWA before testing Cristal');
-const {readStyle,wantsGlass,STYLE_KEY,privateSnapshot,opticalAlpha,contrastRatio,localBox,MAX_OPTICS,MAX_RIMS,MAX_MOTIONS}=await import(new URL('../'+adapterPath,import.meta.url));
+const {readStyle,wantsGlass,STYLE_KEY,privateSnapshot,opticalAlpha,contrastRatio,parseComputedColor,localBox,MAX_OPTICS,MAX_RIMS,MAX_MOTIONS}=await import(new URL('../'+adapterPath,import.meta.url));
 assert.deepEqual([MAX_OPTICS,MAX_RIMS,MAX_MOTIONS],[6,3,5]);
 const denied=new Proxy({}, {get(){throw Error('Private DOM read');}});
 const ops=[],ctx={createLinearGradient(...args){ops.push(args);return {addColorStop(...stop){ops.push(stop)}}},save(){},restore(){},fillRect(...args){ops.push(args)}};
@@ -37,6 +37,11 @@ gel.begin(1,20,20,{left:0,top:0,width:200,height:44});gel.move(1,100,20);step(20
 assert.deepEqual(gel.shape(200,44),{x:0,y:0,sx:1,sy:1});
 gel.move(1,260,20);step(200,44);assert.ok(gel.shape(200,44).x>1);
 gel.step(1/60,true,200,44);assert.deepEqual(gel.shape(200,44),{x:0,y:0,sx:1,sy:1});
+
+assert.deepEqual(parseComputedColor('color(srgb 0.2 0.4 0.6 / 1)'),[51,102,153,1]);
+assert.deepEqual(parseComputedColor('rgb(100% 0% 50% / 50%)'),[255,0,127.5,.5]);
+assert.equal(parseComputedColor('color(display-p3 1 0 0)'),null);
+assert.equal(parseComputedColor('rgb(0 0 0 / 2)'),null);
 const engine=process.env.SYNTAXIS_ENGINE||'chromium';
 const browser=await ({chromium,webkit}[engine]).launch({headless:true,...(engine==='chromium'?{args:['--use-angle=swiftshader','--enable-unsafe-swiftshader']}: {})});
 try{
@@ -74,6 +79,13 @@ try{
  if(optical){
   await page.waitForFunction(()=>document.querySelector('.courseSwitcher').dataset.scholaOpticsReady==='tabs');
   assert.ok(await page.locator('.courseSwitcher > canvas').evaluate(canvas=>canvas.getContext('2d').getImageData(0,0,canvas.width,canvas.height).data.some((v,i)=>i%4===3&&v>12)));
+  const guards=await page.locator('.courseSwitcher > canvas').evaluate(canvas=>{
+   const body=document.body,lang=body.dataset.lang,dark=body.classList.contains('dark');
+   body.classList.toggle('dark',!dark);const staleTheme=getComputedStyle(canvas).visibility==='hidden';body.classList.toggle('dark',dark);
+   body.dataset.lang=lang==='grc'?'la':'grc';const staleCourse=getComputedStyle(canvas).visibility==='hidden';body.dataset.lang=lang;
+   return {staleTheme,staleCourse};
+  });
+  assert.deepEqual(guards,{staleTheme:true,staleCourse:true});
  }
 
  // Exercise the compiled surface's native pointer integration, including
@@ -126,7 +138,9 @@ try{
  await page.setViewportSize({width:834,height:1194});await page.locator('.courseSwitcher').scrollIntoViewIfNeeded();await verifyRims();await capture('latino-ipad');
  await page.setViewportSize({width:320,height:760});await verifyRims();
  await page.locator('#course-grc').tap();assert.equal(await page.locator('body').getAttribute('data-lang'),'grc');
- await verifyRims();await capture('griego-movil');
+ await verifyRims();
+ if(optical)await page.waitForFunction(()=>document.querySelector('.courseSwitcher[data-syntaxis-optical-language="grc"][data-schola-optics-ready="tabs"]')&&[...document.querySelectorAll('[data-syntaxis-optical-language]')].every(n=>n.dataset.syntaxisOpticalLanguage==='grc'));
+ await capture('griego-movil');
  await page.locator('#course-la').tap();assert.equal(await page.locator('body').getAttribute('data-lang'),'la');
  assert.equal(await page.locator('textarea').first().inputValue(),'Traducción conservada');
  await page.locator('[data-word="0"]').tap();assert.equal(await page.locator('#note').inputValue(),'Anotación conservada');
@@ -142,7 +156,9 @@ try{
  assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+2));
  if(await page.locator('#sheetClose').isVisible())await page.locator('#sheetClose').tap();
  await page.locator('#theme').tap();assert.equal(await page.locator('body').evaluate(n=>n.classList.contains('dark')),true);
- await verifyRims();await capture('oscuro-movil');
+ await verifyRims();
+ if(optical)await page.waitForFunction(()=>document.querySelector('.courseSwitcher[data-syntaxis-optical-theme="dark"][data-schola-optics-ready="tabs"]')&&[...document.querySelectorAll('[data-syntaxis-optical-theme]')].every(n=>n.dataset.syntaxisOpticalTheme==='dark'));
+ await capture('oscuro-movil');
  await page.reload();await page.waitForFunction(()=>document.documentElement.dataset.syntaxisStyleChoice==='glass');
  assert.match(await page.locator('#status').textContent(),/2 de 50/);
  await page.locator('#helpToggle').tap();
