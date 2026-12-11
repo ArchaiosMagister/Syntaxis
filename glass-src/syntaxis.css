@@ -1,13 +1,14 @@
 /* Only the app's visual shell. No replacement of word, morph, function,
-   answer-choice, input, or editor controls; preserve authored backgrounds. */
+   answer-choice or editor controls; preserve authored backgrounds. */
 #help .glass-preference{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:8px 0}
 #help .glass-preference select{width:auto;min-width:120px;max-width:100%;border-radius:8px}
 @media screen{
  html[data-syntaxis-style="glass"] body{
   --sy-rim:var(--line);--sy-rim:color-mix(in srgb,var(--accent) 25%,var(--line));
   --sy-shine:rgb(255 255 255 / .65);--sy-gloss:rgb(255 255 255 / .19);--sy-depth:rgb(30 45 32 / .15);
+  --sy-field-hairline:rgb(0 0 0 / .13);--sy-field-face-light:rgb(255 255 255 / .25);--sy-field-rim-light:rgb(255 255 255 / .75);
  }
- html[data-syntaxis-style="glass"] body.dark{--sy-shine:rgb(255 255 255 / .20);--sy-gloss:rgb(255 255 255 / .08);--sy-depth:rgb(0 0 0 / .32)}
+ html[data-syntaxis-style="glass"] body.dark{--sy-shine:rgb(255 255 255 / .20);--sy-gloss:rgb(255 255 255 / .08);--sy-depth:rgb(0 0 0 / .32);--sy-field-hairline:rgb(255 255 255 / .13);--sy-field-face-light:rgb(255 255 255 / .075);--sy-field-rim-light:rgb(255 255 255 / .24)}
  html[data-syntaxis-style="glass"] :is(.courseSwitcher,.readingModes,#levels,#help,#legend,#inspector,#updateNotice){
   box-shadow:inset 0 1px 0 var(--sy-shine),0 6px 21px var(--sy-depth);
  }
@@ -37,11 +38,14 @@
   background-color:var(--panel);color:var(--ink);
   background-image:linear-gradient(45deg,transparent 50%,currentColor 50%),linear-gradient(135deg,currentColor 50%,transparent 50%);
   background-repeat:no-repeat;background-position:calc(100% - 13px) center,calc(100% - 9px) center;
-  background-size:4px 4px;padding-inline-end:23px;box-shadow:inset 0 1px 3px var(--sy-depth),0 1px 0 var(--sy-shine);
+  background-size:4px 4px;padding-inline-end:23px;
+  transition:none;
+  box-shadow:inset 0 0 0 .85px var(--sy-field-hairline),var(--sy-field-light,inset 0 0 0 transparent),inset 0 1px 3px var(--sy-depth),inset 0 -1px 0 var(--sy-field-face-light),0 2px 6px var(--sy-depth)!important;
  }
- html[data-syntaxis-style="glass"] :is(#exercisePicker,#glassStyle,#note):focus{
-  box-shadow:inset 0 1px 1px var(--sy-shine),0 0 0 3px var(--sy-rim);
+ html[data-syntaxis-style="glass"] :is(#exercisePicker,#glassStyle):focus{
+  box-shadow:inset 0 0 0 .85px var(--sy-field-hairline),var(--sy-field-light,inset 0 0 0 transparent),inset 0 1px 1px var(--sy-field-face-light),0 0 0 3px var(--sy-rim)!important;
  }
+ html[data-syntaxis-style="glass"] #note:focus{box-shadow:inset 0 1px 1px var(--sy-shine),0 0 0 3px var(--sy-rim)}
  html[data-syntaxis-style="glass"] #sentenceProgress{border-radius:999px;accent-color:var(--accent)}
  html[data-syntaxis-style="glass"] #sentenceProgress::-webkit-progress-bar{border-radius:999px;background:var(--wash);box-shadow:inset 0 1px 2px var(--sy-depth)}
  html[data-syntaxis-style="glass"] #sentenceProgress::-webkit-progress-value{border-radius:999px;background:var(--accent)}
@@ -81,10 +85,23 @@
   }
   html[data-syntaxis-style="glass"] :is(#exercisePicker,#glassStyle){outline-offset:0;transition:outline-offset .34s var(--syntaxis-press-spring,ease)}
   html[data-syntaxis-style="glass"] :is(#exercisePicker,#glassStyle):focus{outline-offset:3px}
+  html[data-syntaxis-style="glass"] :is(#exercisePicker,#glassStyle)[data-syntaxis-field-glint]{
+   --sy-field-light:inset var(--sy-field-light-x,0px) var(--sy-field-light-y,0px) 2px -1px var(--sy-field-rim-light);
+  }
+  /* GlassPopover fallback material: real border only, no content movement. */
+  html[data-syntaxis-style="glass"] :is(#help,#legend)[data-syntaxis-popup-static]{position:relative}
+  html[data-syntaxis-style="glass"] :is(#help,#legend)>[data-syntaxis-popup-clip]{
+   position:absolute;inset:0;display:block;min-width:0;min-height:0;
+   overflow:hidden;overflow:clip;contain:paint;pointer-events:none;z-index:2;border-radius:inherit;
+  }
+  html[data-syntaxis-style="glass"] [data-syntaxis-popup-ring]{
+   position:absolute;inset:2px;box-sizing:border-box;display:block;border-radius:inherit;
+   border:1.5px solid var(--sy-rim);box-shadow:inset 0 1px 6px var(--sy-shine),inset 0 -1px 3px var(--sy-gloss);opacity:0;pointer-events:none;
+  }
  }
  @media(prefers-reduced-motion:reduce),(prefers-reduced-transparency:reduce),(prefers-contrast:more),(forced-colors:active){
-  [data-schola-optics-canvas]{display:none!important}
+  [data-schola-optics-canvas],[data-syntaxis-popup-clip]{display:none!important}
  }
  @media(prefers-reduced-transparency:reduce),(prefers-contrast:more),(forced-colors:active){[data-syntaxis-rim-clip]{display:none!important}}
 }
-@media print{[data-schola-optics-canvas],[data-syntaxis-rim-clip],.glass-preference{display:none!important}}
+@media print{[data-schola-optics-canvas],[data-syntaxis-rim-clip],[data-syntaxis-popup-clip],.glass-preference{display:none!important}}
