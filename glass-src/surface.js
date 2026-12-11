@@ -306,7 +306,7 @@ export function mountGlassSurface(host,kind,engine,api,snapshot,options={}){
     for(const type of ['pointerup','pointercancel','blur'])window.addEventListener(type,event=>{
       const id=type==='blur'?undefined:event.pointerId;
       let echoed=false;
-      if(type==='pointerup'&&event.pointerType==='touch'&&pressedId===id&&tap&&view.visible&&!disabled()&&!matchMedia('(prefers-reduced-motion: reduce)').matches&&host.contains(event.target)&&tap.finish(id,event.clientX,event.clientY,host.getBoundingClientRect())){
+      if(type==='pointerup'&&event.pointerType==='touch'&&pressedId===id&&tap&&view.visible&&!disabled()&&!matchMedia('(prefers-reduced-motion: reduce)').matches&&event.target instanceof Node&&host.contains(event.target)&&tap.finish(id,event.clientX,event.clientY,host.getBoundingClientRect())){
         touchPulse=TOUCH_PULSE;echoed=true;
       }
       tap?.cancel(id);
