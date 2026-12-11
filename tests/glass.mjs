@@ -4,8 +4,13 @@ import {readFileSync,mkdirSync} from 'node:fs';
 const html=readFileSync(new URL('../index.html',import.meta.url),'utf8');
 const adapterPath=html.match(/src="(\.\/glass-[a-f0-9]{16}\/adapter\.js)"/)?.[1];
 assert.ok(adapterPath,'Build the staged PWA before testing Cristal');
-const {readStyle,wantsGlass,STYLE_KEY,privateSnapshot,opticalAlpha,contrastRatio,parseComputedColor,localBox,panelMotion,TOAST_ARRIVE,DISCLOSURE_SPRING,arriveFrames,MAX_OPTICS,MAX_RIMS,MAX_MOTIONS}=await import(new URL('../'+adapterPath,import.meta.url));
+const {readStyle,wantsGlass,STYLE_KEY,privateSnapshot,opticalAlpha,contrastRatio,parseComputedColor,localBox,panelMotion,TOAST_ARRIVE,DISCLOSURE_SPRING,arriveFrames,tapLabelState,glassSwapFrames,MAX_OPTICS,MAX_RIMS,MAX_MOTIONS}=await import(new URL('../'+adapterPath,import.meta.url));
 assert.deepEqual([MAX_OPTICS,MAX_RIMS,MAX_MOTIONS],[6,3,5]);
+assert.equal(tapLabelState('Toque: analizar','true'),'analysis');
+assert.equal(tapLabelState('Toque: vocabulario','false'),'vocabulary');
+assert.equal(tapLabelState('Toque: analizar','false'),null);
+assert.equal(tapLabelState('Unrecognized label','true'),null);
+assert.deepEqual(glassSwapFrames(),[{opacity:.93,transform:'translateY(2px)'},{opacity:1,transform:'none'}]);
 const denied=new Proxy({}, {get(){throw Error('Private DOM read');}});
 const ops=[],ctx={createLinearGradient(...args){ops.push(args);return {addColorStop(...stop){ops.push(stop)}}},save(){},restore(){},fillRect(...args){ops.push(args)}};
 privateSnapshot(()=> 'light',()=> 'grc').drawDom(ctx,denied,{origin:{width:120,height:40}});
@@ -191,6 +196,38 @@ try{
  await panelAudit('legend',()=>page.locator('#legendToggle').tap(),'disclosure',.65);
  await page.locator('#legendToggle').tap();
  assert.equal(await page.locator('#legend').evaluate(n=>n.hidden),true);
+ // A genuine toggle must keep the original action, accessible label and
+ // button geometry while its single existing text node animates.
+ const tapButton=page.locator('#tapMode');
+ await tapButton.scrollIntoViewIfNeeded();
+ const originalTap=await tapButton.getAttribute('aria-pressed');
+ await page.evaluate(()=>{
+  const button=document.querySelector('#tapMode');
+  window.__swapAudit=null;
+  const read=()=>{
+   const label=button.querySelector(':scope > [data-syntaxis-swap-label]'),animation=label?.getAnimations()[0];
+   if(!label||!animation)return;
+   window.__swapAudit={text:button.textContent,label:label.textContent,children:button.childNodes.length,pressed:button.getAttribute('aria-pressed'),name:button.getAttribute('aria-label'),duration:animation.effect.getTiming().duration,width:button.offsetWidth,height:button.offsetHeight,pointer:getComputedStyle(label).pointerEvents};
+  };
+  const observer=new MutationObserver(read);observer.observe(button,{childList:true,subtree:true});
+  window.__stopSwapAudit=()=>observer.disconnect();
+ });
+ await tapButton.tap();
+ await page.waitForFunction(()=>window.__swapAudit!==null);
+ const audit=await page.evaluate(()=>window.__swapAudit);
+ const changedTap=originalTap==='true'?'false':'true';
+ assert.equal(audit.pressed,changedTap);
+ assert.equal(audit.text,changedTap==='true'?'Toque: analizar':'Toque: vocabulario');
+ assert.equal(audit.text,audit.label);assert.equal(audit.children,1);
+ assert.equal(audit.name,'Cambiar acción al tocar una palabra');assert.equal(audit.duration,380);assert.equal(audit.pointer,'none');
+ await page.waitForFunction(()=>!document.querySelector('[data-syntaxis-swap-label]'));
+ assert.deepEqual(await tapButton.evaluate(n=>[n.offsetWidth,n.offsetHeight,n.textContent,n.childNodes.length]),[audit.width,audit.height,audit.text,1]);
+ await page.evaluate(()=>{window.__stopSwapAudit();delete window.__swapAudit;delete window.__stopSwapAudit;});
+ // Reduced motion still performs the real toggle without an animated label.
+ await page.emulateMedia({reducedMotion:'reduce'});
+ await tapButton.tap();assert.equal(await tapButton.getAttribute('aria-pressed'),originalTap);
+ await page.waitForFunction(()=>!document.querySelector('[data-syntaxis-swap-label]')&&!document.querySelector('[data-schola-optics-canvas]'));
+ await page.emulateMedia({reducedMotion:'no-preference'});
  const notice=page.locator('#updateNotice');
  const wasHidden=await notice.evaluate(n=>n.hidden);
  if(wasHidden){
@@ -262,7 +299,7 @@ try{
  await page.waitForFunction(()=>document.querySelectorAll('[data-schola-optics-canvas]').length===0);
  await picker.selectOption('auto');assert.equal(await page.locator('html').getAttribute('data-syntaxis-style'),'classic');
  await picker.selectOption('classic');
- await page.waitForFunction(()=>!document.querySelector('[data-schola-glass-active],[data-syntaxis-rim-clip],[data-syntaxis-motion],[data-syntaxis-gleam]'));
+ await page.waitForFunction(()=>!document.querySelector('[data-schola-glass-active],[data-syntaxis-rim-clip],[data-syntaxis-motion],[data-syntaxis-gleam],[data-syntaxis-swap-label]'));
  assert.equal(await page.locator('textarea').first().inputValue(),'Traducción conservada');
  assert.deepEqual(errors,[]);
  await context.close();
