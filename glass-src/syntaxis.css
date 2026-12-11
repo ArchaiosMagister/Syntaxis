@@ -41,6 +41,11 @@
   position:absolute;z-index:-1;pointer-events:none;width:0;height:0;
   max-width:calc(100% + 28px);max-height:calc(100% + 48px);opacity:var(--syntaxis-optical-alpha,0);
  }
+ /* Theme and course switches must never show the old lens palette. */
+ body.dark [data-syntaxis-optical-theme="light"]>[data-schola-optics-canvas],
+ body:not(.dark) [data-syntaxis-optical-theme="dark"]>[data-schola-optics-canvas],
+ body[data-lang="grc"] [data-syntaxis-optical-language="la"]>[data-schola-optics-canvas],
+ body[data-lang="la"] [data-syntaxis-optical-language="grc"]>[data-schola-optics-canvas]{visibility:hidden!important}
  html[data-syntaxis-style="glass"] [data-syntaxis-rim]{position:relative}
  html[data-syntaxis-style="glass"] [data-syntaxis-rim]>[data-syntaxis-rim-clip]{
   display:block;position:absolute;inset:0;min-width:0;min-height:0;
@@ -54,7 +59,7 @@
  }
  @media(prefers-reduced-motion:no-preference){
   html[data-syntaxis-style="glass"] :is(.courseSwitcher>button,.readingModes>button,#levels>button,#theme,#checkUpdate,#helpToggle,#concentrate,#zoomIn,#zoomOut,#prevSentence,#nextSentence,#legendToggle,#nextWord,#tapMode,#select,#extend,#clear,#prevError,#nextError,#sheetExpand,#sheetClose,#editorClose,#editorGrow,#editorExtend,#editorTrim,#lexToggle,#lexAnalyse,#lexRange,#back):not([data-schola-optics-host]){
-   transition:scale .34s var(--syntaxis-press-spring,cubic-bezier(.2,.8,.2,1.15)),box-shadow .24s ease,background-color .12s,border-color .12s;
+   transition:scale .34s var(--syntaxis-press-spring,cubic-bezier(.2,.8,.2,1.15)),box-shadow .24s ease;
   }
   html[data-syntaxis-style="glass"] :is(.courseSwitcher>button,.readingModes>button,#levels>button,#theme,#checkUpdate,#helpToggle,#concentrate,#zoomIn,#zoomOut,#prevSentence,#nextSentence,#legendToggle,#nextWord,#tapMode,#select,#extend,#clear,#prevError,#nextError,#sheetExpand,#sheetClose,#editorClose,#editorGrow,#editorExtend,#editorTrim,#lexToggle,#lexAnalyse,#lexRange,#back):not([data-schola-optics-host],:disabled):active{scale:.98}
   html[data-syntaxis-style="glass"] [data-syntaxis-gleam]:not([data-schola-optics-ready]){

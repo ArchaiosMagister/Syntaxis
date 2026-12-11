@@ -4,7 +4,7 @@ import {readFileSync,mkdirSync} from 'node:fs';
 const html=readFileSync(new URL('../index.html',import.meta.url),'utf8');
 const adapterPath=html.match(/src="(\.\/glass-[a-f0-9]{16}\/adapter\.js)"/)?.[1];
 assert.ok(adapterPath,'Build the staged PWA before testing Cristal');
-const {readStyle,wantsGlass,STYLE_KEY,privateSnapshot,opticalAlpha,contrastRatio,localBox,MAX_OPTICS,MAX_RIMS,MAX_MOTIONS}=await import(new URL('../'+adapterPath,import.meta.url));
+const {readStyle,wantsGlass,STYLE_KEY,privateSnapshot,opticalAlpha,contrastRatio,parseComputedColor,localBox,MAX_OPTICS,MAX_RIMS,MAX_MOTIONS}=await import(new URL('../'+adapterPath,import.meta.url));
 assert.deepEqual([MAX_OPTICS,MAX_RIMS,MAX_MOTIONS],[6,3,5]);
 const denied=new Proxy({}, {get(){throw Error('Private DOM read');}});
 const ops=[],ctx={createLinearGradient(...args){ops.push(args);return {addColorStop(...stop){ops.push(stop)}}},save(){},restore(){},fillRect(...args){ops.push(args)}};
@@ -21,6 +21,27 @@ assert.equal(readStyle({getItem(key){assert.equal(key,STYLE_KEY);return 'glass';
 assert.equal(wantsGlass('auto',{motion:true}),false);
 assert.equal(wantsGlass('glass',{motion:true}),true);
 for(const key of ['transparency','contrast','forced'])assert.equal(wantsGlass('glass',{[key]:true}),false);
+
+const surfacePath=adapterPath.replace('adapter.js','surface.js'),enginePath=adapterPath.replace('adapter.js','engine.js');
+const {createOpticalPull}=await import(new URL('../'+surfacePath,import.meta.url));
+const physics=await import(new URL('../'+enginePath,import.meta.url));
+const gel=createOpticalPull(physics);
+const step=(w,h,count=120)=>{for(let i=0;i<count;i++)gel.step(1/60,false,w,h);};
+gel.begin(1,20,20,{left:0,top:0,width:44,height:44});
+assert.equal(gel.move(2,100,20),false);
+assert.equal(gel.move(1,100,20),true);step(44,44);
+const drawn=gel.shape(44,44);assert.ok(drawn.x>1&&drawn.x<physics.PULL.smallReach+44*physics.PULL.smallReachPerPx&&drawn.sx>1&&drawn.sy<1);
+gel.release(1);step(44,44);
+assert.deepEqual(gel.shape(44,44),{x:0,y:0,sx:1,sy:1});
+gel.begin(1,20,20,{left:0,top:0,width:200,height:44});gel.move(1,100,20);step(200,44);
+assert.deepEqual(gel.shape(200,44),{x:0,y:0,sx:1,sy:1});
+gel.move(1,260,20);step(200,44);assert.ok(gel.shape(200,44).x>1);
+gel.step(1/60,true,200,44);assert.deepEqual(gel.shape(200,44),{x:0,y:0,sx:1,sy:1});
+
+assert.deepEqual(parseComputedColor('color(srgb 0.2 0.4 0.6 / 1)'),[51,102,153,1]);
+assert.deepEqual(parseComputedColor('rgb(100% 0% 50% / 50%)'),[255,0,127.5,.5]);
+assert.equal(parseComputedColor('color(display-p3 1 0 0)'),null);
+assert.equal(parseComputedColor('rgb(0 0 0 / 2)'),null);
 const engine=process.env.SYNTAXIS_ENGINE||'chromium';
 const browser=await ({chromium,webkit}[engine]).launch({headless:true,...(engine==='chromium'?{args:['--use-angle=swiftshader','--enable-unsafe-swiftshader']}: {})});
 try{
@@ -58,7 +79,46 @@ try{
  if(optical){
   await page.waitForFunction(()=>document.querySelector('.courseSwitcher').dataset.scholaOpticsReady==='tabs');
   assert.ok(await page.locator('.courseSwitcher > canvas').evaluate(canvas=>canvas.getContext('2d').getImageData(0,0,canvas.width,canvas.height).data.some((v,i)=>i%4===3&&v>12)));
+  const guards=await page.locator('.courseSwitcher > canvas').evaluate(canvas=>{
+   const body=document.body,lang=body.dataset.lang,dark=body.classList.contains('dark');
+   body.classList.toggle('dark',!dark);const staleTheme=getComputedStyle(canvas).visibility==='hidden';body.classList.toggle('dark',dark);
+   body.dataset.lang=lang==='grc'?'la':'grc';const staleCourse=getComputedStyle(canvas).visibility==='hidden';body.dataset.lang=lang;
+   return {staleTheme,staleCourse};
+  });
+  assert.deepEqual(guards,{staleTheme:true,staleCourse:true});
  }
+
+ // Exercise the compiled surface's native pointer integration, including
+ // cancellation, without clicking an academic command or moving its host.
+ const pullAudit=await page.evaluate(async path=>{
+  const {mountGlassSurface}=await import(path),api=await import(path.replace('surface.js','engine.js'));
+  const button=document.createElement('button');button.textContent='Óptica';button.type='button';
+  Object.assign(button.style,{position:'fixed',left:'60px',top:'60px',width:'44px',height:'44px',zIndex:'9999'});
+  document.body.append(button);let view;
+  const engine={resolveColor:()=>[245,245,245,1],add:v=>{view=v;},remove(){},wake(){},light(){}};
+  const painter={drawDom(){},drawAround(){}};
+  const session=mountGlassSurface(button,'button',engine,api,painter,{opticalPull:true,captureRoot:button,theme:()=> 'light'});
+  if(!session)throw Error('elastic button not mounted');
+  const event=(type,id,x,y,buttons,pointerType='mouse')=>new PointerEvent(type,{bubbles:true,pointerType,pointerId:id,isPrimary:true,clientX:x,clientY:y,button:0,buttons});
+  const run=()=>{for(let i=0;i<120;i++)view.step(1/60,false);};
+  try{
+   view.visible=true;
+   // Let initial ResizeObserver measure settle before simulating a press.
+   await new Promise(resolve=>requestAnimationFrame(()=>requestAnimationFrame(resolve)));
+   const rect=button.getBoundingClientRect(),initial=view.lens(true);
+   button.dispatchEvent(event('pointerdown',1,rect.left+22,rect.top+22,1));
+   window.dispatchEvent(event('pointermove',1,rect.right+50,rect.top+22,1));run();
+   const moved=view.lens(true),after=button.getBoundingClientRect();
+   const fixed=rect.left===after.left&&rect.top===after.top&&rect.width===after.width&&rect.height===after.height&&!button.style.translate&&!button.style.scale;
+   window.dispatchEvent(event('pointercancel',1,rect.right+50,rect.top+22,0));run();
+   const rest=view.lens(true);
+   button.dispatchEvent(event('pointerdown',2,rect.left+22,rect.top+22,1,'touch'));
+   window.dispatchEvent(event('pointermove',2,rect.right+50,rect.top+22,1,'touch'));run();
+   const touch=view.lens(true);window.dispatchEvent(event('pointerup',2,rect.right+50,rect.top+22,0,'touch'));
+   return {pulled:moved.cx>initial.cx+1,fixed,settled:Math.abs(rest.cx-initial.cx)<.01,touchFixed:Math.abs(touch.cx-initial.cx)<.01,native:button.textContent==='Óptica'};
+  }finally{session.dispose();button.remove();}
+ },surfacePath);
+ assert.deepEqual(pullAudit,{pulled:true,fixed:true,settled:true,touchFixed:true,native:true});
  const verifyRims=async()=>{
   await page.waitForFunction(()=>document.querySelector('.courseSwitcher > [data-syntaxis-rim-clip]'));
   const r=await page.evaluate(()=>{
@@ -78,7 +138,9 @@ try{
  await page.setViewportSize({width:834,height:1194});await page.locator('.courseSwitcher').scrollIntoViewIfNeeded();await verifyRims();await capture('latino-ipad');
  await page.setViewportSize({width:320,height:760});await verifyRims();
  await page.locator('#course-grc').tap();assert.equal(await page.locator('body').getAttribute('data-lang'),'grc');
- await verifyRims();await capture('griego-movil');
+ await verifyRims();
+ if(optical)await page.waitForFunction(()=>document.querySelector('.courseSwitcher[data-syntaxis-optical-language="grc"][data-schola-optics-ready="tabs"]')&&[...document.querySelectorAll('[data-syntaxis-optical-language]')].every(n=>n.dataset.syntaxisOpticalLanguage==='grc'));
+ await capture('griego-movil');
  await page.locator('#course-la').tap();assert.equal(await page.locator('body').getAttribute('data-lang'),'la');
  assert.equal(await page.locator('textarea').first().inputValue(),'Traducción conservada');
  await page.locator('[data-word="0"]').tap();assert.equal(await page.locator('#note').inputValue(),'Anotación conservada');
@@ -94,7 +156,22 @@ try{
  assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+2));
  if(await page.locator('#sheetClose').isVisible())await page.locator('#sheetClose').tap();
  await page.locator('#theme').tap();assert.equal(await page.locator('body').evaluate(n=>n.classList.contains('dark')),true);
- await verifyRims();await capture('oscuro-movil');
+ // The renderer intentionally allocates no lenses to off-screen hosts.
+ // Bring the course group into view after the inspector/editing workflow.
+ await page.locator('.courseSwitcher').scrollIntoViewIfNeeded();
+ await verifyRims();
+ assert.ok(await page.locator('.courseSwitcher button').evaluateAll(nodes=>nodes.every(n=>!getComputedStyle(n).transitionProperty.split(',').map(s=>s.trim()).some(s=>s==='background-color'||s==='all'))));
+ if(optical){
+  try{
+   await page.waitForFunction(()=>document.querySelector('.courseSwitcher[data-syntaxis-optical-theme="dark"][data-schola-optics-ready="tabs"]')&&[...document.querySelectorAll('[data-syntaxis-optical-theme]')].every(n=>n.dataset.syntaxisOpticalTheme==='dark'));
+  }catch(error){
+   const state=await page.evaluate(()=>{
+    const host=document.querySelector('.courseSwitcher'),r=host.getBoundingClientRect();
+    return {optics:document.documentElement.dataset.syntaxisOptics,theme:host.dataset.syntaxisOpticalTheme,ready:host.dataset.scholaOpticsReady,viewport:[innerWidth,innerHeight],rect:[r.left,r.top,r.right,r.bottom],editorHidden:document.querySelector('#editor').hidden,writing:document.body.matches('.writingTranslation,.writingNote'),buttons:[...host.querySelectorAll('button')].map(n=>({ink:getComputedStyle(n).color,fill:getComputedStyle(n).backgroundColor})),background:getComputedStyle(host).backgroundColor};
+   });throw Error('Dark course lens not rebuilt: '+JSON.stringify(state),{cause:error});
+  }
+ }
+ await capture('oscuro-movil');
  await page.reload();await page.waitForFunction(()=>document.documentElement.dataset.syntaxisStyleChoice==='glass');
  assert.match(await page.locator('#status').textContent(),/2 de 50/);
  await page.locator('#helpToggle').tap();

@@ -13,6 +13,7 @@ export function wantsGlass(choice,{supported=true,motion=false,transparency=fals
 }
 export const MAX_OPTICS=6,MAX_RIMS=3,MAX_MOTIONS=5;
 const COMMANDS='#theme,#checkUpdate,#helpToggle,#concentrate,#zoomIn,#zoomOut,#prevSentence,#nextSentence,#legendToggle,#nextWord';
+const ELASTIC_COMMANDS='#theme,#helpToggle,#concentrate,#zoomIn,#zoomOut,#legendToggle';
 const BUTTONS=COMMANDS+',.courseSwitcher>button,.readingModes>button,#levels>button,#tapMode,#select,#extend,#clear,#prevError,#nextError,#sheetExpand,#sheetClose,#editorClose,#editorGrow,#editorExtend,#editorTrim,#lexToggle,#lexAnalyse,#lexRange,#back';
 const GROUPS=[['course','.courseSwitcher'],['reading','.readingModes'],['level','#levels']];
 const PANELS='#help,#legend,#updateNotice,#inspector,#editor,#lexBody,#results';
@@ -35,11 +36,22 @@ export function privateSnapshot(theme,language){
   drawAround(ctx,_root,box,reach){paint(ctx,box,Math.max(0,Number.isFinite(reach)?reach:0));}
  });
 }
-const rgb=value=>{
- const m=/^rgba?\(([^)]+)\)$/.exec(String(value));if(!m)return null;
- const n=m[1].split(/[\s,\/]+/).filter(Boolean).map(Number);
- return n.length>=3&&n.every(Number.isFinite)&&n.slice(0,3).every(v=>v>=0&&v<=255)?[...n.slice(0,3),n[3]??1]:null;
-};
+export function parseComputedColor(value){
+ if(value==='transparent')return [0,0,0,0];
+ const match=/^(rgba?|color)\(([^)]+)\)$/i.exec(String(value).trim());if(!match)return null;
+ let body=match[2].trim(),scale=1;
+ if(match[1].toLowerCase()==='color'){
+  if(!/^srgb\s+/i.test(body))return null;
+  body=body.replace(/^srgb\s+/i,'');scale=255;
+ }
+ const parts=body.split(/[\s,\/]+/).filter(Boolean);
+ if(parts.length!==3&&parts.length!==4)return null;
+ const component=(v,limit)=>v.endsWith('%')?Number(v.slice(0,-1))*limit/100:Number(v);
+ const channels=parts.slice(0,3).map(v=>component(v,scale===255?1:255)*scale);
+ const alpha=parts.length===4?component(parts[3],1):1;
+ return channels.every(v=>Number.isFinite(v)&&v>=0&&v<=255)&&Number.isFinite(alpha)&&alpha>=0&&alpha<=1?[...channels,alpha]:null;
+}
+const rgb=parseComputedColor;
 const luminance=color=>color.slice(0,3).map(v=>v/255).map(v=>v<=.04045?v/12.92:((v+.055)/1.055)**2.4).reduce((s,v,i)=>s+v*[.2126,.7152,.0722][i],0);
 export function contrastRatio(a,b){const x=luminance(a),y=luminance(b);return (Math.max(x,y)+.05)/(Math.min(x,y)+.05);}
 export function opticalAlpha(ink,background){
@@ -118,7 +130,7 @@ export function mountSyntaxisGlass(picker){
   const nodes=kind==='filters'?[...host.querySelectorAll('button[aria-pressed]')]:[host];
   return Math.min(...nodes.map(n=>opticalAlpha(rgb(getComputedStyle(n).color),solidBackground(n))));
  }
- function release(host){const item=records.get(host);if(!item)return;item.stop();restore(host,item.vars);records.delete(host);}
+ function release(host){const item=records.get(host);if(!item)return;item.stop();delete host.dataset.syntaxisOpticalTheme;delete host.dataset.syntaxisOpticalLanguage;restore(host,item.vars);records.delete(host);}
  function stopOptics(){if(enabled||records.size)session.setEnabled(false);enabled=false;for(const host of [...records.keys()])release(host);}
  function palette(){return language()==='grc'?{lightNeutral:'#f4f6fb',darkNeutral:'#242c36',lightAccent:'#dfe9f3',darkAccent:'#293e59',lightBorder:'#6a91b6',darkBorder:'#b8d5f4'}:{lightNeutral:'#faf8f1',darkNeutral:'#2d2d27',lightAccent:'#dcebdc',darkAccent:'#304839',lightBorder:'#a2ac99',darkBorder:'#b8c2ad'};}
  function updateOptics(key){
@@ -142,11 +154,12 @@ export function mountSyntaxisGlass(picker){
   for(const host of [...records.keys()])if(!keep.has(host))release(host);
   let changed=false;
   for(const {host,kind,opacity} of next){
+   if(records.has(host)&&host.hasAttribute('data-schola-optics-host')&&!host.querySelector(':scope > [data-schola-optics-canvas]'))release(host);
    const item=records.get(host);
    if(item){if(item.opacity!==opacity){item.opacity=opacity;host.style.setProperty('--syntaxis-optical-alpha',String(opacity));}continue;}
    const saved=vars(host,['--syntaxis-optical-alpha','--glass-selected']);
    host.style.setProperty('--syntaxis-optical-alpha',String(opacity));host.style.setProperty('--glass-selected','var(--wash)');
-   try{const stop=session.register(host,kind,{theme,palette:palette(),captureRoot:host});records.set(host,{stop,vars:saved,opacity});changed=true;}catch{restore(host,saved);}
+   try{const stop=session.register(host,kind,{theme,palette:palette(),captureRoot:host,opticalPull:kind==='button'&&host.matches(ELASTIC_COMMANDS)});host.dataset.syntaxisOpticalTheme=theme();host.dataset.syntaxisOpticalLanguage=language();records.set(host,{stop,vars:saved,opacity});changed=true;}catch{restore(host,saved);}
   }
   if(records.size){if(changed||!enabled){enabled=true;session.setEnabled(true);}}
   else{stopOptics();root.dataset.syntaxisOptics='fallback';}
@@ -175,6 +188,7 @@ export function mountSyntaxisGlass(picker){
     node.dataset.syntaxisRim='';node.append(clip);
    }
    keep.add(node);const item=rims.get(node);
+   if(item.clip.parentElement!==node)node.append(item.clip);
    const different=!item.box||box.some((v,i)=>Math.abs(v-item.box[i])>.5)||item.id!==id||item.theme!==theme()||resized;
    if(different){
     item.animation?.cancel();item.animation=null;
@@ -254,6 +268,7 @@ export function mountSyntaxisGlass(picker){
   if(changes.some(change=>change.type==='attributes'||[...change.addedNodes,...change.removedNodes].some(n=>n.nodeType!==1||!n.matches('[data-syntaxis-rim-clip],[data-schola-optics-canvas]'))))schedule();
  });
  observer.observe(body,{attributes:true,attributeFilter:['class','data-lang']});
+ for(const [,selector] of GROUPS){const group=doc.querySelector(selector);if(group)observer.observe(group,{childList:true,subtree:true,attributes:true,attributeFilter:['aria-pressed','hidden','disabled']});}
  if(courses)observer.observe(courses,{subtree:true,childList:true,attributes:true,attributeFilter:['aria-pressed','hidden','disabled']});
  for(const node of doc.querySelectorAll(PANELS+','+COMMANDS+',.readingModes>button,#levels,#levels>button'))
   observer.observe(node,{attributes:true,attributeFilter:['hidden','open','class','disabled','aria-pressed','aria-expanded']});
@@ -262,6 +277,11 @@ export function mountSyntaxisGlass(picker){
  function interrupt(event){for(const node of [...animations.keys()])if(node.contains(event.target))cancel(node);schedule();}
  doc.addEventListener('focusin',interrupt,{signal,capture:true});doc.addEventListener('focusout',schedule,{signal,capture:true});doc.addEventListener('pointerdown',interrupt,{signal,capture:true,passive:true});
  doc.addEventListener('click',schedule,{signal,capture:true,passive:true});
+ // Some authored controls can still transition native colors. Re-evaluate
+ // contrast at the settled value even if no DOM attribute changed.
+ for(const type of ['transitionend','transitioncancel'])doc.addEventListener(type,event=>{
+  if(['background-color','color','border-color','border-top-color'].includes(event.propertyName)&&event.target?.matches?.(BUTTONS))schedule();
+ },{signal,capture:true,passive:true});
  for(const type of ['pointerover','pointermove','pointerdown'])doc.addEventListener(type,follow,{signal,capture:true,passive:true});
  for(const type of ['pointerout','pointerup','pointercancel'])doc.addEventListener(type,leave,{signal,capture:true,passive:true});
  window.addEventListener('resize',()=>{for(const item of rims.values())item.animation?.cancel();schedule();},{signal,passive:true});
