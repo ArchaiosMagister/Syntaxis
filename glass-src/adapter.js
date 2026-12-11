@@ -69,6 +69,14 @@ export function springCurve(step,spring,count=26){
  for(let i=0;i<count;i++){samples.push(state.x.toFixed(5));step(state,1,spring,.44/(count-1));}
  samples.push('1');return 'linear('+samples.join(',')+')';
 }
+// GlassSwap entry profile, attenuated for a native, focused text button.
+// Only the two authored public UI labels are valid; no academic text is read.
+export function tapLabelState(text,pressed){
+ if(text==='Toque: analizar'&&pressed==='true')return 'analysis';
+ if(text==='Toque: vocabulario'&&pressed==='false')return 'vocabulary';
+ return null;
+}
+export function glassSwapFrames(){return [{opacity:.93,transform:'translateY(2px)'},{opacity:1,transform:'none'}];}
 export const TOAST_ARRIVE=Object.freeze({omega:16,zeta:.6});
 export const DISCLOSURE_SPRING=Object.freeze({omega:Math.sqrt(300),zeta:20/(2*Math.sqrt(300))});
 export function panelMotion(id,press){
@@ -115,6 +123,38 @@ export function mountSyntaxisGlass(picker){
  const records=new Map(),rims=new Map(),animations=new Map(),previousBoxes=new Map(),visibility=new WeakMap();
  let active=false,enabled=false,disposed=false,frame=0,lastTheme='',opticalKey='',viewport='',engine=null,enginePromise=null,curves=null,gleam=null,gleamFrame=0,point=null;
  const moving=()=>active&&!motion.matches&&!doc.hidden;
+ const tapButton=doc.querySelector('#tapMode');let tapState=null,swap=null;
+ function cancelSwap(){
+  const item=swap;if(!item)return;
+  swap=null;item.animation?.cancel();
+  // Never restore stale text: the application may already have replaced it.
+  if(item.label.parentNode===tapButton)item.label.replaceWith(...item.label.childNodes);
+ }
+ function refreshTapLabel(animateChange){
+  if(!tapButton)return;
+  if(swap&&swap.label.parentNode!==tapButton)cancelSwap();
+  const state=tapLabelState(tapButton.textContent.trim(),tapButton.getAttribute('aria-pressed')),previous=tapState;
+  tapState=state;
+  if(state===previous)return;
+  cancelSwap();
+  if(!animateChange||!state||!previous||!moving()||!rect(tapButton)||tapButton.disabled||
+    body.matches('.writingTranslation,.writingNote')||!doc.querySelector('#editor')?.hidden||
+    doc.querySelector('dialog[open]')||animations.size>=MAX_MOTIONS||!tapButton.animate||
+    [...animations.keys()].some(n=>n.contains(tapButton)||tapButton.contains(n)))return;
+  // This is a text-only button, not an optical host. Move its actual text
+  // node temporarily; there is never a clone, second accessible name or click.
+  if(tapButton.childNodes.length!==1||tapButton.firstChild.nodeType!==3)return;
+  const width=tapButton.offsetWidth,height=tapButton.offsetHeight,label=doc.createElement('span');
+  label.dataset.syntaxisSwapLabel='';
+  label.append(tapButton.firstChild);tapButton.append(label);
+  if(tapButton.offsetWidth!==width||tapButton.offsetHeight!==height){label.replaceWith(...label.childNodes);return;}
+  const item={label,animation:null};swap=item;
+  try{
+   const animation=label.animate(glassSwapFrames(),{duration:380,easing:'cubic-bezier(.2,.8,.2,1)',fill:'none'});
+   item.animation=animation;
+   animation.finished.catch(()=>{}).finally(()=>{if(swap===item)cancelSwap();});
+  }catch{cancelSwap();}
+ }
  function vars(node,names){return names.map(n=>[n,node.style.getPropertyValue(n),node.style.getPropertyPriority(n)]);}
  function restore(node,items){for(const [n,v,p] of items){if(v)node.style.setProperty(n,v,p);else node.style.removeProperty(n);}}
  function rect(node){
@@ -215,9 +255,9 @@ export function mountSyntaxisGlass(picker){
   previousBoxes.clear();for(const [key,value] of boxes)previousBoxes.set(key,value);
  }
  function cancel(node){const a=animations.get(node);if(!a)return;animations.delete(node);a.cancel();delete node.dataset.syntaxisMotion;}
- function cancelAll(){for(const node of [...animations.keys()])cancel(node);for(const item of rims.values()){item.animation?.cancel();item.animation=null;}}
+ function cancelAll(){cancelSwap();for(const node of [...animations.keys()])cancel(node);for(const item of rims.values()){item.animation?.cancel();item.animation=null;}}
  function animate(node){
-  if(!moving()||!engine||!node.animate||!rect(node)||animations.size>=MAX_MOTIONS||node.contains(doc.activeElement)||[...animations.keys()].some(n=>n===node||n.contains(node)||node.contains(n)))return;
+  if(!moving()||!engine||!node.animate||!rect(node)||animations.size+(swap?1:0)>=MAX_MOTIONS||node.contains(doc.activeElement)||[...animations.keys()].some(n=>n===node||n.contains(node)||node.contains(n)))return;
   // Opacity only: the native sheet/keyboard and scroll geometry do not move.
   try{
    const {kind,spring,seconds}=panelMotion(node.id,engine.SPRINGS.press);
@@ -254,7 +294,7 @@ export function mountSyntaxisGlass(picker){
   const before=active;active=requested();root.dataset.syntaxisStyleChoice=choice;root.dataset.syntaxisStyle=active?'glass':'classic';if(picker.value!==choice)picker.value=choice;
   if(!active||doc.hidden){
    stopOptics();cancelAll();clearRims();removeGleam();if(curves){restore(root,curves);curves=null;}
-   root.dataset.syntaxisOptics='classic';opticalKey='';lastTheme='';return;
+   refreshTapLabel(false);root.dataset.syntaxisOptics='classic';opticalKey='';lastTheme='';return;
   }
   if(motion.matches){cancelAll();removeGleam();}
   else{loadEngine();springVariables();}
@@ -267,7 +307,10 @@ export function mountSyntaxisGlass(picker){
    if(!shown)cancel(node);
    else if(before&&old===false)animate(node);
   }
-  if(lastTheme&&lastTheme!==currentTheme){cancelAll();removeGleam();}
+  const themeChanged=Boolean(lastTheme&&lastTheme!==currentTheme);
+  if(themeChanged){cancelAll();removeGleam();}
+  if(swap&&(!rect(tapButton)||tapButton.disabled||body.matches('.writingTranslation,.writingNote')||!doc.querySelector('#editor')?.hidden))cancelSwap();
+  refreshTapLabel(before&&!themeChanged&&!motion.matches);
   lastTheme=currentTheme;
   updateRims();updateOptics(currentTheme+'|'+language());
  }
@@ -276,13 +319,14 @@ export function mountSyntaxisGlass(picker){
   if(changes.some(change=>change.type==='attributes'||[...change.addedNodes,...change.removedNodes].some(n=>n.nodeType!==1||!n.matches('[data-syntaxis-rim-clip],[data-schola-optics-canvas]'))))schedule();
  });
  observer.observe(body,{attributes:true,attributeFilter:['class','data-lang']});
+ if(tapButton)observer.observe(tapButton,{childList:true,subtree:true,characterData:true,attributes:true,attributeFilter:['aria-pressed','disabled','hidden']});
  for(const [,selector] of GROUPS){const group=doc.querySelector(selector);if(group)observer.observe(group,{childList:true,subtree:true,attributes:true,attributeFilter:['aria-pressed','hidden','disabled']});}
  if(courses)observer.observe(courses,{subtree:true,childList:true,attributes:true,attributeFilter:['aria-pressed','hidden','disabled']});
  for(const node of doc.querySelectorAll(PANELS+','+COMMANDS+',.readingModes>button,#levels,#levels>button'))
   observer.observe(node,{attributes:true,attributeFilter:['hidden','open','class','disabled','aria-pressed','aria-expanded']});
  picker.addEventListener('change',()=>{if(STYLES.has(picker.value)){choice=picker.value;try{localStorage.setItem(STYLE_KEY,choice);}catch{}}render();},{signal});
  for(const q of [motion,transparency,contrast,forced])q.addEventListener('change',schedule,{signal});
- function interrupt(event){for(const node of [...animations.keys()])if(node.contains(event.target))cancel(node);schedule();}
+ function interrupt(event){if(tapButton?.contains(event.target))cancelSwap();for(const node of [...animations.keys()])if(node.contains(event.target))cancel(node);schedule();}
  doc.addEventListener('focusin',interrupt,{signal,capture:true});doc.addEventListener('focusout',schedule,{signal,capture:true});doc.addEventListener('pointerdown',interrupt,{signal,capture:true,passive:true});
  doc.addEventListener('click',schedule,{signal,capture:true,passive:true});
  // Some authored controls can still transition native colors. Re-evaluate
@@ -292,9 +336,9 @@ export function mountSyntaxisGlass(picker){
  },{signal,capture:true,passive:true});
  for(const type of ['pointerover','pointermove','pointerdown'])doc.addEventListener(type,follow,{signal,capture:true,passive:true});
  for(const type of ['pointerout','pointerup','pointercancel'])doc.addEventListener(type,leave,{signal,capture:true,passive:true});
- window.addEventListener('resize',()=>{for(const item of rims.values())item.animation?.cancel();schedule();},{signal,passive:true});
+ window.addEventListener('resize',()=>{cancelSwap();for(const item of rims.values())item.animation?.cancel();schedule();},{signal,passive:true});
  window.addEventListener('scroll',schedule,{signal,passive:true});
- window.addEventListener('blur',removeGleam,{signal});doc.addEventListener('visibilitychange',schedule,{signal});
+ window.addEventListener('blur',()=>{cancelSwap();removeGleam();},{signal});doc.addEventListener('visibilitychange',schedule,{signal});
  window.addEventListener('storage',event=>{if(event.key===STYLE_KEY){try{choice=readStyle(localStorage);}catch{}schedule();}},{signal});
  window.addEventListener('pagehide',()=>{stopOptics();cancelAll();clearRims();removeGleam();},{signal});
  window.addEventListener('pageshow',()=>{try{choice=readStyle(localStorage);}catch{}schedule();},{signal});
