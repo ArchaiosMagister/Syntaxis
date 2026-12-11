@@ -4,7 +4,7 @@ import {readFileSync,mkdirSync} from 'node:fs';
 const html=readFileSync(new URL('../index.html',import.meta.url),'utf8');
 const adapterPath=html.match(/src="(\.\/glass-[a-f0-9]{16}\/adapter\.js)"/)?.[1];
 assert.ok(adapterPath,'Build the staged PWA before testing Cristal');
-const {readStyle,wantsGlass,STYLE_KEY,privateSnapshot,opticalAlpha,contrastRatio,parseComputedColor,localBox,MAX_OPTICS,MAX_RIMS,MAX_MOTIONS}=await import(new URL('../'+adapterPath,import.meta.url));
+const {readStyle,wantsGlass,STYLE_KEY,privateSnapshot,opticalAlpha,contrastRatio,parseComputedColor,localBox,panelMotion,TOAST_ARRIVE,DISCLOSURE_SPRING,arriveFrames,MAX_OPTICS,MAX_RIMS,MAX_MOTIONS}=await import(new URL('../'+adapterPath,import.meta.url));
 assert.deepEqual([MAX_OPTICS,MAX_RIMS,MAX_MOTIONS],[6,3,5]);
 const denied=new Proxy({}, {get(){throw Error('Private DOM read');}});
 const ops=[],ctx={createLinearGradient(...args){ops.push(args);return {addColorStop(...stop){ops.push(stop)}}},save(){},restore(){},fillRect(...args){ops.push(args)}};
@@ -31,13 +31,24 @@ gel.begin(1,20,20,{left:0,top:0,width:44,height:44});
 assert.equal(gel.move(2,100,20),false);
 assert.equal(gel.move(1,100,20),true);step(44,44);
 const drawn=gel.shape(44,44);assert.ok(drawn.x>1&&drawn.x<physics.PULL.smallReach+44*physics.PULL.smallReachPerPx&&drawn.sx>1&&drawn.sy<1);
-gel.release(1);step(44,44);
+assert.equal(gel.release(2),false);assert.equal(gel.release(1),true);assert.equal(gel.release(1),false);step(44,44);
 assert.deepEqual(gel.shape(44,44),{x:0,y:0,sx:1,sy:1});
 gel.begin(1,20,20,{left:0,top:0,width:200,height:44});gel.move(1,100,20);step(200,44);
 assert.deepEqual(gel.shape(200,44),{x:0,y:0,sx:1,sy:1});
 gel.move(1,260,20);step(200,44);assert.ok(gel.shape(200,44).x>1);
 gel.step(1/60,true,200,44);assert.deepEqual(gel.shape(200,44),{x:0,y:0,sx:1,sy:1});
 
+assert.deepEqual(panelMotion('updateNotice',physics.SPRINGS.press),{kind:'notice',spring:TOAST_ARRIVE,seconds:.50});
+for(const id of ['help','legend'])assert.deepEqual(panelMotion(id,physics.SPRINGS.press),{kind:'disclosure',spring:DISCLOSURE_SPRING,seconds:.65});
+for(const id of ['editor','inspector','results'])assert.deepEqual(panelMotion(id,physics.SPRINGS.press),{kind:'panel',spring:physics.SPRINGS.press,seconds:.42});
+assert.deepEqual(TOAST_ARRIVE,{omega:16,zeta:.6});
+assert.equal(DISCLOSURE_SPRING.omega,Math.sqrt(300));assert.equal(DISCLOSURE_SPRING.zeta,20/(2*Math.sqrt(300)));
+for(const id of ['help','updateNotice']){
+ const {spring,seconds}=panelMotion(id,physics.SPRINGS.press);
+ const frames=arriveFrames(physics.stepSpring,spring,{seconds});
+ assert.deepEqual(frames.at(-1),{opacity:1});
+ assert.ok(frames.every(f=>Object.keys(f).length===1&&f.opacity>=.84&&f.opacity<=1));
+}
 assert.deepEqual(parseComputedColor('color(srgb 0.2 0.4 0.6 / 1)'),[51,102,153,1]);
 assert.deepEqual(parseComputedColor('rgb(100% 0% 50% / 50%)'),[255,0,127.5,.5]);
 assert.equal(parseComputedColor('color(display-p3 1 0 0)'),null);
@@ -94,8 +105,8 @@ try{
   const {mountGlassSurface}=await import(path),api=await import(path.replace('surface.js','engine.js'));
   const button=document.createElement('button');button.textContent='Óptica';button.type='button';
   Object.assign(button.style,{position:'fixed',left:'60px',top:'60px',width:'44px',height:'44px',zIndex:'9999'});
-  document.body.append(button);let view;
-  const engine={resolveColor:()=>[245,245,245,1],add:v=>{view=v;},remove(){},wake(){},light(){}};
+  document.body.append(button);let view,wakes=0;
+  const engine={resolveColor:()=>[245,245,245,1],add:v=>{view=v;},remove(){},wake(){wakes++;},light(){}};
   const painter={drawDom(){},drawAround(){}};
   const session=mountGlassSurface(button,'button',engine,api,painter,{opticalPull:true,captureRoot:button,theme:()=> 'light'});
   if(!session)throw Error('elastic button not mounted');
@@ -106,19 +117,62 @@ try{
    // Let initial ResizeObserver measure settle before simulating a press.
    await new Promise(resolve=>requestAnimationFrame(()=>requestAnimationFrame(resolve)));
    const rect=button.getBoundingClientRect(),initial=view.lens(true);
+   const beforeIdle=wakes;
+   for(let i=0;i<30;i++)window.dispatchEvent(event('pointermove',1,rect.left+i,rect.top,0));
+   window.dispatchEvent(event('pointerup',8,rect.left,rect.top,0));
+   const idle=wakes===beforeIdle;
    button.dispatchEvent(event('pointerdown',1,rect.left+22,rect.top+22,1));
    window.dispatchEvent(event('pointermove',1,rect.right+50,rect.top+22,1));run();
    const moved=view.lens(true),after=button.getBoundingClientRect();
+   const beforeOther=wakes;
+   window.dispatchEvent(event('pointercancel',8,rect.right+50,rect.top+22,0));
+   window.dispatchEvent(event('pointermove',1,rect.right+50,rect.top+22,1));
+   const otherIdle=wakes===beforeOther;
    const fixed=rect.left===after.left&&rect.top===after.top&&rect.width===after.width&&rect.height===after.height&&!button.style.translate&&!button.style.scale;
    window.dispatchEvent(event('pointercancel',1,rect.right+50,rect.top+22,0));run();
    const rest=view.lens(true);
    button.dispatchEvent(event('pointerdown',2,rect.left+22,rect.top+22,1,'touch'));
    window.dispatchEvent(event('pointermove',2,rect.right+50,rect.top+22,1,'touch'));run();
    const touch=view.lens(true);window.dispatchEvent(event('pointerup',2,rect.right+50,rect.top+22,0,'touch'));
-   return {pulled:moved.cx>initial.cx+1,fixed,settled:Math.abs(rest.cx-initial.cx)<.01,touchFixed:Math.abs(touch.cx-initial.cx)<.01,native:button.textContent==='Óptica'};
+   return {idle,otherIdle,pulled:moved.cx>initial.cx+1,fixed,settled:Math.abs(rest.cx-initial.cx)<.01,touchFixed:Math.abs(touch.cx-initial.cx)<.01,native:button.textContent==='Óptica'};
   }finally{session.dispose();button.remove();}
  },surfacePath);
- assert.deepEqual(pullAudit,{pulled:true,fixed:true,settled:true,touchFixed:true,native:true});
+ assert.deepEqual(pullAudit,{idle:true,otherIdle:true,pulled:true,fixed:true,settled:true,touchFixed:true,native:true});
+ // Audit actual help/legend opening and native update notice using only
+ // existing controls and a synthetic availability flag, not network/update.
+ const panelAudit=async(id,trigger,kind,seconds)=>{
+  await page.evaluate(id=>{
+   const n=document.getElementById(id),audit={kind:null,duration:null};
+   window.__panelAudit=audit;
+   const read=()=>{if(n.dataset.syntaxisMotion){audit.kind=n.dataset.syntaxisMotion;audit.duration=n.getAnimations().find(a=>a.effect?.target===n)?.effect.getTiming().duration;}};
+   const observer=new MutationObserver(read);observer.observe(n,{attributes:true,attributeFilter:['data-syntaxis-motion']});read();
+   window.__stopPanelAudit=()=>observer.disconnect();
+  },id);
+  await trigger();
+  await page.waitForFunction(()=>window.__panelAudit?.kind);
+  assert.deepEqual(await page.evaluate(()=>window.__panelAudit),{kind,duration:seconds*1000});
+  assert.equal(await page.locator('#'+id).evaluate(n=>!n.hidden&&getComputedStyle(n).transform==='none'),true);
+  await page.waitForFunction(id=>!document.getElementById(id).hasAttribute('data-syntaxis-motion'),id);
+  await page.evaluate(()=>{window.__stopPanelAudit();delete window.__stopPanelAudit;delete window.__panelAudit;});
+ };
+ await panelAudit('help',()=>page.locator('#helpToggle').tap(),'disclosure',.65);
+ await page.locator('#helpToggle').tap();
+ assert.equal(await page.locator('#help').evaluate(n=>n.hidden),true);
+ await page.locator('#legendToggle').scrollIntoViewIfNeeded();
+ await panelAudit('legend',()=>page.locator('#legendToggle').tap(),'disclosure',.65);
+ await page.locator('#legendToggle').tap();
+ assert.equal(await page.locator('#legend').evaluate(n=>n.hidden),true);
+ const notice=page.locator('#updateNotice');
+ const wasHidden=await notice.evaluate(n=>n.hidden);
+ if(wasHidden){
+  // Make the existing public status visible, without changing its text or
+  // invoking the real update/reload action.
+  await page.locator('#helpToggle').scrollIntoViewIfNeeded();
+  await page.evaluate(()=>window.scrollTo(0,0));
+  await panelAudit('updateNotice',()=>notice.evaluate(n=>{n.hidden=false;}),'notice',.50);
+  await notice.evaluate(n=>{n.hidden=true;});
+ }
+ await page.locator('.courseSwitcher').scrollIntoViewIfNeeded();
  const verifyRims=async()=>{
   await page.waitForFunction(()=>document.querySelector('.courseSwitcher > [data-syntaxis-rim-clip]'));
   const r=await page.evaluate(()=>{
