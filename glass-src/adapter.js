@@ -20,6 +20,16 @@ const PANELS='#help,#legend,#updateNotice,#inspector,#editor,#lexBody,#results';
 const VARS=['--syntaxis-rim-x','--syntaxis-rim-y','--syntaxis-rim-w','--syntaxis-rim-h','--syntaxis-rim-radius'];
 const GLEAM=['--syntaxis-gleam-x','--syntaxis-gleam-y'];
 const FIELD_GLEAM=['--sy-field-light-x','--sy-field-light-y'];
+// Only fixed mode and course choices, never words, answers or editor controls.
+const COMMAND_GLEAM=['--sy-command-rim-x','--sy-command-rim-y'];
+const COMMAND_RIMS='.courseSwitcher>button,.readingModes>button,#levels>button';
+export function isNativeCommandRim(node){
+ return Boolean(node?.matches?.(COMMAND_RIMS)&&!node.matches(':disabled,[aria-disabled="true"]')&&!node.closest('[data-schola-optics-ready],[hidden],[inert]'));
+}
+export function commandRimOffsets(rect,x,y){
+ const light=fieldLightOffsets(rect,x,y);
+ return light?{x:light.x/3*5,y:light.y*2}:null;
+}
 // Native configuration and text choice, never annotation or answer fields.
 const FIELD_TARGETS='select:is(#exercisePicker,#glassStyle):not([multiple]):not([size])';
 export function isNativeGlassField(node){
@@ -349,7 +359,10 @@ export function mountSyntaxisGlass(picker){
    a.finished.catch(()=>{}).finally(()=>{if(animations.get(node)===a){animations.delete(node);delete node.dataset.syntaxisMotion;}});
   }catch{}
  }
- function removeGleam(){if(gleamFrame)cancelAnimationFrame(gleamFrame);gleamFrame=0;point=null;if(gleam){restore(gleam.node,gleam.vars);delete gleam.node.dataset.syntaxisGleam;delete gleam.node.dataset.syntaxisFieldGlint;gleam=null;}}
+ function removeGleam(){if(gleamFrame)cancelAnimationFrame(gleamFrame);gleamFrame=0;point=null;if(gleam){restore(gleam.node,gleam.vars);delete gleam.node.dataset.syntaxisGleam;delete gleam.node.dataset.syntaxisFieldGlint;delete gleam.node.dataset.syntaxisCommandGlint;gleam=null;}}
+ function commandRimEligible(node){
+  return shellEffects()&&isNativeCommandRim(node)&&!rims.get(node.parentElement)?.animation&&!node.closest('[data-syntaxis-motion]');
+ }
  function paintGleam(){
   gleamFrame=0;if(!moving()||!gleam||!point){removeGleam();return;}
   const r=rect(gleam.node);if(!r||gleam.node.dataset.scholaOpticsReady){removeGleam();return;}
@@ -360,17 +373,24 @@ export function mountSyntaxisGlass(picker){
    gleam.node.style.setProperty(FIELD_GLEAM[1],light.y.toFixed(2)+'px');
    gleam.node.dataset.syntaxisFieldGlint='';return;
   }
+  if(gleam.command){
+   if(!commandRimEligible(gleam.node)){removeGleam();return;}
+   const light=commandRimOffsets(r,point.x,point.y);if(!light){removeGleam();return;}
+   gleam.node.style.setProperty(COMMAND_GLEAM[0],light.x.toFixed(2)+'px');
+   gleam.node.style.setProperty(COMMAND_GLEAM[1],light.y.toFixed(2)+'px');
+   gleam.node.dataset.syntaxisCommandGlint='';return;
+  }
   const pct=v=>Math.min(100,Math.max(0,v)).toFixed(1)+'%';
   gleam.node.style.setProperty(GLEAM[0],pct((point.x-r.left)*100/r.width));gleam.node.style.setProperty(GLEAM[1],pct((point.y-r.top)*100/r.height));gleam.node.dataset.syntaxisGleam='';
  }
  function follow(event){
   if(!moving()||!event.isPrimary||event.type!=='pointerdown'&&event.pointerType==='touch')return;
-  const field=event.target?.closest?.(FIELD_TARGETS),node=field||event.target?.closest?.(BUTTONS);
-  if(!node||!rect(node)||node.dataset.scholaOpticsReady||node.matches(':disabled,[aria-disabled="true"]')||field&&(!shellEffects()||!isNativeGlassField(field))){removeGleam();return;}
+  const field=event.target?.closest?.(FIELD_TARGETS),command=!field&&event.target?.closest?.(COMMAND_RIMS),node=field||command||event.target?.closest?.(BUTTONS);
+  if(!node||!rect(node)||node.dataset.scholaOpticsReady||node.matches(':disabled,[aria-disabled="true"]')||field&&(!shellEffects()||!isNativeGlassField(field))||command&&!commandRimEligible(command)){removeGleam();return;}
   if(event.type==='pointerdown'&&event.button!==0)return;
-  if(gleam?.node!==node||gleam?.field!==Boolean(field)){
-   removeGleam();if(!field&&getComputedStyle(node).backgroundImage!=='none')return;
-   gleam={node,field:Boolean(field),vars:vars(node,field?FIELD_GLEAM:GLEAM)};
+  if(gleam?.node!==node||gleam?.field!==Boolean(field)||gleam?.command!==Boolean(command)){
+   removeGleam();if(!field&&!command&&getComputedStyle(node).backgroundImage!=='none')return;
+   gleam={node,field:Boolean(field),command:Boolean(command),vars:vars(node,field?FIELD_GLEAM:command?COMMAND_GLEAM:GLEAM)};
   }
   point={x:event.clientX,y:event.clientY};if(!gleamFrame)gleamFrame=requestAnimationFrame(paintGleam);
  }
@@ -392,6 +412,7 @@ export function mountSyntaxisGlass(picker){
   if(motion.matches){cancelAll();removeGleam();}
   else{loadEngine();springVariables();}
   const currentTheme=theme();
+  if(gleam?.command&&opticalKey!==currentTheme+'|'+language())removeGleam();
   if(!shellEffects())for(const item of rims.values()){item.animation?.cancel();item.animation=null;}
   for(const [node,clip] of [...popupClips])if(!shellEffects()||!rect(node)||clip.parentNode!==node)cancel(node);
   if(gleam?.field&&(!shellEffects()||!rect(gleam.node)||!isNativeGlassField(gleam.node)))removeGleam();
@@ -409,6 +430,7 @@ export function mountSyntaxisGlass(picker){
   refreshTapLabel(before&&!themeChanged&&!motion.matches);
   lastTheme=currentTheme;
   updateRims();updateOptics(currentTheme+'|'+language());
+  if(gleam?.command&&(!commandRimEligible(gleam.node)||!rect(gleam.node)))removeGleam();
  }
  function schedule(){if(!frame&&!disposed)frame=requestAnimationFrame(render);}
  const observer=new MutationObserver(changes=>{
@@ -424,6 +446,7 @@ export function mountSyntaxisGlass(picker){
  for(const q of [motion,transparency,contrast,forced])q.addEventListener('change',schedule,{signal});
  function interrupt(event){if(tapButton?.contains(event.target))cancelSwap();for(const node of [...animations.keys()])if(node.contains(event.target))cancel(node);schedule();}
  doc.addEventListener('focusin',interrupt,{signal,capture:true});doc.addEventListener('focusout',schedule,{signal,capture:true});doc.addEventListener('pointerdown',interrupt,{signal,capture:true,passive:true});
+ for(const type of ['focusin','focusout','click'])doc.addEventListener(type,()=>{if(gleam?.command)removeGleam();},{signal,capture:true});
  doc.addEventListener('click',schedule,{signal,capture:true,passive:true});
  // Some authored controls can still transition native colors. Re-evaluate
  // contrast at the settled value even if no DOM attribute changed.
@@ -433,9 +456,9 @@ export function mountSyntaxisGlass(picker){
  for(const type of ['pointerover','pointermove','pointerdown'])doc.addEventListener(type,follow,{signal,capture:true,passive:true});
  for(const type of ['pointerout','pointerup','pointercancel'])doc.addEventListener(type,leave,{signal,capture:true,passive:true});
  doc.addEventListener('change',event=>{if(gleam?.field&&gleam.node===event.target)removeGleam();},{signal,capture:true});
- doc.addEventListener('scroll',()=>{if(gleam?.field)removeGleam();cancelPopups();},{signal,capture:true,passive:true});
- window.addEventListener('resize',()=>{if(gleam?.field)removeGleam();cancelPopups();cancelSwap();for(const item of rims.values())item.animation?.cancel();schedule();},{signal,passive:true});
- window.addEventListener('scroll',()=>{if(gleam?.field)removeGleam();cancelPopups();schedule();},{signal,passive:true});
+ doc.addEventListener('scroll',()=>{if(gleam?.field||gleam?.command)removeGleam();cancelPopups();},{signal,capture:true,passive:true});
+ window.addEventListener('resize',()=>{if(gleam?.field||gleam?.command)removeGleam();cancelPopups();cancelSwap();for(const item of rims.values())item.animation?.cancel();schedule();},{signal,passive:true});
+ window.addEventListener('scroll',()=>{if(gleam?.field||gleam?.command)removeGleam();cancelPopups();schedule();},{signal,passive:true});
  window.addEventListener('blur',()=>{cancelPopups();cancelSwap();removeGleam();},{signal});doc.addEventListener('visibilitychange',schedule,{signal});
  window.addEventListener('storage',event=>{if(event.key===STYLE_KEY){try{choice=readStyle(localStorage);}catch{}schedule();}},{signal});
  window.addEventListener('pagehide',()=>{stopOptics();cancelAll();clearRims();removeGleam();},{signal});

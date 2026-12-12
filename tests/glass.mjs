@@ -4,7 +4,7 @@ import {readFileSync,mkdirSync} from 'node:fs';
 const html=readFileSync(new URL('../index.html',import.meta.url),'utf8');
 const adapterPath=html.match(/src="(\.\/glass-[a-f0-9]{16}\/adapter\.js)"/)?.[1];
 assert.ok(adapterPath,'Build the staged PWA before testing Cristal');
-const {readStyle,wantsGlass,STYLE_KEY,privateSnapshot,opticalAlpha,contrastRatio,parseComputedColor,localBox,rimTransition,panelMotion,TOAST_ARRIVE,DISCLOSURE_SPRING,arriveFrames,tapLabelState,glassSwapFrames,isNativeGlassField,fieldLightOffsets,popoverRimFrames,MAX_OPTICS,MAX_RIMS,MAX_MOTIONS}=await import(new URL('../'+adapterPath,import.meta.url));
+const {readStyle,wantsGlass,STYLE_KEY,privateSnapshot,opticalAlpha,contrastRatio,parseComputedColor,localBox,rimTransition,panelMotion,TOAST_ARRIVE,DISCLOSURE_SPRING,arriveFrames,tapLabelState,glassSwapFrames,isNativeGlassField,fieldLightOffsets,isNativeCommandRim,commandRimOffsets,popoverRimFrames,MAX_OPTICS,MAX_RIMS,MAX_MOTIONS}=await import(new URL('../'+adapterPath,import.meta.url));
 assert.deepEqual([MAX_OPTICS,MAX_RIMS,MAX_MOTIONS],[6,3,5]);
 assert.equal(tapLabelState('Toque: analizar','true'),'analysis');
 assert.equal(tapLabelState('Toque: vocabulario','false'),'vocabulary');
@@ -38,6 +38,19 @@ const fieldRect={left:10,top:20,width:200,height:40};
 assert.deepEqual(fieldLightOffsets(fieldRect,10,20),{x:3,y:2});assert.deepEqual(fieldLightOffsets(fieldRect,210,60),{x:-3,y:-2});assert.equal(fieldLightOffsets(fieldRect,9,40),null);
 const native={matches:s=>s==='select:is(#exercisePicker,#glassStyle):not([multiple]):not([size])'};
 assert.equal(isNativeGlassField(native),true);assert.equal(isNativeGlassField(null),false);assert.equal(isNativeGlassField({matches:()=>false}),false);
+{
+ const choice={matches:s=>s==='.courseSwitcher>button,.readingModes>button,#levels>button',closest:()=>null};
+ assert.equal(isNativeCommandRim(choice),true);
+ assert.equal(isNativeCommandRim({...choice,closest:()=>({})}),false);
+ assert.equal(isNativeCommandRim({...choice,matches:()=>false}),false);
+ assert.equal(isNativeCommandRim({...choice,matches:()=>true}),false);
+ assert.equal(isNativeCommandRim(null),false);
+ assert.deepEqual(commandRimOffsets(fieldRect,10,20),{x:5,y:4});
+ assert.deepEqual(commandRimOffsets(fieldRect,210,60),{x:-5,y:-4});
+ assert.deepEqual(commandRimOffsets(fieldRect,110,40),{x:0,y:0});
+ for(const [x,y] of [[9,40],[211,40],[110,19],[110,61],[NaN,40],[110,Infinity]])assert.equal(commandRimOffsets(fieldRect,x,y),null);
+ assert.equal(commandRimOffsets({...fieldRect,width:0},10,40),null);
+}
 const pop=popoverRimFrames(physics.stepSpring,physics.MORPH,{width:320,height:500},{width:80,height:44});
 assert.equal(pop.length,41);assert.deepEqual(pop[0],{transform:'scale(0.25000,0.08800)',opacity:0});assert.deepEqual(pop.at(-1),{transform:'scale(1,1)',opacity:0});assert.ok(pop.some(f=>f.opacity>.1));assert.ok(pop.every(f=>f.opacity>=0&&f.opacity<=1));assert.deepEqual(popoverRimFrames(physics.stepSpring,physics.MORPH,{width:0,height:500},{width:80,height:44}),[]);
 assert.equal(TOUCH_PULSE,.16);
@@ -125,7 +138,39 @@ try{
  await pointer('pointerout',fx,fy);await page.waitForFunction(()=>!document.querySelector('[data-syntaxis-field-glint]'));assert.deepEqual(await snapshot(),beforeField);
  await pointer('pointerdown',fl,fy,'touch');await page.waitForFunction(()=>document.querySelector('#exercisePicker').hasAttribute('data-syntaxis-field-glint'));
  await pointer('pointercancel',fl,fy,'touch');await page.waitForFunction(()=>!document.querySelector('[data-syntaxis-field-glint]'));
- await field.blur();await page.locator('.courseSwitcher').scrollIntoViewIfNeeded();
+ await field.blur();
+ {
+  // The reading group has the native selection contour, not a WebGL host.
+  // Check the actual reflected shadow without changing the current reading.
+  const command=page.locator('#sentenceMode');
+  await command.scrollIntoViewIfNeeded();
+  await page.waitForFunction(()=>{const n=document.querySelector('.readingModes [data-syntaxis-rim-ring]');return n&&!n.getAnimations().length;});
+  await page.evaluate(()=>new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(r))));
+  const inspect=()=>command.evaluate(n=>{const s=getComputedStyle(n),r=n.getBoundingClientRect();return {geometry:[r.x,r.y,r.width,r.height],fill:s.backgroundColor,image:s.backgroundImage,ink:s.color,selected:n.getAttribute('aria-pressed'),shadow:s.boxShadow};});
+  const initial=await inspect(),box=await command.boundingBox();assert.ok(box&&box.width>12&&box.height>12);
+  const event=(type,x,y,pointerType='mouse')=>command.dispatchEvent(type,{pointerType,isPrimary:true,pointerId:11,button:0,clientX:x,clientY:y,bubbles:true});
+  const waitLight=sign=>page.waitForFunction(sign=>{
+   const n=document.querySelector('#sentenceMode');
+   if(!n?.hasAttribute('data-syntaxis-command-glint'))return false;
+   const offset=getComputedStyle(n).boxShadow.match(/(-?\d+(?:\.\d+)?)px\s+(-?\d+(?:\.\d+)?)px/);
+   return parseFloat(n.style.getPropertyValue('--sy-command-rim-x'))*sign>3&&offset&&Number(offset[1])*sign>2;
+  },sign);
+  await event('pointermove',box.x+4,box.y+4);await waitLight(1);
+  const firstLight=await inspect();assert.notEqual(firstLight.shadow,initial.shadow);assert.deepEqual({...firstLight,shadow:initial.shadow},initial);
+  await event('pointermove',box.x+box.width-4,box.y+box.height-4);await waitLight(-1);
+  const secondLight=await inspect();assert.notEqual(secondLight.shadow,firstLight.shadow);assert.deepEqual({...secondLight,shadow:initial.shadow},initial);
+  await capture('reflejo-selector');
+  await event('pointerout',box.x+box.width-4,box.y+box.height-4);
+  await page.waitForFunction(()=>!document.querySelector('[data-syntaxis-command-glint]')&&!document.querySelector('#sentenceMode').style.getPropertyValue('--sy-command-rim-x'));
+  await event('pointerdown',box.x+4,box.y+4,'touch');
+  await page.waitForFunction(()=>document.querySelector('#sentenceMode').hasAttribute('data-syntaxis-command-glint'));
+  await event('pointercancel',box.x+4,box.y+4,'touch');
+  await page.waitForFunction(()=>!document.querySelector('[data-syntaxis-command-glint]'));
+  await event('pointermove',box.x+box.width-4,box.y+box.height-4,'touch');
+  await page.evaluate(()=>new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(r))));
+  assert.equal(await page.locator('[data-syntaxis-command-glint]').count(),0);
+ }
+ await page.locator('.courseSwitcher').scrollIntoViewIfNeeded();
  if(optical){
   await page.waitForFunction(()=>document.querySelector('.courseSwitcher').dataset.scholaOpticsReady==='tabs');
   assert.ok(await page.locator('.courseSwitcher > canvas').evaluate(canvas=>canvas.getContext('2d').getImageData(0,0,canvas.width,canvas.height).data.some((v,i)=>i%4===3&&v>12)));
@@ -375,7 +420,7 @@ try{
  await page.waitForFunction(()=>document.querySelectorAll('[data-schola-optics-canvas]').length===0);
  await picker.selectOption('auto');assert.equal(await page.locator('html').getAttribute('data-syntaxis-style'),'classic');
  await picker.selectOption('classic');
- await page.waitForFunction(()=>!document.querySelector('[data-schola-glass-active],[data-syntaxis-rim-clip],[data-syntaxis-motion],[data-syntaxis-gleam],[data-syntaxis-swap-label],[data-syntaxis-field-glint],[data-syntaxis-popup-clip],[data-syntaxis-popup-static]'));
+ await page.waitForFunction(()=>!document.querySelector('[data-schola-glass-active],[data-syntaxis-rim-clip],[data-syntaxis-motion],[data-syntaxis-gleam],[data-syntaxis-swap-label],[data-syntaxis-field-glint],[data-syntaxis-command-glint],[data-syntaxis-popup-clip],[data-syntaxis-popup-static]'));
  assert.equal(await page.locator('textarea').first().inputValue(),'Traducción conservada');
  assert.deepEqual(errors,[]);
  await context.close();
