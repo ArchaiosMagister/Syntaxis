@@ -83,6 +83,12 @@
    background-image:radial-gradient(ellipse at var(--syntaxis-gleam-x,50%) var(--syntaxis-gleam-y,25%),var(--sy-gloss),transparent 74%);
    box-shadow:inset 0 1px 0 var(--sy-shine),0 4px 12px var(--sy-depth);
   }
+  /* Directional inner highlight: preserve the existing solid fill, two
+     native material shadows and the focus outline. No extra optical layer. */
+  html[data-syntaxis-style="glass"] :is(.courseSwitcher:not([data-schola-optics-ready])>button,.readingModes:not([data-schola-optics-ready])>button,#levels:not([data-schola-optics-ready])>button)[data-syntaxis-command-glint]:not([data-schola-optics-ready]){
+   box-shadow:inset var(--sy-command-rim-x,0px) var(--sy-command-rim-y,0px) 3px -1px var(--sy-field-rim-light),inset 0 1px 0 var(--sy-shine),0 2px 6px var(--sy-depth);
+   transition:scale .34s var(--syntaxis-press-spring,cubic-bezier(.2,.8,.2,1.15)),box-shadow .21s cubic-bezier(.2,.8,.2,1);
+  }
   html[data-syntaxis-style="glass"] :is(#exercisePicker,#glassStyle){outline-offset:0;transition:outline-offset .34s var(--syntaxis-press-spring,ease)}
   html[data-syntaxis-style="glass"] :is(#exercisePicker,#glassStyle):focus{outline-offset:3px}
   html[data-syntaxis-style="glass"] :is(#exercisePicker,#glassStyle)[data-syntaxis-field-glint]{
