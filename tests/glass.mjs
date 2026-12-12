@@ -4,7 +4,7 @@ import {readFileSync,mkdirSync} from 'node:fs';
 const html=readFileSync(new URL('../index.html',import.meta.url),'utf8');
 const adapterPath=html.match(/src="(\.\/glass-[a-f0-9]{16}\/adapter\.js)"/)?.[1];
 assert.ok(adapterPath,'Build the staged PWA before testing Cristal');
-const {readStyle,wantsGlass,STYLE_KEY,privateSnapshot,opticalAlpha,contrastRatio,parseComputedColor,localBox,panelMotion,TOAST_ARRIVE,DISCLOSURE_SPRING,arriveFrames,tapLabelState,glassSwapFrames,isNativeGlassField,fieldLightOffsets,popoverRimFrames,MAX_OPTICS,MAX_RIMS,MAX_MOTIONS}=await import(new URL('../'+adapterPath,import.meta.url));
+const {readStyle,wantsGlass,STYLE_KEY,privateSnapshot,opticalAlpha,contrastRatio,parseComputedColor,localBox,rimTransition,panelMotion,TOAST_ARRIVE,DISCLOSURE_SPRING,arriveFrames,tapLabelState,glassSwapFrames,isNativeGlassField,fieldLightOffsets,popoverRimFrames,MAX_OPTICS,MAX_RIMS,MAX_MOTIONS}=await import(new URL('../'+adapterPath,import.meta.url));
 assert.deepEqual([MAX_OPTICS,MAX_RIMS,MAX_MOTIONS],[6,3,5]);
 assert.equal(tapLabelState('Toque: analizar','true'),'analysis');
 assert.equal(tapLabelState('Toque: vocabulario','false'),'vocabulary');
@@ -20,6 +20,10 @@ for(const [ink,bg] of [[[245,242,233,1],[53,100,67,1]],[[45,94,145,1],[250,248,2
  for(const extreme of [0,255])assert.ok(contrastRatio(ink,bg.slice(0,3).map(v=>v*(1-a)+extreme*a))>=4.5);
 }
 assert.deepEqual(localBox({left:10,top:20},{left:50,top:24,width:80,height:44},{clientLeft:1}),[39,4,80,44]);
+assert.equal(rimTransition([40,4,75,44],[90,4,100,44]),'translate(-50px,0px) scale(0.75,1)');
+assert.equal(rimTransition([40,4,75,44],[40,4,75,44]),'translate(0px,0px) scale(1,1)');
+for(const invalid of [null,[],[1,2,3],[1,2,0,44],[NaN,2,75,44],[1,2,Infinity,44]])assert.equal(rimTransition(invalid,[90,4,100,44]),null);
+assert.equal(rimTransition([1,2,75,44],[0,0,100,0]),null);
 assert.equal(readStyle(),'classic');
 assert.equal(readStyle({getItem(){throw Error('disabled')}}),'classic');
 assert.equal(readStyle({getItem(key){assert.equal(key,STYLE_KEY);return 'glass';}}),'glass');
@@ -290,7 +294,44 @@ try{
  assert.equal(auto.pressed,2);
  await page.waitForFunction(()=>Math.abs(document.querySelector('#autoMode').getBoundingClientRect().width-document.querySelector('.readingModes [data-syntaxis-rim-ring]').getBoundingClientRect().width)<1);
  await page.locator('#fullMode').tap();
- await page.setViewportSize({width:834,height:1194});await page.locator('.courseSwitcher').scrollIntoViewIfNeeded();await verifyRims();await capture('latino-ipad');
+ await page.setViewportSize({width:834,height:1194});await page.locator('.courseSwitcher').scrollIntoViewIfNeeded();await verifyRims();
+ // Interrupt a real native selection at a deterministic point of its
+ // first spring. The next animation must begin from the actual painted
+ // geometry (not from the old destination, which would visibly jump).
+ await page.locator('.readingModes').scrollIntoViewIfNeeded();
+ await page.waitForFunction(()=>{const ring=document.querySelector('.readingModes [data-syntaxis-rim-ring]');return ring&&!ring.getAnimations().length&&document.querySelector('#fullMode').getAttribute('aria-pressed')==='true';});
+ await page.evaluate(()=>{
+  const group=document.querySelector('.readingModes');
+  const box=node=>{const r=node.getBoundingClientRect(),g=group.getBoundingClientRect();return [r.left-g.left,r.top-g.top,r.width,r.height];};
+  const seen=new WeakSet();window.__rimAudit={initial:box(group.querySelector('[data-syntaxis-rim-ring]')),samples:[]};
+  const observer=new MutationObserver(()=>{
+   const ring=group.querySelector('[data-syntaxis-rim-ring]'),a=ring?.getAnimations()[0];
+   if(!a||seen.has(a)||window.__rimAudit.samples.length>=2)return;
+   seen.add(a);a.pause();a.currentTime=window.__rimAudit.samples.length===0?110:0;
+   const selected=group.querySelector('#autoMode[aria-pressed="true"]')||group.querySelector('button[aria-pressed="true"]');
+   window.__rimAudit.samples.push({actual:box(ring),target:box(selected),selected:selected.id,duration:a.effect.getTiming().duration,inert:ring.parentNode.inert,pointer:getComputedStyle(ring).pointerEvents});
+  });observer.observe(group,{attributes:true,attributeFilter:['style']});
+  window.__stopRimAudit=()=>observer.disconnect();
+ });
+ await page.locator('#sentenceMode').tap();
+ await page.waitForFunction(()=>window.__rimAudit.samples.length===1);
+ await page.locator('#fullMode').tap();
+ await page.waitForFunction(()=>window.__rimAudit.samples.length===2);
+ const continuity=await page.evaluate(()=>window.__rimAudit),[first,second]=continuity.samples;
+ assert.equal(first.selected,'sentenceMode');assert.equal(second.selected,'fullMode');
+ assert.equal(first.duration,440);assert.equal(second.duration,440);
+ assert.ok(first.inert&&second.inert&&first.pointer==='none'&&second.pointer==='none');
+ const diff=(a,b)=>Math.max(...a.map((v,i)=>Math.abs(v-b[i])));
+ assert.ok(diff(first.actual,continuity.initial)>1&&diff(first.actual,first.target)>1,JSON.stringify(continuity));
+ assert.ok(diff(first.actual,second.actual)<1.5,'Selection rim jumped: '+JSON.stringify(continuity));
+ assert.equal(await page.locator('#fullMode').getAttribute('aria-pressed'),'true');
+ await page.evaluate(()=>{
+  window.__stopRimAudit();delete window.__stopRimAudit;delete window.__rimAudit;
+  document.querySelector('.readingModes [data-syntaxis-rim-ring]').getAnimations()[0]?.play();
+ });
+ await page.waitForFunction(()=>{const ring=document.querySelector('.readingModes [data-syntaxis-rim-ring]'),button=document.querySelector('#fullMode'),a=ring.getBoundingClientRect(),b=button.getBoundingClientRect();return !ring.getAnimations().length&&Math.abs(a.x-b.x)<1&&Math.abs(a.width-b.width)<1;});
+ assert.equal(await page.locator('textarea').first().inputValue(),'Traducción conservada');
+ await capture('latino-ipad');
  await page.setViewportSize({width:320,height:760});await verifyRims();
  await page.locator('#course-grc').tap();assert.equal(await page.locator('body').getAttribute('data-lang'),'grc');
  await verifyRims();
