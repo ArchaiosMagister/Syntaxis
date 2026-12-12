@@ -4,7 +4,7 @@ import {readFileSync,mkdirSync} from 'node:fs';
 const html=readFileSync(new URL('../index.html',import.meta.url),'utf8');
 const adapterPath=html.match(/src="(\.\/glass-[a-f0-9]{16}\/adapter\.js)"/)?.[1];
 assert.ok(adapterPath,'Build the staged PWA before testing Cristal');
-const {readStyle,wantsGlass,STYLE_KEY,privateSnapshot,opticalAlpha,contrastRatio,parseComputedColor,localBox,rimTransition,panelMotion,TOAST_ARRIVE,DISCLOSURE_SPRING,arriveFrames,tapLabelState,glassSwapFrames,isNativeGlassField,fieldLightOffsets,isNativeCommandRim,commandRimOffsets,popoverRimFrames,MAX_OPTICS,MAX_RIMS,MAX_MOTIONS}=await import(new URL('../'+adapterPath,import.meta.url));
+const {readStyle,wantsGlass,STYLE_KEY,privateSnapshot,opticalAlpha,contrastRatio,parseComputedColor,localBox,rimTransition,panelMotion,TOAST_ARRIVE,DISCLOSURE_SPRING,arriveFrames,tapLabelState,glassSwapFrames,isNativeGlassField,fieldLightOffsets,COMMAND_RIMS,isNativeCommandRim,commandRimOffsets,popoverRimFrames,MAX_OPTICS,MAX_RIMS,MAX_MOTIONS}=await import(new URL('../'+adapterPath,import.meta.url));
 assert.deepEqual([MAX_OPTICS,MAX_RIMS,MAX_MOTIONS],[6,3,5]);
 assert.equal(tapLabelState('Toque: analizar','true'),'analysis');
 assert.equal(tapLabelState('Toque: vocabulario','false'),'vocabulary');
@@ -39,7 +39,9 @@ assert.deepEqual(fieldLightOffsets(fieldRect,10,20),{x:3,y:2});assert.deepEqual(
 const native={matches:s=>s==='select:is(#exercisePicker,#glassStyle):not([multiple]):not([size])'};
 assert.equal(isNativeGlassField(native),true);assert.equal(isNativeGlassField(null),false);assert.equal(isNativeGlassField({matches:()=>false}),false);
 {
- const choice={matches:s=>s==='.courseSwitcher>button,.readingModes>button,#levels>button',closest:()=>null};
+ assert.deepEqual(COMMAND_RIMS.split(','),['.courseSwitcher>button','.readingModes>button','#levels>button','#theme','#checkUpdate','#helpToggle','#concentrate','#zoomIn','#zoomOut','#prevSentence','#nextSentence','#legendToggle','#tapMode']);
+ const choice={matches:s=>s===COMMAND_RIMS,closest:()=>null,querySelector:()=>null};
+ assert.equal(isNativeCommandRim({...choice,querySelector:()=>({})}),false);
  assert.equal(isNativeCommandRim(choice),true);
  assert.equal(isNativeCommandRim({...choice,closest:()=>({})}),false);
  assert.equal(isNativeCommandRim({...choice,matches:()=>false}),false);
@@ -283,7 +285,51 @@ try{
  // A genuine toggle must keep the original action, accessible label and
  // button geometry while its single existing text node animates.
  const tapButton=page.locator('#tapMode');
- await tapButton.scrollIntoViewIfNeeded();
+ await tapButton.scrollIntoViewIfNeeded();await tapButton.blur();
+ await page.mouse.move(1,1);
+ await page.waitForFunction(()=>!document.querySelector('[data-syntaxis-swap-label],[data-syntaxis-command-glint]'));
+ {
+  // Native utility button: it is not an optical host. Preserve the label
+  // and its action until the existing real GlassSwap test below.
+  const stable=await tapButton.evaluate(n=>new Promise(resolve=>{
+   let last='',count=0,frames=0;
+   const tick=()=>{const r=n.getBoundingClientRect(),v=visualViewport,key=[r.left,r.top,r.width,r.height,scrollX,scrollY,v?.offsetLeft,v?.offsetTop,v?.width,v?.height].map(x=>Number(x||0).toFixed(2)).join('/');
+    count=last===key?count+1:0;last=key;
+    if(count>=6||++frames>=180)resolve({stable:count>=6,w:r.width,h:r.height,visible:r.left<innerWidth&&r.right>0&&r.top<innerHeight&&r.bottom>0});else requestAnimationFrame(tick);
+   };requestAnimationFrame(tick);
+  }));
+  assert.ok(stable.stable&&stable.visible&&stable.w>12&&stable.h>12,JSON.stringify(stable));
+  const inspect=()=>tapButton.evaluate(n=>{const s=getComputedStyle(n),r=n.getBoundingClientRect(),range=document.createRange();range.selectNodeContents(n);const q=range.getBoundingClientRect();return {geometry:[r.x,r.y,r.width,r.height],label:[q.x-r.x,q.y-r.y,q.width,q.height],fill:s.backgroundColor,image:s.backgroundImage,ink:s.color,selected:n.getAttribute('aria-pressed'),name:n.getAttribute('aria-label'),text:n.textContent,shadow:s.boxShadow,canvas:!!n.querySelector('[data-schola-optics-canvas]')};});
+  const pointer=(type,side,pointerType='mouse')=>tapButton.evaluate((n,{type,side,pointerType})=>{
+   const r=n.getBoundingClientRect(),ratio=side==='left'?.1:.9;
+   n.dispatchEvent(new PointerEvent(type,{bubbles:true,isPrimary:true,pointerType,pointerId:73,button:0,clientX:r.left+r.width*ratio,clientY:r.top+r.height*ratio}));
+  },{type,side,pointerType});
+  const waitLight=async sign=>{
+   try{await page.waitForFunction(sign=>{
+    const n=document.querySelector('#tapMode');if(!n?.hasAttribute('data-syntaxis-command-glint'))return false;
+    const x=parseFloat(n.style.getPropertyValue('--sy-command-rim-x')),y=parseFloat(n.style.getPropertyValue('--sy-command-rim-y'));
+    const offset=getComputedStyle(n).boxShadow.match(/(-?\d+(?:\.\d+)?)px\s+(-?\d+(?:\.\d+)?)px/);
+    return x*sign>3&&y*sign>2&&offset&&Math.abs(Number(offset[1])-x)<.35&&Math.abs(Number(offset[2])-y)<.35;
+   },sign,{timeout:10000});}
+   catch(error){throw Error(engine+' native touch-mode reflection '+sign+': '+JSON.stringify(await inspect()),{cause:error});}
+  };
+  const initial=await inspect();assert.equal(initial.canvas,false);
+  await pointer('pointermove','left');await waitLight(1);const left=await inspect();
+  await pointer('pointermove','right');await waitLight(-1);const right=await inspect();
+  assert.notEqual(left.shadow,initial.shadow);assert.notEqual(left.shadow,right.shadow);
+  for(const sample of [left,right]){
+   for(const key of ['geometry','label'])assert.ok(sample[key].every((v,i)=>Math.abs(v-initial[key][i])<.75),JSON.stringify({initial,sample}));
+   for(const key of ['fill','image','ink','selected','name','text','canvas'])assert.equal(sample[key],initial[key]);
+  }
+  await capture('reflejo-toque');
+  await tapButton.focus();await page.waitForFunction(()=>!document.querySelector('[data-syntaxis-command-glint]'));await tapButton.blur();
+  await pointer('pointerdown','left','touch');await page.waitForFunction(()=>document.querySelector('#tapMode').hasAttribute('data-syntaxis-command-glint'));
+  await pointer('pointercancel','left','touch');await page.waitForFunction(()=>!document.querySelector('[data-syntaxis-command-glint]'));
+  await pointer('pointermove','right','touch');await page.evaluate(()=>new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(r))));
+  assert.equal(await tapButton.getAttribute('data-syntaxis-command-glint'),null);
+  assert.equal(await tapButton.getAttribute('aria-pressed'),initial.selected);
+  assert.equal(await page.locator('textarea').first().inputValue(),'Traducción conservada');
+ }
  const originalTap=await tapButton.getAttribute('aria-pressed');
  await page.evaluate(()=>{
   const button=document.querySelector('#tapMode');
@@ -424,5 +470,35 @@ try{
  assert.equal(await page.locator('textarea').first().inputValue(),'Traducción conservada');
  assert.deepEqual(errors,[]);
  await context.close();
- console.log('PASS: '+engine+' Cristal, optical lens, language switch, manual analysis, preserved work and reversible preference.');
+ // Real no-WebGL browser context, without overriding the adapter or
+ // disabling motion. The existing native theme button must receive the
+ // same reflection in the fallback and retain its genuine theme action.
+ const fallback=await browser.newContext({viewport:{width:820,height:1180},hasTouch:true});
+ try{
+  await fallback.addInitScript(()=>{
+   const native=HTMLCanvasElement.prototype.getContext;
+   HTMLCanvasElement.prototype.getContext=function(type,...args){if(/^webgl|experimental-webgl/.test(type))return null;return native.call(this,type,...args);};
+  });
+  const plain=await fallback.newPage(),fallbackErrors=[];plain.on('pageerror',err=>fallbackErrors.push(err.message));
+  await plain.goto('http://127.0.0.1:8080/');
+  await plain.waitForFunction(()=>document.documentElement.dataset.syntaxisStyle==='classic');
+  await plain.locator('#helpToggle').tap();await plain.locator('#glassStyle').selectOption('glass');
+  await plain.waitForFunction(()=>document.documentElement.dataset.syntaxisOptics==='fallback',{},{timeout:20000});
+  await plain.locator('#helpToggle').tap();
+  const button=plain.locator('#theme');await button.scrollIntoViewIfNeeded();await button.blur();await plain.mouse.move(1,1);
+  await plain.waitForFunction(()=>!document.querySelector('[data-syntaxis-command-glint],[data-syntaxis-popup-clip]'));
+  await plain.evaluate(()=>new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(r))));
+  const get=()=>button.evaluate(n=>{const s=getComputedStyle(n),r=n.getBoundingClientRect();return {geometry:[r.x,r.y,r.width,r.height],fill:s.backgroundColor,image:s.backgroundImage,ink:s.color,label:n.textContent,shadow:s.boxShadow,dark:document.body.classList.contains('dark'),optics:n.dataset.scholaOpticsReady||null};});
+  const original=await get();
+  assert.equal(original.optics,null);
+  await button.evaluate(n=>{const r=n.getBoundingClientRect();n.dispatchEvent(new PointerEvent('pointermove',{pointerType:'mouse',isPrimary:true,pointerId:88,bubbles:true,clientX:r.x+r.width*.1,clientY:r.y+r.height*.1}));});
+  await plain.waitForFunction(()=>{const n=document.querySelector('#theme');const x=parseFloat(n.style.getPropertyValue('--sy-command-rim-x')),m=getComputedStyle(n).boxShadow.match(/(-?\d+(?:\.\d+)?)px\s+(-?\d+(?:\.\d+)?)px/);return n.hasAttribute('data-syntaxis-command-glint')&&x>3&&m&&Math.abs(Number(m[1])-x)<.35;});
+  const lit=await get();assert.notEqual(lit.shadow,original.shadow);assert.deepEqual({...lit,shadow:original.shadow},original);
+  await plain.screenshot({path:'../glass-screenshots/'+engine+'-reflejo-sin-webgl.png',animations:'disabled'});
+  await button.tap();await plain.waitForFunction(dark=>document.body.classList.contains('dark')!==dark,original.dark);
+  await plain.waitForFunction(()=>!document.querySelector('[data-syntaxis-command-glint]'));
+  assert.equal((await get()).dark,!original.dark);
+  assert.deepEqual(fallbackErrors,[]);
+ }finally{await fallback.close();}
+ console.log('PASS: '+engine+' Cristal, optical lens, native CSS fallback, language switch, manual analysis, preserved work and reversible preference.');
 }finally{await browser.close();}
