@@ -141,6 +141,16 @@ export function localBox(group,button,{clientLeft=0,clientTop=0,scrollLeft=0,scr
  const box=[button.left-group.left-clientLeft+scrollLeft,button.top-group.top-clientTop+scrollTop,button.width,button.height];
  return box.every(Number.isFinite)&&box[2]>1&&box[3]>1?box:null;
 }
+// The destination remains the native selected button. A rapid interruption
+// starts from the painted contour, not from its previous destination.
+// Use local coordinates and reject invalid/degenerate geometry.
+export function rimTransition(from,to){
+ if(!Array.isArray(from)||!Array.isArray(to)||from.length!==4||to.length!==4||
+    ![...from,...to].every(Number.isFinite)||from[2]<=1||from[3]<=1||to[2]<=1||to[3]<=1)return null;
+ const x=from[0]-to[0],y=from[1]-to[1],sx=from[2]/to[2],sy=from[3]/to[3];
+ if(![x,y,sx,sy].every(Number.isFinite))return null;
+ return 'translate('+x+'px,'+y+'px) scale('+sx+','+sy+')';
+}
 export function mountSyntaxisGlass(picker){
  if(!picker)return null;
  const doc=document,root=doc.documentElement,body=doc.body,courses=doc.querySelector('#courses');
@@ -272,18 +282,28 @@ export function mountSyntaxisGlass(picker){
    if(item.clip.parentElement!==node)node.append(item.clip);
    const different=!item.box||box.some((v,i)=>Math.abs(v-item.box[i])>.5)||item.id!==id||item.theme!==theme()||resized;
    if(different){
+    // Sample before changing CSS variables or cancelling the old spring.
+    // The clipped ring is decorative; its painted bounds can safely be
+    // read without inspecting any exercise, text, note or selection.
+    const transitionAllowed=!resized&&shellEffects()&&engine&&before&&before.id!==id&&before.theme===theme()&&Math.abs(before.groupWidth-g.width)<2&&Math.abs(before.groupHeight-g.height)<2;
+    let from=transitionAllowed?before.box:null;
+    if(from&&item.animation&&['running','paused','pending'].includes(item.animation.playState)&&item.ring.isConnected&&item.ring.parentNode===item.clip&&item.clip.parentNode===node){
+     from=localBox(g,item.ring.getBoundingClientRect(),node)||from;
+    }
+    const start=from&&rimTransition(from,box);
     item.animation?.cancel();item.animation=null;
     for(let i=0;i<4;i++)node.style.setProperty(VARS[i],box[i].toFixed(2)+'px');
     node.style.setProperty(VARS[4],radius);
-    if(!resized&&moving()&&engine&&before&&before.id!==id&&before.theme===theme()&&Math.abs(before.groupWidth-g.width)<2){
-     const x=before.box[0]-box[0],y=before.box[1]-box[1],sx=before.box[2]/box[2],sy=before.box[3]/box[3];
-     if([x,y,sx,sy].every(Number.isFinite)){
-      try{item.animation=item.ring.animate([{transform:'translate('+x+'px,'+y+'px) scale('+sx+','+sy+')'},{transform:'none'}],{duration:440,easing:springCurve(engine.stepSpring,engine.SPRINGS.slide)});}catch{}
-     }
+    if(start){
+     try{
+      const animation=item.ring.animate([{transform:start},{transform:'none'}],{duration:440,easing:springCurve(engine.stepSpring,engine.SPRINGS.slide)});
+      item.animation=animation;
+      animation.finished.catch(()=>{}).finally(()=>{if(item.animation===animation)item.animation=null;});
+     }catch{}
     }
     item.box=box;item.id=id;item.theme=theme();
    }
-   boxes.set(key,{box,id,theme:theme(),groupWidth:g.width});
+   boxes.set(key,{box,id,theme:theme(),groupWidth:g.width,groupHeight:g.height});
   }
   for(const node of [...rims.keys()])if(!keep.has(node))removeRim(node);
   previousBoxes.clear();for(const [key,value] of boxes)previousBoxes.set(key,value);
@@ -372,6 +392,7 @@ export function mountSyntaxisGlass(picker){
   if(motion.matches){cancelAll();removeGleam();}
   else{loadEngine();springVariables();}
   const currentTheme=theme();
+  if(!shellEffects())for(const item of rims.values()){item.animation?.cancel();item.animation=null;}
   for(const [node,clip] of [...popupClips])if(!shellEffects()||!rect(node)||clip.parentNode!==node)cancel(node);
   if(gleam?.field&&(!shellEffects()||!rect(gleam.node)||!isNativeGlassField(gleam.node)))removeGleam();
   for(const node of doc.querySelectorAll(PANELS)){
