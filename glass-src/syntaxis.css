@@ -99,6 +99,18 @@
   html[data-syntaxis-style="glass"] :is(#exercisePicker,#glassStyle)[data-syntaxis-field-glint]{
    --sy-field-light:inset var(--sy-field-light-x,0px) var(--sy-field-light-y,0px) 2px -1px var(--sy-field-rim-light);
   }
+  /* CSS touch echo: one clipped decorative light, not another native button.
+     Only the adapter's allowlisted commands may receive these attributes. */
+  html[data-syntaxis-style="glass"] [data-syntaxis-touch-static]{position:relative}
+  html[data-syntaxis-style="glass"] [data-syntaxis-touch-clip]{
+   position:absolute;display:block;inset:0;min-width:0;min-height:0;
+   overflow:hidden;overflow:clip;contain:paint;pointer-events:none;z-index:2;border-radius:inherit;
+  }
+  html[data-syntaxis-style="glass"] [data-syntaxis-touch-ring]{
+   position:absolute;display:block;inset:1px;box-sizing:border-box;border-radius:inherit;
+   border:2px solid var(--sy-field-rim-light);box-shadow:inset 0 1px 5px var(--sy-shine);
+   opacity:0;transform-origin:center;pointer-events:none;
+  }
   /* GlassPopover fallback material: real border only, no content movement. */
   html[data-syntaxis-style="glass"] :is(#help,#legend)[data-syntaxis-popup-static]{position:relative}
   html[data-syntaxis-style="glass"] :is(#help,#legend)>[data-syntaxis-popup-clip]{
@@ -111,8 +123,8 @@
   }
  }
  @media(prefers-reduced-motion:reduce),(prefers-reduced-transparency:reduce),(prefers-contrast:more),(forced-colors:active){
-  [data-schola-optics-canvas],[data-syntaxis-popup-clip]{display:none!important}
+  [data-schola-optics-canvas],[data-syntaxis-popup-clip],[data-syntaxis-touch-clip]{display:none!important}
  }
  @media(prefers-reduced-transparency:reduce),(prefers-contrast:more),(forced-colors:active){[data-syntaxis-rim-clip]{display:none!important}}
 }
-@media print{[data-schola-optics-canvas],[data-syntaxis-rim-clip],[data-syntaxis-popup-clip],.glass-preference{display:none!important}}
+@media print{[data-schola-optics-canvas],[data-syntaxis-rim-clip],[data-syntaxis-popup-clip],[data-syntaxis-touch-clip],.glass-preference{display:none!important}}

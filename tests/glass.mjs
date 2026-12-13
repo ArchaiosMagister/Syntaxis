@@ -4,7 +4,7 @@ import {readFileSync,mkdirSync} from 'node:fs';
 const html=readFileSync(new URL('../index.html',import.meta.url),'utf8');
 const adapterPath=html.match(/src="(\.\/glass-[a-f0-9]{16}\/adapter\.js)"/)?.[1];
 assert.ok(adapterPath,'Build the staged PWA before testing Cristal');
-const {readStyle,wantsGlass,STYLE_KEY,privateSnapshot,opticalAlpha,contrastRatio,parseComputedColor,localBox,rimTransition,panelMotion,TOAST_ARRIVE,DISCLOSURE_SPRING,arriveFrames,tapLabelState,glassSwapFrames,isNativeGlassField,fieldLightOffsets,COMMAND_RIMS,isNativeCommandRim,commandRimOffsets,popoverRimFrames,MAX_OPTICS,MAX_RIMS,MAX_MOTIONS}=await import(new URL('../'+adapterPath,import.meta.url));
+const {readStyle,wantsGlass,STYLE_KEY,privateSnapshot,opticalAlpha,contrastRatio,parseComputedColor,localBox,rimTransition,panelMotion,TOAST_ARRIVE,DISCLOSURE_SPRING,arriveFrames,tapLabelState,glassSwapFrames,isNativeGlassField,fieldLightOffsets,COMMAND_RIMS,isNativeCommandRim,commandRimOffsets,TOUCH_RIMS,CSS_TOUCH_PULSE_MS,touchRimFrames,popoverRimFrames,MAX_OPTICS,MAX_RIMS,MAX_MOTIONS}=await import(new URL('../'+adapterPath,import.meta.url));
 assert.deepEqual([MAX_OPTICS,MAX_RIMS,MAX_MOTIONS],[6,3,5]);
 assert.equal(tapLabelState('Toque: analizar','true'),'analysis');
 assert.equal(tapLabelState('Toque: vocabulario','false'),'vocabulary');
@@ -56,6 +56,12 @@ assert.equal(isNativeGlassField(native),true);assert.equal(isNativeGlassField(nu
 const pop=popoverRimFrames(physics.stepSpring,physics.MORPH,{width:320,height:500},{width:80,height:44});
 assert.equal(pop.length,41);assert.deepEqual(pop[0],{transform:'scale(0.25000,0.08800)',opacity:0});assert.deepEqual(pop.at(-1),{transform:'scale(1,1)',opacity:0});assert.ok(pop.some(f=>f.opacity>.1));assert.ok(pop.every(f=>f.opacity>=0&&f.opacity<=1));assert.deepEqual(popoverRimFrames(physics.stepSpring,physics.MORPH,{width:0,height:500},{width:80,height:44}),[]);
 assert.equal(TOUCH_PULSE,.16);
+assert.equal(CSS_TOUCH_PULSE_MS,160);assert.equal(CSS_TOUCH_PULSE_MS,TOUCH_PULSE*1000);
+assert.deepEqual(TOUCH_RIMS.split(','),['.readingModes>button','#theme','#concentrate','#zoomIn','#zoomOut','#prevSentence','#nextSentence']);
+assert.ok(TOUCH_RIMS.split(',').every(s=>COMMAND_RIMS.split(',').includes(s)));
+assert.deepEqual(touchRimFrames().map(f=>f.offset),[0,.18,.50,1]);
+assert.ok(touchRimFrames().every(f=>f.opacity>=0&&f.opacity<=.85));
+assert.deepEqual(touchRimFrames().at(-1),{offset:1,opacity:0,transform:'none'});
 const tap=createTouchTap(),tapRect={left:0,top:0,right:44,bottom:44};
 tap.begin(1,20,20,tapRect);tap.move(2,100,100);assert.equal(tap.finish(2,20,20,tapRect),false);assert.equal(tap.finish(1,21,21,tapRect),true);
 assert.equal(tap.finish(1,21,21,tapRect),false);
@@ -466,7 +472,7 @@ try{
  await page.waitForFunction(()=>document.querySelectorAll('[data-schola-optics-canvas]').length===0);
  await picker.selectOption('auto');assert.equal(await page.locator('html').getAttribute('data-syntaxis-style'),'classic');
  await picker.selectOption('classic');
- await page.waitForFunction(()=>!document.querySelector('[data-schola-glass-active],[data-syntaxis-rim-clip],[data-syntaxis-motion],[data-syntaxis-gleam],[data-syntaxis-swap-label],[data-syntaxis-field-glint],[data-syntaxis-command-glint],[data-syntaxis-popup-clip],[data-syntaxis-popup-static]'));
+ await page.waitForFunction(()=>!document.querySelector('[data-schola-glass-active],[data-syntaxis-rim-clip],[data-syntaxis-motion],[data-syntaxis-gleam],[data-syntaxis-swap-label],[data-syntaxis-field-glint],[data-syntaxis-command-glint],[data-syntaxis-popup-clip],[data-syntaxis-popup-static],[data-syntaxis-touch-clip],[data-syntaxis-touch-static]'));
  assert.equal(await page.locator('textarea').first().inputValue(),'Traducción conservada');
  assert.deepEqual(errors,[]);
  await context.close();
@@ -495,7 +501,50 @@ try{
   await plain.waitForFunction(()=>{const n=document.querySelector('#theme');const x=parseFloat(n.style.getPropertyValue('--sy-command-rim-x')),m=getComputedStyle(n).boxShadow.match(/(-?\d+(?:\.\d+)?)px\s+(-?\d+(?:\.\d+)?)px/);return n.hasAttribute('data-syntaxis-command-glint')&&x>3&&m&&Math.abs(Number(m[1])-x)<.35;});
   const lit=await get();assert.notEqual(lit.shadow,original.shadow);assert.deepEqual({...lit,shadow:original.shadow},original);
   await plain.screenshot({path:'../glass-screenshots/'+engine+'-reflejo-sin-webgl.png',animations:'disabled'});
+  // A full touch between rendering frames must still produce a visible
+  // inert echo, without calling the real theme button's click handler.
+  const touchAudit=await button.evaluate(n=>{
+   const r=n.getBoundingClientRect(),box=()=>{const q=n.getBoundingClientRect(),s=getComputedStyle(n);return {geometry:[q.x,q.y,q.width,q.height],fill:s.backgroundColor,ink:s.color,label:n.textContent,transform:s.transform,opacity:s.opacity,dark:document.body.classList.contains('dark')};};
+   const before=box(),event=(type,id,x=r.left+r.width/2,y=r.top+r.height/2,primary=true,target=n)=>target.dispatchEvent(new PointerEvent(type,{bubbles:true,pointerType:'touch',pointerId:id,isPrimary:primary,button:0,clientX:x,clientY:y}));
+   let clicks=0;const listener=()=>clicks++;n.addEventListener('click',listener);
+   try{
+    event('pointerdown',91);event('pointerup',91);
+    const clip=n.querySelector(':scope>[data-syntaxis-touch-clip]'),ring=clip?.firstElementChild,a=ring?.getAnimations()[0];
+    if(!a)return {missing:true,before,style:document.documentElement.dataset.syntaxisStyle,optics:document.documentElement.dataset.syntaxisOptics,focus:document.activeElement?.tagName};
+    a.pause();a.currentTime=55;
+    return {before,after:box(),duration:a.effect.getTiming().duration,opacity:Number(getComputedStyle(ring).opacity),transform:getComputedStyle(ring).transform,inert:clip.inert,aria:clip.getAttribute('aria-hidden'),pointer:getComputedStyle(clip).pointerEvents,contained:getComputedStyle(clip).contain.includes('paint'),clicks,count:document.querySelectorAll('[data-syntaxis-touch-clip]').length};
+   }finally{n.removeEventListener('click',listener);}
+  });
+  assert.ok(!touchAudit.missing,JSON.stringify(touchAudit));assert.deepEqual(touchAudit.after,touchAudit.before);
+  assert.equal(touchAudit.duration,160);assert.ok(touchAudit.opacity>.2&&touchAudit.transform!=='none');
+  assert.equal(touchAudit.inert,true);assert.equal(touchAudit.aria,'true');assert.equal(touchAudit.pointer,'none');assert.equal(touchAudit.contained,true);assert.equal(touchAudit.clicks,0);assert.equal(touchAudit.count,1);
+  await plain.screenshot({path:'../glass-screenshots/'+engine+'-eco-tactil-css.png',animations:'allow'});
+  await button.evaluate(n=>n.querySelector('[data-syntaxis-touch-ring]')?.getAnimations()[0]?.play());
+  await plain.waitForFunction(()=>!document.querySelector('[data-syntaxis-touch-clip],[data-syntaxis-touch-static]'));
+  const rejected=await button.evaluate(n=>{
+   const r=n.getBoundingClientRect(),x=r.left+r.width/2,y=r.top+r.height/2,counts=[];
+   const event=(type,id,dx=0,primary=true,target=n)=>target.dispatchEvent(new PointerEvent(type,{bubbles:true,pointerType:'touch',pointerId:id,isPrimary:primary,button:0,clientX:x+dx,clientY:y}));
+   const check=()=>counts.push(document.querySelectorAll('[data-syntaxis-touch-clip]').length);
+   event('pointerdown',92);event('pointermove',92,15);event('pointermove',92);event('pointerup',92);check();
+   event('pointerdown',93);event('pointercancel',93);event('pointerup',93);check();
+   event('pointerdown',94);event('pointerdown',95,0,false);event('pointerup',94);check();
+   event('pointerdown',96);event('pointerup',96,r.width,true,document.body);check();
+   event('pointerdown',97);window.dispatchEvent(new Event('scroll'));event('pointerup',97);check();
+   return counts;
+  });
+  assert.deepEqual(rejected,[0,0,0,0,0]);
+  await plain.emulateMedia({reducedMotion:'reduce'});
+  await plain.waitForFunction(()=>matchMedia('(prefers-reduced-motion: reduce)').matches&&!document.querySelector('[data-syntaxis-touch-clip]'));
+  const reduced=await button.evaluate(n=>{
+   const r=n.getBoundingClientRect();
+   for(const type of ['pointerdown','pointerup'])n.dispatchEvent(new PointerEvent(type,{bubbles:true,pointerType:'touch',pointerId:98,isPrimary:true,button:0,clientX:r.left+r.width/2,clientY:r.top+r.height/2}));
+   return {motion:matchMedia('(prefers-reduced-motion: reduce)').matches,count:document.querySelectorAll('[data-syntaxis-touch-clip]').length};
+  });
+  assert.deepEqual(reduced,{motion:true,count:0});
+  await plain.emulateMedia({reducedMotion:'no-preference'});
+  await plain.waitForFunction(()=>!matchMedia('(prefers-reduced-motion: reduce)').matches&&document.documentElement.dataset.syntaxisOptics==='fallback');
   await button.tap();await plain.waitForFunction(dark=>document.body.classList.contains('dark')!==dark,original.dark);
+  await plain.waitForFunction(()=>!document.querySelector('[data-syntaxis-touch-clip]'));
   await plain.waitForFunction(()=>!document.querySelector('[data-syntaxis-command-glint]'));
   assert.equal((await get()).dark,!original.dark);
   assert.deepEqual(fallbackErrors,[]);
